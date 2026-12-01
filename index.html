@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Traversal: your Mac, in your hand</title>
+<meta name="description" content="Traversal puts your own Mac on your iPhone and iPad. See it live, type, click and hear it. No account, no cloud in between.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Traversal">
+<meta property="og:description" content="Your Mac, in your hand. See it live, type, click and hear it from your iPhone and iPad.">
+<meta property="og:image" content="assets/icon-512.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="28" height="28"><span>Traversal</span></a>
+  <nav class="links">
+    <a href="#features">Features</a>
+    <a href="#duo">iPhone Duo</a>
+    <a href="#private">Privacy</a>
+    <a href="#start">Get started</a>
+  </nav>
+  <a class="nav-cta" href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a>
+</header>
+
+<main id="top">
+
+  <!-- HERO: the dust tunnel from the app's Home screen -->
+  <section class="hero">
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <img class="hero-icon" src="assets/icon-512.png" alt="Traversal app icon" width="132" height="132">
+      <p class="eyebrow">For iPhone and iPad</p>
+      <h1>Your Mac,<br>in your hand.</h1>
+      <p class="lede">Traversal puts your own Mac on your iPhone and iPad. See it live, type, click, scroll and hear it, as if you were sitting in front of it.</p>
+      <div class="ctas">
+        <span class="btn btn-primary is-soon" aria-disabled="true">Coming soon to the App Store</span>
+        <a class="btn btn-glass" href="https://nicky-byte.github.io/traversal-support/download.html">Get Traversal Host for Mac</a>
+      </div>
+      <p class="fine">The Mac helper is free. macOS 14 or later.</p>
+    </div>
+    <a class="scroll-hint" href="#statement" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="statement" id="statement">
+    <p class="reveal">No account. No cloud in between.<br><span>Just you and your Mac.</span></p>
+  </section>
+
+  <!-- PORTAL -->
+  <section class="portal-wrap">
+    <div class="portal" id="portal" aria-hidden="true">
+      <div class="portal-glow"></div>
+      <div class="portal-card">
+        <div class="portal-bar"><i></i><i></i><i></i></div>
+        <div class="portal-light"></div>
+        <canvas id="portal-dust"></canvas>
+      </div>
+    </div>
+    <div class="portal-copy reveal">
+      <h2>Tap the picture.<br>You're in.</h2>
+      <p>Home shows each of your Macs as a live picture. One tap and it fills the screen, already connected. Swipe sideways to move between your Macs.</p>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <header class="section-head reveal">
+      <p class="eyebrow">Everything you reach for</p>
+      <h2>A real Mac, not a picture of one.</h2>
+    </header>
+
+    <div class="grid">
+      <article class="tile tile-wide reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="22" rx="4"/><path d="M12 21h4M20 21h4M28 21h4M36 21h0M12 28h24"/></svg>
+        <h3>The keys a Mac needs</h3>
+        <p>A type bar for quick text, and full Mac keys when you need them: esc, F1 to F12, Command, Option, Control, Shift and the arrows. Hardware keyboards work too.</p>
+      </article>
+
+      <article class="tile reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="7"/><circle cx="24" cy="24" r="3.5"/></svg>
+        <h3>Trackpad mode</h3>
+        <p>Move the pointer like a trackpad. Two fingers scroll, a two finger tap is a right click, and pinch zooms.</p>
+      </article>
+
+      <article class="tile reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="30" width="32" height="10" rx="5"/><rect x="13" y="33" width="4" height="4" rx="1"/><rect x="22" y="33" width="4" height="4" rx="1"/><rect x="31" y="33" width="4" height="4" rx="1"/><path d="M24 10v13M18 17l6 6 6-6"/></svg>
+        <h3>Your Dock, your apps</h3>
+        <p>The apps in your Mac's Dock sit right on Home. Open one, or search for any app on your Mac.</p>
+      </article>
+
+      <article class="tile reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="24" r="5"/><circle cx="24" cy="24" r="5"/><circle cx="33" cy="24" r="5"/></svg>
+        <h3>Window controls in glass</h3>
+        <p>Touch and hold an app to close it, minimise it or make it full screen, with the red, yellow and green buttons you know.</p>
+      </article>
+
+      <article class="tile reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="22" height="16" rx="3"/><rect x="19" y="20" width="22" height="16" rx="3"/></svg>
+        <h3>More desktops</h3>
+        <p>Add extra desktops to your Mac from your phone, and switch between them while you work.</p>
+      </article>
+
+      <article class="tile tile-full reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 20v8M16 15v18M22 11v26M28 17v14M34 21v6"/><rect x="38" y="16" width="4" height="16" rx="2"/></svg>
+        <h3>Hear it. Copy it. Paste it.</h3>
+        <p>Your Mac's sound plays on your iPhone or iPad. Copy on one and paste on the other, text and images, both ways.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- DUO -->
+  <section class="duo" id="duo">
+    <div class="duo-art" aria-hidden="true">
+      <div class="device device-closed"><div class="screen"><canvas class="mini-dust"></canvas></div></div>
+      <div class="device device-open"><div class="screen"><canvas class="mini-dust"></canvas></div><div class="hinge"></div></div>
+    </div>
+    <div class="duo-copy reveal">
+      <p class="eyebrow">Made for iPhone Duo</p>
+      <h2>Folded or open,<br>it fits.</h2>
+      <p>On the outer screen your Mac sits beside a side panel with your Dock and search. Open it up and your Mac fills the whole inner screen, menu bar and all.</p>
+    </div>
+  </section>
+
+  <!-- PRIVATE -->
+  <section class="private" id="private">
+    <header class="section-head reveal">
+      <p class="eyebrow">Private by design</p>
+      <h2>Your screen stays between<br>your devices.</h2>
+    </header>
+    <div class="facts">
+      <div class="fact reveal"><span class="num">01</span><h3>No account</h3><p>Nothing to sign up for. You pair once with a PIN shown on your Mac.</p></div>
+      <div class="fact reveal"><span class="num">02</span><h3>Direct</h3><p>Your iPhone talks straight to your Mac. There is no relay server of ours in the middle.</p></div>
+      <div class="fact reveal"><span class="num">03</span><h3>Encrypted end to end</h3><p>Everything between your devices is encrypted with Curve25519 and AES-GCM through Apple's CryptoKit.</p></div>
+    </div>
+  </section>
+
+  <!-- START -->
+  <section class="start" id="start">
+    <header class="section-head reveal">
+      <p class="eyebrow">Get started</p>
+      <h2>Three steps. About a minute.</h2>
+    </header>
+    <ol class="steps">
+      <li class="reveal"><span>1</span><h3>Install the Mac helper</h3><p>Download Traversal Host, a free app for your Mac, and allow Screen Recording and Accessibility.</p></li>
+      <li class="reveal"><span>2</span><h3>Pair with a PIN</h3><p>Open Traversal on your iPhone or iPad, pick your Mac and type the PIN it shows.</p></li>
+      <li class="reveal"><span>3</span><h3>Tap your Mac</h3><p>That's it. At home it works on your Wi-Fi. Away from home, use a VPN such as Tailscale.</p></li>
+    </ol>
+    <div class="ctas center reveal">
+      <a class="btn btn-primary" href="https://nicky-byte.github.io/traversal-support/download.html">Download Traversal Host</a>
+      <span class="btn btn-glass is-soon" aria-disabled="true">App Store: coming soon</span>
+    </div>
+    <p class="fine center">Try the built-in demo for free. Connecting to your own Mac is unlocked with a monthly subscription or a one-time Lifetime purchase.</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="foot-brand"><img src="assets/icon.png" alt="" width="24" height="24"><span>Traversal</span></div>
+  <nav>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hushuhashaeboss@gmail.com">Contact</a>
+  </nav>
+  <p class="copy">&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
