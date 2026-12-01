@@ -32,7 +32,7 @@
   let lastDrawnFrame = -1;
 
   function frameUrl(idx) {
-    return 'frames/f' + String(idx).padStart(2, '0') + '.webp?v=7';
+    return 'frames/f' + String(idx).padStart(2, '0') + '.webp?v=10';
   }
 
   function findNearestLoaded(targetIdx) {
@@ -50,11 +50,14 @@
     if (!heroCtx || !heroCanvas) return;
     const clamped = Math.max(0, Math.min(TOTAL_FRAMES - 1, targetIdx));
     const best = findNearestLoaded(clamped);
-    if (best === -1 || best === lastDrawnFrame) return;
-    const img = frames[best];
-    if (!img) return;
-    heroCtx.drawImage(img, 0, 0, heroCanvas.width, heroCanvas.height);
-    lastDrawnFrame = best;
+    if (best === -1) return;
+    if (best !== lastDrawnFrame) {
+      const img = frames[best];
+      if (!img) return;
+      heroCtx.drawImage(img, 0, 0, heroCanvas.width, heroCanvas.height);
+      lastDrawnFrame = best;
+    }
+    heroCanvas.classList.add('is-ready');
   }
 
   function progressToFrame(p) {
@@ -99,18 +102,32 @@
   }
 
   async function preloadFrames() {
-    if (heroPoster && heroPoster.complete && heroPoster.naturalWidth > 0) {
-      frames[0] = heroPoster;
-      loadedFlags[0] = true;
-      drawHeroFrame(0);
+    if (heroPoster) {
+      if (heroPoster.complete && heroPoster.naturalWidth > 0) {
+        frames[0] = heroPoster;
+        loadedFlags[0] = true;
+        drawHeroFrame(0);
+      } else {
+        heroPoster.addEventListener(
+          'load',
+          () => {
+            if (heroPoster.naturalWidth > 0) {
+              frames[0] = heroPoster;
+              loadedFlags[0] = true;
+              drawHeroFrame(progressToFrame(scrub.current));
+            }
+          },
+          { once: true }
+        );
+      }
     }
 
     if (motionQuery.matches) return;
 
-    const tier1 = [0, 6, 12, 18, 24, 34, 46, 56, 64, 72];
+    const tier1 = [6, 12, 18, 24, 34, 46, 56, 64, 72];
     const tier2 = [];
     const tier3 = [];
-    const seen = new Set(tier1);
+    const seen = new Set([0, ...tier1]);
 
     for (let i = 0; i < TOTAL_FRAMES; i += 2) {
       if (!seen.has(i)) {
