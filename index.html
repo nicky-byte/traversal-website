@@ -3,174 +3,587 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Traversal: your Mac, in your hand</title>
-<meta name="description" content="Traversal puts your own Mac on your iPhone and iPad. See it live, type, click and hear it. No account, no cloud in between.">
+<title>Traversal: your Mac, live on iPhone and iPad</title>
+<meta name="description" content="Traversal shows your own Mac live on iPhone and iPad. Tap the picture to enter full screen with no reconnect, stream HEVC up to 120 fps with Sharp Text 4:4:4, and control every app directly.">
 <meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Traversal">
-<meta property="og:description" content="Your Mac, in your hand. See it live, type, click and hear it from your iPhone and iPad.">
+<meta property="og:description" content="Your Mac, live on your iPhone and iPad. Tap the picture and you are in, with HEVC up to 120 fps, Sharp Text 4:4:4, real Mac keys, and end-to-end encryption.">
 <meta property="og:image" content="assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Traversal">
+<meta name="twitter:description" content="Your Mac, live on your iPhone and iPad. No account and no cloud relay.">
+<meta name="twitter:image" content="assets/icon-512.png">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="nav">
-  <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="28" height="28"><span>Traversal</span></a>
-  <nav class="links">
-    <a href="#features">Features</a>
-    <a href="#duo">iPhone Duo</a>
-    <a href="#private">Privacy</a>
-    <a href="#start">Get started</a>
-  </nav>
-  <a class="nav-cta" href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="Traversal home">
+      <img src="assets/icon.png" alt="" width="24" height="24">
+      <span>Traversal</span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#picture">Picture</a>
+      <a href="#control">Control</a>
+      <a href="#touch">Touch Mode</a>
+      <a href="#duo">iPhone Duo</a>
+      <a href="#private">Privacy</a>
+    </nav>
+    <a class="topbar-action" href="https://nicky-byte.github.io/traversal-support/download.html">Traversal Host</a>
+  </div>
 </header>
 
 <main id="top">
 
-  <!-- HERO: the dust tunnel from the app's Home screen -->
-  <section class="hero">
-    <canvas id="dust" aria-hidden="true"></canvas>
-    <div class="hero-inner">
-      <img class="hero-icon" src="assets/icon-512.png" alt="Traversal app icon" width="132" height="132">
-      <p class="eyebrow">For iPhone and iPad</p>
-      <h1>Your Mac,<br>in your hand.</h1>
-      <p class="lede">Traversal puts your own Mac on your iPhone and iPad. See it live, type, click, scroll and hear it, as if you were sitting in front of it.</p>
-      <div class="ctas">
-        <span class="btn btn-primary is-soon" aria-disabled="true">Coming soon to the App Store</span>
-        <a class="btn btn-glass" href="https://nicky-byte.github.io/traversal-support/download.html">Get Traversal Host for Mac</a>
+  <!-- ACT I: HERO + LIVE INTERACTIVE PORTAL -->
+  <section class="hero-section">
+    <div class="dust-field" aria-hidden="true">
+      <canvas id="dust-canvas"></canvas>
+    </div>
+
+    <div class="shell">
+      <div class="hero-copy">
+        <div class="product-mark">
+          <img src="assets/icon-512.png" alt="Traversal app icon" width="40" height="40">
+          <span>For iPhone and iPad</span>
+        </div>
+        <h1>Your Mac, live<br>in your hand.</h1>
+        <p class="hero-lede">Home shows each of your Macs as a live picture. Tap it and it opens to full screen with no reconnect, streaming HEVC up to 120 fps with sound.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://nicky-byte.github.io/traversal-support/download.html">Download Traversal Host 1.0</a>
+          <span class="btn btn-glass is-static" aria-disabled="true">Coming soon to the App Store</span>
+        </div>
+        <p class="hero-note">Free Mac helper for macOS 14 Sonoma or later. Works on your Wi-Fi at home. Away from home, install <a class="inline-link" href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a> (free) on your Mac and your iPhone or iPad, and Traversal connects through it.</p>
       </div>
-      <p class="fine">The Mac helper is free. macOS 14 or later.</p>
-    </div>
-    <a class="scroll-hint" href="#statement" aria-label="Scroll down"><span></span></a>
-  </section>
 
-  <!-- STATEMENT -->
-  <section class="statement" id="statement">
-    <p class="reveal">No account. No cloud in between.<br><span>Just you and your Mac.</span></p>
-  </section>
+      <!-- Interactive Home <-> Full Screen Portal Stage -->
+      <div class="portal-stage-wrap">
+        <div class="portal-stage" id="portal-stage" data-mode="home" data-mac="pro">
 
-  <!-- PORTAL -->
-  <section class="portal-wrap">
-    <div class="portal" id="portal" aria-hidden="true">
-      <div class="portal-glow"></div>
-      <div class="portal-card">
-        <div class="portal-bar"><i></i><i></i><i></i></div>
-        <div class="portal-light"></div>
-        <canvas id="portal-dust"></canvas>
+          <!-- Home top chrome (fades/lifts when entering full screen) -->
+          <div class="stage-home-top">
+            <div class="stage-mac-header">
+              <div class="stage-mac-title-row">
+                <span class="stage-mac-name" id="stage-mac-name">MacBook Pro</span>
+                <svg class="lock-glyph" viewBox="0 0 12 14" aria-hidden="true"><path d="M3.5 5V3.8a2.5 2.5 0 0 1 5 0V5M2.5 5h7a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 9.5 13h-7A1.5 1.5 0 0 1 1 11.5v-5A1.5 1.5 0 0 1 2.5 5Z"/></svg>
+              </div>
+              <div class="stage-mac-status">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="stage-mac-sub">Connected</span>
+              </div>
+            </div>
+            <span class="glass-circle stage-more" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+          </div>
+
+          <!-- Full-screen top menu pill (visible in full screen) -->
+          <button type="button" class="stage-fs-pill" id="stage-exit-btn" aria-label="Return to Home view">
+            <span class="fs-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>Home</span>
+          </button>
+
+          <!-- The Live Mac Picture (Portal Card -> Full Screen) -->
+          <div class="portal-viewport" id="portal-viewport" role="button" tabindex="0" aria-label="Tap live Mac picture to toggle full screen">
+            <div class="mac-screen">
+              <div class="mac-menubar">
+                <div class="mac-menubar-left">
+                  <span class="mac-apple" aria-hidden="true"></span>
+                  <strong id="mac-front-app">Code</strong>
+                  <span>File</span>
+                  <span>Edit</span>
+                  <span>View</span>
+                  <span>Run</span>
+                </div>
+                <div class="mac-menubar-right">
+                  <span class="sound-wave" title="Mac sound streaming" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="mono">Tue 09:41</span>
+                </div>
+              </div>
+
+              <!-- Scene 1: MacBook Pro -->
+              <div class="mac-scene is-active" data-scene="pro">
+                <div class="mac-win mac-win-editor">
+                  <div class="mac-win-head">
+                    <span class="win-title">SecureChannel.swift</span>
+                    <span class="win-tag mono">HEVC 4:4:4</span>
+                  </div>
+                  <div class="mac-code mono">
+                    <div><span class="ck">struct</span> <span class="ct">SessionKeys</span> {</div>
+                    <div>  <span class="ck">let</span> shared = <span class="ct">Curve25519</span>.KeyAgreement</div>
+                    <div>  <span class="ck">let</span> symmetric = <span class="ct">HKDF</span>&lt;<span class="ct">SHA256</span>&gt;.derive()</div>
+                    <div>  <span class="ck">func</span> <span class="cf">seal</span>(_ frame: <span class="ct">Data</span>) -&gt; <span class="ct">AES</span>.<span class="ct">GCM</span>.SealedBox</div>
+                    <div class="code-active-line">  <span class="cc">// Direct link active, zero relay</span><span class="caret"></span></div>
+                    <div>}</div>
+                  </div>
+                </div>
+                <div class="mac-win mac-win-side">
+                  <div class="mac-win-head">
+                    <span class="win-title">Build &amp; Checks</span>
+                  </div>
+                  <div class="side-rows mono">
+                    <div class="side-row"><span>Stream</span><strong>120 fps</strong></div>
+                    <div class="side-row"><span>Chroma</span><strong>Sharp Text</strong></div>
+                    <div class="side-row"><span>Audio</span><strong>Live</strong></div>
+                    <div class="side-row"><span>Link</span><strong>Local LAN</strong></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 2: Mac Studio -->
+              <div class="mac-scene" data-scene="studio">
+                <div class="mac-win mac-win-editor">
+                  <div class="mac-win-head">
+                    <span class="win-title">AudioEngine.swift</span>
+                    <span class="win-tag mono">Mac Studio</span>
+                  </div>
+                  <div class="mac-code mono">
+                    <div><span class="ck">final class</span> <span class="ct">PlayoutNode</span> {</div>
+                    <div>  <span class="ck">var</span> sampleRate: <span class="ct">Double</span> = <span class="cn">48_000</span></div>
+                    <div>  <span class="ck">var</span> channels: <span class="ct">Int</span> = <span class="cn">2</span></div>
+                    <div class="code-active-line">  <span class="cf">routeToHandheldSpeaker</span>()<span class="caret"></span></div>
+                    <div>}</div>
+                  </div>
+                </div>
+                <div class="mac-win mac-win-side">
+                  <div class="mac-win-head">
+                    <span class="win-title">Session</span>
+                  </div>
+                  <div class="side-rows mono">
+                    <div class="side-row"><span>Host</span><strong>Mac Studio</strong></div>
+                    <div class="side-row"><span>Codec</span><strong>HEVC</strong></div>
+                    <div class="side-row"><span>Clipboard</span><strong>Synced</strong></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 3: Extra Desktop -->
+              <div class="mac-scene" data-scene="desktop2">
+                <div class="mac-win mac-win-wide">
+                  <div class="mac-win-head">
+                    <span class="win-title">Release Notes</span>
+                    <span class="win-tag mono">Extra Desktop</span>
+                  </div>
+                  <div class="notes-layout">
+                    <div class="notes-list">
+                      <div class="note-item is-selected">Traversal Host 1.0</div>
+                      <div class="note-item">iPhone Duo Layout</div>
+                      <div class="note-item">CryptoKit Handshake</div>
+                    </div>
+                    <div class="notes-body">
+                      <p class="notes-h">Extra desktop created from iPhone</p>
+                      <p class="notes-p">Each extra desktop lives on its own page on Home and switches in place while streaming.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Subtle Mac pointer -->
+              <svg class="mac-cursor" viewBox="0 0 18 24" aria-hidden="true">
+                <path d="M2 2l13 10.5-5.8.8 3.1 6.6-2.5 1.2-3.1-6.7L2 18.5V2Z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Home bottom chrome: Mac pager dots + Home Dock + Search -->
+          <div class="stage-home-bottom">
+            <div class="pager-pills" role="tablist" aria-label="Switch Mac or desktop">
+              <button type="button" class="pager-dot is-active" data-mac-btn="pro" role="tab" aria-selected="true">MacBook Pro</button>
+              <button type="button" class="pager-dot" data-mac-btn="studio" role="tab" aria-selected="false">Mac Studio</button>
+              <button type="button" class="pager-dot" data-mac-btn="desktop2" role="tab" aria-selected="false">Desktop 2</button>
+            </div>
+
+            <div class="glass-cluster">
+              <div class="home-dock" aria-label="Mac Dock apps on Home">
+                <button type="button" class="dock-app is-open" data-launch-app="Files" title="Open Files in full screen">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4.2l1.8 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/></svg>
+                  <i class="open-dot"></i>
+                </button>
+                <button type="button" class="dock-app is-open" data-launch-app="Code" title="Open Code in full screen">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 8.5-4 3.5 4 3.5M15.5 8.5l4 3.5-4 3.5M13.2 7l-2.4 10"/></svg>
+                  <i class="open-dot"></i>
+                </button>
+                <button type="button" class="dock-app is-open" data-launch-app="Notes" title="Open Notes in full screen">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5h12a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 17V7A1.5 1.5 0 0 1 6 5.5ZM8 10h8M8 13.5h5"/></svg>
+                  <i class="open-dot"></i>
+                </button>
+                <button type="button" class="dock-app" data-launch-app="Terminal" title="Open Terminal in full screen">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 9.5 3.5 3-3.5 3M12.5 15.5h4.5"/><rect x="4" y="5" width="16" height="14" rx="2.5"/></svg>
+                </button>
+              </div>
+              <button type="button" class="glass-circle search-btn" data-launch-app="Code" aria-label="Search Mac apps">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="4.8"/><path d="m12.5 12.5 3.6 3.6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Full-screen bottom chrome: Desktop switcher + Liquid Glass Type Bar -->
+          <div class="stage-fs-bottom">
+            <div class="fs-desktop-switcher" aria-label="Switch desktop while streaming">
+              <button type="button" class="ds-num is-active" data-fs-scene="pro">1</button>
+              <button type="button" class="ds-num" data-fs-scene="desktop2">2</button>
+              <span class="ds-plus" aria-hidden="true">+</span>
+            </div>
+            <div class="typebar">
+              <button type="button" class="glass-circle tb-btn" id="tb-home-btn" aria-label="Leave full screen">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.8 5.5 7.3 10l4.5 4.5"/></svg>
+              </button>
+              <div class="tb-field">Type on <span id="tb-mac-label">MacBook Pro</span></div>
+              <span class="tb-send">Send</span>
+              <span class="glass-circle tb-btn mono" aria-hidden="true">&#8984;</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="stage-caption-bar">
+          <p class="stage-caption">Tap the live Mac picture or any Dock app above to see how Home opens straight into full screen without reconnecting. Swipe or pick another page to move between Macs.</p>
+          <button type="button" class="text-toggle" id="portal-mode-toggle">Enter full screen</button>
+        </div>
       </div>
     </div>
-    <div class="portal-copy reveal">
-      <h2>Tap the picture.<br>You're in.</h2>
-      <p>Home shows each of your Macs as a live picture. One tap and it fills the screen, already connected. Swipe sideways to move between your Macs.</p>
+  </section>
+
+  <!-- ACT II: PICTURE QUALITY & ADAPTIVE STREAM -->
+  <section class="section picture-section" id="picture">
+    <div class="shell split-6-6">
+      <div class="prose-col">
+        <h2>HEVC up to 120 fps.<br>Full-colour Sharp Text.</h2>
+        <p class="body-lg">Traversal streams with hardware HEVC up to 120 fps and routes your Mac's audio to your iPhone or iPad. On supported devices, Sharp Text sends uncompressed 4:4:4 colour so small code, terminal text, and interface lines stay free of colour fringing.</p>
+        <dl class="inline-specs">
+          <div>
+            <dt>Sharp Text 4:4:4</dt>
+            <dd>Full chroma resolution keeps coloured text on dark backgrounds crisp instead of smearing edges across adjacent pixels.</dd>
+          </div>
+          <div>
+            <dt>Stays connected</dt>
+            <dd>Reconnects on its own if a network drops and lowers picture quality automatically to stay responsive on slow links.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="diagram-col">
+        <div class="chroma-panel" id="chroma-panel" data-sharp="on">
+          <div class="panel-bar">
+            <span class="panel-label">Subpixel chroma specimen</span>
+            <div class="seg-control" role="group" aria-label="Compare Sharp Text 4:4:4 with Standard 4:2:0">
+              <button type="button" class="seg-btn is-active" data-sharp-btn="on">Sharp Text 4:4:4</button>
+              <button type="button" class="seg-btn" data-sharp-btn="off">Standard 4:2:0</button>
+            </div>
+          </div>
+
+          <div class="chroma-loupe">
+            <div class="loupe-code mono">
+              <span class="lc-kw">guard</span> <span class="lc-id">link</span>.<span class="lc-fn">isEncrypted</span> <span class="lc-kw">else</span> { <span class="lc-kw">return</span> }
+            </div>
+            <div class="pixel-row" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+
+          <p class="panel-foot" id="chroma-caption">4:4:4 preserves independent colour samples at every pixel edge on devices that support it.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- FEATURES -->
-  <section class="features" id="features">
-    <header class="section-head reveal">
-      <p class="eyebrow">Everything you reach for</p>
-      <h2>A real Mac, not a picture of one.</h2>
-    </header>
+  <!-- ACT III: REAL INPUT, DOCK, AND EXTRA DESKTOPS -->
+  <section class="section control-section" id="control">
+    <div class="shell">
 
-    <div class="grid">
-      <article class="tile tile-wide reveal">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="22" rx="4"/><path d="M12 21h4M20 21h4M28 21h4M36 21h0M12 28h24"/></svg>
-        <h3>The keys a Mac needs</h3>
-        <p>A type bar for quick text, and full Mac keys when you need them: esc, F1 to F12, Command, Option, Control, Shift and the arrows. Hardware keyboards work too.</p>
-      </article>
+      <!-- Band A: Type, Click, Trackpad, Peripherals, Clipboard -->
+      <div class="split-5-7 control-band">
+        <div class="prose-col">
+          <h2>Type, click, and scroll like a Mac.</h2>
+          <p class="body-lg">Use the quick type bar for fast text entry, or open the full Mac keys row whenever you need modifiers and function keys. Attach a hardware keyboard, mouse, or trackpad and it works right away.</p>
+          <ul class="plain-list">
+            <li><strong>Full Mac keys.</strong> Dedicated keys for <span class="mono">esc</span>, <span class="mono">F1</span> to <span class="mono">F12</span>, <span class="mono">Command</span>, <span class="mono">Option</span>, <span class="mono">Control</span>, <span class="mono">Shift</span>, and arrows.</li>
+            <li><strong>Trackpad Mode.</strong> Tap to click, scroll with two fingers, tap with two fingers for right click, and pinch to zoom.</li>
+            <li><strong>Two-way clipboard.</strong> Copy text or images on your phone and paste on your Mac, or copy on your Mac and paste on your phone.</li>
+          </ul>
+        </div>
 
-      <article class="tile reveal">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="7"/><circle cx="24" cy="24" r="3.5"/></svg>
-        <h3>Trackpad mode</h3>
-        <p>Move the pointer like a trackpad. Two fingers scroll, a two finger tap is a right click, and pinch zooms.</p>
-      </article>
+        <div class="diagram-col">
+          <div class="input-diagram">
+            <div class="trackpad-plane" aria-label="Trackpad Mode gestures">
+              <div class="tp-gesture">
+                <span class="tp-ring one" aria-hidden="true"><i></i></span>
+                <span>Tap to click</span>
+              </div>
+              <div class="tp-gesture">
+                <span class="tp-ring two-v" aria-hidden="true"><i></i><i></i></span>
+                <span>Two-finger scroll</span>
+              </div>
+              <div class="tp-gesture">
+                <span class="tp-ring two-tap" aria-hidden="true"><i></i><i></i></span>
+                <span>Two-finger right click</span>
+              </div>
+              <div class="tp-gesture">
+                <span class="tp-ring pinch" aria-hidden="true"><i></i><i></i></span>
+                <span>Pinch to zoom</span>
+              </div>
+            </div>
 
-      <article class="tile reveal">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="30" width="32" height="10" rx="5"/><rect x="13" y="33" width="4" height="4" rx="1"/><rect x="22" y="33" width="4" height="4" rx="1"/><rect x="31" y="33" width="4" height="4" rx="1"/><path d="M24 10v13M18 17l6 6 6-6"/></svg>
-        <h3>Your Dock, your apps</h3>
-        <p>The apps in your Mac's Dock sit right on Home. Open one, or search for any app on your Mac.</p>
-      </article>
+            <div class="keystrip-wrap">
+              <div class="keystrip-head">
+                <span>Mac keys row</span>
+                <span class="key-readout mono" id="key-readout">Command latched</span>
+              </div>
+              <div class="keystrip" role="group" aria-label="Interactive Mac modifier and function keys">
+                <button type="button" class="keycap mono" data-key="esc">esc</button>
+                <button type="button" class="keycap mono is-latched" data-key="Command" aria-pressed="true">&#8984; cmd</button>
+                <button type="button" class="keycap mono" data-key="Option" aria-pressed="false">&#8997; opt</button>
+                <button type="button" class="keycap mono" data-key="Control" aria-pressed="false">&#8963; ctrl</button>
+                <button type="button" class="keycap mono" data-key="Shift" aria-pressed="false">&#8679; shift</button>
+                <button type="button" class="keycap mono" data-key="F1">F1</button>
+                <button type="button" class="keycap mono" data-key="F2">F2</button>
+                <button type="button" class="keycap mono" data-key="F12">F12</button>
+                <span class="arrow-cluster" aria-hidden="true">
+                  <i class="keycap-mini">&#9664;</i>
+                  <i class="keycap-mini">&#9660;</i>
+                  <i class="keycap-mini">&#9650;</i>
+                  <i class="keycap-mini">&#9654;</i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-      <article class="tile reveal">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="24" r="5"/><circle cx="24" cy="24" r="5"/><circle cx="33" cy="24" r="5"/></svg>
-        <h3>Window controls in glass</h3>
-        <p>Touch and hold an app to close it, minimise it or make it full screen, with the red, yellow and green buttons you know.</p>
-      </article>
+      <!-- Band B (Inverted weight 7-5): Dock, Window Controls, Extra Desktops -->
+      <div class="split-7-5 control-band">
+        <div class="diagram-col">
+          <div class="dock-diagram" id="dock-diagram">
+            <!-- Touch-and-hold macOS red/yellow/green glass capsule -->
+            <div class="stoplight-popover" id="stoplight-popover" data-slot="1">
+              <div class="stoplight-pill" role="group" aria-label="macOS window buttons in Liquid Glass">
+                <span class="sl-dot sl-close" title="Close"></span>
+                <span class="sl-dot sl-min" title="Minimise"></span>
+                <span class="sl-dot sl-full" title="Full Screen"></span>
+              </div>
+              <span class="stoplight-caption" id="stoplight-caption">Hold Code: Close, Minimise, Full Screen</span>
+            </div>
 
-      <article class="tile reveal">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="22" height="16" rx="3"/><rect x="19" y="20" width="22" height="16" rx="3"/></svg>
-        <h3>More desktops</h3>
-        <p>Add extra desktops to your Mac from your phone, and switch between them while you work.</p>
-      </article>
+            <div class="dock-showcase-row">
+              <div class="glass-cluster">
+                <div class="home-dock showcase-dock" role="group" aria-label="Select a running Dock app">
+                  <button type="button" class="dock-app is-open" data-hold-slot="0" data-app-title="Files">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4.2l1.8 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/></svg>
+                    <i class="open-dot"></i>
+                  </button>
+                  <button type="button" class="dock-app is-open is-held" data-hold-slot="1" data-app-title="Code">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 8.5-4 3.5 4 3.5M15.5 8.5l4 3.5-4 3.5M13.2 7l-2.4 10"/></svg>
+                    <i class="open-dot"></i>
+                  </button>
+                  <button type="button" class="dock-app is-open" data-hold-slot="2" data-app-title="Notes">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5h12a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 17V7A1.5 1.5 0 0 1 6 5.5ZM8 10h8M8 13.5h5"/></svg>
+                    <i class="open-dot"></i>
+                  </button>
+                  <button type="button" class="dock-app" data-hold-slot="3" data-app-title="Terminal">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 9.5 3.5 3-3.5 3M12.5 15.5h4.5"/><rect x="4" y="5" width="16" height="14" rx="2.5"/></svg>
+                  </button>
+                </div>
+                <span class="glass-circle search-btn" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><circle cx="8.8" cy="8.8" r="4.8"/><path d="m12.5 12.5 3.6 3.6"/></svg>
+                </span>
+              </div>
+            </div>
 
-      <article class="tile tile-full reveal">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 20v8M16 15v18M22 11v26M28 17v14M34 21v6"/><rect x="38" y="16" width="4" height="16" rx="2"/></svg>
-        <h3>Hear it. Copy it. Paste it.</h3>
-        <p>Your Mac's sound plays on your iPhone or iPad. Copy on one and paste on the other, text and images, both ways.</p>
-      </article>
+            <div class="desktop-strip">
+              <span class="desktop-strip-label">Extra desktops</span>
+              <div class="desktop-pill-demo" role="group" aria-label="Switch extra desktops">
+                <button type="button" class="dp-item is-active" data-dp="1">Desktop 1</button>
+                <button type="button" class="dp-item" data-dp="2">Desktop 2</button>
+                <button type="button" class="dp-item" data-dp="3">+ Extra Desktop</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose-col">
+          <h2>Your Mac's Dock and extra desktops on the phone.</h2>
+          <p class="body-lg">Your Mac's Dock sits right on Home and on the iPhone Duo side panel, with dots beneath open apps. Tap any icon to launch it straight into full screen, or search to open any app installed on your Mac.</p>
+          <p class="body-md">Touch and hold an app for macOS's red, yellow, and green window buttons to close, minimise, or enter full screen. When you need clean room to work, create extra desktops on your Mac from the phone, each on its own page with a quick switcher while streaming.</p>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- DUO -->
-  <section class="duo" id="duo">
-    <div class="duo-art" aria-hidden="true">
-      <div class="device device-closed"><div class="screen"><canvas class="mini-dust"></canvas></div></div>
-      <div class="device device-open"><div class="screen"><canvas class="mini-dust"></canvas></div><div class="hinge"></div></div>
-    </div>
-    <div class="duo-copy reveal">
-      <p class="eyebrow">Made for iPhone Duo</p>
-      <h2>Folded or open,<br>it fits.</h2>
-      <p>On the outer screen your Mac sits beside a side panel with your Dock and search. Open it up and your Mac fills the whole inner screen, menu bar and all.</p>
+  <!-- ACT IV: HEADLINE FUTURE FEATURE - TOUCH MODE -->
+  <section class="section touch-section" id="touch">
+    <div class="shell split-6-6">
+      <div class="prose-col">
+        <div class="future-tags">
+          <span class="status-pill">Touch Mode, coming soon</span>
+          <span class="req-tag">Requires macOS 27</span>
+        </div>
+        <h2>Your fingers reach the Mac as real touches.</h2>
+        <p class="body-lg">Touch Mode brings direct multi-touch to your Mac, the way the new touchscreen MacBook Pro works on macOS 27. Touching a window's corner buttons brings up macOS's own large glass touch controls right under your finger.</p>
+        <p class="body-note">Touch Mode is not in the public Traversal Host yet. Coming soon, requires macOS 27.</p>
+      </div>
+
+      <div class="diagram-col">
+        <div class="touch-diagram" aria-hidden="true">
+          <div class="touch-mac-window">
+            <div class="touch-win-bar">
+              <div class="base-stoplights">
+                <i></i><i></i><i></i>
+              </div>
+              <span>Document.pages</span>
+            </div>
+
+            <!-- Expanded macOS 27 native large glass touch controls -->
+            <div class="macos27-touch-glass">
+              <span class="m27-btn m27-close"></span>
+              <span class="m27-btn m27-min"></span>
+              <span class="m27-btn m27-zoom"></span>
+            </div>
+
+            <!-- Finger touch locus -->
+            <div class="touch-contact"></div>
+
+            <div class="touch-doc-lines">
+              <span></span>
+              <span></span>
+              <span class="short"></span>
+            </div>
+          </div>
+          <p class="diagram-caption">Direct touch on window controls brings up macOS 27's large glass touch buttons.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- PRIVATE -->
-  <section class="private" id="private">
-    <header class="section-head reveal">
-      <p class="eyebrow">Private by design</p>
-      <h2>Your screen stays between<br>your devices.</h2>
-    </header>
-    <div class="facts">
-      <div class="fact reveal"><span class="num">01</span><h3>No account</h3><p>Nothing to sign up for. You pair once with a PIN shown on your Mac.</p></div>
-      <div class="fact reveal"><span class="num">02</span><h3>Direct</h3><p>Your iPhone talks straight to your Mac. There is no relay server of ours in the middle.</p></div>
-      <div class="fact reveal"><span class="num">03</span><h3>Encrypted end to end</h3><p>Everything between your devices is encrypted with Curve25519 and AES-GCM through Apple's CryptoKit.</p></div>
+  <!-- ACT V: BUILT FOR IPHONE DUO -->
+  <section class="section duo-section" id="duo">
+    <div class="shell">
+      <div class="duo-head">
+        <h2>Made for iPhone Duo,<br>folded and open.</h2>
+        <p class="body-lg">Folded, your Mac sits beside a side panel with your Dock and app search, with the system status pill tucked beneath the camera. Open it up and your Mac fills the whole inner screen with no cropping.</p>
+      </div>
+
+      <div class="duo-schematics">
+        <!-- Folded Cover Posture (466 : 678) -->
+        <figure class="duo-figure">
+          <div class="duo-hardware duo-folded" aria-hidden="true">
+            <div class="duo-folded-screen">
+              <div class="duo-folded-mac">
+                <div class="df-menubar"><span>Code</span><span class="mono">09:41</span></div>
+                <div class="df-win">
+                  <i></i><i></i><i class="w60"></i>
+                </div>
+              </div>
+              <div class="duo-folded-rail">
+                <div class="df-camera"></div>
+                <div class="df-status-pill mono">9:41</div>
+                <div class="df-dock-pill">
+                  <i></i><i></i><i></i>
+                </div>
+                <div class="df-search-dot"></div>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            <strong>Folded</strong>
+            <span>Mac beside the Dock and search side panel, clear of the camera and status pill.</span>
+          </figcaption>
+        </figure>
+
+        <!-- Open Inner Posture (951 : 669) -->
+        <figure class="duo-figure">
+          <div class="duo-hardware duo-open" aria-hidden="true">
+            <div class="duo-open-screen">
+              <div class="do-menubar">
+                <span class="do-menubar-left"><i class="mac-apple" aria-hidden="true"></i> <strong>Code</strong> <span>File</span> <span>Edit</span> <span>View</span></span>
+                <span class="mono">Tue 09:41</span>
+              </div>
+              <div class="do-workspace">
+                <div class="do-pane-main">
+                  <i></i><i></i><i></i><i class="w50"></i>
+                </div>
+                <div class="do-pane-side">
+                  <i></i><i></i><i class="w70"></i>
+                </div>
+              </div>
+              <div class="do-fold-seam"></div>
+            </div>
+          </div>
+          <figcaption>
+            <strong>Open</strong>
+            <span>Your Mac fills the entire inner screen edge to edge with no cropping.</span>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <!-- START -->
-  <section class="start" id="start">
-    <header class="section-head reveal">
-      <p class="eyebrow">Get started</p>
-      <h2>Three steps. About a minute.</h2>
-    </header>
-    <ol class="steps">
-      <li class="reveal"><span>1</span><h3>Install the Mac helper</h3><p>Download Traversal Host, a free app for your Mac, and allow Screen Recording and Accessibility.</p></li>
-      <li class="reveal"><span>2</span><h3>Pair with a PIN</h3><p>Open Traversal on your iPhone or iPad, pick your Mac and type the PIN it shows.</p></li>
-      <li class="reveal"><span>3</span><h3>Tap your Mac</h3><p>That's it. At home it works on your Wi-Fi. Away from home, use a VPN such as Tailscale.</p></li>
-    </ol>
-    <div class="ctas center reveal">
-      <a class="btn btn-primary" href="https://nicky-byte.github.io/traversal-support/download.html">Download Traversal Host</a>
-      <span class="btn btn-glass is-soon" aria-disabled="true">App Store: coming soon</span>
+  <!-- ACT VI: PRIVATE BY DESIGN + GET STARTED -->
+  <section class="section ledger-section" id="private">
+    <div class="shell">
+      <div class="ledger-grid">
+        <div class="ledger-intro">
+          <h2>Private by design.</h2>
+          <p class="body-md">Your screen and input travel straight between your own devices, with no account and no cloud relay in the middle.</p>
+        </div>
+
+        <dl class="spec-ledger">
+          <div class="spec-row">
+            <dt>One-time PIN pairing</dt>
+            <dd>Pair once using a PIN shown on your Mac in Traversal Host. There is nothing to sign up for.</dd>
+          </div>
+          <div class="spec-row">
+            <dt>End-to-end encrypted</dt>
+            <dd>Encrypted between your devices with <span class="mono">Curve25519</span>, <span class="mono">HKDF</span>, and <span class="mono">AES-GCM</span> via Apple CryptoKit.</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Direct, zero analytics</dt>
+            <dd>Your iPhone or iPad talks directly to your Mac. No relay server of ours and no analytics.</dd>
+          </div>
+          <div class="spec-row">
+            <dt>At home or with Tailscale</dt>
+            <dd>At home, Traversal works on your Wi-Fi. Away from home, install <a class="inline-link" href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a> (free) on your Mac and your iPhone or iPad, and Traversal connects through it.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="start-band" id="start">
+        <div class="start-copy">
+          <h2>Get Traversal Host for Mac.</h2>
+          <p class="body-md">Traversal Host 1.0 is free for macOS 14 Sonoma or later and requires Screen Recording and Accessibility permission in System Settings. Touch Mode requires macOS 27. The iPhone and iPad app is coming soon to the App Store.</p>
+        </div>
+        <div class="start-actions">
+          <a class="btn btn-primary" href="https://nicky-byte.github.io/traversal-support/download.html">Download Traversal Host 1.0</a>
+          <span class="btn btn-glass is-static" aria-disabled="true">Coming soon to the App Store</span>
+        </div>
+      </div>
     </div>
-    <p class="fine center">Try the built-in demo for free. Connecting to your own Mac is unlocked with a monthly subscription or a one-time Lifetime purchase.</p>
   </section>
 
 </main>
 
 <footer class="footer">
-  <div class="foot-brand"><img src="assets/icon.png" alt="" width="24" height="24"><span>Traversal</span></div>
-  <nav>
-    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
-    <a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a>
-    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
-    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
-    <a href="mailto:hushuhashaeboss@gmail.com">Contact</a>
-  </nav>
-  <p class="copy">&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+  <div class="shell footer-inner">
+    <div class="foot-brand">
+      <img src="assets/icon.png" alt="" width="22" height="22">
+      <span>Traversal</span>
+    </div>
+    <nav class="foot-links" aria-label="Support and legal">
+      <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a>
+      <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+      <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+      <a href="mailto:hushuhashaeboss@gmail.com">Contact</a>
+    </nav>
+    <p class="foot-copy">&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+  </div>
 </footer>
 
 <script src="main.js"></script>
