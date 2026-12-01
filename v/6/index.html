@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Traversal: Your Mac on Your iPhone</title>
+  <meta name="description" content="Open your real Mac screen live on your iPhone, up to 120 frames a second with sound. Launch apps, send files, and work from anywhere.">
+  <meta name="theme-color" content="#040406">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Traversal: Your Mac on Your iPhone">
+  <meta property="og:description" content="You left your desk. Your Mac came with you. Live Mac screen on your iPhone, up to 120 frames a second with sound.">
+  <meta property="og:image" content="../../assets/media/og.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Traversal: Your Mac on Your iPhone">
+  <meta name="twitter:description" content="You left your desk. Your Mac came with you.">
+  <meta name="twitter:image" content="../../assets/media/og.jpg">
+
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas class="projector-dust" id="projector-dust" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Traversal home">
+        <img class="brand-icon" src="../../assets/icon.png" alt="" width="30" height="30">
+        <span class="brand-name">Traversal</span>
+      </a>
+      <a class="header-cta" href="https://apps.apple.com/app/id6841458541" aria-label="Download Traversal on the App Store">App Store</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="trailer-track" id="top" aria-label="Traversal launch trailer">
+      <div class="trailer-stage" id="trailer-stage">
+        <div class="stage-media">
+          <div class="stage-video-wrap" id="stage-video-wrap">
+            <video
+              class="stage-video"
+              id="stage-video"
+              src="../../assets/media/mac.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              poster="../../assets/media/mac-poster.jpg"
+              width="660"
+              height="1434"
+            ></video>
+          </div>
+          <div class="stage-vignette" aria-hidden="true"></div>
+        </div>
+
+        <div class="trailer-sequence" id="trailer-sequence">
+          <div class="trailer-beat beat-hero is-active" data-beat="0">
+            <div class="beat-inner">
+              <h1 class="display-title">You left your desk.<br><em>Your Mac came with you.</em></h1>
+              <p class="hero-subline">Open Traversal on your iPhone or iPad to see and use your actual Mac screen live. Launch apps, grab files, and pick up right where you stopped.</p>
+              <div class="cta-row">
+                <a class="btn-primary" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+                <a class="btn-secondary" href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="trailer-beat beat-line" data-beat="1">
+            <div class="beat-inner">
+              <p class="display-title trailer-statement">The file you forgot on your Desktop. <em>Sent from the train.</em></p>
+            </div>
+          </div>
+
+          <div class="trailer-beat beat-line" data-beat="2">
+            <div class="beat-inner">
+              <p class="display-title trailer-statement">The download you started. <em>Checked from the couch.</em></p>
+            </div>
+          </div>
+
+          <div class="trailer-beat beat-line" data-beat="3">
+            <div class="beat-inner">
+              <p class="display-title trailer-statement">Your real Mac screen. <em>Up to 120 frames a second, with sound.</em></p>
+            </div>
+          </div>
+
+          <div class="trailer-beat beat-line" data-beat="4">
+            <div class="beat-inner">
+              <p class="display-title trailer-statement">One tap and you are <em>sitting right in front of it.</em></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-reel" aria-hidden="true">
+          <div class="stage-reel-ticks">
+            <span class="reel-tick is-lit" data-tick="0"></span>
+            <span class="reel-tick" data-tick="1"></span>
+            <span class="reel-tick" data-tick="2"></span>
+            <span class="reel-tick" data-tick="3"></span>
+            <span class="reel-tick" data-tick="4"></span>
+          </div>
+          <div class="stage-reel-track">
+            <div class="stage-reel-fill" id="stage-reel-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene-cuts" aria-label="Key moments">
+      <article class="scene-cut cut-dock reveal-scene">
+        <div class="cut-copy">
+          <h2 class="display-title cut-heading">Your Dock is already waiting <em>on Home.</em></h2>
+          <p class="cut-body">Before you even step into the full screen, the apps from your Mac's own Dock sit lined up at your thumb. Tap an icon to open it right away, or hit instant app search to launch anything installed on your Mac.</p>
+        </div>
+        <figure class="cut-media cut-media-right">
+          <img
+            src="../../assets/media/close-dock.webp"
+            alt="Close-up of Traversal Home with your Mac's Dock apps ready to launch alongside instant app search"
+            width="900"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+          >
+        </figure>
+      </article>
+
+      <article class="scene-cut cut-type reveal-scene">
+        <div class="cut-copy">
+          <h2 class="display-title cut-heading">Every key <em>a Mac expects.</em></h2>
+          <p class="cut-body">Write full sentences comfortably in the Type to Mac bar and send them in a single tap. When a shortcut calls for real Mac hardware keys, reach straight for esc, F1 to F12, Command, Option, Control, Shift, and all four arrows.</p>
+          <p class="cut-keyline">Type to Mac bar · esc · F1 to F12 · Command · Option · Control · Shift · Arrows</p>
+        </div>
+        <figure class="cut-media cut-media-left">
+          <img
+            src="../../assets/media/close-type.webp"
+            alt="Close-up of the Type to Mac bar, Send button, and Mac modifier keys control beneath the live macOS Dock"
+            width="900"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+          >
+        </figure>
+      </article>
+
+      <article class="scene-cut cut-menu reveal-scene">
+        <div class="cut-wide-header">
+          <h2 class="display-title cut-heading">One quiet menu.<br><em>Nothing in your way.</em></h2>
+        </div>
+        <div class="cut-menu-stage">
+          <div class="cut-copy">
+            <p class="cut-body">Everything else stays tucked behind one calm button until you ask for it: Search Apps, Keyboard, your extra Desktops, and Mac Controls. Touch Mode, for tapping your Mac directly like a touchscreen, is coming soon.</p>
+          </div>
+          <figure class="cut-media cut-media-menu">
+            <img
+              src="../../assets/media/close-menu.webp"
+              alt="Close-up of Traversal's menu showing Search Apps, Keyboard, Touch Mode, Desktops, Home, and Mac Controls"
+              width="900"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section class="credits-section" aria-label="How Traversal feels">
+      <div class="credits-layout">
+        <figure class="full-frame-poster reveal-scene">
+          <img
+            src="../../assets/media/full.webp"
+            alt="Full live Mac desktop in Traversal on iPhone, showing the macOS Finder menu bar, pointer cursor, Dock, and Type to Mac bar"
+            width="720"
+            height="1565"
+            loading="lazy"
+            decoding="async"
+          >
+        </figure>
+
+        <div class="credits-column">
+          <header class="credits-header reveal-scene">
+            <h2 class="display-title credits-heading">Built to feel like <em>sitting there.</em></h2>
+            <p class="credits-lead">No clutter over your wallpaper. No maze of menus. Just your own Mac, answering under your thumb.</p>
+          </header>
+
+          <dl class="credits-roll">
+            <div class="credit-row reveal-scene">
+              <dt class="credit-role">Trackpad Mode</dt>
+              <dd class="credit-detail">Move the real macOS pointer smoothly across your screen. Tap to click, use two fingers to scroll or right click, and pinch to zoom in close.</dd>
+            </div>
+
+            <div class="credit-row reveal-scene">
+              <dt class="credit-role">Shared Clipboard</dt>
+              <dd class="credit-detail">Copy text, links, or notes on your iPhone and paste them right onto your Mac, or copy on your Mac and paste back on your phone.</dd>
+            </div>
+
+            <div class="credit-row reveal-scene">
+              <dt class="credit-role">Every Mac on Home</dt>
+              <dd class="credit-detail">Keep your studio Mac and your laptop side by side on Home and jump between them in a tap. Built for iPhone, and made for iPhone Duo.</dd>
+            </div>
+
+            <div class="credit-row reveal-scene">
+              <dt class="credit-role">Near or Far</dt>
+              <dd class="credit-detail">Instant over Wi-Fi when you are at home, and ready from the train, a cafe, or another city with <span class="amber-accent">Tailscale</span>.</dd>
+            </div>
+
+            <div class="credit-row reveal-scene">
+              <dt class="credit-role">Private by Design</dt>
+              <dd class="credit-detail">No account to sign up for. Pair once with a PIN over a direct connection encrypted end to end, and it reconnects on its own when you return.</dd>
+            </div>
+
+            <div class="credit-row reveal-scene">
+              <dt class="credit-role">Mac Helper &amp; Ahead</dt>
+              <dd class="credit-detail">The Mac helper is free, for macOS 14 or later. <span class="amber-accent">Touch Mode (coming soon)</span> brings direct touchscreen tapping to any Mac.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="curtain-call reveal-scene" aria-label="Download Traversal">
+      <div class="curtain-inner">
+        <img
+          class="curtain-icon"
+          src="../../assets/icon-512.png"
+          alt="Traversal app icon"
+          width="108"
+          height="108"
+          loading="lazy"
+          decoding="async"
+        >
+        <h2 class="display-title curtain-heading">Your Mac is still on.<br><em>Step back in.</em></h2>
+        <p class="curtain-subline">Download Traversal on iPhone. The Mac helper is free, for macOS 14 or later.</p>
+        <div class="cta-row cta-row-center">
+          <a class="btn-primary" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+          <a class="btn-secondary" href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">© 2026 Traversal.</p>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+        <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+        <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+        <a href="mailto:hushuhashaeboss@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../../dust.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

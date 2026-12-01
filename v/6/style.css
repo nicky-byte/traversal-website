@@ -1,0 +1,826 @@
+:root {
+  --bg: #040406;
+  --bg-deep: #000000;
+  --fg: #F6F3EC;
+  --muted: #A39E93;
+  --amber: #E0A84B;
+  --blue: #0A84FF;
+  --blue-hover: #2994FF;
+  --hairline: rgba(246, 243, 236, 0.13);
+  --hairline-strong: rgba(246, 243, 236, 0.26);
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--fg);
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* Ambient projector dust */
+.projector-dust {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.65;
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Minimal top bar: zero glassmorphism */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 4, 6, 0.92) 0%,
+    rgba(4, 4, 6, 0.54) 65%,
+    rgba(4, 4, 6, 0) 100%
+  );
+  padding: max(0.85rem, env(safe-area-inset-top)) clamp(1rem, 4vw, 3rem) 1.4rem;
+}
+
+.header-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.brand {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+.brand-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.header-cta {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.48rem 0.98rem;
+  border-radius: 999px;
+  background-color: var(--blue);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.header-cta:hover {
+  background-color: var(--blue-hover);
+}
+
+/* Monumental display typography */
+.display-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 8.5vw, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.display-title em {
+  font-style: italic;
+  color: var(--amber);
+}
+
+/* Primary & Secondary CTAs */
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+  margin-top: 1.65rem;
+}
+
+.cta-row-center {
+  justify-content: center;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.92rem 1.6rem;
+  border-radius: 999px;
+  background-color: var(--fg);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background-color: rgba(4, 4, 6, 0.72);
+  color: var(--fg);
+  font-weight: 500;
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+  text-align: center;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--amber);
+  color: #FFFFFF;
+  background-color: rgba(4, 4, 6, 0.92);
+}
+
+@media (max-width: 480px) {
+  .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    padding: 0.88rem 1.2rem;
+  }
+}
+
+/* =========================================================
+   ACT I: HERO & SCROLL-SEQUENCED TRAILER
+   ========================================================= */
+
+.trailer-track {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg);
+}
+
+.trailer-stage {
+  position: relative;
+  width: 100%;
+}
+
+.stage-media {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg-deep);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-video-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.stage-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 36%;
+}
+
+/* Clean theater vignette fades for 100% crisp text legibility */
+.stage-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 4, 6, 0.76) 0%,
+    rgba(4, 4, 6, 0.14) 24%,
+    rgba(4, 4, 6, 0.26) 44%,
+    rgba(4, 4, 6, 0.84) 68%,
+    rgba(4, 4, 6, 0.97) 88%,
+    var(--bg) 100%
+  );
+}
+
+@media (min-width: 640px) {
+  .stage-video-wrap {
+    width: min(58vw, 620px);
+    height: 100%;
+  }
+
+  .stage-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 44%;
+  }
+
+  .stage-video-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      var(--bg-deep) 0%,
+      rgba(0, 0, 0, 0) 16%,
+      rgba(0, 0, 0, 0) 84%,
+      var(--bg-deep) 100%
+    );
+  }
+}
+
+.hero-subline {
+  margin: 1.15rem 0 0;
+  max-width: 44ch;
+  font-size: clamp(0.98rem, 1.45vw, 1.18rem);
+  line-height: 1.55;
+  color: #D7D2C8;
+}
+
+.trailer-statement {
+  max-width: 17ch;
+}
+
+/* Motion-enabled sticky 420svh scroll stage */
+@media (prefers-reduced-motion: no-preference) {
+  .trailer-track {
+    height: 420svh;
+  }
+
+  .trailer-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .stage-media {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .trailer-sequence {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 5.25rem clamp(1.25rem, 4.5vw, 3.5rem) clamp(2.5rem, 6.5svh, 4.75rem);
+    display: grid;
+    align-items: end;
+  }
+
+  .trailer-beat {
+    grid-area: 1 / 1;
+    width: 100%;
+    will-change: opacity, transform;
+  }
+
+  /* Beat 0 visible immediately on initial load before JS or scrolling */
+  .beat-hero {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+
+  .beat-line {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, 26px, 0);
+    pointer-events: none;
+  }
+
+  .beat-inner {
+    max-width: 960px;
+  }
+
+  /* Short-height desktop viewports safety so Beat 0 never clips top/bottom */
+  @media (max-height: 760px) and (min-width: 768px) {
+    .trailer-stage .display-title {
+      font-size: clamp(2.6rem, 6.2vw, 4.5rem);
+    }
+
+    .hero-subline {
+      margin-top: 0.8rem;
+      font-size: 1rem;
+    }
+
+    .trailer-stage .cta-row {
+      margin-top: 1.15rem;
+    }
+
+    .trailer-sequence {
+      padding-bottom: 2.1rem;
+    }
+  }
+}
+
+/* Subtle cinema reel progress along bottom of sticky stage */
+.stage-reel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.stage-reel-ticks {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4.5vw, 3.5rem) 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.reel-tick {
+  width: 18px;
+  height: 2px;
+  background-color: rgba(246, 243, 236, 0.2);
+  transition: background-color 0.25s ease, width 0.25s ease;
+}
+
+.reel-tick.is-lit {
+  width: 30px;
+  background-color: var(--amber);
+}
+
+.stage-reel-track {
+  width: 100%;
+  height: 2px;
+  background-color: rgba(246, 243, 236, 0.08);
+}
+
+.stage-reel-fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--amber);
+  transform-origin: left center;
+  transform: scaleX(0.05);
+  will-change: transform;
+}
+
+/* Reduced motion: clean, unpinned static flow with zero hidden elements */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .trailer-track {
+    height: auto !important;
+  }
+
+  .trailer-stage {
+    position: relative !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .stage-media {
+    position: relative !important;
+    height: min(78svh, 680px);
+  }
+
+  .trailer-sequence {
+    position: relative;
+    z-index: 3;
+    max-width: 1240px;
+    margin: -11rem auto 0;
+    padding: 0 clamp(1.25rem, 4.5vw, 3.5rem) 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .trailer-beat {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+
+  .beat-line {
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .stage-reel {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   ACT II: MONUMENTAL WIDESCREEN SCENE CUTS
+   ========================================================= */
+
+.scene-cuts {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: clamp(5rem, 11vw, 9.5rem) clamp(1.25rem, 4.5vw, 3.5rem) clamp(3rem, 7vw, 6rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6rem, 14vw, 12.5rem);
+}
+
+.scene-cut {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.cut-heading {
+  max-width: 13ch;
+}
+
+.cut-body {
+  margin: 1.4rem 0 0;
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.35vw, 1.16rem);
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.cut-keyline {
+  margin: 1.4rem 0 0;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--hairline);
+  max-width: 44ch;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--fg);
+  letter-spacing: 0.01em;
+}
+
+.cut-media {
+  position: relative;
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82);
+}
+
+.cut-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Subtle bottom/top theater blend on close-ups */
+.cut-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(246, 243, 236, 0.05);
+}
+
+/* Asymmetric widescreen cinema cuts on tablet/desktop */
+@media (min-width: 880px) {
+  .cut-dock {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6.5fr);
+    gap: clamp(2.5rem, 5vw, 5.5rem);
+  }
+
+  .cut-type {
+    grid-template-columns: minmax(0, 6.5fr) minmax(0, 5fr);
+    gap: clamp(2.5rem, 5vw, 5.5rem);
+  }
+
+  .cut-type .cut-media-left {
+    order: -1;
+  }
+
+  .cut-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(2.25rem, 4vw, 3.75rem);
+  }
+
+  .cut-wide-header .cut-heading {
+    max-width: 15ch;
+  }
+
+  .cut-menu-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 4.2fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 5vw, 5.5rem);
+    align-items: end;
+  }
+
+  .cut-menu-stage .cut-body {
+    margin-top: 0;
+    padding-bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 879px) {
+  .cut-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .cut-menu-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .cut-menu-stage .cut-body {
+    margin-top: 0;
+  }
+}
+
+/* =========================================================
+   ACT III: FULL LIVE SESSION & CINEMA CREDITS ROLL
+   ========================================================= */
+
+.credits-section {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: clamp(5rem, 11vw, 9.5rem) clamp(1.25rem, 4.5vw, 3.5rem);
+  border-top: 1px solid var(--hairline);
+}
+
+.credits-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.75rem;
+  align-items: start;
+}
+
+.full-frame-poster {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  border-radius: 30px;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.88);
+}
+
+.full-frame-poster img {
+  width: 100%;
+  height: auto;
+}
+
+.credits-heading {
+  max-width: 12ch;
+}
+
+.credits-lead {
+  margin: 1.25rem 0 0;
+  max-width: 44ch;
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.credits-roll {
+  margin: clamp(2.75rem, 5vw, 4.25rem) 0 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.credit-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  padding: 1.85rem 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.credit-row:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.credit-role {
+  font-family: var(--serif);
+  font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+.credit-detail {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.amber-accent {
+  color: var(--amber);
+  font-weight: 500;
+}
+
+@media (min-width: 960px) {
+  .credits-layout {
+    grid-template-columns: minmax(310px, 410px) minmax(0, 1fr);
+    gap: clamp(3.5rem, 6vw, 6.5rem);
+  }
+
+  .full-frame-poster {
+    position: sticky;
+    top: 5.5rem;
+    max-width: none;
+    margin: 0;
+  }
+
+  .credit-row {
+    grid-template-columns: minmax(190px, 0.38fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: baseline;
+    padding: 2.15rem 0;
+  }
+}
+
+/* =========================================================
+   ACT IV: GRAND FINALE CURTAIN CALL & FOOTER
+   ========================================================= */
+
+.curtain-call {
+  position: relative;
+  padding: clamp(6rem, 14vw, 11.5rem) clamp(1.25rem, 4.5vw, 3.5rem) clamp(5.5rem, 12vw, 9.5rem);
+  border-top: 1px solid var(--hairline);
+  text-align: center;
+}
+
+.curtain-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.curtain-icon {
+  width: clamp(88px, 10vw, 112px);
+  height: clamp(88px, 10vw, 112px);
+  margin-bottom: 2rem;
+  filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.85));
+}
+
+.curtain-heading {
+  max-width: 14ch;
+}
+
+.curtain-subline {
+  margin: 1.35rem 0 0.35rem;
+  max-width: 42ch;
+  font-size: clamp(0.98rem, 1.35vw, 1.14rem);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* Required Footer */
+.site-footer {
+  border-top: 1px solid var(--hairline);
+  padding: 2.25rem clamp(1.25rem, 4.5vw, 3.5rem) max(2.5rem, env(safe-area-inset-bottom));
+  background-color: var(--bg);
+}
+
+.footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.65rem;
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  color: var(--muted);
+  transition: color 0.18s ease;
+}
+
+.footer-links a:hover {
+  color: var(--fg);
+}
+
+/* Scroll scene reveal transitions (motion-enabled only) */
+@media (prefers-reduced-motion: no-preference) {
+  html.js-cinema .reveal-scene {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.js-cinema .reveal-scene.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}

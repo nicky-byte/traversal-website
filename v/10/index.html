@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traversal: Your Mac on your iPhone</title>
+  <meta name="description" content="Your Mac's real screen, live on your iPhone when you aren't at your desk.">
+  <meta name="theme-color" content="#08090C">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Traversal: Your Mac on your iPhone">
+  <meta property="og:description" content="Your Mac's real screen, live on your iPhone when you aren't at your desk.">
+  <meta property="og:image" content="../../assets/media/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Traversal: Your Mac on your iPhone">
+  <meta name="twitter:description" content="Your Mac's real screen, live on your iPhone when you aren't at your desk.">
+  <meta name="twitter:image" content="../../assets/media/og.jpg">
+
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="first-screen" aria-label="Traversal overview">
+      <canvas class="dust-canvas" id="dust-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-grid">
+        <div class="brand">
+          <img
+            src="../../assets/icon.png"
+            alt=""
+            width="28"
+            height="28"
+            class="brand-icon"
+            decoding="async"
+          >
+          <span class="brand-name">Traversal</span>
+        </div>
+
+        <div class="phone-wrap">
+          <div class="phone-device">
+            <div class="phone-screen">
+              <video
+                class="phone-video"
+                id="hero-video"
+                src="../../assets/media/mac.mp4"
+                poster="../../assets/media/mac-poster.jpg"
+                width="660"
+                height="1434"
+                autoplay
+                muted
+                loop
+                playsinline
+                aria-label="Live recording of a Mac screen streamed to iPhone with Traversal"
+              ></video>
+            </div>
+          </div>
+        </div>
+
+        <h1 class="tagline">Your Mac's real screen, live on your iPhone when you aren't at your desk.</h1>
+
+        <div class="actions">
+          <a
+            class="btn-primary"
+            href="https://apps.apple.com/app/id6841458541"
+          >Download on the App Store</a>
+          <a
+            class="helper-link"
+            href="https://nicky-byte.github.io/traversal-support/download.html"
+          >Get the Mac helper</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts-band" aria-label="Key facts">
+      <div class="facts-grid">
+        <article class="fact-cell">
+          <h2 class="fact-title">Why you want it</h2>
+          <p class="fact-body">Send the file you forgot, check a download, use a Mac-only app, or fix what got stuck from the couch or out of town.</p>
+        </article>
+
+        <article class="fact-cell">
+          <h2 class="fact-title">Live &amp; fast</h2>
+          <p class="fact-body">Up to 120 fps with Mac sound. Dock apps and app search on Home. Extra desktops and shared clipboard both ways.</p>
+        </article>
+
+        <article class="fact-cell">
+          <h2 class="fact-title">Built to control</h2>
+          <p class="fact-body">Trackpad Mode (tap, two-finger scroll and right click, pinch to zoom), full Mac keys, every Mac you own, iPhone, iPad, and iPhone Duo. Touch Mode (coming soon).</p>
+        </article>
+
+        <article class="fact-cell">
+          <h2 class="fact-title">Direct &amp; private</h2>
+          <p class="fact-body">No account, one-time PIN, encrypted end to end, reconnects on its own. Wi-Fi at home, Tailscale away. Free Mac helper (macOS 14+).</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="copyright">&copy; 2026 Traversal.</p>
+      <nav class="footer-nav" aria-label="Footer links">
+        <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+        <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+        <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+        <a href="mailto:hushuhashaeboss@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../../dust.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

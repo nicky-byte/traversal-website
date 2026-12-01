@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traversal: Your Mac, Live on Your iPhone</title>
+  <meta name="description" content="Tap into your live Mac from your iPhone. Open Dock apps, type with iOS autocorrect, use full Mac keys, and reach your desktop over Wi-Fi or Tailscale.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Traversal: Your Mac, Live on Your iPhone">
+  <meta property="og:description" content="Try tapping the phone screen on this page to open a live Mac view, then get Traversal on the App Store.">
+  <meta property="og:image" content="../../assets/media/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Traversal: Your Mac, Live on Your iPhone">
+  <meta name="twitter:description" content="Reach your real Mac from your iPhone, on the couch or away from home.">
+  <meta name="twitter:image" content="../../assets/media/og.jpg">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Traversal home">
+        <img class="brand-icon" src="../../assets/icon.png" width="30" height="30" alt="">
+        <span class="brand-name">Traversal</span>
+      </a>
+      <div class="header-right">
+        <span class="header-live-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Interactive preview</span>
+        </span>
+        <a class="header-cta" href="https://apps.apple.com/app/id6841458541">Get the app</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-section" aria-labelledby="heroHeading">
+      <div class="container hero-workbench">
+        <div class="hero-intro">
+          <h1 id="heroHeading" class="hero-title">Reach your real Mac from your iPhone, whenever you step away.</h1>
+          <p class="hero-lead">
+            Forgot a file on your desktop? Checking on a download, running a Mac-only app, or fixing what got stuck from the couch or across town? Traversal puts your live Mac right in your hand on iPhone and iPad.
+          </p>
+          <p class="hero-invite">
+            <span class="invite-pulse" aria-hidden="true"></span>
+            <span>Try the real screens before downloading: tap the iPhone to open your Mac, then tap again to go back.</span>
+          </p>
+        </div>
+
+        <div class="hero-stage" id="phoneStage">
+          <div class="stage-topbar">
+            <span class="state-chip" id="heroStateChip">
+              <span class="state-chip-dot" aria-hidden="true"></span>
+              <span id="heroStateLabel">Home view</span>
+            </span>
+            <p class="stage-prompt" id="heroPromptText">Tap the phone screen to open your Mac</p>
+          </div>
+
+          <div class="phone-chassis">
+            <button
+              type="button"
+              class="phone-screen-btn"
+              id="tryPhoneBtn"
+              aria-pressed="false"
+              aria-label="Tap the phone screen to open your Mac"
+            >
+              <img
+                class="phone-still screen-home"
+                src="../../assets/media/home.webp"
+                width="720"
+                height="1565"
+                alt="Traversal Home screen on iPhone showing a live MacBook Pro preview card and Dock apps below"
+                decoding="async"
+              >
+              <img
+                class="phone-still screen-full"
+                src="../../assets/media/full.webp"
+                width="720"
+                height="1565"
+                alt="MacBook Pro open full screen on iPhone with Type to Mac bar and Mac keys button"
+                decoding="async"
+              >
+              <span class="hero-touch-target" id="heroTouchTarget" aria-hidden="true">
+                <span class="touch-target-halo"></span>
+                <span class="touch-target-core"></span>
+              </span>
+              <span class="ripple-layer" id="heroRippleLayer" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="stage-caption-panel">
+            <div class="stage-switch" role="group" aria-label="Phone view switcher">
+              <button type="button" class="stage-switch-btn is-active" data-phone-mode="home" aria-pressed="true">
+                Home
+              </button>
+              <button type="button" class="stage-switch-btn" data-phone-mode="open" aria-pressed="false">
+                Mac Open
+              </button>
+            </div>
+            <p class="stage-caption-copy" id="heroCaptionCopy" aria-live="polite">
+              Your Mac sits on Home as a live picture, with its Dock apps right below.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://apps.apple.com/app/id6841458541">
+              Download on the App Store
+            </a>
+            <a class="btn btn-secondary" href="https://nicky-byte.github.io/traversal-support/download.html">
+              Get the Mac helper
+            </a>
+          </div>
+          <p class="helper-note">The Mac helper is free, macOS 14 or later.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="explorer-section" aria-labelledby="explorerHeading">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="explorerHeading" class="section-title">Inspect the controls up close.</h2>
+          <p class="section-subtitle">
+            Tap or hover on each real iPhone capture, or pick a focus pill, to zoom right into how Traversal handles your apps, keyboard, and desktops.
+          </p>
+        </div>
+
+        <div class="closeup-stack">
+          <article class="closeup-unit" data-closeup="dock">
+            <div class="closeup-frame-col">
+              <div class="closeup-viewport" tabindex="0" role="region" aria-label="Interactive Home and Dock capture. Tap or use focus buttons to inspect details.">
+                <div class="closeup-canvas">
+                  <img
+                    class="closeup-img"
+                    src="../../assets/media/close-dock.webp"
+                    width="900"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Close-up of Traversal Home screen showing Mac preview bottom, multiple Mac page indicator, Mac Dock app icons, and Search button"
+                  >
+                  <button
+                    type="button"
+                    class="hotspot-pin is-selected"
+                    style="left: 39%; top: 86%;"
+                    data-spot-index="0"
+                    aria-label="Inspect Dock apps on Home"
+                  >
+                    <span class="hotspot-ring" aria-hidden="true"></span>
+                    <span class="hotspot-num">1</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="hotspot-pin"
+                    style="left: 87%; top: 86%;"
+                    data-spot-index="1"
+                    aria-label="Inspect Instant App Search"
+                  >
+                    <span class="hotspot-ring" aria-hidden="true"></span>
+                    <span class="hotspot-num">2</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="hotspot-pin"
+                    style="left: 50%; top: 71%;"
+                    data-spot-index="2"
+                    aria-label="Inspect Every Mac you own"
+                  >
+                    <span class="hotspot-ring" aria-hidden="true"></span>
+                    <span class="hotspot-num">3</span>
+                  </button>
+                </div>
+                <div class="closeup-vignette" aria-hidden="true"></div>
+                <div class="closeup-ripple-layer" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="closeup-copy-col">
+              <div class="closeup-meta-row">
+                <span class="mono-tag">01 / Home &amp; Launch</span>
+                <button type="button" class="zoom-reset-btn" hidden>Full frame</button>
+              </div>
+              <h3 class="closeup-heading">Jump straight into an app before you even open the desktop.</h3>
+              <div class="focus-pill-row" role="group" aria-label="Home capture focus points">
+                <button
+                  type="button"
+                  class="focus-pill is-active"
+                  data-spot-index="0"
+                  data-origin-x="39"
+                  data-origin-y="86"
+                  data-spot-title="Dock apps on Home"
+                  data-spot-body="Your Mac's pinned and running Dock apps wait right at thumb height. Tap any icon to jump straight into it full screen."
+                  aria-pressed="true"
+                >
+                  <span class="pill-index">1</span>
+                  <span>Dock apps on Home</span>
+                </button>
+                <button
+                  type="button"
+                  class="focus-pill"
+                  data-spot-index="1"
+                  data-origin-x="87"
+                  data-origin-y="86"
+                  data-spot-title="Instant App Search"
+                  data-spot-body="Tap the magnifying glass to search and open anything installed on your Mac without digging through Finder."
+                  aria-pressed="false"
+                >
+                  <span class="pill-index">2</span>
+                  <span>Instant App Search</span>
+                </button>
+                <button
+                  type="button"
+                  class="focus-pill"
+                  data-spot-index="2"
+                  data-origin-x="50"
+                  data-origin-y="71"
+                  data-spot-title="Every Mac you own"
+                  data-spot-body="Keep a desk Mac and a MacBook paired side by side. Swipe sideways between live pictures of each Mac from Home."
+                  aria-pressed="false"
+                >
+                  <span class="pill-index">3</span>
+                  <span>Every Mac you own</span>
+                </button>
+              </div>
+
+              <div class="live-readout" aria-live="polite">
+                <p class="readout-title">Dock apps on Home</p>
+                <p class="readout-body">Your Mac's pinned and running Dock apps wait right at thumb height. Tap any icon to jump straight into it full screen.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="closeup-unit closeup-unit-reverse" data-closeup="type">
+            <div class="closeup-frame-col">
+              <div class="closeup-viewport" tabindex="0" role="region" aria-label="Interactive Type to Mac and Mac Keys capture. Tap or use focus buttons to inspect details.">
+                <div class="closeup-canvas">
+                  <img
+                    class="closeup-img"
+                    src="../../assets/media/close-type.webp"
+                    width="900"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Close-up of Traversal bottom bar showing macOS Dock, menu button, Type to Mac field with blue Send button, and Command keys button"
+                  >
+                  <button
+                    type="button"
+                    class="hotspot-pin is-selected"
+                    style="left: 50%; top: 88%;"
+                    data-spot-index="0"
+                    aria-label="Inspect Type to Mac and Send"
+                  >
+                    <span class="hotspot-ring" aria-hidden="true"></span>
+                    <span class="hotspot-num">1</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="hotspot-pin"
+                    style="left: 92%; top: 88%;"
+                    data-spot-index="1"
+                    aria-label="Inspect Full Mac Keys"
+                  >
+                    <span class="hotspot-ring" aria-hidden="true"></span>
+                    <span class="hotspot-num">2</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="hotspot-pin"
+                    style="left: 48%; top: 78%;"
+                    data-spot-index="2"
+                    aria-label="Inspect Live macOS Dock"
+                  >
+                    <span class="hotspot-ring" aria-hidden="true"></span>
+                    <span class="hotspot-num">3</span>
+                  </button>
+                </div>
+                <div class="closeup-vignette" aria-hidden="true"></div>
+                <div class="closeup-ripple-layer" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="closeup-copy-col">
+              <div class="closeup-meta-row">
+                <span class="mono-tag">02 / Typing &amp; Shortcuts</span>
+                <button type="button" class="zoom-reset-btn" hidden>Full frame</button>
+              </div>
+              <h3 class="closeup-heading">Type comfortably with iOS autocorrect, or reach real Mac keys.</h3>
+              <div class="focus-pill-row" role="group" aria-label="Typing capture focus points">
+                <button
+                  type="button"
+                  class="focus-pill is-active"
+                  data-spot-index="0"
+                  data-origin-x="50"
+                  data-origin-y="88"
+                  data-spot-title="Type to Mac &amp; Send"
+                  data-spot-body="Type full replies, file names, or terminal lines naturally with iOS autocorrect and dictation, then tap Send to drop them straight in."
+                  aria-pressed="true"
+                >
+                  <span class="pill-index">1</span>
+                  <span>Type to Mac &amp; Send</span>
+                </button>
+                <button
+                  type="button"
+                  class="focus-pill"
+                  data-spot-index="1"
+                  data-origin-x="92"
+                  data-origin-y="88"
+                  data-spot-title="Full Mac Keys (⌘)"
+                  data-spot-body="Every modifier and shortcut key stays one tap away: esc, F1 to F12, Command, Option, Control, Shift, and arrow keys."
+                  aria-pressed="false"
+                >
+                  <span class="pill-index">2</span>
+                  <span>Full Mac Keys (⌘)</span>
+                </button>
+                <button
+                  type="button"
+                  class="focus-pill"
+                  data-spot-index="2"
+                  data-origin-x="48"
+                  data-origin-y="78"
+                  data-spot-title="Uncluttered Mac view"
+                  data-spot-body="Your macOS Dock and windows stay completely unobstructed above a slim bottom bar designed for one-handed thumb reach."
+                  aria-pressed="false"
+                >
+                  <span class="pill-index">3</span>
+                  <span>Uncluttered Mac view</span>
+                </button>
+              </div>
+
+              <div class="live-readout" aria-live="polite">
+                <p class="readout-title">Type to Mac &amp; Send</p>
+                <p class="readout-body">Type full replies, file names, or terminal lines naturally with iOS autocorrect and dictation, then tap Send to drop them straight in.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="closeup-unit" data-closeup="menu">
+            <div class="closeup-frame-col">
+              <div class="closeup-viewport" tabindex="0" role="region" aria-label="Interactive Menu capture showing Search Apps, Keyboard, Touch Mode, Desktops, and Mac Controls.">
+                <div class="closeup-canvas">
+                  <img
+                    class="closeup-img"
+                    src="../../assets/media/close-menu.webp"
+                    width="900"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Close-up of Traversal translucent menu showing More, Search Apps, Keyboard, Touch Mode, Desktops, Home, and Mac Controls"
+                  >
+                  <button
+                    type="button"
+                    class="hotspot-pin is-selected"
+                    style="left: 32%; top: 56%;"
+                    data-spot-index="0"
+                    aria-label="Inspect Extra Desktops"
+                  >
+                    <span class="hotspot-ring" aria-hidden="true"></span>
+                    <span class="hotspot-num">1</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="hotspot-pin"
+                    style="left: 32%; top: 80%;"
+                    data-spot-index="1"
+                    aria-label="Inspect Home and Mac Controls"
+                  >
+                    <span class="hotspot-ring" aria-hidden="true"></span>
+                    <span class="hotspot-num">2</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="hotspot-pin"
+                    style="left: 32%; top: 40%;"
+                    data-spot-index="2"
+                    aria-label="Inspect Touch Mode coming soon"
+                  >
+                    <span class="hotspot-ring" aria-hidden="true"></span>
+                    <span class="hotspot-num">3</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="hotspot-pin"
+                    style="left: 32%; top: 22%;"
+                    data-spot-index="3"
+                    aria-label="Inspect Search Apps and Keyboard"
+                  >
+                    <span class="hotspot-ring" aria-hidden="true"></span>
+                    <span class="hotspot-num">4</span>
+                  </button>
+                </div>
+                <div class="closeup-vignette" aria-hidden="true"></div>
+                <div class="closeup-ripple-layer" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="closeup-copy-col">
+              <div class="closeup-meta-row">
+                <span class="mono-tag">03 / Spaces &amp; Controls</span>
+                <button type="button" class="zoom-reset-btn" hidden>Full frame</button>
+              </div>
+              <h3 class="closeup-heading">Switch Spaces and control your Mac from one tucked-away button.</h3>
+              <div class="focus-pill-row" role="group" aria-label="Menu capture focus points">
+                <button
+                  type="button"
+                  class="focus-pill is-active"
+                  data-spot-index="0"
+                  data-origin-x="32"
+                  data-origin-y="56"
+                  data-spot-title="Extra Desktops &amp; Spaces"
+                  data-spot-body="Hop between your Main Desktop, secondary Spaces, and full-screen Mac apps without losing your spot."
+                  aria-pressed="true"
+                >
+                  <span class="pill-index">1</span>
+                  <span>Extra Desktops</span>
+                </button>
+                <button
+                  type="button"
+                  class="focus-pill"
+                  data-spot-index="1"
+                  data-origin-x="32"
+                  data-origin-y="80"
+                  data-spot-title="Home &amp; Mac Controls"
+                  data-spot-body="Manage your Mac or step right back to Home from one compact menu button tucked in the corner."
+                  aria-pressed="false"
+                >
+                  <span class="pill-index">2</span>
+                  <span>Mac Controls</span>
+                </button>
+                <button
+                  type="button"
+                  class="focus-pill"
+                  data-spot-index="2"
+                  data-origin-x="32"
+                  data-origin-y="40"
+                  data-spot-title="Touch Mode (coming soon)"
+                  data-spot-body="Real touches on your Mac, coming soon: tap and drag directly on macOS windows like holding a touchscreen Mac."
+                  aria-pressed="false"
+                >
+                  <span class="pill-index">3</span>
+                  <span>Touch Mode (soon)</span>
+                </button>
+                <button
+                  type="button"
+                  class="focus-pill"
+                  data-spot-index="3"
+                  data-origin-x="32"
+                  data-origin-y="22"
+                  data-spot-title="Search Apps &amp; Keyboard"
+                  data-spot-body="Open Mac app search or bring up keyboard tools from anywhere inside your session."
+                  aria-pressed="false"
+                >
+                  <span class="pill-index">4</span>
+                  <span>Search &amp; Keyboard</span>
+                </button>
+              </div>
+
+              <div class="live-readout" aria-live="polite">
+                <p class="readout-title">Extra Desktops &amp; Spaces</p>
+                <p class="readout-body">Hop between your Main Desktop, secondary Spaces, and full-screen Mac apps without losing your spot.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="flow-section" aria-labelledby="flowHeading">
+      <div class="container">
+        <div class="flow-workbench">
+          <div class="flow-video-col">
+            <div class="video-stage">
+              <div class="phone-chassis video-chassis">
+                <video
+                  class="flow-video"
+                  id="liveFlowVideo"
+                  src="../../assets/media/mac.mp4"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  poster="../../assets/media/mac-poster.jpg"
+                  width="660"
+                  height="1434"
+                ></video>
+              </div>
+              <div class="video-stage-bar">
+                <span class="video-live-badge">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>Real iPhone capture, up to 120 fps</span>
+                </span>
+                <button type="button" class="video-toggle-btn" id="videoToggleBtn" aria-label="Pause looping capture">
+                  Pause
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-details-col">
+            <h2 id="flowHeading" class="section-title">Uninterrupted flow, driven like a MacBook trackpad.</h2>
+            <p class="section-subtitle">
+              Watch how quickly Home opens into a live Mac session. In Trackpad Mode, your thumb glides the cursor with the same gestures your fingers already know.
+            </p>
+
+            <div class="gesture-explorer" id="gestureExplorer">
+              <div class="gesture-tabs" role="group" aria-label="Trackpad Mode gestures">
+                <button
+                  type="button"
+                  class="gesture-tab is-active"
+                  data-gesture-title="Tap to click"
+                  data-gesture-detail="Glide your thumb anywhere on the screen to position the Mac pointer with pixel precision, then tap lightly anywhere to click."
+                  aria-pressed="true"
+                >
+                  Tap to click
+                </button>
+                <button
+                  type="button"
+                  class="gesture-tab"
+                  data-gesture-title="Two-finger scroll &amp; right click"
+                  data-gesture-detail="Slide two fingers to scroll long pages, timelines, or code smoothly, and tap with two fingers whenever you need a Mac right click."
+                  aria-pressed="false"
+                >
+                  Two-finger scroll &amp; right click
+                </button>
+                <button
+                  type="button"
+                  class="gesture-tab"
+                  data-gesture-title="Pinch to zoom"
+                  data-gesture-detail="Pinch open anywhere to inspect tiny menu bar icons, dense spreadsheets, or fine UI details, then pinch back to see the whole screen."
+                  aria-pressed="false"
+                >
+                  Pinch to zoom
+                </button>
+                <button
+                  type="button"
+                  class="gesture-tab"
+                  data-gesture-title="Two-way clipboard"
+                  data-gesture-detail="Copy text or a link on your iPhone and paste it straight onto your Mac, or copy something from your Mac and paste it on your iPhone."
+                  aria-pressed="false"
+                >
+                  Two-way clipboard
+                </button>
+              </div>
+              <div class="gesture-panel" aria-live="polite">
+                <p class="gesture-panel-title" id="gestureTitle">Tap to click</p>
+                <p class="gesture-panel-copy" id="gestureCopy">
+                  Glide your thumb anywhere on the screen to position the Mac pointer with pixel precision, then tap lightly anywhere to click.
+                </p>
+              </div>
+            </div>
+
+            <div class="duo-callout">
+              <span class="mono-tag">Made for iPhone Duo</span>
+              <p class="duo-copy">
+                Tuned for quick one-handed checks on standard iPhones and expansive dual-pane sessions on iPhone Duo.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="everyday-ledger-wrap">
+          <div class="ledger-header">
+            <h3 class="ledger-title">Built for the couch, the train, and privacy by default.</h3>
+            <div class="network-switch" role="group" aria-label="Connection scenarios">
+              <button
+                type="button"
+                class="network-btn is-active"
+                data-net-title="On Wi-Fi at home"
+                data-net-copy="Step into the living room or kitchen and your Mac appears right on your local Wi-Fi network, streaming up to 120 fps with crisp Mac audio."
+                aria-pressed="true"
+              >
+                Wi-Fi at home
+              </button>
+              <button
+                type="button"
+                class="network-btn"
+                data-net-title="Away from home with Tailscale"
+                data-net-copy="Out running errands, commuting, or traveling? Pair Traversal with Tailscale to reach your desk Mac privately from wherever you have signal."
+                aria-pressed="false"
+              >
+                Tailscale away
+              </button>
+            </div>
+          </div>
+
+          <div class="network-banner" aria-live="polite">
+            <p class="network-banner-title" id="netBannerTitle">On Wi-Fi at home</p>
+            <p class="network-banner-copy" id="netBannerCopy">
+              Step into the living room or kitchen and your Mac appears right on your local Wi-Fi network, streaming up to 120 fps with crisp Mac audio.
+            </p>
+          </div>
+
+          <dl class="spec-ledger">
+            <div class="spec-row">
+              <dt class="spec-key">Zero accounts</dt>
+              <dd class="spec-val">No sign-up forms, passwords, or cloud profiles. Install the app, open the helper, and connect directly.</dd>
+            </div>
+            <div class="spec-row">
+              <dt class="spec-key">One-time PIN pairing</dt>
+              <dd class="spec-val">Enter a quick one-time PIN shown on your Mac to trust your iPhone. After that first link, your Mac is ready on Home.</dd>
+            </div>
+            <div class="spec-row">
+              <dt class="spec-key">End-to-end encrypted</dt>
+              <dd class="spec-val">Every frame, sound, keystroke, and clipboard item is encrypted end-to-end between your iPhone and your Mac.</dd>
+            </div>
+            <div class="spec-row">
+              <dt class="spec-key">Auto-reconnect</dt>
+              <dd class="spec-val">Wake your iPhone or roam between rooms and cellular networks and Traversal reconnects cleanly on its own.</dd>
+            </div>
+            <div class="spec-row">
+              <dt class="spec-key">Mac helper</dt>
+              <dd class="spec-val">The Mac helper is free, macOS 14 or later. A lightweight companion that runs quietly in your menu bar.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section" aria-labelledby="closingHeading">
+      <div class="container">
+        <div class="closing-lockup">
+          <img
+            class="closing-icon"
+            src="../../assets/icon-512.png"
+            width="84"
+            height="84"
+            loading="lazy"
+            decoding="async"
+            alt="Traversal app icon"
+          >
+          <h2 id="closingHeading" class="closing-title">Keep your Mac within thumb reach.</h2>
+          <p class="closing-copy">
+            Download Traversal on your iPhone, install the free Mac helper, and link them once with a PIN.
+          </p>
+          <div class="cta-row cta-row-centered">
+            <a class="btn btn-primary" href="https://apps.apple.com/app/id6841458541">
+              Download on the App Store
+            </a>
+            <a class="btn btn-secondary" href="https://nicky-byte.github.io/traversal-support/download.html">
+              Get the Mac helper
+            </a>
+          </div>
+          <p class="helper-note">The Mac helper is free, macOS 14 or later.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Traversal.</p>
+      <nav class="footer-nav" aria-label="Footer links">
+        <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+        <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+        <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+        <a href="mailto:hushuhashaeboss@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

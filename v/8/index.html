@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traversal: Leave your Mac on the desk. Keep your day moving.</title>
+  <meta name="description" content="Traversal puts your own Mac's real, live screen on your iPhone or iPad, so walking away from your desk never means leaving your files or apps behind.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Traversal: Leave your Mac on the desk. Keep your day moving.">
+  <meta property="og:description" content="A day with your Mac, from morning at the desk to the train, the couch at night, or away on a trip with Tailscale.">
+  <meta property="og:image" content="../../assets/media/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Traversal: Leave your Mac on the desk. Keep your day moving.">
+  <meta name="twitter:description" content="Traversal puts your own Mac's real, live screen on your iPhone or iPad.">
+  <meta name="twitter:image" content="../../assets/media/og.jpg">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Traversal home">
+        <img class="brand-icon" src="../../assets/icon.png" width="256" height="256" alt="Traversal icon">
+        <span class="brand-name">Traversal</span>
+      </a>
+      <div class="header-actions">
+        <a class="header-helper-link" href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a>
+        <a class="header-cta" href="#download">Get Traversal</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Opening Scene -->
+    <section class="opening" aria-labelledby="opening-heading">
+      <div class="shell opening-grid">
+        <div class="opening-story">
+          <p class="journal-note">A day with your Mac, told from morning to midnight</p>
+          <h1 class="opening-title" id="opening-heading">
+            Leave your Mac on the desk. <em>Keep your day moving.</em>
+          </h1>
+          <p class="opening-lead">
+            New to remote desktop? Think of Traversal as a live window into your own Mac, right on your iPhone or iPad. Walking away from your desk never means leaving your open windows, desktop files, or Mac-only apps behind.
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary" href="https://apps.apple.com/app/id6841458541">
+              <svg class="apple-mark" width="17" height="20" viewBox="0 0 17 20" fill="currentColor" aria-hidden="true">
+                <path d="M13.54 10.56c-.02-2.16 1.76-3.2 1.84-3.25-1-.15-2.01-1.69-3.2-1.72-1.33-.14-2.62.8-3.3.8-.68 0-1.72-.78-2.84-.76-1.46.02-2.81.85-3.56 2.16-1.52 2.64-.39 6.54 1.09 8.68.73 1.05 1.59 2.22 2.72 2.18 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.07 2.66-2.12.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.31-.89-2.33-3.48zM11.35 4.18c.61-.74 1.02-1.76.91-2.78-.88.04-1.95.59-2.58 1.32-.56.65-1.06 1.69-.92 2.69.98.08 1.98-.5 2.59-1.23z"/>
+              </svg>
+              <span>Download on the App Store</span>
+            </a>
+            <a class="btn-secondary" href="https://nicky-byte.github.io/traversal-support/download.html">
+              Get the Mac helper
+            </a>
+          </div>
+          <p class="opening-footnote">
+            The Mac helper is free, macOS 14 or later. No account to sign up for, ever.
+          </p>
+        </div>
+
+        <aside class="opening-almanac" aria-label="How Traversal works in plain words">
+          <p class="almanac-heading">How it fits into an ordinary day</p>
+          <ul class="almanac-list">
+            <li>
+              <strong>Your actual Mac, live</strong>
+              <span>Not a cloud folder or a synced copy. You see your real Mac desktop and tap right into whatever you left open.</span>
+            </li>
+            <li>
+              <strong>One-time PIN, zero accounts</strong>
+              <span>Install the free Mac helper, type the PIN shown on your Mac once, and your iPhone or iPad remembers it.</span>
+            </li>
+            <li>
+              <strong>Across the room or out of state</strong>
+              <span>Connects instantly over home Wi-Fi, on the train, or anywhere you travel with Tailscale.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Sticky Time-of-Day Progress Bar -->
+    <nav class="day-bar" id="day-bar" data-mood="morning" aria-label="Chapters through the day">
+      <div class="shell day-bar-inner">
+        <a class="day-stop is-active" href="#chapter-morning" data-target="chapter-morning" aria-current="true">
+          <span class="bar-time">8:15 am</span> <span class="bar-place">Desk</span>
+        </a>
+        <a class="day-stop" href="#chapter-commute" data-target="chapter-commute">
+          <span class="bar-time">9:12 am</span> <span class="bar-place">Train</span>
+        </a>
+        <a class="day-stop" href="#chapter-night" data-target="chapter-night">
+          <span class="bar-time">9:40 pm</span> <span class="bar-place">Couch</span>
+        </a>
+        <a class="day-stop" href="#chapter-away" data-target="chapter-away">
+          <span class="bar-time">Away</span> <span class="bar-place">Trip</span>
+        </a>
+      </div>
+      <div class="day-progress-track" aria-hidden="true">
+        <div class="day-progress-fill" id="day-progress-fill"></div>
+      </div>
+    </nav>
+
+    <!-- Chapter 1: 8:15 am, Morning at the desk -->
+    <section class="chapter chapter-morning" id="chapter-morning" data-mood="morning" aria-labelledby="heading-morning">
+      <div class="shell chapter-grid">
+        <div class="chapter-narrative">
+          <div class="rail-marker">
+            <span class="rail-dot" aria-hidden="true"></span>
+            <time class="chapter-time" datetime="08:15">8:15 am</time>
+            <span class="chapter-place">At your desk before heading out</span>
+          </div>
+
+          <h2 class="chapter-heading" id="heading-morning">Morning at the desk.</h2>
+          <p class="chapter-lead">
+            While your coffee is still warm, you pair your Mac once and walk out the door.
+          </p>
+          <p class="chapter-body">
+            You install the free Mac helper on macOS 14 or later, type a one-time PIN shown on your Mac screen, and you are done. There is no account to sign up for, ever, and nothing to log into when you are in a rush.
+          </p>
+          <p class="chapter-body">
+            Open Traversal on your iPhone and every Mac you own sits on Home as a live picture of its real desktop. Your Mac's own Dock apps wait directly underneath, right beside instant search for any app installed on your Mac.
+          </p>
+
+          <dl class="chapter-notes">
+            <div class="note-item">
+              <dt>Paired with a single PIN</dt>
+              <dd>Free Mac helper for macOS 14 or later, with zero accounts or passwords to manage.</dd>
+            </div>
+            <div class="note-item">
+              <dt>Live Home &amp; Dock apps</dt>
+              <dd>Glance at every Mac you own, launch a favorite Dock app, or search all installed apps in one tap.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="chapter-visual visual-pair">
+          <figure class="device-figure">
+            <div class="phone-frame">
+              <img
+                src="../../assets/media/home.webp"
+                width="720"
+                height="1566"
+                decoding="async"
+                alt="Traversal Home screen on iPhone showing a connected MacBook Pro live preview with Dock apps underneath"
+              >
+            </div>
+            <figcaption class="figure-caption">
+              Your Mac sits on Home as a live preview, ready whenever you pull out your phone.
+            </figcaption>
+          </figure>
+
+          <figure class="closeup-figure">
+            <div class="closeup-plate">
+              <img
+                src="../../assets/media/close-dock.webp"
+                width="900"
+                height="1000"
+                decoding="async"
+                alt="Close-up of Traversal Home showing your Mac's Dock apps and the quick app search button"
+              >
+            </div>
+            <figcaption class="figure-caption">
+              Close-up: your Mac's own Dock apps and instant search sit right under your thumb.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: 9:12 am, The commute -->
+    <section class="chapter chapter-commute" id="chapter-commute" data-mood="commute" aria-labelledby="heading-commute">
+      <div class="shell chapter-grid">
+        <div class="chapter-narrative">
+          <div class="rail-marker">
+            <span class="rail-dot" aria-hidden="true"></span>
+            <time class="chapter-time" datetime="09:12">9:12 am</time>
+            <span class="chapter-place">Ten minutes onto the train</span>
+          </div>
+
+          <h2 class="chapter-heading" id="heading-commute">The morning commute.</h2>
+          <p class="chapter-lead">
+            Somebody asks for the file still sitting on your Desktop, and you do not have to wait until tonight.
+          </p>
+          <p class="chapter-body">
+            You pull out your iPhone, tap your Mac on Home, and watch it open full screen at up to 120 frames a second with live sound from your Mac. Windows glide smoothly, menus respond right away, and video or audio plays right in your hand.
+          </p>
+          <p class="chapter-body">
+            In Trackpad Mode, your screen feels immediately familiar: your thumb taps to click, two fingers scroll or right click, and a quick pinch zooms right in on small filenames. Send the file, swipe back to Home, and slip your phone back into your pocket.
+          </p>
+
+          <dl class="chapter-notes">
+            <div class="note-item">
+              <dt>Up to 120 frames a second with sound</dt>
+              <dd>Fluid motion and real Mac audio make your desktop feel responsive even on the move.</dd>
+            </div>
+            <div class="note-item">
+              <dt>Natural Trackpad Mode</dt>
+              <dd>Thumb tap to click, two-finger scroll or right click, and pinch to zoom anywhere on screen.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="chapter-visual visual-stage">
+          <figure class="video-showcase">
+            <div class="phone-frame phone-frame-video">
+              <video
+                src="../../assets/media/mac.mp4"
+                poster="../../assets/media/mac-poster.jpg"
+                width="660"
+                height="1434"
+                autoplay
+                muted
+                loop
+                playsinline
+                aria-label="Real screen recording on iPhone: tapping the Mac on Home, opening full screen, interacting smoothly, and returning to Home"
+              ></video>
+            </div>
+            <figcaption class="figure-caption">
+              Real iPhone footage: tap your Mac on Home to open full screen, get something done in seconds, and step right back out.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: 9:40 pm, The couch at night -->
+    <section class="chapter chapter-night" id="chapter-night" data-mood="night" aria-labelledby="heading-night">
+      <div class="shell chapter-grid">
+        <div class="chapter-narrative">
+          <div class="rail-marker">
+            <span class="rail-dot" aria-hidden="true"></span>
+            <time class="chapter-time" datetime="21:40">9:40 pm</time>
+            <span class="chapter-place">Downstairs on home Wi-Fi</span>
+          </div>
+
+          <h2 class="chapter-heading" id="heading-night">On the couch at night.</h2>
+          <p class="chapter-lead">
+            Your Mac is upstairs in the other room, and you can check in without leaving the cushion.
+          </p>
+          <p class="chapter-body">
+            See whether a big download finished, copy a link from your phone straight onto your Mac's clipboard (or copy something from your Mac back to your phone), or open the one app that only runs on macOS.
+          </p>
+          <p class="chapter-body">
+            Need to type fast or trigger a keyboard shortcut? Tap the Type to Mac bar to write whole sentences comfortably and hit Send, or open full Mac keys for esc, F1 to F12, Command, Option, Control, Shift, and the arrow keys. It is wonderful on iPad too, and made for iPhone Duo.
+          </p>
+
+          <dl class="chapter-notes">
+            <div class="note-item">
+              <dt>Two-way clipboard &amp; Type to Mac</dt>
+              <dd>Move links and text between devices effortlessly, or send fast typed lines straight to macOS.</dd>
+            </div>
+            <div class="note-item">
+              <dt>Full Mac keys &amp; larger screens</dt>
+              <dd>Every key from esc and F1 to F12 to Command, Option, Control, Shift, and arrows. Great on iPad and made for iPhone Duo.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="chapter-visual visual-pair visual-pair-reverse">
+          <figure class="closeup-figure">
+            <div class="closeup-plate closeup-plate-dark">
+              <img
+                src="../../assets/media/close-type.webp"
+                width="900"
+                height="1000"
+                decoding="async"
+                alt="Close-up of the Type to Mac bar, blue Send button, and Mac modifier keys icon beneath the macOS Dock"
+              >
+            </div>
+            <figcaption class="figure-caption">
+              Close-up: compose quickly in Type to Mac, tap Send, or open full Mac modifier and function keys.
+            </figcaption>
+          </figure>
+
+          <figure class="device-figure">
+            <div class="phone-frame phone-frame-dark">
+              <img
+                src="../../assets/media/full.webp"
+                width="720"
+                height="1566"
+                decoding="async"
+                alt="Full-screen Mac desktop view on iPhone with Finder menu bar at top and Type to Mac bar at bottom"
+              >
+            </div>
+            <figcaption class="figure-caption">
+              Full-screen view keeps your entire Mac desktop crisp from menu bar to Dock.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Friday, 400 miles away -->
+    <section class="chapter chapter-away" id="chapter-away" data-mood="away" aria-labelledby="heading-away">
+      <div class="shell chapter-grid">
+        <div class="chapter-narrative">
+          <div class="rail-marker">
+            <span class="rail-dot" aria-hidden="true"></span>
+            <span class="chapter-time">Friday, 400 miles away</span>
+            <span class="chapter-place">Weekend trip, cafe Wi-Fi</span>
+          </div>
+
+          <h2 class="chapter-heading" id="heading-away">Away on a trip with Tailscale.</h2>
+          <p class="chapter-lead">
+            Out of town when something on your Mac gets stuck, or a project left on another desktop suddenly needs you.
+          </p>
+          <p class="chapter-body">
+            With Tailscale installed on both your Mac and your iPhone or iPad, Traversal connects straight back to your Mac from anywhere you travel. Your stream stays encrypted end to end between your own devices, without touching router settings at home.
+          </p>
+          <p class="chapter-body">
+            If cell service dips on a highway or inside an elevator, Traversal reconnects on its own as soon as signal returns. Open the menu from a corner cafe to switch between extra Mac desktops, search apps, or run Mac controls, with Touch Mode coming soon for tapping your Mac directly like a touchscreen.
+          </p>
+
+          <dl class="chapter-notes">
+            <div class="note-item">
+              <dt>Direct &amp; encrypted with Tailscale</dt>
+              <dd>Reach your home or studio Mac from any city, encrypted end to end, with automatic reconnect if signal drops.</dd>
+            </div>
+            <div class="note-item">
+              <dt>Extra desktops &amp; Mac controls</dt>
+              <dd>Move across macOS spaces, trigger Mac controls from afar, and get Touch Mode soon.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="chapter-visual visual-single">
+          <figure class="menu-showcase">
+            <div class="closeup-plate closeup-plate-midnight">
+              <img
+                src="../../assets/media/close-menu.webp"
+                width="900"
+                height="1000"
+                decoding="async"
+                alt="Close-up of the Traversal menu showing Search Apps, Keyboard, Touch Mode, Desktops, Home, and Mac Controls"
+              >
+            </div>
+            <figcaption class="figure-caption">
+              One tap opens Search Apps, Keyboard, Desktops, Home, and Mac Controls. Note: Touch Mode, shown in the menu above, is coming soon.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Warm Invite -->
+    <section class="closing" id="download" aria-labelledby="closing-heading">
+      <div class="shell closing-inner">
+        <div class="closing-header">
+          <img
+            class="closing-icon"
+            src="../../assets/icon-512.png"
+            width="512"
+            height="512"
+            decoding="async"
+            alt="Traversal app icon"
+          >
+          <p class="closing-time">Tomorrow morning, back at your desk</p>
+          <h2 class="closing-title" id="closing-heading">Ready before you next leave your desk.</h2>
+          <p class="closing-copy">
+            Set up Traversal once today, and your Mac is quietly in your pocket whenever you step away.
+          </p>
+          <div class="cta-row cta-row-centered">
+            <a class="btn-primary" href="https://apps.apple.com/app/id6841458541">
+              <svg class="apple-mark" width="17" height="20" viewBox="0 0 17 20" fill="currentColor" aria-hidden="true">
+                <path d="M13.54 10.56c-.02-2.16 1.76-3.2 1.84-3.25-1-.15-2.01-1.69-3.2-1.72-1.33-.14-2.62.8-3.3.8-.68 0-1.72-.78-2.84-.76-1.46.02-2.81.85-3.56 2.16-1.52 2.64-.39 6.54 1.09 8.68.73 1.05 1.59 2.22 2.72 2.18 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.07 2.66-2.12.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.31-.89-2.33-3.48zM11.35 4.18c.61-.74 1.02-1.76.91-2.78-.88.04-1.95.59-2.58 1.32-.56.65-1.06 1.69-.92 2.69.98.08 1.98-.5 2.59-1.23z"/>
+              </svg>
+              <span>Download on the App Store</span>
+            </a>
+            <a class="btn-secondary" href="https://nicky-byte.github.io/traversal-support/download.html">
+              Get the Mac helper
+            </a>
+          </div>
+        </div>
+
+        <ol class="setup-steps" aria-label="Three quick steps to get started">
+          <li class="setup-step">
+            <span class="step-num">1</span>
+            <div class="step-text">
+              <h3>Install the free Mac helper</h3>
+              <p>Download and open the helper on any Mac running macOS 14 or later.</p>
+            </div>
+          </li>
+          <li class="setup-step">
+            <span class="step-num">2</span>
+            <div class="step-text">
+              <h3>Open Traversal on iPhone or iPad</h3>
+              <p>Get the app from the App Store with zero accounts or sign-ups required.</p>
+            </div>
+          </li>
+          <li class="setup-step">
+            <span class="step-num">3</span>
+            <div class="step-text">
+              <h3>Type the one-time PIN</h3>
+              <p>Enter the PIN shown on your Mac once, and walk away knowing your desk comes with you.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p class="footer-copy">&copy; 2026 Traversal.</p>
+      <nav class="footer-nav" aria-label="Support and legal">
+        <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+        <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+        <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+        <a href="mailto:hushuhashaeboss@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
