@@ -1133,6 +1133,7 @@ kbd {
 
 .finale-title {
   color: var(--paper);
+  font-size: clamp(1.72rem, 6.7vw, 3.6rem);
 }
 
 .finale-actions {
@@ -1319,6 +1320,6 @@ kbd {
   }
 
   .finale-title {
-    font-size: 1.84rem;
+    font-size: 1.7rem;
   }
 }
