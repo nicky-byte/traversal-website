@@ -98,19 +98,20 @@ canvas {
 }
 
 /* =========================================================
-   COMPACT SOLID TOP BAR (52px, zero extra strips)
+   COMPACT DARK INK TOP BAR (Seamless with iPhone Dynamic Island)
    ========================================================= */
 .top-nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  height: var(--nav-h);
-  background-color: var(--paper);
-  border-bottom: 2px solid var(--ink);
+  height: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  background-color: var(--ink);
+  border-bottom: 2px solid #232630;
 }
 
 .nav-inner {
-  height: 100%;
+  height: var(--nav-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -122,7 +123,7 @@ canvas {
   align-items: center;
   gap: 9px;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--paper);
   font-weight: 900;
   font-size: 1.1rem;
   letter-spacing: -0.035em;
@@ -152,7 +153,7 @@ canvas {
   }
 
   .nav-links a {
-    color: var(--ink);
+    color: var(--paper);
     font-size: 0.92rem;
     font-weight: 800;
     letter-spacing: -0.02em;
@@ -161,7 +162,7 @@ canvas {
   }
 
   .nav-links a.is-active {
-    color: var(--blue);
+    color: var(--vermilion);
     text-decoration: underline;
     text-decoration-thickness: 2.5px;
     text-underline-offset: 4px;
@@ -170,7 +171,7 @@ canvas {
 
 @media (min-width: 680px) and (hover: hover) {
   .nav-links a:hover {
-    color: var(--blue);
+    color: var(--vermilion);
     text-decoration: underline;
     text-decoration-thickness: 2.5px;
     text-underline-offset: 4px;
@@ -181,33 +182,34 @@ canvas {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--ink);
-  color: var(--paper);
-  border: 2px solid var(--ink);
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--paper);
   border-radius: 999px;
   box-shadow: 3px 3px 0 var(--blue);
-  padding: 7px 16px;
+  padding: 6px 16px;
   font-weight: 800;
   font-size: 0.9rem;
   letter-spacing: -0.02em;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 120ms ease, background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
 }
 
 @media (hover: hover) {
   .nav-download:hover {
     background-color: var(--vermilion);
+    border-color: var(--vermilion);
     color: var(--ink);
     transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 var(--ink);
+    box-shadow: 4px 4px 0 var(--paper);
   }
 }
 
 .nav-download:active {
   transform: translate(1px, 1px);
-  box-shadow: 2px 2px 0 var(--ink);
+  box-shadow: 2px 2px 0 var(--blue);
 }
 
 .nav-download:focus-visible,
@@ -405,17 +407,18 @@ p {
 .hero-stage {
   margin: 0;
   position: sticky;
-  top: var(--nav-h);
-  height: calc(100svh - var(--nav-h));
+  top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  height: calc(100svh - var(--nav-h) - env(safe-area-inset-top, 0px));
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding-block: 10px 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
 }
 
 .hero-phone-wrap {
   position: relative;
-  width: min(72vw, 280px, calc((100svh - 92px) * 0.4841));
+  width: min(76vw, 292px, calc((100svh - 82px) * 0.4841));
   margin-right: 8px;
   flex-shrink: 0;
 }
@@ -505,6 +508,7 @@ p {
   .hero-stage {
     position: static;
     height: auto;
+    align-items: center;
     padding-block: 0;
   }
 
@@ -1134,7 +1138,7 @@ kbd {
   gap: 12px;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 920px) {
   .finale-inner {
     flex-direction: row;
     align-items: center;
