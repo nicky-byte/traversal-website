@@ -14,6 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/favicon.png">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preload" as="image" href="bezel-iphone-white.webp" type="image/webp">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -67,6 +68,15 @@
                   aria-label="Traversal on iPhone: your Mac sits live on Home, then opens full screen in one tap."
                 ></video>
               </div>
+              <img
+                class="bezel-overlay"
+                src="bezel-iphone-white.webp"
+                width="1311"
+                height="2708"
+                alt=""
+                aria-hidden="true"
+                decoding="sync"
+              >
             </div>
           </div>
         </figure>
@@ -84,13 +94,25 @@
         <div class="how-grid">
           <figure class="dock-stage" data-reveal="up">
             <span class="sticker sticker-dock" data-reveal="pop" style="--rot: -2.5deg; --delay: 30ms">Your real Dock</span>
-            <div class="dock-frame">
+            <div class="dock-device">
+              <div class="dock-screen-well">
+                <img
+                  class="dock-screen-img"
+                  src="../../assets/media/close-dock.webp"
+                  width="900"
+                  height="1000"
+                  alt="Close-up of Traversal Home showing your Mac's real Dock apps and instant search button on starry black."
+                  decoding="sync"
+                >
+              </div>
               <img
-                src="../../assets/media/close-dock.webp"
-                width="900"
-                height="1000"
-                alt="Close-up of Traversal Home showing your Mac's real Dock apps and instant search button on starry black."
-                decoding="async"
+                class="bezel-overlay"
+                src="bezel-iphone-white-dock.webp"
+                width="1296"
+                height="760"
+                alt=""
+                aria-hidden="true"
+                decoding="sync"
               >
             </div>
           </figure>
@@ -162,13 +184,25 @@
 
           <figure class="type-stage" data-reveal="up" style="--delay: 20ms">
             <span class="sticker sticker-type" data-reveal="pop" style="--rot: 2deg; --delay: 35ms">Real Mac keys</span>
-            <div class="type-frame">
+            <div class="type-device">
+              <div class="type-screen-well">
+                <img
+                  class="type-screen-img"
+                  src="../../assets/media/close-type.webp"
+                  width="900"
+                  height="1000"
+                  alt="Zoomed close-up of the macOS Dock directly above Traversal's Type to Mac bar, blue Send button, and Command key button."
+                  decoding="sync"
+                >
+              </div>
               <img
-                src="../../assets/media/close-type.webp"
-                width="900"
-                height="1000"
-                alt="Zoomed close-up of the macOS Dock directly above Traversal's Type to Mac bar, blue Send button, and Command key button."
-                decoding="async"
+                class="bezel-overlay"
+                src="bezel-iphone-white-type.webp"
+                width="1296"
+                height="580"
+                alt=""
+                aria-hidden="true"
+                decoding="sync"
               >
             </div>
           </figure>
