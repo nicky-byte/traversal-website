@@ -5,7 +5,14 @@
   const heroBezel = document.querySelector('.hero-phone-bezel');
   const heroVideo = document.querySelector('.hero-phone-video');
   const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
-  const momentCells = Array.from(document.querySelectorAll('.moments-cell'));
+  const answerLines = Array.from(document.querySelectorAll('[data-slide-a]'));
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const navTargets = navLinks
+    .map((link) => {
+      const id = link.getAttribute('href').slice(1);
+      return { link, section: document.getElementById(id) };
+    })
+    .filter((entry) => Boolean(entry.section));
 
   let rafPending = false;
   let observer = null;
@@ -19,6 +26,31 @@
       if (playAttempt && typeof playAttempt.catch === 'function') {
         playAttempt.catch(() => {});
       }
+    }
+  }
+
+  const ctaSection = document.getElementById('cta');
+
+  function updateNavSpy() {
+    if (navTargets.length === 0) return;
+    const viewportH = window.innerHeight || 844;
+    const probeY = 120;
+    let activeLink = null;
+    const inFinale =
+      (ctaSection && ctaSection.getBoundingClientRect().top <= viewportH * 0.58) ||
+      viewportH + window.scrollY >= root.scrollHeight - 24;
+
+    if (!inFinale) {
+      for (const entry of navTargets) {
+        const rect = entry.section.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY) {
+          activeLink = entry.link;
+          break;
+        }
+      }
+    }
+    for (const entry of navTargets) {
+      entry.link.classList.toggle('is-active', entry.link === activeLink);
     }
   }
 
@@ -55,52 +87,53 @@
         }
       },
       {
-        rootMargin: '0px 0px -6% 0px',
-        threshold: 0.06
+        rootMargin: '0px 0px 100px 0px',
+        threshold: 0.01
       }
     );
 
     const viewportH = window.innerHeight || 844;
     for (const item of revealItems) {
       const rect = item.getBoundingClientRect();
-      if (rect.top < viewportH * 0.96 && rect.bottom > 0) {
-        window.requestAnimationFrame(() => {
-          item.classList.add('is-in');
-        });
+      if (rect.top < viewportH + 100 && rect.bottom > -40) {
+        item.classList.add('is-in');
       } else {
         observer.observe(item);
       }
     }
   }
 
-  function clearMomentsTransforms() {
-    for (const cell of momentCells) {
-      const q = cell.querySelector('[data-slide-q]');
-      const a = cell.querySelector('[data-slide-a]');
-      if (q) {
-        q.style.transform = '';
-        q.style.opacity = '';
-      }
-      if (a) {
-        a.style.transform = '';
-        a.style.opacity = '';
-      }
+  function clearAnswerTransforms() {
+    for (const answer of answerLines) {
+      answer.style.transform = '';
     }
   }
 
-  function updateScrollScrub() {
+  function updateScrollState() {
     rafPending = false;
+    updateNavSpy();
 
     if (motionQuery.matches) {
       if (heroBezel) {
         heroBezel.style.transform = '';
       }
-      clearMomentsTransforms();
+      clearAnswerTransforms();
       return;
     }
 
     const viewportH = window.innerHeight || 844;
-    const isWide = window.innerWidth >= 768;
+
+    for (const item of revealItems) {
+      if (!item.classList.contains('is-in')) {
+        const rect = item.getBoundingClientRect();
+        if (rect.top < viewportH + 80) {
+          item.classList.add('is-in');
+          if (observer) {
+            observer.unobserve(item);
+          }
+        }
+      }
+    }
 
     if (heroSection && heroBezel) {
       const heroRect = heroSection.getBoundingClientRect();
@@ -116,47 +149,38 @@
       }
     }
 
-    const maxShift = isWide ? 18 : 12;
-    for (const cell of momentCells) {
-      const rect = cell.getBoundingClientRect();
-      if (rect.bottom < -120 || rect.top > viewportH + 120) continue;
+    for (const answer of answerLines) {
+      const rect = answer.getBoundingClientRect();
+      if (rect.bottom < -80 || rect.top > viewportH + 120) continue;
 
-      const entryProgress = (viewportH * 0.94 - rect.top) / (viewportH * 0.4);
-      const clamped = Math.max(0, Math.min(1, entryProgress));
-      const offset = Math.round((1 - clamped) * maxShift * 10) / 10;
-      const alpha = Math.round((0.7 + clamped * 0.3) * 100) / 100;
-
-      const q = cell.querySelector('[data-slide-q]');
-      const a = cell.querySelector('[data-slide-a]');
-      if (q) {
-        q.style.transform = offset > 0.2 ? 'translate3d(' + (-offset) + 'px, 0, 0)' : '';
-        q.style.opacity = clamped < 0.99 ? String(alpha) : '';
-      }
-      if (a) {
-        a.style.transform = offset > 0.2 ? 'translate3d(' + offset + 'px, 0, 0)' : '';
-        a.style.opacity = clamped < 0.99 ? String(alpha) : '';
+      if (rect.top <= viewportH * 0.85) {
+        answer.style.transform = '';
+      } else {
+        const progress = Math.max(0, Math.min(1, (viewportH * 1.05 - rect.top) / (viewportH * 0.2)));
+        const offsetY = Math.round((1 - progress) * 10 * 10) / 10;
+        answer.style.transform = offsetY > 0.2 ? 'translate3d(0, ' + offsetY + 'px, 0)' : '';
       }
     }
   }
 
-  function requestScrub() {
-    if (motionQuery.matches || rafPending) return;
+  function requestUpdate() {
+    if (rafPending) return;
     rafPending = true;
-    window.requestAnimationFrame(updateScrollScrub);
+    window.requestAnimationFrame(updateScrollState);
   }
 
   syncVideoMotion();
   setupReveals();
-  updateScrollScrub();
+  updateScrollState();
 
-  window.addEventListener('scroll', requestScrub, { passive: true });
-  window.addEventListener('resize', requestScrub, { passive: true });
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate, { passive: true });
 
   if (typeof motionQuery.addEventListener === 'function') {
     motionQuery.addEventListener('change', () => {
       syncVideoMotion();
       setupReveals();
-      updateScrollScrub();
+      updateScrollState();
     });
   }
 })();
