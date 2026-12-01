@@ -15,7 +15,8 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/media/portal-poster.jpg" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=7">
+<style>html,body{background:#000}</style>
+<link rel="stylesheet" href="style.css?v=8">
 <script>
   /* The scroll scene only runs for people who have not asked for less motion. Everyone else gets the same story as a still page. */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
@@ -46,7 +47,7 @@
         </div>
       </div>
       <figure class="device hero-device">
-        <video class="clip" src="assets/media/portal.mp4" poster="assets/media/portal-poster.jpg" width="720" height="1048" autoplay muted loop playsinline preload="metadata" aria-label="Traversal on an iPhone: the Home screen shows a Mac as a live picture. A tap opens it full screen, then returns."></video>
+        <video class="clip" style="background-image:url(assets/media/portal-poster.jpg)" src="assets/media/portal.mp4" poster="assets/media/portal-poster.jpg" width="720" height="1048" autoplay muted loop playsinline preload="metadata" aria-label="Traversal on an iPhone: the Home screen shows a Mac as a live picture. A tap opens it full screen, then returns."></video>
       </figure>
     </div>
   </section>
@@ -112,7 +113,7 @@
       <p class="lede">Folded, your Mac sits beside a side panel with your Dock and search. Open, it fills the whole inner screen.</p>
     </div>
     <figure class="device device-wide">
-      <video class="clip" src="assets/media/duo-open.mp4" poster="assets/media/duo-open-poster.jpg" width="1080" height="742" muted loop playsinline preload="none" aria-label="Traversal on an open iPhone Duo: tapping the Mac on Home opens it across the whole inner screen."></video>
+      <video class="clip" style="background-image:url(assets/media/duo-open-poster.jpg)" src="assets/media/duo-open.mp4" poster="assets/media/duo-open-poster.jpg" width="1080" height="742" muted loop playsinline preload="none" aria-label="Traversal on an open iPhone Duo: tapping the Mac on Home opens it across the whole inner screen."></video>
     </figure>
   </section>
 
@@ -190,7 +191,7 @@
   <p class="legal">&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
 </footer>
 
-<script src="dust.js?v=7" defer></script>
-<script src="main.js?v=7" defer></script>
+<script src="dust.js?v=8" defer></script>
+<script src="main.js?v=8" defer></script>
 </body>
 </html>
