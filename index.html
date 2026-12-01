@@ -281,7 +281,7 @@
 
           <div class="chroma-loupe">
             <div class="loupe-code mono">
-              <span class="lc-kw">guard</span> <span class="lc-id">link</span>.<span class="lc-fn">isEncrypted</span> <span class="lc-kw">else</span> { <span class="lc-kw">return</span> }
+              <span class="lc-kw">let</span> <span class="lc-id">key</span> = <span class="lc-fn">HKDF</span>.<span class="lc-fn">derive</span>()
             </div>
             <div class="pixel-row" aria-hidden="true">
               <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -423,11 +423,11 @@
       <div class="prose-col">
         <div class="future-tags">
           <span class="status-pill">Touch Mode, coming soon</span>
-          <span class="req-tag">Requires macOS 27</span>
+          <span class="req-tag">Requires macOS&nbsp;27</span>
         </div>
         <h2>Your fingers reach the Mac as real touches.</h2>
-        <p class="body-lg">Touch Mode brings direct multi-touch to your Mac, the way the new touchscreen MacBook Pro works on macOS 27. Touching a window's corner buttons brings up macOS's own large glass touch controls right under your finger.</p>
-        <p class="body-note">Touch Mode is not in the public Traversal Host yet. Coming soon, requires macOS 27.</p>
+        <p class="body-lg">Touch Mode brings direct multi-touch to your Mac, the way the new touchscreen MacBook Pro works on macOS&nbsp;27. Touching a window's corner buttons brings up macOS's own large glass touch controls right under your finger.</p>
+        <p class="body-note">Touch Mode is not in the public Traversal Host yet. Coming soon, requires macOS&nbsp;27.</p>
       </div>
 
       <div class="diagram-col">
@@ -437,7 +437,7 @@
               <div class="base-stoplights">
                 <i></i><i></i><i></i>
               </div>
-              <span>Document.pages</span>
+              <span class="touch-win-title">Document.pages</span>
             </div>
 
             <!-- Expanded macOS 27 native large glass touch controls -->
