@@ -51,53 +51,80 @@
     try { window.TraversalDust.mount(dustCanvas, { density: 0.6, speed: 0.6, focusX: 0.5, focusY: 0.5 }); } catch (_) {}
   }
 
-  /* Clips play only while they are on screen. */
-  if (hasIO) {
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      const v = e.target;
-      if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
-    }), { threshold: 0.25 });
-    document.querySelectorAll('video.clip').forEach(v => io.observe(v));
+  const film = $('top'), stage = $('stage'), clip = $('clip');
+  const play = v => { if (v && v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } };
+
+  /* Still page: the recording simply plays while it is on screen. */
+  if (!motion || !film || !stage || !hasIO) {
+    if (clip && hasIO) new IntersectionObserver(([e]) => { if (e.isIntersecting) play(clip); else clip.pause(); }, { threshold: 0.25 }).observe(clip);
+    return;
   }
 
-  /* The idea: one pinned phone. Scrolling takes it from Home to the Mac full screen, using two real captures. */
-  const idea = $('idea'), stage = $('stage'), full = $('still-full');
-  if (!motion || !idea || !stage || !full || !hasIO) return;
-
+  /* The film: one pinned phone. The headline leaves, the phone rises, and scrolling takes it from Home into the Mac. */
+  const copy = $('film-copy'), device = $('device'), home = $('still-home'), full = $('still-full'), tap = $('tap');
   const beats = [...document.querySelectorAll('#beats li')];
-  const device = $('idea-device');
-  const OPEN_A = 0.85, OPEN_B = 1.3, LEN = 2.4;
-  idea.style.setProperty('--len', (LEN + 1).toFixed(2));
-  let sh = 1, last = -1;
+  const wide = matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1)');
+  const smooth = t => t * t * (3 - 2 * t);
+  const LEN = 2.75;
+  film.style.setProperty('--len', (LEN + 1).toFixed(2));
 
+  let sh = 1, shift = 0, last = -9;
+  function measure() {
+    sh = stage.clientHeight || 1;
+    /* On a phone the headline needs the room at first, so the phone waits lower down and only its top shows. */
+    shift = wide.matches ? 0 : Math.max(0, copy.offsetHeight + 28 - device.offsetTop);
+  }
+
+  const WIN = [[0.42, 0.56, 1.16, 1.28], [1.32, 1.44, 1.72, 1.82], [1.98, 2.12, 99, 100]];
   function render(v) {
-    const open = ramp(v, OPEN_A, OPEN_B);
-    full.style.opacity = open.toFixed(3);
-    device.style.transform = 'scale(' + (1 + 0.05 * outCubic(open)).toFixed(4) + ')';
-    const windows = [[-1, OPEN_A - 0.14], [OPEN_A - 0.04, OPEN_A + 0.34], [OPEN_B - 0.08, 99]];
+    const t = ramp(v, 0.04, 0.4);
+    copy.style.opacity = (1 - t).toFixed(3);
+    copy.style.translate = '0 ' + (-48 * t).toFixed(1) + 'px';
+    copy.style.visibility = t >= 1 ? 'hidden' : 'visible';
+
+    device.style.transform = 'translateY(' + (shift * (1 - smooth(ramp(v, 0.04, 0.55)))).toFixed(1) + 'px)';
+
+    /* The recording plays under the headline, then hands over to the stills that scrolling controls. */
+    const live = 1 - ramp(v, 0.3, 0.5);
+    clip.style.opacity = live.toFixed(3);
+    clip.style.visibility = live <= 0 ? 'hidden' : 'visible';
+    if (live <= 0) { if (!clip.paused) clip.pause(); } else if (visible) play(clip);
+
     beats.forEach((b, i) => {
-      const [a, z] = windows[i];
-      const inn = i === 0 ? 1 : ramp(v, a, a + 0.14);
-      const out = ramp(v, z, z + 0.12);
-      const o = inn * (1 - out);
+      const [a, a2, z, z2] = WIN[i];
+      const inn = ramp(v, a, a2), out = ramp(v, z, z2), o = inn * (1 - out);
       b.style.opacity = o.toFixed(3);
       b.style.translate = '0 ' + (26 * (1 - outCubic(inn)) - 26 * out).toFixed(1) + 'px';
       b.style.visibility = o <= 0 ? 'hidden' : 'visible';
     });
+
+    /* "Tap it": a touch lands on the Mac's picture, then the Mac opens. */
+    const p = ramp(v, 1.46, 1.8);
+    tap.style.opacity = (Math.sin(Math.PI * p) * 0.9).toFixed(3);
+    tap.style.transform = 'scale(' + (0.55 + 1.1 * p).toFixed(3) + ')';
+    const e = smooth(ramp(v, 1.8, 1.98));
+    home.style.transform = 'scale(' + (1 + 0.18 * e).toFixed(4) + ')';
+    full.style.opacity = e.toFixed(3);
+    full.style.transform = 'scale(' + (0.9 + 0.1 * e).toFixed(4) + ')';
   }
 
   let raf = 0, visible = false;
   function tick() {
     raf = 0;
     if (!visible) return;
-    const v = clamp(-idea.getBoundingClientRect().top / sh, -1, LEN);
+    const v = clamp(-film.getBoundingClientRect().top / sh, 0, LEN);
     if (Math.abs(v - last) > 0.0004) { last = v; render(v); }
     raf = requestAnimationFrame(tick);
   }
-  function refresh() { sh = stage.clientHeight || 1; last = -1; if (!raf) raf = requestAnimationFrame(tick); }
+  function refresh() { measure(); last = -9; if (!raf) raf = requestAnimationFrame(tick); }
 
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(tick); }).observe(idea);
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible) { if (!raf) raf = requestAnimationFrame(tick); } else clip.pause();
+  }).observe(film);
   addEventListener('resize', refresh);
+  wide.addEventListener('change', refresh);
   addEventListener('load', refresh);
-  refresh(); render(0);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+  measure(); render(0);
 })();

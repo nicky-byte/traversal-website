@@ -85,62 +85,68 @@ p { color: var(--ink-2); text-wrap: pretty; }
   border-bottom-color: var(--line);
 }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.01em; }
-.brand img { border-radius: 7px; }
 
-/* The phone. A plain bezel around real footage of the app. */
+/* The phone: a plain bezel around real captures of the app. */
 
 .device {
-  position: relative; aspect-ratio: 1206 / 2622;
-  padding: 2.6%; border-radius: 17.4% / 8%;
-  background: #0c0c0e;
-  box-shadow: 0 0 0 1px #2e2e31, inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 40px 120px -40px rgba(10, 132, 255, 0.28);
+  --bz: clamp(6px, 0.9vw, 10px);
+  position: relative; padding: var(--bz); border-radius: 16.6% / 7.7%;
+  background: #0c0c0e; box-shadow: 0 0 0 1px #2e2e31, inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
-.device > .clip, .device > .screen { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 15.4% / 7.1%; background-color: #000; background-size: cover; background-position: center; }
-.device > .screen { position: relative; overflow: hidden; }
-.screen .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.screen .still-top { opacity: 0; will-change: opacity; }
-.device-wide { aspect-ratio: 2034 / 1398; padding: 1.7%; border-radius: 10.4% / 15%; }
-.device-wide > .clip { border-radius: 9% / 13%; }
+.screen { position: relative; aspect-ratio: 1206 / 2622; overflow: hidden; border-radius: 15.2% / 7%; background: #000; }
+.screen .still, .screen .clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.screen .still-top, .screen .tap { display: none; }
 
-/* Hero */
+/* The film: one phone carries the opening. Without motion it is a still page: headline, the recording, then the three lines. */
 
-.hero { position: relative; isolation: isolate; overflow: clip; }
-.hero-dust { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0.8; }
-.hero-grid {
-  padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px) + clamp(32px, 7svh, 80px));
-  padding-bottom: clamp(56px, 9vw, 120px);
-  display: grid; gap: clamp(40px, 8vw, 72px); align-items: center;
+.film { position: relative; isolation: isolate; }
+.film-dust {
+  position: absolute; inset: 0 0 auto 0; z-index: -1; width: 100%; height: 100svh; pointer-events: none; opacity: 0.85;
+  -webkit-mask-image: radial-gradient(90% 46% at 50% 82%, #000 25%, transparent 78%);
+  mask-image: radial-gradient(90% 46% at 50% 82%, #000 25%, transparent 78%);
 }
-.hero-copy { display: grid; gap: 20px; justify-items: start; }
-.hero-copy .actions { margin-top: 10px; }
-.hero-device { width: min(72%, 300px); justify-self: center; }
-@media (min-width: 900px) {
-  .hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); min-height: min(100svh, 920px); padding-bottom: clamp(40px, 6vw, 80px); }
-  .hero-device { width: min(100%, 330px); justify-self: end; }
+.film-copy {
+  padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px) + clamp(28px, 6svh, 80px));
+  display: grid; gap: 20px; justify-items: start;
 }
-
-/* The idea: one pinned phone, three lines. Without motion it is just the three lines. */
-
-.idea .device { display: none; }
-.beats { display: grid; gap: clamp(40px, 7vw, 72px); padding-block: var(--section); }
+.film-copy .actions { margin-top: 10px; }
+.film .device { width: min(64%, 280px); margin: clamp(40px, 8vw, 64px) auto 0; }
+.beats { display: grid; gap: clamp(40px, 7vw, 72px); padding-block: clamp(64px, 10vw, 120px) 0; }
 .beats li { display: grid; gap: 14px; }
 
-.motion .idea { height: calc(var(--len, 3.6) * 100svh); }
+.motion .film { height: calc(var(--len, 3.8) * 100svh); }
 .motion .stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
-.motion .idea .device {
-  display: block; position: absolute;
-  --w: min(62vw, 56svh * 0.46);
-  width: var(--w); left: calc((100% - var(--w)) / 2); bottom: clamp(20px, 5svh, 56px);
+.motion .film-dust { inset: 0; height: 100%; }
+.motion .film-copy { position: absolute; inset: 0 0 auto 0; z-index: 2; }
+.motion .film .device {
+  position: absolute; z-index: 1; margin: 0;
+  --w: min(56vw, 50svh * 0.46);
+  width: var(--w); left: calc((100% - var(--w)) / 2); bottom: clamp(14px, 3.5svh, 44px);
   will-change: transform;
 }
-.motion .beats { display: block; position: absolute; inset: 0 0 auto 0; padding-block: 0; }
+.motion .screen .still { will-change: transform, opacity; transform-origin: 50% 40%; }
+.motion .screen .still-top { display: block; opacity: 0; }
+.motion .screen .tap {
+  display: block; position: absolute; left: 50%; top: 40%; width: 22%; aspect-ratio: 1; margin: -11% 0 0 -11%;
+  border-radius: 50%; background: rgba(255, 255, 255, 0.5); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6); opacity: 0;
+}
+.motion .beats { display: block; position: absolute; inset: 0 0 auto 0; z-index: 2; padding-block: 0; }
 .motion .beats li {
   position: absolute; left: max(var(--gutter), env(safe-area-inset-left)); right: max(var(--gutter), env(safe-area-inset-right));
-  top: calc(var(--bar) + env(safe-area-inset-top, 0px) + clamp(20px, 4.5svh, 64px));
+  top: calc(var(--bar) + env(safe-area-inset-top, 0px) + clamp(14px, 3.5svh, 56px));
   opacity: 0; will-change: opacity, translate;
 }
+
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  .motion .idea .device { --w: min(30vw, 82svh * 0.46); left: auto; right: max(var(--gutter), calc((100vw - var(--max)) / 2 + 40px)); bottom: calc((100svh - var(--w) / 0.46) / 2); }
+  .film-copy > * { max-width: 56%; }
+  .film-dust { -webkit-mask-image: radial-gradient(40% 70% at 77% 52%, #000 25%, transparent 80%); mask-image: radial-gradient(40% 70% at 77% 52%, #000 25%, transparent 80%); }
+  .motion .film-copy { top: 50%; transform: translateY(-50%); padding-top: 0; }
+  .motion .film .device {
+    --h: min(76svh, calc(100svh - var(--bar) - 72px));
+    --w: calc(var(--h) * 0.46);
+    left: auto; right: max(var(--gutter), calc((100vw - var(--max)) / 2 + 48px));
+    bottom: calc((100svh - var(--bar) - var(--h)) / 2 - 8px);
+  }
   .motion .beats { inset: 0; }
   .motion .beats li { top: 50%; transform: translateY(-50%); right: auto; width: min(48%, 600px); }
 }
@@ -148,6 +154,7 @@ p { color: var(--ink-2); text-wrap: pretty; }
 /* Back to your desk */
 
 .back { padding-block: var(--section); display: grid; gap: clamp(36px, 6vw, 64px); }
+:root:not(.motion) .back { padding-top: clamp(64px, 10vw, 120px); }
 .back h2 { max-width: 13em; }
 .lines { color: var(--ink); font-size: clamp(1.625rem, 3.4vw + 0.7rem, 3rem); line-height: 1.18; font-weight: 600; letter-spacing: -0.018em; }
 .lines > span { display: block; padding-block: 0.22em; }
@@ -155,25 +162,18 @@ p { color: var(--ink-2); text-wrap: pretty; }
 
 /* Tour: real crops of the app */
 
-.tour { padding-bottom: var(--section); }
+.tour { padding-bottom: clamp(64px, 9vw, 112px); }
 .tour h2 { max-width: 12em; }
 .tour-grid { margin-top: clamp(40px, 6vw, 72px); display: grid; gap: clamp(40px, 6vw, 56px) clamp(20px, 3vw, 32px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
 .shot { display: grid; gap: 22px; align-content: start; }
-.shot img { width: 100%; height: auto; border-radius: 26px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.shot img { width: 100%; height: auto; border-radius: 28px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); }
 .shot figcaption { display: grid; gap: 8px; max-width: 24em; }
-
-/* Duo */
-
-.duo { padding-bottom: var(--section); display: grid; gap: clamp(36px, 6vw, 64px); }
-.duo-copy { display: grid; gap: 18px; }
-.device-wide { width: 100%; max-width: 920px; }
 
 /* Ledger */
 
 .ledger { padding-bottom: var(--section); }
-.ledger h2 { max-width: 12em; }
 .ledger-grid {
-  margin-top: clamp(40px, 6vw, 72px); padding-top: clamp(32px, 5vw, 56px);
+  padding-top: clamp(40px, 6vw, 64px);
   border-top: 1px solid var(--line);
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   gap: clamp(32px, 5vw, 56px) clamp(32px, 5vw, 64px);
@@ -190,14 +190,11 @@ p { color: var(--ink-2); text-wrap: pretty; }
 
 .get { padding-bottom: var(--section); display: grid; gap: 28px; justify-items: start; }
 .get::before { content: ""; justify-self: stretch; height: 1px; background: var(--line); margin-bottom: calc(var(--section) - 28px); }
-.get-icon { width: clamp(88px, 12vw, 112px); height: auto; border-radius: 22.5%; }
-.steps { counter-reset: step; margin-top: clamp(40px, 6vw, 72px); display: grid; gap: 36px clamp(32px, 5vw, 64px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); justify-self: stretch; }
-.steps li { counter-increment: step; display: grid; gap: 8px; align-content: start; }
-.steps li::before {
-  content: counter(step);
-  font-size: clamp(3rem, 5vw + 1rem, 4.5rem); line-height: 1; font-weight: 700; letter-spacing: -0.03em;
-  color: var(--dim); margin-bottom: 10px; font-variant-numeric: tabular-nums;
-}
+.get-icon { width: clamp(88px, 12vw, 112px); height: auto; }
+.steps { counter-reset: step; margin-top: clamp(40px, 6vw, 72px); display: grid; gap: 28px clamp(28px, 4vw, 56px); grid-template-columns: 1fr; justify-self: stretch; }
+@media (min-width: 880px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.steps li { counter-increment: step; display: grid; gap: 8px; align-content: start; padding-top: 20px; border-top: 1px solid var(--line); }
+.steps li::before { content: counter(step); font-size: 0.9375rem; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .steps a { color: var(--blue-hi); }
 .steps a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -206,7 +203,6 @@ p { color: var(--ink-2); text-wrap: pretty; }
 .foot { padding-block: 0 calc(44px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 20px; grid-template-columns: 1fr; justify-items: start; }
 .foot::before { content: ""; grid-column: 1 / -1; justify-self: stretch; height: 1px; background: var(--line); margin-bottom: 16px; }
 .foot .brand { font-size: 0.9375rem; }
-.foot .brand img { border-radius: 6px; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 0.875rem; color: var(--ink-2); }
 .foot-links a { transition: color 0.2s ease; }
 .foot-links a:hover { color: var(--ink); }
@@ -220,15 +216,15 @@ p { color: var(--ink-2); text-wrap: pretty; }
 /* Motion */
 
 .motion #headline .w { display: inline-block; animation: word 1s var(--ease) backwards; animation-delay: calc(var(--i) * 70ms + 120ms); }
-.motion .hero-copy .lede { animation: settle 0.9s var(--ease) 0.66s backwards; }
-.motion .hero-copy .actions { animation: settle 0.9s var(--ease) 0.78s backwards; }
-.motion .hero-device { animation: arrive 1.3s var(--ease) 0.35s backwards; }
+.motion .film-copy .lede { animation: settle 0.9s var(--ease) 0.66s backwards; }
+.motion .film-copy .actions { animation: settle 0.9s var(--ease) 0.78s backwards; }
+.motion .film .screen { animation: appear 1.2s ease-out 0.3s backwards; }
 @keyframes word { from { opacity: 0; transform: translateY(0.35em); filter: blur(10px); } }
 @keyframes settle { from { opacity: 0; transform: translateY(14px); } }
-@keyframes arrive { from { opacity: 0; transform: translateY(40px) scale(0.96); } }
+@keyframes appear { from { opacity: 0; } }
 
 @supports (animation-timeline: view()) {
-  .motion .lit.is-split .w { color: var(--dim); animation: lit linear both; animation-timeline: view(); animation-range: cover 20% cover 44%; }
+  .motion .lit.is-split .w { color: rgba(245, 245, 247, 0.34); animation: lit linear both; animation-timeline: view(); animation-range: entry 40% cover 34%; }
   .motion .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
 }
 @keyframes lit { to { color: var(--ink); } }

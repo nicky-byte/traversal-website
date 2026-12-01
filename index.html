@@ -15,16 +15,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/media/mac-poster.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/media/home.webp" fetchpriority="high">
 <style>html,body{background:#000}</style>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <script>
   /* The scroll scene only runs for people who have not asked for less motion. Everyone else gets the same story as a still page. */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
 </script>
 </head>
 <body>
-<a class="skip" href="#idea">Skip to content</a>
+<a class="skip" href="#after-film">Skip to content</a>
 
 <header class="bar" id="bar">
   <a class="brand" href="#top" aria-label="Traversal, back to top">
@@ -36,10 +36,11 @@
 
 <main id="main">
 
-  <section class="hero" id="top">
-    <canvas class="hero-dust" id="dust" aria-hidden="true"></canvas>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
+  <section class="film" id="top">
+    <div class="stage" id="stage">
+      <canvas class="film-dust" id="dust" aria-hidden="true"></canvas>
+
+      <div class="wrap film-copy" id="film-copy">
         <h1 id="headline">Leave your Mac at home.<br> Use it anyway.</h1>
         <p class="lede">Traversal puts your Mac's real screen on your iPhone and iPad, live. Tap, type and click as if you were sitting in front of it.</p>
         <div class="actions">
@@ -47,20 +48,16 @@
           <a class="link" href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
         </div>
       </div>
-      <figure class="device hero-device">
-        <video class="clip" style="background-image:url(assets/media/mac-poster.jpg)" src="assets/media/mac.mp4" poster="assets/media/mac-poster.jpg" width="660" height="1434" autoplay muted loop playsinline preload="metadata" aria-label="Traversal on an iPhone: Home shows a real Mac as a live picture. A tap opens the Mac full screen, then returns to Home."></video>
-      </figure>
-    </div>
-  </section>
 
-  <section class="idea" id="idea">
-    <div class="stage" id="stage">
-      <figure class="device idea-device" id="idea-device">
+      <figure class="device" id="device">
         <div class="screen">
           <img class="still" id="still-home" src="assets/media/home.webp" width="720" height="1565" alt="Traversal's Home screen showing a Mac as a live picture, with the Mac's apps in a dock below." decoding="async">
           <img class="still still-top" id="still-full" src="assets/media/full.webp" width="720" height="1565" alt="The same Mac, now filling the whole iPhone screen." decoding="async">
+          <video class="clip" id="clip" src="assets/media/mac.mp4" poster="assets/media/mac-poster.jpg" width="660" height="1434" autoplay muted loop playsinline preload="metadata" aria-label="Traversal on an iPhone: Home shows a real Mac as a live picture. A tap opens the Mac full screen, then returns to Home."></video>
+          <i class="tap" id="tap" aria-hidden="true"></i>
         </div>
       </figure>
+
       <ol class="wrap beats" id="beats">
         <li>
           <p class="tag">New to remote desktop? Here is the whole idea.</p>
@@ -72,38 +69,50 @@
         </li>
         <li>
           <h2>Now you're sitting at it.</h2>
-          <p class="lede">Every app, every file, every window. What you tap happens on your Mac, wherever your Mac is.</p>
+          <p class="lede">Every app, every file, every window. On your Wi-Fi at home, or from anywhere with Tailscale.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="back wrap">
+  <section class="back wrap" id="after-film">
     <h2>Things that used to mean going back to your desk.</h2>
     <p class="lines lit"><span>Sending the file you forgot.</span> <span>Checking if the download finished.</span> <span>Using the app that only runs on your Mac.</span> <span>Restarting the thing that got stuck.</span></p>
-    <p class="closer">Now they take one tap.</p>
+    <p class="closer lit">Now you just reach for your phone.</p>
   </section>
 
-
+  <section class="tour wrap">
+    <h2>Everything you do at your desk, from your hand.</h2>
+    <div class="tour-grid">
+      <figure class="shot">
+        <img src="assets/media/close-dock.webp" width="900" height="1000" alt="Close view of Traversal's Home screen: the Mac's own Dock apps in a row, with a search button beside them." loading="lazy" decoding="async">
+        <figcaption>
+          <h3>Any app, right on Home</h3>
+          <p>The apps in your Mac's Dock sit under its picture. Tap one to open it full screen, or search for anything installed on your Mac.</p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/media/close-type.webp" width="900" height="1000" alt="Close view of the Mac full screen in Traversal, with a Type to Mac field, a Send button and a Mac keys button below it." loading="lazy" decoding="async">
+        <figcaption>
+          <h3>Every key a Mac expects</h3>
+          <p>Type in the bar and send it, or open the full set of Mac keys: esc, F1 to F12, Command, Option, Control, Shift and the arrows.</p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/media/close-menu.webp" width="900" height="1000" alt="Traversal's menu open over the Mac: More, Search Apps, Keyboard, Touch Mode, Desktops, Home and Mac Controls." loading="lazy" decoding="async">
+        <figcaption>
+          <h3>The controls stay out of the way</h3>
+          <p>One button opens search, the keyboard, extra desktops and Mac controls. The rest of the time, the screen is all Mac.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section class="ledger wrap">
-    <h2>It behaves like a Mac, because it is one.</h2>
     <ul class="ledger-grid">
-      <li>
-        <h3>Every key a Mac expects</h3>
-        <p>A type bar for quick text, and the full set of Mac keys when you need them: esc, F1 to F12, Command, Option, Control, Shift and the arrows.</p>
-      </li>
       <li>
         <h3>Your fingers are the trackpad</h3>
         <p>In Trackpad Mode, tap to click, use two fingers to scroll or right click, and pinch to zoom. Keyboards, mice and trackpads work too.</p>
-      </li>
-      <li>
-        <h3>Any app, by name</h3>
-        <p>Your Mac's Dock sits right on Home. Tap an app to open it full screen, search for anything on your Mac, or touch and hold for its window buttons.</p>
-      </li>
-      <li>
-        <h3>More room when you need it</h3>
-        <p>Add extra desktops to your Mac from your phone, and switch between them while you work.</p>
       </li>
       <li>
         <h3>One clipboard</h3>
@@ -129,8 +138,9 @@
   </section>
 
   <section class="zero wrap">
-    <h2 class="zeros lit"><span>Zero accounts.</span> <span>Zero servers in between.</span> <span>Zero analytics.</span></h2>
-    <p class="lede">You pair once, with a PIN shown on your Mac. After that your iPhone or iPad talks straight to your Mac, encrypted end to end with Curve25519, HKDF and AES-GCM through Apple CryptoKit. If the connection drops, it reconnects on its own.</p>
+    <h2 class="zeros"><span>Zero accounts.</span> <span>Zero servers in between.</span> <span>Zero analytics.</span></h2>
+    <p class="lede">You pair once, with a PIN shown on your Mac. After that your iPhone or iPad talks straight to your Mac, encrypted end to end. If the connection drops, it reconnects on its own.</p>
+    <p class="fine">Encryption: Curve25519, HKDF and AES-GCM through Apple CryptoKit.</p>
   </section>
 
   <section class="get wrap" id="get">
@@ -164,6 +174,7 @@
     <span>Traversal</span>
   </a>
   <nav class="foot-links" aria-label="Footer">
+    <a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a>
     <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
     <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
     <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
@@ -172,7 +183,7 @@
   <p class="legal">&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
 </footer>
 
-<script src="dust.js?v=9" defer></script>
-<script src="main.js?v=9" defer></script>
+<script src="dust.js?v=10" defer></script>
+<script src="main.js?v=10" defer></script>
 </body>
 </html>
