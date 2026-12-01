@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/img/hero-portrait.webp" media="(max-width: 799px), (max-aspect-ratio: 4/3)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/hero-wide.webp" media="(min-width: 800px) and (min-aspect-ratio: 4/3)" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -56,6 +56,10 @@
       <h2>It's your actual Mac.</h2>
       <p class="lede">Not a copy, and not a computer in the cloud. Home shows each of your Macs as a live picture. Tap one and it fills the screen, at up to 120 frames a second. If the connection drops, it reconnects on its own.</p>
     </div>
+    <picture class="bleed rise">
+      <source media="(min-width: 700px)" srcset="assets/img/home.webp" width="2752" height="1300">
+      <img src="assets/img/home-tall.webp" width="1792" height="1540" alt="An open laptop glowing on a desk in a dark room at night." loading="lazy" decoding="async">
+    </picture>
   </section>
 
   <section class="split wrap">
@@ -64,6 +68,7 @@
       <p>A type bar for quick text, and the full set of Mac keys when you need them: esc, F1 to F12, Command, Option, Control, Shift and the arrows.</p>
       <p>In Trackpad Mode your fingers move the pointer. Tap to click, use two fingers to scroll or right click, and pinch to zoom. Hardware keyboards, mice and trackpads work too.</p>
     </div>
+    <img class="split-photo rise" src="assets/img/keys.webp" width="2528" height="1696" alt="Close view of the arrow keys on a laptop keyboard, lit by its screen." loading="lazy" decoding="async">
   </section>
 
   <section class="ledger wrap">
@@ -103,6 +108,7 @@
       <p>Your fingers reach the Mac as real touches, the way a touchscreen Mac works on macOS 27. Touch a window's buttons and macOS brings up its own large glass controls.</p>
       <p class="fine">Touch Mode is not in the public Mac helper yet. It will need macOS 27.</p>
     </div>
+    <img class="split-photo rise" src="assets/img/touch.webp" width="2528" height="1400" alt="A fingertip touching a glass screen that glows where it lands." loading="lazy" decoding="async">
   </section>
 
   <section class="private wrap">
@@ -148,7 +154,7 @@
   <p class="legal">&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
 </footer>
 
-<script src="dust.js?v=2" defer></script>
-<script src="main.js?v=2" defer></script>
+<script src="dust.js?v=4" defer></script>
+<script src="main.js?v=4" defer></script>
 </body>
 </html>
