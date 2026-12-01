@@ -60,43 +60,21 @@
     document.querySelectorAll('video.clip').forEach(v => io.observe(v));
   }
 
-  /* The idea: one pinned phone. Scrolling plays the real opening animation, frame by frame. */
-  const idea = $('idea'), stage = $('stage'), canvas = $('frames');
-  if (!motion || !idea || !stage || !canvas || !hasIO) return;
+  /* The idea: one pinned phone. Scrolling takes it from Home to the Mac full screen, using two real captures. */
+  const idea = $('idea'), stage = $('stage'), full = $('still-full');
+  if (!motion || !idea || !stage || !full || !hasIO) return;
 
   const beats = [...document.querySelectorAll('#beats li')];
   const device = $('idea-device');
-  const ctx = canvas.getContext('2d');
-  const N = 30, frames = new Array(N);
-  let loaded = 0, started = false, shown = -1;
-  function load() {
-    if (started) return; started = true;
-    for (let i = 0; i < N; i++) {
-      const im = new Image();
-      im.decoding = 'async';
-      im.onload = () => { loaded++; if (i === 0 || shown === i) { shown = -1; draw(last < 0 ? 0 : last); } };
-      im.src = 'assets/media/open/f' + String(i).padStart(2, '0') + '.webp';
-      frames[i] = im;
-    }
-  }
-
-  const OPEN_A = 0.85, OPEN_B = 1.75, LEN = 2.75;
+  const OPEN_A = 0.85, OPEN_B = 1.3, LEN = 2.4;
   idea.style.setProperty('--len', (LEN + 1).toFixed(2));
   let sh = 1, last = -1;
 
-  function draw(v) {
-    let i = Math.round(ramp(v, OPEN_A, OPEN_B) * (N - 1));
-    while (i > 0 && !(frames[i] && frames[i].complete && frames[i].naturalWidth)) i--;
-    const im = frames[i];
-    if (!im || !im.complete || !im.naturalWidth || i === shown) return;
-    ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
-    shown = i;
-  }
   function render(v) {
-    draw(v);
-    const grow = ramp(v, OPEN_A, OPEN_B);
-    device.style.transform = 'scale(' + (1 + 0.06 * outCubic(grow)).toFixed(4) + ')';
-    const windows = [[-1, OPEN_A - 0.12], [OPEN_A - 0.02, OPEN_A + 0.42], [OPEN_B - 0.2, 99]];
+    const open = ramp(v, OPEN_A, OPEN_B);
+    full.style.opacity = open.toFixed(3);
+    device.style.transform = 'scale(' + (1 + 0.05 * outCubic(open)).toFixed(4) + ')';
+    const windows = [[-1, OPEN_A - 0.14], [OPEN_A - 0.04, OPEN_A + 0.34], [OPEN_B - 0.08, 99]];
     beats.forEach((b, i) => {
       const [a, z] = windows[i];
       const inn = i === 0 ? 1 : ramp(v, a, a + 0.14);
@@ -116,9 +94,8 @@
     if (Math.abs(v - last) > 0.0004) { last = v; render(v); }
     raf = requestAnimationFrame(tick);
   }
-  function refresh() { sh = stage.clientHeight || 1; last = -1; shown = -1; if (!raf) raf = requestAnimationFrame(tick); }
+  function refresh() { sh = stage.clientHeight || 1; last = -1; if (!raf) raf = requestAnimationFrame(tick); }
 
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); }, { rootMargin: '150% 0px' }).observe(idea);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(tick); }).observe(idea);
   addEventListener('resize', refresh);
   addEventListener('load', refresh);
