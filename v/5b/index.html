@@ -32,8 +32,9 @@
         <a href="#closeup">Features</a>
         <a href="#setup">Setup</a>
       </nav>
-      <a class="nav-download" href="https://apps.apple.com/app/id6841458541">Download</a>
+      <a class="nav-download" data-magnetic href="https://apps.apple.com/app/id6841458541">Download</a>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main">
@@ -41,17 +42,17 @@
     <section class="chapter chapter-blue hero" id="top">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 class="display-xl hero-title" data-reveal="up">Your Mac just learned how to fit <span class="nowrap">in your jeans.</span></h1>
-          <p class="hero-lede" data-reveal="up" style="--delay: 15ms">Never used remote desktop? Traversal puts your Mac's real, live screen on your iPhone and iPad.</p>
-          <div class="cta-row" data-reveal="up" style="--delay: 30ms">
-            <a class="btn-paper" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+          <h1 class="display-xl hero-title" data-reveal="hero-up">Your Mac just learned how to fit <span class="nowrap">in your jeans.</span></h1>
+          <p class="hero-lede" data-reveal="hero-up" style="--delay: 70ms">Never used remote desktop? Traversal puts your Mac's real, live screen on your iPhone and iPad.</p>
+          <div class="cta-row" data-reveal="hero-up" style="--delay: 140ms">
+            <a class="btn-paper" data-magnetic href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
             <a class="link-white" href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
           </div>
         </div>
 
         <figure class="hero-stage">
-          <div class="hero-phone-wrap">
-            <span class="sticker sticker-hero" data-reveal="pop" style="--delay: 40ms">Live Mac screen</span>
+          <div class="hero-phone-wrap" data-tilt-stage data-reveal="phone-rise" style="--delay: 90ms">
+            <span class="sticker sticker-hero" data-reveal="stamp" style="--delay: 240ms"><span class="live-dot" aria-hidden="true"></span>Live Mac screen</span>
             <div class="hero-phone-bezel">
               <div class="hero-phone-screen">
                 <video
@@ -83,18 +84,42 @@
       </div>
     </section>
 
+    <!-- KINETIC NEO-SWISS TELEMETRY MARQUEE SEAM -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>120 FPS STREAMING</span><i class="marquee-dot dot-vermilion"></i>
+          <span>FULL MAC AUDIO</span><i class="marquee-dot dot-cobalt"></i>
+          <span>ZERO ACCOUNTS</span><i class="marquee-dot dot-vermilion"></i>
+          <span>1 PIN PAIRING</span><i class="marquee-dot dot-cobalt"></i>
+          <span>HOME WI-FI OR TAILSCALE</span><i class="marquee-dot dot-vermilion"></i>
+          <span>SHARED CLIPBOARD</span><i class="marquee-dot dot-cobalt"></i>
+          <span>REAL MAC SHORTCUTS</span><i class="marquee-dot dot-vermilion"></i>
+        </div>
+        <div class="marquee-group">
+          <span>120 FPS STREAMING</span><i class="marquee-dot dot-vermilion"></i>
+          <span>FULL MAC AUDIO</span><i class="marquee-dot dot-cobalt"></i>
+          <span>ZERO ACCOUNTS</span><i class="marquee-dot dot-vermilion"></i>
+          <span>1 PIN PAIRING</span><i class="marquee-dot dot-cobalt"></i>
+          <span>HOME WI-FI OR TAILSCALE</span><i class="marquee-dot dot-vermilion"></i>
+          <span>SHARED CLIPBOARD</span><i class="marquee-dot dot-cobalt"></i>
+          <span>REAL MAC SHORTCUTS</span><i class="marquee-dot dot-vermilion"></i>
+        </div>
+      </div>
+    </div>
+
     <!-- CHAPTER 2: WARM PAPER OPEN EXPLAINER -->
     <section class="chapter chapter-paper" id="how">
       <div class="wrap">
         <div class="section-head">
           <h2 class="display-lg" data-reveal="up">Remote desktop, minus the nerd stuff.</h2>
-          <p class="section-sub" data-reveal="up" style="--delay: 20ms">Your Mac stays on your desk and streams its live screen straight to your phone, with nothing to sync or copy over first.</p>
+          <p class="section-sub" data-reveal="up" style="--delay: 50ms">Your Mac stays on your desk and streams its live screen straight to your phone, with nothing to sync or copy over first.</p>
         </div>
 
         <div class="how-grid">
           <figure class="dock-stage" data-reveal="up">
-            <span class="sticker sticker-dock" data-reveal="pop" style="--rot: -2.5deg; --delay: 30ms">Your real Dock</span>
-            <div class="dock-device">
+            <span class="sticker sticker-dock" data-reveal="stamp" style="--rot: -2.5deg; --delay: 140ms">Your real Dock</span>
+            <div class="dock-device" data-parallax-device="dock">
               <div class="dock-screen-well">
                 <img
                   class="dock-screen-img"
@@ -117,8 +142,8 @@
             </div>
           </figure>
 
-          <ul class="how-rows">
-            <li class="how-row" data-reveal="up" style="--delay: 0ms">
+          <ul class="how-rows" data-rule-group>
+            <li class="how-row" data-reveal="row" style="--delay: 0ms">
               <span class="arrow-stamp stamp-bg-vermilion" aria-hidden="true">&#8594;</span>
               <div class="beat-copy">
                 <h3>Open Traversal and your Mac is already live on Home.</h3>
@@ -126,7 +151,7 @@
               </div>
             </li>
 
-            <li class="how-row" data-reveal="up" style="--delay: 20ms">
+            <li class="how-row" data-reveal="row" style="--delay: 70ms">
               <span class="arrow-stamp stamp-bg-cobalt" aria-hidden="true">&#8594;</span>
               <div class="beat-copy">
                 <h3>Tap any Dock app or search your Mac by name.</h3>
@@ -134,7 +159,7 @@
               </div>
             </li>
 
-            <li class="how-row" data-reveal="up" style="--delay: 40ms">
+            <li class="how-row" data-reveal="row" style="--delay: 140ms">
               <span class="arrow-stamp stamp-bg-ink" aria-hidden="true">&#8594;</span>
               <div class="beat-copy">
                 <h3>Feels like sitting right in front of it.</h3>
@@ -150,23 +175,23 @@
     <section class="chapter chapter-vermilion" id="moments">
       <div class="wrap">
         <div class="vermilion-head">
-          <h2 class="display-lg has-stamp" data-reveal="up">All those annoying trips back to your desk? <span class="stamp-ink" data-reveal="pop" style="--rot: -2deg; --delay: 30ms">Gone.</span></h2>
+          <h2 class="display-lg has-stamp" data-reveal="up">All those annoying trips back to your desk? <span class="stamp-ink" data-reveal="stamp" style="--rot: -2deg; --delay: 140ms">Gone.</span></h2>
         </div>
 
-        <ul class="moments-grid">
-          <li class="moments-cell">
+        <ul class="moments-grid" data-reveal="grid-wipe">
+          <li class="moments-cell" data-reveal="up" style="--delay: 0ms">
             <span class="k-question">Forgot the file on your Desktop?</span>
             <span class="k-answer" data-slide-a>Send it from the street.</span>
           </li>
-          <li class="moments-cell">
+          <li class="moments-cell" data-reveal="up" style="--delay: 60ms">
             <span class="k-question">Big download running?</span>
             <span class="k-answer" data-slide-a>Peek from the kitchen.</span>
           </li>
-          <li class="moments-cell">
+          <li class="moments-cell" data-reveal="up" style="--delay: 120ms">
             <span class="k-question">Need that Mac-only app?</span>
             <span class="k-answer" data-slide-a>Open it in bed.</span>
           </li>
-          <li class="moments-cell">
+          <li class="moments-cell" data-reveal="up" style="--delay: 180ms">
             <span class="k-question">Something got stuck?</span>
             <span class="k-answer" data-slide-a>Fix it in ten seconds.</span>
           </li>
@@ -182,9 +207,9 @@
             <h2 class="display-lg" data-reveal="up">Pocket screen.<br><span class="nowrap">Full-strength</span> Mac.</h2>
           </div>
 
-          <figure class="type-stage" data-reveal="up" style="--delay: 20ms">
-            <span class="sticker sticker-type" data-reveal="pop" style="--rot: 2deg; --delay: 35ms">Real Mac keys</span>
-            <div class="type-device">
+          <figure class="type-stage" data-reveal="up" style="--delay: 50ms">
+            <span class="sticker sticker-type" data-reveal="stamp" style="--rot: 2deg; --delay: 160ms">Real Mac keys</span>
+            <div class="type-device" data-parallax-device="type">
               <div class="type-screen-well">
                 <img
                   class="type-screen-img"
@@ -209,24 +234,24 @@
         </div>
 
         <ol class="ledger-grid">
-          <li class="ledger-item" data-reveal="up" style="--delay: 0ms">
+          <li class="ledger-item" data-reveal="row" style="--delay: 0ms">
             <span class="ledger-num num-blue" aria-hidden="true">01</span>
             <div class="ledger-body">
               <h3>Type fast, or hit any Mac key.</h3>
               <p>Write in the bottom bar and tap Send, or pull up every Mac modifier and function key.</p>
-              <div class="kbd-row" aria-label="Supported Mac keys">
-                <kbd>esc</kbd>
-                <kbd>&#8984; Command</kbd>
-                <kbd>&#8997; Option</kbd>
-                <kbd>&#8963; Control</kbd>
-                <kbd>&#8679; Shift</kbd>
-                <kbd>F1 to F12</kbd>
-                <kbd>&larr; &uarr; &darr; &rarr;</kbd>
+              <div class="kbd-row" data-keycap-deck aria-label="Supported Mac keys">
+                <kbd data-keycap>esc</kbd>
+                <kbd data-keycap>&#8984; Command</kbd>
+                <kbd data-keycap>&#8997; Option</kbd>
+                <kbd data-keycap>&#8963; Control</kbd>
+                <kbd data-keycap>&#8679; Shift</kbd>
+                <kbd data-keycap>F1 to F12</kbd>
+                <kbd data-keycap>&larr; &uarr; &darr; &rarr;</kbd>
               </div>
             </div>
           </li>
 
-          <li class="ledger-item" data-reveal="up" style="--delay: 15ms">
+          <li class="ledger-item" data-reveal="row" style="--delay: 50ms">
             <span class="ledger-num num-vermilion" aria-hidden="true">02</span>
             <div class="ledger-body">
               <h3>Your screen is the trackpad.</h3>
@@ -234,7 +259,7 @@
             </div>
           </li>
 
-          <li class="ledger-item" data-reveal="up" style="--delay: 25ms">
+          <li class="ledger-item" data-reveal="row" style="--delay: 100ms">
             <span class="ledger-num num-blue" aria-hidden="true">03</span>
             <div class="ledger-body">
               <h3>One clipboard, both ways.</h3>
@@ -242,7 +267,7 @@
             </div>
           </li>
 
-          <li class="ledger-item" data-reveal="up" style="--delay: 35ms">
+          <li class="ledger-item" data-reveal="row" style="--delay: 150ms">
             <span class="ledger-num num-vermilion" aria-hidden="true">04</span>
             <div class="ledger-body">
               <h3>Extra desktops and every Mac.</h3>
@@ -250,10 +275,10 @@
             </div>
           </li>
 
-          <li class="ledger-item" data-reveal="up" style="--delay: 40ms">
+          <li class="ledger-item" data-reveal="row" style="--delay: 200ms">
             <span class="ledger-num num-blue" aria-hidden="true">05</span>
             <div class="ledger-body">
-              <h3 class="has-badge">Touch Mode <span class="badge-soon" data-reveal="pop" style="--rot: -2deg; --delay: 40ms">Coming soon</span></h3>
+              <h3 class="has-badge">Touch Mode <span class="badge-soon" data-reveal="stamp" style="--rot: -2deg; --delay: 240ms">Coming soon</span></h3>
               <p>Tap, drag and pinch macOS directly with your fingers like a touchscreen Mac.</p>
             </div>
           </li>
@@ -265,12 +290,12 @@
     <section class="chapter chapter-paper" id="setup">
       <div class="wrap">
         <div class="setup-head">
-          <h2 class="display-lg has-stamp" data-reveal="up"><span class="text-cobalt">0 accounts.</span> <span class="stamp-vermilion" data-reveal="pop" style="--rot: -2deg; --delay: 30ms">1 PIN.</span> Straight to your Mac.</h2>
-          <p class="section-sub" data-reveal="up" style="--delay: 20ms">Direct end-to-end encryption between your devices, no cloud servers in the middle, and automatic reconnect.</p>
+          <h2 class="display-lg has-stamp" data-reveal="up"><span class="text-cobalt">0 accounts.</span> <span class="stamp-vermilion" data-reveal="stamp" style="--rot: -2deg; --delay: 140ms">1 PIN.</span> Straight to your Mac.</h2>
+          <p class="section-sub" data-reveal="up" style="--delay: 50ms">Direct end-to-end encryption between your devices, no cloud servers in the middle, and automatic reconnect.</p>
         </div>
 
-        <ol class="setup-timeline">
-          <li class="timeline-step" data-reveal="up" style="--delay: 0ms">
+        <ol class="setup-timeline" data-reveal="grid-wipe">
+          <li class="timeline-step" data-reveal="step" style="--delay: 0ms">
             <span class="timeline-num num-blue" aria-hidden="true">01</span>
             <div class="move-copy">
               <h3>Get the free Mac helper</h3>
@@ -278,7 +303,7 @@
             </div>
           </li>
 
-          <li class="timeline-step" data-reveal="up" style="--delay: 20ms">
+          <li class="timeline-step" data-reveal="step" style="--delay: 90ms">
             <span class="timeline-num num-vermilion" aria-hidden="true">02</span>
             <div class="move-copy">
               <h3>Type the one-time PIN</h3>
@@ -286,7 +311,7 @@
             </div>
           </li>
 
-          <li class="timeline-step" data-reveal="up" style="--delay: 40ms">
+          <li class="timeline-step" data-reveal="step" style="--delay: 180ms">
             <span class="timeline-num num-ink" aria-hidden="true">03</span>
             <div class="move-copy">
               <h3>Home Wi-Fi, or anywhere with Tailscale</h3>
@@ -303,6 +328,7 @@
         <div class="finale-lead">
           <img
             class="closing-icon"
+            data-reveal="icon-pop"
             src="../../assets/icon-512.png"
             width="88"
             height="88"
@@ -312,7 +338,7 @@
           <h2 class="display-lg finale-title"><span class="nowrap">Your desk stays home.</span><br><span class="nowrap">You don't have to.</span></h2>
         </div>
         <div class="finale-actions">
-          <a class="btn-paper" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+          <a class="btn-paper" data-magnetic href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
           <a class="link-white" href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
         </div>
       </div>
