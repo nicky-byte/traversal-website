@@ -658,6 +658,8 @@ p {
   }
 
   .dock-stage {
+    position: sticky;
+    top: 82px;
     padding-top: 0;
   }
 
@@ -732,8 +734,8 @@ p {
 .k-answer {
   font-size: clamp(1.55rem, 3.4vw, 2.35rem);
   font-weight: 900;
-  line-height: 1.02;
-  letter-spacing: -0.036em;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   color: var(--paper);
   text-shadow: 2px 2px 0 var(--ink);
   will-change: transform;
@@ -1158,7 +1160,11 @@ kbd {
   .closing-icon {
     width: 88px;
     height: 88px;
-    margin-top: 3px;
+    margin-top: 6px;
+  }
+
+  .finale-title {
+    font-size: clamp(2.15rem, 4.1vw, 4.4rem);
   }
 
   .finale-actions {
@@ -1313,6 +1319,6 @@ kbd {
   }
 
   .finale-title {
-    font-size: 1.95rem;
+    font-size: 1.84rem;
   }
 }
