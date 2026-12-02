@@ -2,7 +2,7 @@
   'use strict';
 
   var root = document.documentElement;
-  var video = document.getElementById('hero-video');
+  var videos = Array.prototype.slice.call(document.querySelectorAll('#hero-video, #dock-anim-video'));
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function isDuoBox(w, h) {
@@ -44,16 +44,18 @@
   }
 
   function syncVideoMotion() {
-    if (!video) return;
-    if (reduceMotion && reduceMotion.matches) {
-      video.pause();
-      video.removeAttribute('autoplay');
-      return;
-    }
-    var p = video.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(function () {});
-    }
+    videos.forEach(function (v) {
+      if (!v) return;
+      if (reduceMotion && reduceMotion.matches) {
+        v.pause();
+        v.removeAttribute('autoplay');
+        return;
+      }
+      var p = v.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {});
+      }
+    });
   }
 
   function initActiveNav() {
@@ -98,7 +100,29 @@
     reduceMotion.addEventListener('change', syncVideoMotion);
   }
 
+  function initLiquidGlass() {
+    if (!window.Hyalite || typeof window.Hyalite.watch !== 'function') return;
+    window.Hyalite.watch(document.body, '.ink-panel', {
+      bevel: 34,
+      thickness: 48,
+      slope: 1.65,
+      shape: 'squircle',
+      blur: 12,
+      dispersion: 1.3,
+      shade: 0.36,
+      rim: 1.85,
+      edgeW: 8,
+      sat: 1.08,
+      edge: 0,
+      light: -135,
+      smooth: 1,
+      materialize: 0,
+      settle: 80
+    });
+  }
+
   syncDeviceMode();
   syncVideoMotion();
   initActiveNav();
+  initLiquidGlass();
 })();
