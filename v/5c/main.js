@@ -141,58 +141,58 @@
       bOp: 0,
       dim: 0,
       ringOp: 0,
-      focus: [0.50, 0.58],
-      view: [0.50, 0.56],
+      focus: [0.50, 0.90],
+      view: [0.50, 0.88],
       scale: [1.0, 1.0],
-      anchorY: 0.50
+      anchorY: 0.52
     },
-    // Stop 1: THE DOCK SPOTLIGHT (ONLY Liquid Glass Home Dock + Search circle lit!)
+    // Stop 1: THE DOCK SPOTLIGHT (100% uncropped edge-to-edge Liquid Glass Home Dock + Search circle!)
     {
-      a: [23, 1375, 540, 146, 73],
-      b: [562, 1374, 144, 138, 69],
+      a: [21, 1373, 544, 148, 74],
+      b: [560, 1372, 146, 142, 71],
+      bOp: 1,
+      dim: 0.93,
+      ringOp: 1,
+      focus: [0.50, 0.922],
+      view: [0.50, 0.90],
+      scale: [1.0, 1.0],
+      anchorY: 0.90
+    },
+    // Stop 2: Quick Type Bar + macOS Dock Spotlight (100% uncropped edge-to-edge ••• | Type to Mac | Send | ⌘)
+    {
+      a: [8, 1410, 704, 95, 47],
+      b: [132, 1347, 456, 59, 16],
       bOp: 1,
       dim: 0.91,
       ringOp: 1,
-      focus: [0.50, 0.922],
-      view: [0.50, 0.78],
-      scale: [1.34, 1.28],
-      anchorY: 0.78
-    },
-    // Stop 2: Quick Type Bar + macOS Dock Spotlight
-    {
-      a: [8, 1411, 704, 93, 46],
-      b: [132, 1347, 456, 59, 16],
-      bOp: 1,
-      dim: 0.89,
-      ringOp: 1,
       focus: [0.50, 0.915],
-      view: [0.50, 0.78],
-      scale: [1.30, 1.24],
-      anchorY: 0.78
+      view: [0.50, 0.90],
+      scale: [1.0, 1.0],
+      anchorY: 0.89
     },
     // Stop 3: Liquid Glass Popover Menu (Extra Desktops & Controls)
     {
       a: [11, 761, 447, 723, 46],
       b: [10, 1413, 86, 86, 43],
       bOp: 0.85,
-      dim: 0.89,
+      dim: 0.91,
       ringOp: 1,
-      focus: [0.33, 0.725],
-      view: [0.36, 0.58],
-      scale: [1.22, 1.18],
-      anchorY: 0.58
+      focus: [0.32, 0.73],
+      view: [0.34, 0.68],
+      scale: [1.14, 1.12],
+      anchorY: 0.70
     },
     // Stop 4: Custom 120 fps + 4:4:4 Sharp Text Menu Bar & Real Cursor Glide
     {
       a: [10, 104, 700, 68, 14],
       b: [570, 136, 22, 26, 8],
       bOp: 0,
-      dim: 0.87,
+      dim: 0.89,
       ringOp: 1,
-      focus: [0.56, 0.088],
-      view: [0.50, 0.24],
-      scale: [1.56, 1.48],
-      anchorY: 0.24
+      focus: [0.44, 0.088],
+      view: [0.50, 0.22],
+      scale: [1.32, 1.28],
+      anchorY: 0.14
     }
   ];
 
@@ -817,17 +817,17 @@
     const focusT = easeOutCubic(range(p, 0.14, 0.22));
     if (metrics.mode === 'all') {
       if (companionIpad) {
-        const xIp = lerp(-84, -62, focusT);
+        const xIp = lerp(-92, -64, focusT);
         const scIp = lerp(1.0, 0.88, focusT);
-        const opIp = lerp(1.0, 0.16, focusT);
+        const opIp = lerp(1.0, 0.15, focusT);
         companionIpad.style.opacity = String(round3(opIp));
         companionIpad.style.transform =
-          'translate3d(' + round2(xIp) + '%, -48%, 0) scale(' + round3(scIp) + ') rotate(-5.5deg)';
+          'translate3d(' + round2(xIp) + '%, -49%, 0) scale(' + round3(scIp) + ') rotate(-5.5deg)';
       }
       if (companionDuo) {
-        const xDu = lerp(-12, -30, focusT);
+        const xDu = lerp(-4, -28, focusT);
         const scDu = lerp(1.0, 0.88, focusT);
-        const opDu = lerp(1.0, 0.16, focusT);
+        const opDu = lerp(1.0, 0.15, focusT);
         companionDuo.style.opacity = String(round3(opDu));
         companionDuo.style.transform =
           'translate3d(' + round2(xDu) + '%, -45%, 0) scale(' + round3(scDu) + ') rotate(5.5deg)';
