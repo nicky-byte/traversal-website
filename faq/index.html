@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Traversal FAQ: using your Mac from your iPhone and iPad</title>
+<meta name="description" content="Answers about Traversal, the app that puts your Mac's real screen on your iPhone and iPad: setup, using it away from home with Tailscale, security, keyboard, trackpad, sound and more.">
+<link rel="canonical" href="https://usetraversal.app/faq/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Traversal">
+<meta property="og:title" content="Traversal FAQ">
+<meta property="og:description" content="Everything people ask about using their Mac from an iPhone or iPad with Traversal.">
+<meta property="og:url" content="https://usetraversal.app/faq/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Traversal", "item": "https://usetraversal.app/"},
+        {"@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://usetraversal.app/faq/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "What is Traversal?", "acceptedAnswer": {"@type": "Answer", "text": "Traversal is an iPhone and iPad app that shows your Mac's real screen, live, and lets you tap, type and click on it as if you were sitting in front of it. A free helper app called Traversal Host runs on the Mac."}},
+        {"@type": "Question", "name": "Can I control my Mac from my iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Install Traversal Host on the Mac, open Traversal on your iPhone, pair once with the PIN your Mac shows, and tap your Mac. You get its real screen live and can use every app, file and window."}},
+        {"@type": "Question", "name": "Does Traversal work when I am away from home?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. At home it works over your Wi-Fi. Away from home, install Tailscale (free) on your Mac and on your iPhone or iPad, and Traversal connects through it."}},
+        {"@type": "Question", "name": "Do I need an account to use Traversal?", "acceptedAnswer": {"@type": "Answer", "text": "No. There are no accounts. You pair once with a PIN shown on your Mac."}},
+        {"@type": "Question", "name": "Is Traversal secure?", "acceptedAnswer": {"@type": "Answer", "text": "Your iPhone or iPad talks straight to your Mac with no servers in between, encrypted end to end using Curve25519, HKDF and AES-GCM through Apple CryptoKit. Traversal has no analytics."}},
+        {"@type": "Question", "name": "Which Macs does Traversal work with?", "acceptedAnswer": {"@type": "Answer", "text": "Traversal Host runs on macOS 14 Sonoma or later. It asks for Screen Recording and Accessibility permission so it can show the screen and pass your taps and typing to the Mac."}},
+        {"@type": "Question", "name": "Does Traversal work on iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Traversal works on iPhone and iPad, and has a layout made for iPhone Duo, folded or open."}},
+        {"@type": "Question", "name": "Can I type and use Mac keyboard shortcuts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type in the bar and send it, or open the full set of Mac keys: esc, F1 to F12, Command, Option, Control, Shift and the arrows. Hardware keyboards, mice and trackpads work too."}},
+        {"@type": "Question", "name": "Can I use my iPhone as a trackpad for my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In Trackpad Mode you tap to click, use two fingers to scroll or right click, and pinch to zoom."}},
+        {"@type": "Question", "name": "Do I hear my Mac's sound?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Whatever your Mac plays, you hear on your iPhone or iPad. The picture runs at up to 120 frames a second."}},
+        {"@type": "Question", "name": "Can I copy and paste between my iPhone and my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Copy on your phone and paste on your Mac, or the other way round. Text and images both work."}},
+        {"@type": "Question", "name": "Can I use more than one Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Home shows each of your Macs as a live picture. Swipe sideways to reach the next one."}},
+        {"@type": "Question", "name": "What happens if the connection drops?", "acceptedAnswer": {"@type": "Answer", "text": "Traversal reconnects on its own."}},
+        {"@type": "Question", "name": "What is Touch Mode?", "acceptedAnswer": {"@type": "Answer", "text": "Touch Mode is coming soon. Your fingers will reach the Mac as real touches, the way a touchscreen Mac works on macOS 27. It is not in the public Mac helper yet."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt=""><span>Traversal</span></a>
+  <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
+</header>
+
+<main>
+  <p class="crumbs"><a href="/">Traversal</a> / FAQ</p>
+  <h1>Questions about Traversal</h1>
+  <p class="lede">Traversal puts your Mac's real screen on your iPhone and iPad, live. Here is everything people ask before they try it.</p>
+
+  <section class="qa">
+    <h2>What is Traversal?</h2>
+    <p>Traversal is an iPhone and iPad app that shows your Mac's real screen, live, and lets you tap, type and click on it as if you were sitting in front of it. A free helper app called <a href="https://nicky-byte.github.io/traversal-support/download.html">Traversal Host</a> runs on the Mac.</p>
+
+    <h2>Can I control my Mac from my iPhone?</h2>
+    <p>Yes. Install Traversal Host on the Mac, open Traversal on your iPhone, pair once with the PIN your Mac shows, and tap your Mac. You get its real screen live and can use every app, file and window. The <a href="/control-mac-from-iphone/">step by step guide</a> walks through it.</p>
+
+    <h2>Does Traversal work when I am away from home?</h2>
+    <p>Yes. At home it works over your Wi-Fi. Away from home, install <a href="https://tailscale.com" rel="noopener">Tailscale</a> (free) on your Mac and on your iPhone or iPad, and Traversal connects through it.</p>
+
+    <h2>Do I need an account?</h2>
+    <p>No. There are no accounts. You pair once with a PIN shown on your Mac.</p>
+
+    <h2>Is it secure?</h2>
+    <p>Your iPhone or iPad talks straight to your Mac with no servers in between, encrypted end to end using Curve25519, HKDF and AES-GCM through Apple CryptoKit. Traversal has no analytics.</p>
+
+    <h2>Which Macs does it work with?</h2>
+    <p>Traversal Host runs on macOS 14 Sonoma or later. It asks for Screen Recording and Accessibility permission so it can show the screen and pass your taps and typing to the Mac.</p>
+
+    <h2>Does it work on iPad?</h2>
+    <p>Yes. Traversal works on iPhone and iPad, and has a layout made for iPhone Duo: folded, your Mac sits beside a side panel with your Dock and search; open, it fills the whole inner screen.</p>
+
+    <h2>Can I type and use Mac keyboard shortcuts?</h2>
+    <p>Yes. Type in the bar and send it, or open the full set of Mac keys: esc, F1 to F12, Command, Option, Control, Shift and the arrows. Hardware keyboards, mice and trackpads work too.</p>
+
+    <h2>Can I use my iPhone as a trackpad?</h2>
+    <p>Yes. In Trackpad Mode you tap to click, use two fingers to scroll or right click, and pinch to zoom.</p>
+
+    <h2>Do I hear my Mac's sound?</h2>
+    <p>Yes. Whatever your Mac plays, you hear. The picture runs at up to 120 frames a second, and Sharp Text keeps small type crisp on devices that support it.</p>
+
+    <h2>Can I copy and paste between my iPhone and my Mac?</h2>
+    <p>Yes. Copy on your phone and paste on your Mac, or the other way round. Text and images both work.</p>
+
+    <h2>Can I use more than one Mac?</h2>
+    <p>Yes. Home shows each of your Macs as a live picture. Swipe sideways to reach the next one.</p>
+
+    <h2>What happens if the connection drops?</h2>
+    <p>Traversal reconnects on its own.</p>
+
+    <h2>What is Touch Mode?</h2>
+    <p>Touch Mode is coming soon. Your fingers will reach the Mac as real touches, the way a touchscreen Mac works on macOS 27. It is not in the public Mac helper yet.</p>
+  </section>
+
+  <section class="cta">
+    <h2>Take your Mac with you.</h2>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/control-mac-from-iphone/">Guide</a>
+    <a href="/faq/">FAQ</a>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
+  </nav>
+  <p>&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>

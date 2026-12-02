@@ -1,0 +1,46 @@
+# Search engines and AI assistants are welcome to read everything except the design drafts.
+User-agent: *
+Allow: /
+Disallow: /v/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /v/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /v/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /v/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /v/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /v/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /v/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /v/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /v/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /v/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /v/
+
+Sitemap: https://usetraversal.app/sitemap.xml

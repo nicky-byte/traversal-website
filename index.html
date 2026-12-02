@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Traversal: leave your Mac at home, use it anyway</title>
-<meta name="description" content="Traversal puts your Mac's real screen on your iPhone and iPad, live. Tap, type and click as if you were sitting in front of it.">
+<title>Traversal: control your Mac from your iPhone and iPad</title>
+<meta name="description" content="Traversal is the remote desktop app for your Mac on iPhone and iPad. See your Mac's real screen live, tap, type and click, at home or anywhere with Tailscale. No accounts, end to end encrypted.">
+<link rel="canonical" href="https://usetraversal.app/">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta name="apple-itunes-app" content="app-id=6841458541">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Traversal">
+<meta property="og:url" content="https://usetraversal.app/">
 <meta property="og:title" content="Traversal">
 <meta property="og:description" content="Leave your Mac at home. Use it anyway. Your Mac's real screen, live on your iPhone and iPad.">
-<meta property="og:image" content="https://nicky-byte.github.io/traversal-website/assets/media/og.jpg">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -21,6 +24,42 @@
 <script>
   /* The scroll scene only runs for people who have not asked for less motion. Everyone else gets the same story as a still page. */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://usetraversal.app/#org",
+      "name": "Traversal",
+      "url": "https://usetraversal.app/",
+      "logo": "https://usetraversal.app/assets/icon-512.png",
+      "email": "hello@usetraversal.app"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://usetraversal.app/#site",
+      "name": "Traversal",
+      "url": "https://usetraversal.app/",
+      "publisher": {"@id": "https://usetraversal.app/#org"}
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "Traversal",
+      "alternateName": "Traversal Remote Desktop",
+      "url": "https://usetraversal.app/",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "Remote desktop for your Mac on iPhone and iPad. See your Mac's real screen live and tap, type and click as if you were sitting in front of it. Works at home over Wi-Fi and anywhere with Tailscale. No accounts, no servers in between, encrypted end to end.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "screenshot": ["https://usetraversal.app/assets/media/home.webp", "https://usetraversal.app/assets/media/full.webp"],
+      "featureList": ["Your Mac's real screen, live", "Full Mac keys: esc, F1 to F12, Command, Option, Control, Shift, arrows", "Trackpad Mode", "Shared clipboard for text and images", "Mac sound", "Up to 120 frames a second", "Several Macs", "Works away from home through Tailscale", "End to end encryption, no accounts, no analytics"],
+      "publisher": {"@id": "https://usetraversal.app/#org"}
+    }
+  ]
+}
 </script>
 </head>
 <body>
@@ -178,7 +217,9 @@
     <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
     <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
     <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
-    <a href="mailto:hushuhashaeboss@gmail.com">Contact</a>
+    <a href="/control-mac-from-iphone/">Guide</a>
+    <a href="/faq/">FAQ</a>
+    <a href="mailto:hello@usetraversal.app">Contact</a>
   </nav>
   <p class="legal">&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
 </footer>
