@@ -2027,3 +2027,10 @@ html[data-device-mode="ipad"] .hero-video {
   letter-spacing: -0.02em;
   color: var(--ink);
 }
+
+/* Dock render drawn frame by frame on a canvas; the poster shows until the first frame lands. */
+.deck-scene canvas.dock-video {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}

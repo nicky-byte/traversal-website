@@ -73,7 +73,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="style.css?v=34">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -268,14 +268,8 @@
             <div class="deck-stage" data-ui>
               <div class="deck-scene is-active" id="deck-scene-dock" role="tabpanel" aria-labelledby="deck-tab-dock" data-scene="dock">
                 <div class="dock-stage">
-                  <video class="dock-video" id="dock-video-iphone" poster="dock-iphone-poster.webp" width="960" height="960" muted playsinline preload="auto" aria-label="Close-up of Traversal's Home Dock with Brave, Claude, Discord and Terminal on an iPhone.">
-                    <source src="dock-iphone.mov?v=13" type="video/quicktime">
-                    <source src="dock-iphone.webm?v=24" type="video/webm">
-                  </video>
-                  <video class="dock-video is-second" id="dock-video-duo" poster="dock-duo-poster.webp" width="960" height="960" muted playsinline preload="auto" aria-label="The same Dock on an iPhone Duo.">
-                    <source src="dock-duo.mov?v=13" type="video/quicktime">
-                    <source src="dock-duo.webm?v=24" type="video/webm">
-                  </video>
+                  <canvas class="dock-video" id="dock-canvas-iphone" width="720" height="720" style="background-image:url(dock-iphone-poster.webp)" role="img" aria-label="Close-up of Traversal's Home Dock with Brave, Claude, Discord and Terminal on an iPhone."></canvas>
+                  <canvas class="dock-video is-second" id="dock-canvas-duo" width="720" height="720" style="background-image:url(dock-duo-poster.webp)" role="img" aria-label="The same Dock on an iPhone Duo."></canvas>
                 </div>
                 <div class="dock-tabs" role="group" aria-label="Show the Dock on">
                   <button type="button" class="dock-tab is-active" data-dock-pick="iphone" aria-pressed="true">iPhone</button>
@@ -484,6 +478,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=28" defer></script>
+  <script src="main.js?v=29" defer></script>
 </body>
 </html>

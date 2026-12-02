@@ -98,19 +98,23 @@
     reduceMotion.addEventListener('change', syncVideoMotion);
   }
 
-  /* Dock card: pick iPhone or iPhone Duo; the picked render is scrubbed by the pinned scroll
-     (forwards going down, backwards going up), eased so it glides. Each video is loaded fully into
-     memory first (blob URL) so every frame can be reached instantly. Never autoplays. */
-  var dockVids = {
-    iphone: document.getElementById('dock-video-iphone'),
-    duo: document.getElementById('dock-video-duo')
+  /* Dock card: pick iPhone or iPhone Duo; the pinned scroll scrubs through the render forwards and
+     backwards, eased so it glides. The render is a sequence of still frames drawn to a canvas (the
+     way Apple's product pages do it): any frame can be shown instantly in every browser, with no
+     video seeking. Frames load coarse to fine, so the scrub works right away and sharpens. */
+  var DOCK_FRAMES = 180;
+  var DOCK_FRAMES_V = 1;
+  var DOCK_SHARE = 0.5;   // the Dock owns the first half of the pinned scroll; keys and menu split the rest
+  var dockCanvases = {
+    iphone: document.getElementById('dock-canvas-iphone'),
+    duo: document.getElementById('dock-canvas-duo')
   };
+  var dockSeq = {};
   var dockTabs = Array.prototype.slice.call(document.querySelectorAll('[data-dock-pick]'));
   var dockHw = 'iphone';
   var scrubCur = 0;
   var scrubTarget = 0;
   var scrubRaf = 0;
-  var DOCK_SHARE = 0.5;   // the Dock (video) owns the first half of the pinned scroll; keys and menu split the rest
 
   function clamp01(x) { return Math.max(0, Math.min(1, x)); }
 
@@ -124,30 +128,96 @@
     return clamp01(-r.top / runway);
   }
 
-  function seek(v, t) {
-    if (!v || !v.duration || isNaN(v.duration) || v.seeking) return;
-    var to = Math.max(0, Math.min(v.duration - 0.05, t));
-    if (Math.abs(v.currentTime - to) > 1 / 240) {
-      try { v.currentTime = to; } catch (e) {}
+  function frameURL(hw, i) {
+    var n = String(i + 1);
+    while (n.length < 3) n = '0' + n;
+    return 'dock-frames/' + hw + '/f' + n + '.webp?v=' + DOCK_FRAMES_V;
+  }
+
+  function makeSeq(hw) {
+    var c = dockCanvases[hw];
+    if (!c) return null;
+    return { hw: hw, canvas: c, ctx: c.getContext('2d'), imgs: new Array(DOCK_FRAMES), drawn: -1, started: false };
+  }
+
+  // Closest frame to i that has finished loading, searching outwards.
+  function nearestLoaded(seq, i) {
+    for (var d = 0; d < DOCK_FRAMES; d++) {
+      var a = seq.imgs[i - d], b = seq.imgs[i + d];
+      if (a && a.__ok) return i - d;
+      if (b && b.__ok) return i + d;
     }
+    return -1;
+  }
+
+  function drawSeq(seq, p) {
+    if (!seq) return;
+    var want = Math.round(clamp01(p) * (DOCK_FRAMES - 1));
+    var idx = nearestLoaded(seq, want);
+    if (idx < 0 || idx === seq.drawn) return;
+    var c = seq.canvas;
+    seq.ctx.clearRect(0, 0, c.width, c.height);
+    seq.ctx.drawImage(seq.imgs[idx], 0, 0, c.width, c.height);
+    if (seq.drawn < 0) c.style.backgroundImage = 'none';
+    seq.drawn = idx;
   }
 
   function render(p) {
-    var v = dockVids[dockHw];
-    if (v && v.duration) seek(v, clamp01(p / DOCK_SHARE) * v.duration);
+    drawSeq(dockSeq[dockHw], clamp01(p / DOCK_SHARE));
+  }
+
+  // Coarse to fine: every 16th frame, then every 8th, 4th, 2nd, then the rest.
+  function loadOrder() {
+    var seen = {}, out = [];
+    [16, 8, 4, 2, 1].forEach(function (step) {
+      for (var i = 0; i < DOCK_FRAMES; i += step) {
+        if (!seen[i]) { seen[i] = 1; out.push(i); }
+      }
+    });
+    if (!seen[DOCK_FRAMES - 1]) out.splice(1, 0, DOCK_FRAMES - 1);
+    return out;
+  }
+
+  function loadSeq(seq, done) {
+    if (!seq || seq.started) { if (done) done(); return; }
+    seq.started = true;
+    var order = loadOrder();
+    var next = 0, active = 0, finished = 0, PARALLEL = 6;
+    function pump() {
+      while (active < PARALLEL && next < order.length) {
+        (function (i) {
+          active++;
+          var img = new Image();
+          img.decoding = 'async';
+          var settle = function (ok) {
+            img.__ok = ok;
+            active--; finished++;
+            if (ok && seq.hw === dockHw) render(scrubCur);
+            if (finished === order.length) { if (done) done(); } else pump();
+          };
+          img.onload = function () {
+            if (img.decode) img.decode().then(function () { settle(true); }, function () { settle(true); });
+            else settle(true);
+          };
+          img.onerror = function () { settle(false); };
+          seq.imgs[i] = img;
+          img.src = frameURL(seq.hw, i);
+        })(order[next++]);
+      }
+    }
+    pump();
   }
 
   function scrubTick() {
     scrubRaf = 0;
     var diff = scrubTarget - scrubCur;
-    scrubCur += diff * 0.1;
-    if (Math.abs(diff) < 0.0008) scrubCur = scrubTarget;
+    scrubCur += diff * 0.12;
+    if (Math.abs(diff) < 0.0006) scrubCur = scrubTarget;
     render(scrubCur);
     if (scrubCur !== scrubTarget) scrubRaf = window.requestAnimationFrame(scrubTick);
   }
 
   function syncDockPlayback() {
-    Object.keys(dockVids).forEach(function (k) { var v = dockVids[k]; if (v && v.__primed && !v.paused) v.pause(); });
     if (reduceMotion && reduceMotion.matches) {
       scrubTarget = scrubCur = 0.5;
       render(scrubCur);
@@ -158,96 +228,42 @@
   }
 
   function setDock(hw) {
-    if (!dockVids[hw]) return;
+    if (!dockCanvases[hw]) return;
     dockTabs.forEach(function (btn) {
       var on = btn.getAttribute('data-dock-pick') === hw;
       btn.classList.toggle('is-active', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     dockHw = hw;
-    Object.keys(dockVids).forEach(function (k) {
-      var v = dockVids[k];
-      if (!v) return;
-      v.classList.remove('is-second');
-      v.classList.toggle('is-shown', k === hw);
-      v.classList.toggle('is-hidden', k !== hw);
+    Object.keys(dockCanvases).forEach(function (k) {
+      var c = dockCanvases[k];
+      if (!c) return;
+      c.classList.remove('is-second');
+      c.classList.toggle('is-shown', k === hw);
+      c.classList.toggle('is-hidden', k !== hw);
     });
+    loadSeq(dockSeq[hw]);
     render(scrubCur);
   }
 
-  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
-    (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
-
-  function preferMov() {
-    // Every iPhone/iPad browser is WebKit and needs the HEVC-with-alpha .mov; so does desktop Safari.
-    if (isIOS) return true;
-    var ua = navigator.userAgent || '';
-    var safari = /AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|Brave|Firefox/.test(ua);
-    if (safari) return true;
-    var probe = document.createElement('video');
-    return !probe.canPlayType('video/webm; codecs="vp9"');
-  }
-
-  /* iOS only draws a paused video's frames after it has played once: play silently for a moment,
-     then pause and jump back to the scroll position. Retried on the first touch, because Low Power
-     Mode blocks playback that the user didn't start. */
-  function primeVideo(v) {
-    if (!v || v.__primed) return;
-    v.muted = true;
-    var p;
-    try { p = v.play(); } catch (e) { return; }
-    var done = function () {
-      v.__primed = true;
-      v.pause();
-      render(scrubCur);
-    };
-    if (p && typeof p.then === 'function') p.then(done).catch(function () {}); else done();
-  }
-
-  function primeAll() {
-    Object.keys(dockVids).forEach(function (k) { primeVideo(dockVids[k]); });
-  }
-
-  function loadIntoMemory(v) {
-    if (!v || !window.fetch || !window.URL || !URL.createObjectURL) return;
-    var srcs = Array.prototype.slice.call(v.querySelectorAll('source'));
-    var pick = srcs.filter(function (el) {
-      return preferMov() ? /\.mov/.test(el.getAttribute('src')) : /\.webm/.test(el.getAttribute('src'));
-    })[0] || srcs[0];
-    if (!pick) return;
-    fetch(pick.getAttribute('src')).then(function (r) { return r.blob(); }).then(function (blob) {
-      var keep = scrubCur;
-      v.src = URL.createObjectURL(blob);
-      v.addEventListener('loadeddata', function once() {
-        v.removeEventListener('loadeddata', once);
-        render(keep);
-        primeVideo(v);
-      });
-    }).catch(function () {});
-  }
-
   function initDock() {
-    if (!dockVids.iphone) return;
+    if (!dockCanvases.iphone) return;
+    Object.keys(dockCanvases).forEach(function (k) { dockSeq[k] = makeSeq(k); });
     dockTabs.forEach(function (btn) {
       btn.addEventListener('click', function () { setDock(btn.getAttribute('data-dock-pick')); });
     });
-    Object.keys(dockVids).forEach(function (k) {
-      var v = dockVids[k];
-      if (!v) return;
-      v.addEventListener('play', function () { if (v.__primed) v.pause(); });
-      loadIntoMemory(v);
-    });
     var mode = root.getAttribute('data-device-mode');
-    setDock(mode === 'duo' ? 'duo' : 'iphone');
+    var first = mode === 'duo' ? 'duo' : 'iphone';
+    var other = first === 'duo' ? 'iphone' : 'duo';
+    scrubCur = scrubTarget = scrubProgress();
+    // The shown device loads first; the other one follows once it has finished.
+    loadSeq(dockSeq[first], function () { loadSeq(dockSeq[other]); });
+    setDock(first);
     window.addEventListener('scroll', syncDockPlayback, { passive: true });
     window.addEventListener('resize', syncDockPlayback, { passive: true });
     if (reduceMotion && typeof reduceMotion.addEventListener === 'function') {
       reduceMotion.addEventListener('change', syncDockPlayback);
     }
-    ['touchstart', 'pointerdown', 'keydown'].forEach(function (ev) {
-      document.addEventListener(ev, primeAll, { once: true, passive: true });
-    });
-    scrubCur = scrubTarget = scrubProgress();
     syncDockPlayback();
   }
 
