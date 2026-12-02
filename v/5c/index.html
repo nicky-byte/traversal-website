@@ -73,7 +73,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=27">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -246,75 +246,54 @@
       </div>
     </section>
 
-    <!-- CHAPTER 2: DEEP INK FROSTED LIQUID GLASS CONTROLS BENTO -->
+    <!-- CHAPTER 2: DEEP INK MACRO HARDWARE CONTROLS BENTO -->
     <section class="chapter chapter-ink" id="controls">
-      <div class="ink-lightstage" aria-hidden="true">
-        <svg class="lightstage-svg" viewBox="0 0 1440 1200" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="lg-ribbon-cobalt" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#0A84FF" stop-opacity="0.92" />
-              <stop offset="55%" stop-color="#5AC8FA" stop-opacity="0.72" />
-              <stop offset="100%" stop-color="#0A84FF" stop-opacity="0.18" />
-            </linearGradient>
-            <linearGradient id="lg-ribbon-warm" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#FF5924" stop-opacity="0.82" />
-              <stop offset="60%" stop-color="#FF8A5B" stop-opacity="0.48" />
-              <stop offset="100%" stop-color="#0A84FF" stop-opacity="0.22" />
-            </linearGradient>
-            <linearGradient id="lg-crest-ice" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0" />
-              <stop offset="48%" stop-color="#FFFDF7" stop-opacity="0.52" />
-              <stop offset="100%" stop-color="#5AC8FA" stop-opacity="0" />
-            </linearGradient>
-          </defs>
-          <!-- Rich crisp sculptural waves & crests specifically positioned behind card edges so refraction & frost pop -->
-          <path d="M-120,340 C260,180 580,520 980,290 C1220,150 1390,240 1580,190 L1580,620 C1240,690 880,430 480,590 C210,700 -40,560 -120,610 Z" fill="url(#lg-ribbon-cobalt)" opacity="0.55" />
-          <path d="M-140,760 C190,610 520,910 890,710 C1180,550 1360,680 1580,620 L1580,1040 C1260,1110 920,860 510,990 C220,1080 -30,960 -140,1010 Z" fill="url(#lg-ribbon-warm)" opacity="0.46" />
-          <path d="M-100,470 C310,290 640,590 1040,360 C1260,235 1420,300 1560,260" fill="none" stroke="url(#lg-crest-ice)" stroke-width="3" />
-          <path d="M-100,830 C260,680 590,940 960,740 C1210,605 1390,700 1560,650" fill="none" stroke="url(#lg-crest-ice)" stroke-width="2.5" />
-          <circle cx="1140" cy="340" r="210" fill="#0A84FF" opacity="0.34" />
-          <circle cx="310" cy="640" r="180" fill="#FF5924" opacity="0.26" />
-          <circle cx="1020" cy="880" r="200" fill="#3898FF" opacity="0.30" />
-        </svg>
-      </div>
-      <div class="container controls-container">
+      <div class="container">
         <div class="section-intro">
           <h2 class="section-title title-on-ink">Touch controls built around macOS</h2>
-          <p class="section-lead lead-on-ink">Instead of shrinking a desktop cursor onto a tiny screen and leaving you to pinch around menus, Traversal brings your Mac's Dock, shortcuts, and Spaces into native iOS glass.</p>
+          <p class="section-lead lead-on-ink">Instead of shrinking a desktop cursor onto a tiny screen and leaving you to pinch around menus, Traversal brings your Mac's Dock, shortcuts, and Spaces into native iOS controls.</p>
         </div>
 
-        <div class="controls-bento">
-          <article class="ink-panel panel-dock">
-            <div class="panel-copy panel-dock-copy">
-              <h3 class="panel-title panel-dock-title">Your Mac's real Dock sits on Home</h3>
-              <p class="panel-body">Running Mac apps show live indicators before you even enter full screen. Tap an icon to jump straight into that app, search every app installed on your Mac, or press and hold to quit or expand.</p>
+        <div class="deck-pin" id="deck-pin">
+          <div class="deck" id="deck" data-active="dock">
+            <div class="deck-side">
+              <div class="deck-list" role="tablist" aria-label="Touch controls">
+                <button type="button" class="deck-item is-active" role="tab" id="deck-tab-dock" aria-selected="true" aria-controls="deck-scene-dock" data-deck="dock" data-caption="Every app on your Mac is one tap away on Home, with dots for the ones running. Hold an icon to quit it.">Your Dock</button>
+                <button type="button" class="deck-item" role="tab" id="deck-tab-keys" aria-selected="false" aria-controls="deck-scene-keys" data-deck="keys" data-caption="Type a whole sentence with autocorrect and send it in one go, or reach for command, option and the F-keys when a shortcut needs them." tabindex="-1">Every Mac key</button>
+                <button type="button" class="deck-item" role="tab" id="deck-tab-menu" aria-selected="false" aria-controls="deck-scene-menu" data-deck="menu" data-caption="Add a desktop, switch to trackpad mode, share your clipboard or jump to another Mac, all from one menu." tabindex="-1">One menu</button>
+              </div>
+              <p class="deck-caption" id="deck-caption" aria-live="polite">Every app on your Mac is one tap away on Home, with dots for the ones running. Hold an icon to quit it.</p>
             </div>
 
-            <div class="dock-anim-stage" data-ui>
-              <video
-                class="dock-anim-video"
-                id="dock-anim-video"
-                poster="dock-iphone-poster.webp"
-                width="960"
-                height="960"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="auto"
-                aria-label="3D close-up animation of Traversal's Home Dock inside a Silver iPhone 18 Pro Max."
-              >
-                <source src="dock-iphone.mov?v=14" type="video/quicktime">
-                <source src="dock-iphone.webm?v=14" type="video/webm">
-              </video>
-            </div>
-          </article>
+            <div class="deck-stage" data-ui>
+              <div class="deck-scene is-active" id="deck-scene-dock" role="tabpanel" aria-labelledby="deck-tab-dock" data-scene="dock">
+                <div class="dock-stage">
+                  <video class="dock-video" id="dock-video-iphone" poster="dock-iphone-poster.webp" width="960" height="960" muted playsinline preload="auto" aria-label="Close-up of Traversal's Home Dock with Brave, Claude, Discord and Terminal on an iPhone.">
+                    <source src="dock-iphone.mov?v=13" type="video/quicktime">
+                    <source src="dock-iphone.webm?v=24" type="video/webm">
+                  </video>
+                  <video class="dock-video is-second" id="dock-video-duo" poster="dock-duo-poster.webp" width="960" height="960" muted playsinline preload="auto" aria-label="The same Dock on an iPhone Duo.">
+                    <source src="dock-duo.mov?v=13" type="video/quicktime">
+                    <source src="dock-duo.webm?v=24" type="video/webm">
+                  </video>
+                </div>
+                <div class="dock-tabs" role="group" aria-label="Show the Dock on">
+                  <button type="button" class="dock-tab is-active" data-dock-pick="iphone" aria-pressed="true">iPhone</button>
+                  <button type="button" class="dock-tab" data-dock-pick="duo" aria-pressed="false">iPhone Duo</button>
+                </div>
+              </div>
 
-          <div class="controls-pair">
-            <article class="ink-panel panel-keys">
-              <div class="panel-copy">
-                <h3 class="panel-title">Quick Type bar and every real Mac key</h3>
-                <p class="panel-body">Write a full sentence with iOS autocorrect in the bar and send it in one tap, or switch to the Mac key strip whenever a shortcut needs real modifiers and function keys.</p>
+              <div class="deck-scene" id="deck-scene-keys" role="tabpanel" aria-labelledby="deck-tab-keys" data-scene="keys" hidden>
+                <div class="scene-shot scene-shot-type">
+                  <div class="macro-viewport macro-type">
+                    <div class="device-shell" data-hw="iphone">
+                      <div class="device-screen">
+                        <img class="macro-closeup" src="../../assets/media/close-type.webp" width="900" height="1000" alt="Close-up of Traversal's Quick Type bar with menu button, Type to Mac field, Send button, and Command key button." decoding="async">
+                      </div>
+                      <img class="device-bezel" src="bezel-iphone18pro-silver.webp" width="728" height="1500" alt="" decoding="async">
+                    </div>
+                  </div>
+                </div>
                 <div class="keycap-row" aria-label="Supported Mac modifier and function keys">
                   <kbd class="keycap">esc</kbd>
                   <kbd class="keycap">⌘ command</kbd>
@@ -326,63 +305,19 @@
                 </div>
               </div>
 
-              <div class="macro-viewport macro-type" data-ui>
-                <div class="device-shell" data-hw="iphone">
-                  <div class="device-screen">
-                    <img
-                      class="macro-closeup"
-                      src="../../assets/media/close-type.webp"
-                      width="900"
-                      height="1000"
-                      alt="Close-up of Traversal's Quick Type bar with menu button, Type to Mac field, Send button, and Command key button."
-                      loading="lazy"
-                      decoding="async"
-                    >
+              <div class="deck-scene" id="deck-scene-menu" role="tabpanel" aria-labelledby="deck-tab-menu" data-scene="menu" hidden>
+                <div class="scene-shot scene-shot-menu">
+                  <div class="macro-viewport macro-menu">
+                    <div class="device-shell" data-hw="iphone">
+                      <div class="device-screen">
+                        <img class="macro-closeup" src="../../assets/media/close-menu.webp" width="900" height="1000" alt="Close-up of Traversal's menu showing More, Search Apps, Keyboard, Touch Mode, Desktops, Home, and Mac Controls." decoding="async">
+                      </div>
+                      <img class="device-bezel" src="bezel-iphone18pro-silver.webp" width="728" height="1500" alt="" decoding="async">
+                    </div>
                   </div>
-                  <img
-                    class="device-bezel"
-                    src="bezel-iphone18pro-silver.webp"
-                    width="728"
-                    height="1500"
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  >
                 </div>
               </div>
-            </article>
-
-            <article class="ink-panel panel-menu">
-              <div class="panel-copy">
-                <h3 class="panel-title">Spaces, trackpad, and Mac controls in one menu</h3>
-                <p class="panel-body">Create an extra macOS desktop Space on the fly, glide with precision in Trackpad Mode, share text and images across your clipboard, or switch between several Macs. Direct Touch Mode is coming soon.</p>
-              </div>
-
-              <div class="macro-viewport macro-menu" data-ui>
-                <div class="device-shell" data-hw="iphone">
-                  <div class="device-screen">
-                    <img
-                      class="macro-closeup"
-                      src="../../assets/media/close-menu.webp"
-                      width="900"
-                      height="1000"
-                      alt="Close-up of Traversal's Liquid Glass menu showing More, Search Apps, Keyboard, Touch Mode, Desktops, Home, and Mac Controls."
-                      loading="lazy"
-                      decoding="async"
-                    >
-                  </div>
-                  <img
-                    class="device-bezel"
-                    src="bezel-iphone18pro-silver.webp"
-                    width="728"
-                    height="1500"
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  >
-                </div>
-              </div>
-            </article>
+            </div>
           </div>
         </div>
       </div>
@@ -535,7 +470,6 @@
     </div>
   </footer>
 
-  <script src="hyalite.js?v=16" defer></script>
-  <script src="main.js?v=16" defer></script>
+  <script src="main.js?v=27" defer></script>
 </body>
 </html>
