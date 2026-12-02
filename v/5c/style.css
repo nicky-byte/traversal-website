@@ -288,10 +288,10 @@ a {
 }
 
 .btn-ink {
-  background-color: var(--ink);
-  color: var(--paper);
+  background-color: var(--vermilion);
+  color: var(--ink);
   border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--blue-deep);
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .btn-ink:hover {
