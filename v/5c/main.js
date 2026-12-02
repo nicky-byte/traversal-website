@@ -147,7 +147,7 @@
   }
 
   function syncDockPlayback() {
-    Object.keys(dockVids).forEach(function (k) { var v = dockVids[k]; if (v && !v.paused) v.pause(); });
+    Object.keys(dockVids).forEach(function (k) { var v = dockVids[k]; if (v && v.__primed && !v.paused) v.pause(); });
     if (reduceMotion && reduceMotion.matches) {
       scrubTarget = scrubCur = 0.5;
       render(scrubCur);
@@ -175,10 +175,37 @@
     render(scrubCur);
   }
 
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
+    (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+
   function preferMov() {
+    // Every iPhone/iPad browser is WebKit and needs the HEVC-with-alpha .mov; so does desktop Safari.
+    if (isIOS) return true;
     var ua = navigator.userAgent || '';
-    var safari = /AppleWebKit/.test(ua) && !/Chrome|Chromium|CriOS|Edg|Brave|FxiOS|Firefox/.test(ua);
-    return safari;
+    var safari = /AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|Brave|Firefox/.test(ua);
+    if (safari) return true;
+    var probe = document.createElement('video');
+    return !probe.canPlayType('video/webm; codecs="vp9"');
+  }
+
+  /* iOS only draws a paused video's frames after it has played once: play silently for a moment,
+     then pause and jump back to the scroll position. Retried on the first touch, because Low Power
+     Mode blocks playback that the user didn't start. */
+  function primeVideo(v) {
+    if (!v || v.__primed) return;
+    v.muted = true;
+    var p;
+    try { p = v.play(); } catch (e) { return; }
+    var done = function () {
+      v.__primed = true;
+      v.pause();
+      render(scrubCur);
+    };
+    if (p && typeof p.then === 'function') p.then(done).catch(function () {}); else done();
+  }
+
+  function primeAll() {
+    Object.keys(dockVids).forEach(function (k) { primeVideo(dockVids[k]); });
   }
 
   function loadIntoMemory(v) {
@@ -191,9 +218,10 @@
     fetch(pick.getAttribute('src')).then(function (r) { return r.blob(); }).then(function (blob) {
       var keep = scrubCur;
       v.src = URL.createObjectURL(blob);
-      v.addEventListener('loadedmetadata', function once() {
-        v.removeEventListener('loadedmetadata', once);
+      v.addEventListener('loadeddata', function once() {
+        v.removeEventListener('loadeddata', once);
         render(keep);
+        primeVideo(v);
       });
     }).catch(function () {});
   }
@@ -206,7 +234,7 @@
     Object.keys(dockVids).forEach(function (k) {
       var v = dockVids[k];
       if (!v) return;
-      v.addEventListener('play', function () { v.pause(); });
+      v.addEventListener('play', function () { if (v.__primed) v.pause(); });
       loadIntoMemory(v);
     });
     var mode = root.getAttribute('data-device-mode');
@@ -216,6 +244,9 @@
     if (reduceMotion && typeof reduceMotion.addEventListener === 'function') {
       reduceMotion.addEventListener('change', syncDockPlayback);
     }
+    ['touchstart', 'pointerdown', 'keydown'].forEach(function (ev) {
+      document.addEventListener(ev, primeAll, { once: true, passive: true });
+    });
     scrubCur = scrubTarget = scrubProgress();
     syncDockPlayback();
   }
