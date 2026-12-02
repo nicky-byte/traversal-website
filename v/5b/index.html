@@ -4,22 +4,355 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Traversal: Your Mac just learned how to fit in your jeans</title>
-  <meta name="description" content="Traversal streams your Mac's live desktop straight to your iPhone and iPad, with zero accounts and one PIN.">
+  <meta name="description" content="Never used remote desktop? Traversal puts your Mac's real, live screen on your iPhone and iPad.">
   <meta name="theme-color" content="#0E0F12">
   <meta name="apple-itunes-app" content="app-id=6841458541">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Traversal">
-  <meta property="og:description" content="Your Mac's live screen on your iPhone and iPad. Zero accounts, one PIN.">
+  <meta property="og:description" content="Your Mac's real, live screen on your iPhone and iPad. Zero accounts, one PIN.">
   <meta property="og:image" content="https://nicky-byte.github.io/traversal-website/assets/media/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="module" crossorigin src="./build/index-Dsg_BtGo.js"></script>
-  <link rel="stylesheet" crossorigin href="./build/index-aMJyRvNS.css">
   <link rel="icon" href="../../assets/favicon.png">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-  <link rel="preload" as="image" href="bezel-iphone-white.webp" type="image/webp" fetchpriority="high">
-  <link rel="preload" as="image" href="frames/f00.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="bezel-iphone-white.webp?v=10" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="frames/f00.webp?v=10" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
-  <div id="root"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="top-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Traversal, back to top">
+        <img class="brand-icon" src="../../assets/icon.png" width="28" height="28" alt="">
+        <span>Traversal</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#how">How it works</a>
+        <a href="#moments">Everyday</a>
+        <a href="#closeup">Features</a>
+        <a href="#setup">Setup</a>
+      </nav>
+      <a class="nav-download" href="https://apps.apple.com/app/id6841458541">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- CHAPTER 1: ELECTRIC COBALT HERO + SCROLL-DRIVEN IPHONE -->
+    <section class="chapter chapter-blue hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 class="display-xl hero-title">Your Mac just learned how to fit <span class="nowrap">in your jeans.</span></h1>
+          <p class="hero-lede">Never used remote desktop? Traversal puts your Mac's real, live screen on your iPhone and iPad.</p>
+          <div class="cta-row">
+            <a class="btn-paper" href="https://apps.apple.com/app/id6841458541">
+              <svg class="apple-mark" viewBox="0 0 17 20" width="15" height="18" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M13.55 10.57c-.02-2.16 1.76-3.2 1.84-3.25-1-1.47-2.56-1.67-3.11-1.69-1.32-.14-2.59.78-3.26.78-.68 0-1.71-.76-2.82-.74-1.45.02-2.79.84-3.53 2.14-1.51 2.62-.39 6.49 1.08 8.62.72 1.04 1.57 2.21 2.7 2.17 1.08-.04 1.49-.7 2.8-.7 1.3 0 1.68.7 2.82.68 1.17-.02 1.91-1.06 2.62-2.1.82-1.2 1.16-2.37 1.18-2.43-.03-.01-2.3-.88-2.32-3.48zM11.4 4.21c.6-.73 1-1.74.89-2.75-.86.04-1.91.57-2.53 1.3-.55.64-1.04 1.67-.91 2.66.96.07 1.95-.49 2.55-1.21z"/>
+              </svg>
+              <span>Download on the App Store</span>
+            </a>
+            <a class="link-white" href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+          </div>
+        </div>
+
+        <div class="hero-scrub-track">
+          <figure class="hero-stage">
+            <div class="hero-phone-wrap">
+              <div class="hero-phone-bezel">
+                <div class="hero-phone-screen">
+                  <img
+                    class="hero-scrub-poster"
+                    src="frames/f00.webp?v=10"
+                    width="540"
+                    height="1174"
+                    alt="Traversal on iPhone: your Mac sits live on Home, then expands full screen as you scroll."
+                    decoding="sync"
+                  >
+                  <canvas
+                    class="hero-scrub-canvas"
+                    width="540"
+                    height="1174"
+                    aria-hidden="true"
+                  ></canvas>
+                </div>
+                <img
+                  class="bezel-overlay"
+                  src="bezel-iphone-white.webp?v=10"
+                  width="1311"
+                  height="2708"
+                  alt=""
+                  aria-hidden="true"
+                  decoding="sync"
+                >
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: WARM PAPER EXPLAINER -->
+    <section class="chapter chapter-paper" id="how">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <h2 class="display-lg">Remote desktop, minus the nerd stuff.</h2>
+          <p class="section-sub">Your Mac stays on your desk and streams its live screen straight to your phone, with nothing to sync or copy over first.</p>
+        </div>
+
+        <div class="how-grid">
+          <figure class="dock-stage" data-reveal>
+            <div class="closeup-stage-box stage-box-paper">
+              <div class="dock-device">
+                <div class="dock-screen-well">
+                  <img
+                    class="dock-screen-img"
+                    src="../../assets/media/close-dock.webp"
+                    width="900"
+                    height="1000"
+                    alt="Close-up of Traversal Home showing your Mac's real Dock apps and instant search button."
+                    decoding="sync"
+                  >
+                </div>
+                <img
+                  class="bezel-overlay"
+                  src="bezel-iphone-white-dock.webp?v=7"
+                  width="1296"
+                  height="760"
+                  alt=""
+                  aria-hidden="true"
+                  decoding="sync"
+                >
+              </div>
+            </div>
+          </figure>
+
+          <ul class="how-rows">
+            <li class="how-row" data-reveal>
+              <span class="arrow-stamp stamp-bg-vermilion" aria-hidden="true">&#8594;</span>
+              <div class="beat-copy">
+                <h3>Open Traversal and your Mac is already live on Home.</h3>
+                <p>Not a static snapshot. Your actual desktop is running right there in real time.</p>
+              </div>
+            </li>
+
+            <li class="how-row" data-reveal>
+              <span class="arrow-stamp stamp-bg-cobalt" aria-hidden="true">&#8594;</span>
+              <div class="beat-copy">
+                <h3>Tap any Dock app or search your Mac by name.</h3>
+                <p>Launch apps or jump straight to what is installed on your Mac in one tap.</p>
+              </div>
+            </li>
+
+            <li class="how-row" data-reveal>
+              <span class="arrow-stamp stamp-bg-ink" aria-hidden="true">&#8594;</span>
+              <div class="beat-copy">
+                <h3>Feels like sitting right in front of it.</h3>
+                <p>Fluid motion up to 120 frames a second, full Mac audio, and crisp small text for menus and code.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: SOLAR VERMILION EVERYDAY GRID -->
+    <section class="chapter chapter-vermilion" id="moments">
+      <div class="wrap">
+        <div class="vermilion-head" data-reveal>
+          <h2 class="display-lg has-stamp">All those annoying trips back to your desk? <span class="stamp-ink">Gone.</span></h2>
+        </div>
+
+        <ul class="moments-grid">
+          <li class="moments-cell" data-reveal>
+            <span class="k-question">Forgot the file on your Desktop?</span>
+            <span class="k-answer">Send it from the street.</span>
+          </li>
+          <li class="moments-cell" data-reveal>
+            <span class="k-question">Big download running?</span>
+            <span class="k-answer">Peek from the kitchen.</span>
+          </li>
+          <li class="moments-cell" data-reveal>
+            <span class="k-question">Need that Mac-only app?</span>
+            <span class="k-answer">Open it in bed.</span>
+          </li>
+          <li class="moments-cell" data-reveal>
+            <span class="k-question">Something got stuck?</span>
+            <span class="k-answer">Fix it in ten seconds.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: DEEP INK FEATURES LEDGER -->
+    <section class="chapter chapter-ink" id="closeup">
+      <div class="wrap closeup-layout">
+        <div class="closeup-left" data-reveal>
+          <div class="ink-head">
+            <h2 class="display-lg">Pocket screen.<br><span class="nowrap">Full-strength</span> Mac.</h2>
+          </div>
+
+          <figure class="type-stage">
+            <div class="closeup-stage-box stage-box-ink">
+              <div class="type-device">
+                <div class="type-screen-well">
+                  <img
+                    class="type-screen-img"
+                    src="../../assets/media/close-type.webp"
+                    width="900"
+                    height="1000"
+                    alt="Close-up of the macOS Dock directly above Traversal's Type to Mac bar, blue Send button, and Command key button."
+                    decoding="sync"
+                  >
+                </div>
+                <img
+                  class="bezel-overlay"
+                  src="bezel-iphone-white-type.webp?v=7"
+                  width="1296"
+                  height="580"
+                  alt=""
+                  aria-hidden="true"
+                  decoding="sync"
+                >
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <ol class="ledger-grid">
+          <li class="ledger-item" data-reveal>
+            <span class="ledger-num num-blue" aria-hidden="true">01</span>
+            <div class="ledger-body">
+              <h3>Type fast, or hit any Mac key.</h3>
+              <p>Write in the bottom bar and tap Send, or pull up every Mac modifier and function key.</p>
+              <div class="kbd-row" aria-label="Supported Mac keys">
+                <kbd>esc</kbd>
+                <kbd>&#8984; Command</kbd>
+                <kbd>&#8997; Option</kbd>
+                <kbd>&#8963; Control</kbd>
+                <kbd>&#8679; Shift</kbd>
+                <kbd>F1 to F12</kbd>
+                <kbd>&larr; &uarr; &darr; &rarr;</kbd>
+              </div>
+            </div>
+          </li>
+
+          <li class="ledger-item" data-reveal>
+            <span class="ledger-num num-vermilion" aria-hidden="true">02</span>
+            <div class="ledger-body">
+              <h3>Your screen is the trackpad.</h3>
+              <p>Tap to click, two fingers to scroll or right click, pinch to zoom, or pair Bluetooth gear.</p>
+            </div>
+          </li>
+
+          <li class="ledger-item" data-reveal>
+            <span class="ledger-num num-blue" aria-hidden="true">03</span>
+            <div class="ledger-body">
+              <h3>One clipboard, both ways.</h3>
+              <p>Copy text or images on your phone and paste on your Mac, or the other way round.</p>
+            </div>
+          </li>
+
+          <li class="ledger-item" data-reveal>
+            <span class="ledger-num num-vermilion" aria-hidden="true">04</span>
+            <div class="ledger-body">
+              <h3>Extra desktops and every Mac.</h3>
+              <p>Create fresh Mac spaces on the fly and swipe sideways on Home between every Mac you own.</p>
+            </div>
+          </li>
+
+          <li class="ledger-item" data-reveal>
+            <span class="ledger-num num-blue" aria-hidden="true">05</span>
+            <div class="ledger-body">
+              <h3 class="has-badge">Touch Mode <span class="badge-soon">Coming soon</span></h3>
+              <p>Tap, drag and pinch macOS directly with your fingers like a touchscreen Mac.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: WARM PAPER 3-MOVE SETUP -->
+    <section class="chapter chapter-paper" id="setup">
+      <div class="wrap">
+        <div class="setup-head" data-reveal>
+          <h2 class="display-lg has-stamp"><span class="text-cobalt">0 accounts.</span> <span class="stamp-vermilion">1 PIN.</span> Straight to your Mac.</h2>
+          <p class="section-sub">Direct end-to-end encryption between your devices, no cloud servers in the middle, and automatic reconnect.</p>
+        </div>
+
+        <ol class="setup-timeline">
+          <li class="timeline-step" data-reveal>
+            <span class="timeline-num num-blue" aria-hidden="true">01</span>
+            <div class="move-copy">
+              <h3>Get the free Mac helper</h3>
+              <p>Install <a href="https://nicky-byte.github.io/traversal-support/download.html">Traversal Host</a> on any Mac running macOS 14 or later.</p>
+            </div>
+          </li>
+
+          <li class="timeline-step" data-reveal>
+            <span class="timeline-num num-vermilion" aria-hidden="true">02</span>
+            <div class="move-copy">
+              <h3>Type the one-time PIN</h3>
+              <p>Pick your Mac on iPhone or iPad and enter the code shown on your Mac screen.</p>
+            </div>
+          </li>
+
+          <li class="timeline-step" data-reveal>
+            <span class="timeline-num num-ink" aria-hidden="true">03</span>
+            <div class="move-copy">
+              <h3>Home Wi-Fi, or anywhere with Tailscale</h3>
+              <p>Zero router setup. Connects right away at home, or from across the world with free <a href="https://tailscale.com" rel="noopener">Tailscale</a>.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: ELECTRIC COBALT FINALE -->
+    <section class="chapter chapter-blue finale" id="cta">
+      <div class="wrap finale-inner" data-reveal>
+        <div class="finale-lead">
+          <img
+            class="closing-icon"
+            src="../../assets/icon-512.png"
+            width="84"
+            height="84"
+            alt="Traversal app icon"
+            decoding="async"
+          >
+          <h2 class="display-lg finale-title"><span class="nowrap">Your desk stays home.</span><br><span class="nowrap">You don't have to.</span></h2>
+        </div>
+        <div class="finale-actions">
+          <a class="btn-paper" href="https://apps.apple.com/app/id6841458541">
+            <svg class="apple-mark" viewBox="0 0 17 20" width="15" height="18" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M13.55 10.57c-.02-2.16 1.76-3.2 1.84-3.25-1-1.47-2.56-1.67-3.11-1.69-1.32-.14-2.59.78-3.26.78-.68 0-1.71-.76-2.82-.74-1.45.02-2.79.84-3.53 2.14-1.51 2.62-.39 6.49 1.08 8.62.72 1.04 1.57 2.21 2.7 2.17 1.08-.04 1.49-.7 2.8-.7 1.3 0 1.68.7 2.82.68 1.17-.02 1.91-1.06 2.62-2.1.82-1.2 1.16-2.37 1.18-2.43-.03-.01-2.3-.88-2.32-3.48zM11.4 4.21c.6-.73 1-1.74.89-2.75-.86.04-1.91.57-2.53 1.3-.55.64-1.04 1.67-.91 2.66.96.07 1.95-.49 2.55-1.21z"/>
+            </svg>
+            <span>Download on the App Store</span>
+          </a>
+          <a class="link-white" href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-top">
+        <a class="brand footer-brand" href="#top" aria-label="Traversal, back to top">
+          <img class="brand-icon" src="../../assets/icon.png" width="28" height="28" alt="">
+          <span>Traversal</span>
+        </a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a>
+          <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+          <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+          <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+          <a href="mailto:hushuhashaeboss@gmail.com">Contact</a>
+        </nav>
+      </div>
+      <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
+    </div>
+  </footer>
+
+  <script src="main.js?v=10" defer></script>
 </body>
 </html>
