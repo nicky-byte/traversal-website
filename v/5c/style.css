@@ -1,5 +1,5 @@
-/* Traversal Variant 5c: Bolder Experience
-   Flat solid palette only. Zero gradients, zero glassmorphism, zero blur. */
+/* Traversal Variant 5c: Official Light-Colorway Adaptive Bezels + Spotlight Path Experience
+   Flat solid palette only. Zero CSS gradients, zero blur. */
 
 :root {
   --blue: #0A84FF;
@@ -99,6 +99,8 @@ div[id] {
 
 /* Shared container */
 .wrap {
+  position: relative;
+  z-index: 2;
   width: 100%;
   max-width: 1240px;
   margin-inline: auto;
@@ -106,7 +108,7 @@ div[id] {
 }
 
 /* =========================================================
-   COMPACT DOCKED SOLID TOP BAR (Fixes heading overlap)
+   FLOATING PAPER PILL TOP BAR (Locked from Variant 5)
    ========================================================= */
 .top-nav {
   position: sticky;
@@ -118,7 +120,6 @@ div[id] {
   pointer-events: none;
 }
 
-/* Floating pill bar, taken from variant 5: solid paper, ink border, hard offset shadow */
 .top-nav-inner {
   pointer-events: auto;
   width: calc(100% - 4px);
@@ -212,8 +213,8 @@ div[id] {
   justify-content: center;
   border: 2px solid var(--ink);
   border-radius: 999px;
-  padding: 13px clamp(18px, 3.8vw, 28px);
-  font-size: clamp(0.94rem, 2.3vw, 1.14rem);
+  padding: 12px clamp(17px, 3.6vw, 28px);
+  font-size: clamp(0.92rem, 2.3vw, 1.12rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -243,7 +244,7 @@ div[id] {
 
 .cta-secondary {
   display: inline-block;
-  font-size: clamp(0.92rem, 2vw, 1.08rem);
+  font-size: clamp(0.9rem, 2vw, 1.06rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   text-decoration: underline;
@@ -276,7 +277,7 @@ div[id] {
   border: 2px solid var(--ink);
   border-radius: 10px;
   padding: 5px 11px;
-  font-size: clamp(0.74rem, 2.2vw, 0.88rem);
+  font-size: clamp(0.72rem, 2.1vw, 0.86rem);
   font-weight: 900;
   letter-spacing: -0.01em;
   line-height: 1.1;
@@ -305,22 +306,28 @@ div[id] {
   transform: rotate(-1.6deg);
 }
 
-.beat-2 .sticker-cobalt,
+.beat-1 .sticker-vermilion,
 .beat-3 .sticker-vermilion {
   border-color: var(--paper);
-  box-shadow: 4px 4px 0 var(--vermilion);
-}
-
-.beat-3 .sticker-vermilion {
   box-shadow: 4px 4px 0 var(--blue);
 }
 
+.beat-1 .sticker-paper,
+.beat-3 .sticker-paper {
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 var(--vermilion);
+}
+
+.beat-4 .sticker-paper {
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
 /* =========================================================
-   ACT 1: PINNED REACTIVE PHONE + WIPING COLOUR BLOCKS
+   ACT 1: PINNED ADAPTIVE HARDWARE + WIPING COLOUR BLOCKS
    ========================================================= */
 .experience-track {
   position: relative;
-  height: 390svh;
+  height: 490svh;
   background-color: var(--blue);
 }
 
@@ -328,7 +335,6 @@ div[id] {
   position: sticky;
   top: 0;
   height: 100svh;
-  /* The colour blocks run up behind the floating pill; the content starts below it. */
   padding-top: var(--nav-h);
   width: 100%;
   overflow: hidden;
@@ -353,6 +359,13 @@ div[id] {
   background-color: var(--blue);
 }
 
+.bg-ink-dock {
+  background-color: var(--ink);
+  border-left: 4px solid var(--vermilion);
+  transform: translate3d(102%, 0, 0);
+  will-change: transform;
+}
+
 .bg-paper {
   background-color: var(--paper);
   border-right: 3px solid var(--ink);
@@ -360,9 +373,9 @@ div[id] {
   will-change: transform;
 }
 
-.bg-ink {
+.bg-ink-spaces {
   background-color: var(--ink);
-  border-left: 4px solid var(--vermilion);
+  border-left: 4px solid var(--blue);
   transform: translate3d(102%, 0, 0);
   will-change: transform;
 }
@@ -379,19 +392,91 @@ div[id] {
   will-change: transform;
 }
 
-/* Stage inner grid: Mobile-first (top copy + bottom live phone in Screen 1) */
+.bg-cobalt-end {
+  background-color: var(--blue);
+  border-top: 4px solid var(--ink);
+  transform: translate3d(0, 103%, 0);
+  will-change: transform;
+}
+
+/* =========================================================
+   SCROLL-DRIVEN STAGE PATH CONNECTOR (Waypoints 01 -> 05)
+   ========================================================= */
+.stage-path-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.stage-path-guide {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 2px;
+  stroke-dasharray: 5 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.45;
+}
+
+.stage-path-rim {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 11px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stage-path-casing {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stage-path-core {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stage-path-puck {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 9;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 999px;
+  background-color: var(--vermilion);
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 0 0 2px var(--paper);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Stage inner grid: Mobile-first */
 .stage-inner {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   width: 100%;
   max-width: 1280px;
   height: 100%;
   margin-inline: auto;
-  padding: 11px 18px 14px;
+  padding: 9px 16px 12px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
-  gap: 8px;
+  gap: 6px;
 }
 
 .stage-left {
@@ -401,8 +486,9 @@ div[id] {
   min-width: 0;
 }
 
-/* Beat progress pills */
+/* Connected Waypoint Beat Rail */
 .beat-rail {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -411,25 +497,60 @@ div[id] {
   box-shadow: 3px 3px 0 var(--ink);
   border-radius: 999px;
   padding: 3px;
-  margin-bottom: 9px;
+  margin-bottom: 8px;
   max-width: 100%;
+  overflow: hidden;
+}
+
+.rail-progress-track {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 2px;
+  height: 3px;
+  background-color: #E3DFD3;
+  border-radius: 999px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rail-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--vermilion);
+  transform-origin: left center;
+  transform: scaleX(0.08);
+  will-change: transform;
 }
 
 .beat-pill {
+  position: relative;
+  z-index: 1;
   appearance: none;
   border: 0;
   background-color: transparent;
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 900;
   letter-spacing: -0.02em;
   line-height: 1;
-  padding: 5px 10px;
+  padding: 5px 8px 7px;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   transition: background-color 120ms ease, color 120ms ease;
+}
+
+.pill-step {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  opacity: 0.68;
 }
 
 .beat-pill:hover {
@@ -440,6 +561,11 @@ div[id] {
 .beat-pill.is-active {
   background-color: var(--ink);
   color: var(--paper);
+}
+
+.beat-pill.is-active .pill-step {
+  color: var(--vermilion);
+  opacity: 1;
 }
 
 /* Single-cell grid deck for zero-clipping kinetic beat panels */
@@ -469,25 +595,26 @@ div[id] {
 
 .beat-1,
 .beat-2,
-.beat-3 {
+.beat-3,
+.beat-4 {
   opacity: 0;
 }
 
 .hero-title {
   color: var(--paper);
-  font-size: clamp(1.74rem, 7.9vw, 2.34rem);
+  font-size: clamp(1.66rem, 7.6vw, 2.28rem);
   line-height: 0.94;
   letter-spacing: -0.042em;
-  max-width: 15.2ch;
-  margin-bottom: 8px;
+  max-width: 15.6ch;
+  margin-bottom: 7px;
 }
 
 .beat-title {
-  font-size: clamp(1.56rem, 7vw, 2.15rem);
+  font-size: clamp(1.48rem, 6.6vw, 2.08rem);
   line-height: 0.95;
   letter-spacing: -0.04em;
-  max-width: 16ch;
-  margin-bottom: 8px;
+  max-width: 16.5ch;
+  margin-bottom: 7px;
 }
 
 .beat-title-ink {
@@ -499,12 +626,12 @@ div[id] {
 }
 
 .beat-lede {
-  font-size: clamp(0.9rem, 3.8vw, 1.02rem);
+  font-size: clamp(0.86rem, 3.6vw, 0.99rem);
   font-weight: 700;
-  line-height: 1.32;
+  line-height: 1.31;
   letter-spacing: -0.015em;
-  max-width: 39ch;
-  margin-bottom: 11px;
+  max-width: 41ch;
+  margin-bottom: 10px;
 }
 
 .beat-lede-light {
@@ -521,22 +648,26 @@ div[id] {
 
 .beat-points {
   list-style: none;
-  margin: 0 0 10px;
+  margin: 0 0 9px;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  max-width: 42ch;
+  gap: 4px;
+  max-width: 43ch;
 }
 
 .beat-points li {
   position: relative;
   padding-left: 14px;
   color: var(--ink-muted);
-  font-size: clamp(0.82rem, 3.4vw, 0.93rem);
+  font-size: clamp(0.8rem, 3.2vw, 0.91rem);
   font-weight: 600;
-  line-height: 1.28;
+  line-height: 1.26;
   letter-spacing: -0.01em;
+}
+
+.beat-points-ink li {
+  color: var(--ink-soft);
 }
 
 .beat-points li::before {
@@ -556,15 +687,15 @@ kbd {
   font-weight: 700;
   line-height: 1.15;
   color: var(--paper);
-  background-color: var(--ink-card);
-  border: 1.5px solid #4A4F5E;
+  background-color: var(--ink);
+  border: 1.5px solid var(--ink);
   border-bottom-width: 2.5px;
   border-radius: 5px;
   padding: 0 5px;
 }
 
 /* =========================================================
-   THE ONE PINNED REACTIVE PHONE
+   OFFICIAL APPLE LIGHT-COLORWAY ADAPTIVE HARDWARE STAGE
    ========================================================= */
 .stage-phone-zone {
   position: relative;
@@ -575,26 +706,26 @@ kbd {
   min-width: 0;
 }
 
-.pinned-phone-rig {
+.device-trio-rig {
   position: relative;
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: center;
   will-change: transform;
 }
 
 .phone-corner-tag {
   position: absolute;
-  top: -10px;
-  right: -22px;
-  z-index: 5;
+  top: -8px;
+  right: -16px;
+  z-index: 12;
   background-color: var(--vermilion);
   color: var(--ink);
   border: 2px solid var(--ink);
   box-shadow: 3px 3px 0 var(--ink);
   border-radius: 999px;
   padding: 4px 10px;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 900;
   letter-spacing: -0.01em;
   line-height: 1;
@@ -602,62 +733,282 @@ kbd {
   transform: rotate(2.5deg);
 }
 
-.pinned-phone-bezel {
-  height: clamp(244px, 41svh, 364px);
-  aspect-ratio: 660 / 1434;
-  width: auto;
-  background-color: var(--ink);
-  padding: 7px;
-  border-radius: 28px;
-  border: 2px solid var(--ink);
-  box-shadow: 0 0 0 2px var(--paper), 7px 7px 0 2px var(--ink);
+/* Hardware shell base: crisp 0px-blur graphic offset plate (safe for WebKit <video>) */
+.device-shell {
+  position: relative;
+  display: block;
+  user-select: none;
 }
 
-.pinned-phone-screen {
+.device-shell::before {
+  content: "";
+  position: absolute;
+  inset: 1.5% 3.5%;
+  z-index: 0;
+  border-radius: 15% / 7%;
+  background-color: var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+  pointer-events: none;
+}
+
+html[data-device-mode="duo"] .hero-device-shell::before,
+.device-shell[data-hw="duo"]::before {
+  inset: 2.2% 4.4%;
+  border-radius: 2.8% 13.4% 13.4% 2.8% / 2% 9.4% 9.4% 2%;
+}
+
+html[data-device-mode="ipad"] .hero-device-shell::before,
+.device-shell[data-hw="ipad"]::before {
+  inset: 2.8% 4.0%;
+  border-radius: 6.8% / 4.8%;
+}
+
+.device-bezel-img {
   position: relative;
+  z-index: 8;
+  display: block;
   width: 100%;
   height: 100%;
-  border-radius: 20px;
+  pointer-events: none;
+}
+
+/* Exact inner screen apertures per official Apple Design Resources frame */
+.device-screen {
+  position: absolute;
+  z-index: 2;
   overflow: hidden;
   background-color: #000000;
 }
 
-.screen-layer {
+/* Default / iPhone 18 Pro Silver (728 x 1500) */
+.hero-device-shell,
+.device-shell[data-hw="iphone"] {
+  height: clamp(228px, 39.5svh, 352px);
+  aspect-ratio: 728 / 1500;
+  width: auto;
+}
+
+.hero-device-screen,
+.device-shell[data-hw="iphone"] > .device-screen {
+  left: 3.1%;
+  top: 1.3%;
+  width: 93.8%;
+  height: 97.4%;
+  border-radius: 15.6% / 7.2%;
+}
+
+/* iPhone Duo Star White (1074 x 1500) */
+html[data-device-mode="duo"] .hero-device-shell,
+.device-shell[data-hw="duo"] {
+  aspect-ratio: 1074 / 1500;
+}
+
+html[data-device-mode="duo"] .hero-device-shell {
+  height: clamp(222px, 38.5svh, 344px);
+}
+
+html[data-device-mode="duo"] .hero-device-screen,
+.device-shell[data-hw="duo"] > .device-screen {
+  left: 4.1%;
+  top: 1.9%;
+  width: 93.2%;
+  height: 96.4%;
+  border-radius: 3.2% 13.4% 13.4% 3.2% / 2.2% 9.6% 9.6% 2.2%;
+}
+
+/* iPad Pro M5 Silver (1067 x 1500) */
+html[data-device-mode="ipad"] .hero-device-shell,
+.device-shell[data-hw="ipad"] {
+  aspect-ratio: 1067 / 1500;
+}
+
+html[data-device-mode="ipad"] .hero-device-shell {
+  height: clamp(250px, 42svh, 420px);
+}
+
+html[data-device-mode="ipad"] .hero-device-screen,
+.device-shell[data-hw="ipad"] > .device-screen {
+  left: 3.6%;
+  top: 2.5%;
+  width: 92.8%;
+  height: 95.0%;
+  border-radius: 7.2% / 5.1%;
+}
+
+/* Toggle exact official bezel image on Hero without JS flash */
+.hero-bezel-iphone,
+.hero-bezel-duo,
+.hero-bezel-ipad {
+  display: none;
+}
+
+html[data-device-mode="iphone"] .hero-bezel-iphone,
+html[data-device-mode="all"] .hero-bezel-iphone {
+  display: block;
+}
+
+html[data-device-mode="duo"] .hero-bezel-duo {
+  display: block;
+}
+
+html[data-device-mode="ipad"] .hero-bezel-ipad {
+  display: block;
+}
+
+/* Companion flankers (hidden on single-device mobile/tablet modes; shown on 'all') */
+.device-companion {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+html[data-device-mode="all"] .device-companion {
+  display: block;
+}
+
+.companion-ipad {
+  z-index: 1;
+  transform: translate3d(-82%, -48%, 0) rotate(-5.5deg);
+}
+
+.companion-ipad .device-shell {
+  height: clamp(184px, 31svh, 276px);
+}
+
+.companion-duo {
+  z-index: 2;
+  transform: translate3d(-14%, -45%, 0) rotate(5.5deg);
+}
+
+.companion-duo .device-shell {
+  height: clamp(172px, 29svh, 258px);
+}
+
+.companion-shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+}
+
+.companion-shot-home {
+  object-position: center 84%;
+}
+
+.hero-device-wrap {
+  position: relative;
+  z-index: 5;
+  will-change: transform;
+}
+
+/* Inside Hero Screen: Live Video + 720x1566 Camera Canvas + Spotlight Matte */
+.screen-video {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  opacity: 1;
+  will-change: opacity;
+}
+
+.screen-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 720 / 1566;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.canvas-layer {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  will-change: transform, opacity;
-}
-
-.screen-video {
-  z-index: 1;
-  opacity: 1;
+  object-fit: fill;
+  will-change: opacity;
 }
 
 .screen-home {
-  z-index: 2;
+  z-index: 1;
   opacity: 0;
 }
 
 .screen-full {
-  z-index: 3;
+  z-index: 2;
   opacity: 0;
 }
 
-/* Flat geometric touch target pulse (Beat 1 tap into full desktop) */
+/* Exact 1.25x Retina sub-crops mapped onto y=754..1554 of 720x1566 */
+.screen-closeup-sublayer {
+  position: absolute;
+  left: 0;
+  top: 48.15%;
+  width: 100%;
+  height: 51.09%;
+  display: block;
+  object-fit: fill;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.screen-dock {
+  z-index: 3;
+}
+
+.screen-type {
+  z-index: 4;
+}
+
+.screen-menu {
+  z-index: 5;
+}
+
+/* SVG Spotlight Matte + Crisp Focus Rings */
+.spotlight-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.spotlight-ring {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 2.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.spotlight-ring-b {
+  stroke: var(--vermilion);
+}
+
+/* Geometric touch target pulse (tap & trackpad cursor glide) */
 .touch-ring {
   position: absolute;
   left: 50%;
-  top: 47%;
-  width: 54px;
-  height: 54px;
-  margin-left: -27px;
-  margin-top: -27px;
-  z-index: 4;
+  top: 48%;
+  width: 50px;
+  height: 50px;
+  margin-left: -25px;
+  margin-top: -25px;
+  z-index: 7;
   border: 3px solid var(--vermilion);
   background-color: transparent;
   border-radius: 999px;
@@ -670,64 +1021,22 @@ kbd {
 }
 
 .touch-dot {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   border-radius: 999px;
   background-color: var(--paper);
   border: 2px solid var(--ink);
 }
 
-/* Pop-out Close-Up Zoom Card (900x1000 real captures over the pinned phone) */
-.closeup-loupe {
-  position: absolute;
-  left: 50%;
-  bottom: 18px;
-  width: clamp(210px, 60vw, 256px);
-  aspect-ratio: 900 / 1000;
-  z-index: 6;
-  border-radius: 20px;
-  border: 2.5px solid var(--paper);
-  background-color: #000000;
-  box-shadow: 7px 7px 0 var(--vermilion);
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate3d(-50%, 16px, 0) scale(0.86);
-  will-change: transform, opacity;
-}
-
-.loupe-shot {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.screen-dock {
-  z-index: 1;
-}
-
-.screen-type {
-  z-index: 2;
-}
-
-.screen-menu {
-  z-index: 3;
-}
-
-/* Popping bottom phone callout stickers */
+/* Popping bottom hardware callout stickers */
 .phone-pop-caption {
   position: absolute;
-  bottom: -13px;
-  z-index: 8;
+  bottom: -12px;
+  z-index: 12;
   border: 2px solid var(--ink);
   border-radius: 999px;
   padding: 4px 12px;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 900;
   letter-spacing: -0.01em;
   line-height: 1.1;
@@ -747,90 +1056,112 @@ kbd {
 .phone-pop-1 {
   background-color: var(--vermilion);
   color: var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
+  border-color: var(--paper);
+  box-shadow: 3px 3px 0 var(--blue);
   opacity: 0;
 }
 
 .phone-pop-2 {
   background-color: var(--blue);
   color: var(--paper);
-  border-color: var(--paper);
-  box-shadow: 3px 3px 0 var(--vermilion);
+  box-shadow: 3px 3px 0 var(--ink);
   opacity: 0;
 }
 
 .phone-pop-3 {
   background-color: var(--paper);
   color: var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--vermilion);
+  opacity: 0;
+}
+
+.phone-pop-4 {
+  background-color: var(--ink);
+  color: var(--paper);
+  border-color: var(--paper);
+  box-shadow: 3px 3px 0 var(--vermilion);
   opacity: 0;
 }
 
 /* Narrow handset tuning (344px to 379px) */
 @media (max-width: 379px) {
   .stage-inner {
-    padding: 8px 14px 11px;
-    gap: 6px;
+    padding: 7px 12px 10px;
+    gap: 5px;
   }
 
   .beat-rail {
-    margin-bottom: 7px;
+    margin-bottom: 6px;
     padding: 2px;
+    gap: 1px;
   }
 
   .beat-pill {
-    font-size: 0.72rem;
-    padding: 4px 8px;
+    font-size: 0.67rem;
+    padding: 4px 6px 6px;
+    gap: 2px;
+  }
+
+  .pill-step {
+    display: none;
   }
 
   .hero-title {
-    font-size: 1.72rem;
-    margin-bottom: 6px;
+    font-size: 1.58rem;
+    margin-bottom: 5px;
   }
 
   .beat-title {
-    font-size: 1.5rem;
-    margin-bottom: 6px;
+    font-size: 1.42rem;
+    margin-bottom: 5px;
   }
 
   .beat-lede {
-    font-size: 0.88rem;
-    margin-bottom: 9px;
+    font-size: 0.83rem;
+    margin-bottom: 8px;
   }
 
   .btn-primary {
-    padding: 11px 17px;
-    font-size: 0.92rem;
+    padding: 10px 15px;
+    font-size: 0.88rem;
   }
 
-  .pinned-phone-bezel {
-    height: clamp(226px, 38.5svh, 312px);
-    padding: 6px;
-    border-radius: 25px;
-  }
-
-  .pinned-phone-screen {
-    border-radius: 18px;
+  .hero-device-shell,
+  html[data-device-mode="duo"] .hero-device-shell {
+    height: clamp(206px, 36.5svh, 294px);
   }
 }
 
-/* Tablet portrait breathing room (640px to 959px) */
+/* Tablet portrait & unfolded Duo breathing room (640px to 959px) */
 @media (min-width: 640px) and (max-width: 959px) {
   .stage-inner {
-    padding: 20px 36px 24px;
+    padding: 18px 34px 22px;
   }
 
   .hero-title {
-    font-size: 2.55rem;
+    font-size: 2.45rem;
     max-width: 16ch;
   }
 
   .beat-title {
-    font-size: 2.3rem;
+    font-size: 2.2rem;
   }
 
-  .pinned-phone-bezel {
-    height: clamp(320px, 44svh, 430px);
+  .hero-device-shell {
+    height: clamp(300px, 43svh, 420px);
+  }
+
+  html[data-device-mode="duo"] .hero-device-shell,
+  html[data-device-mode="ipad"] .hero-device-shell {
+    height: clamp(300px, 43svh, 430px);
+  }
+
+  .companion-ipad .device-shell {
+    height: clamp(240px, 34svh, 336px);
+  }
+
+  .companion-duo .device-shell {
+    height: clamp(224px, 32svh, 314px);
   }
 }
 
@@ -841,7 +1172,7 @@ kbd {
     bottom: 0;
     left: auto;
     right: 0;
-    width: 45%;
+    width: 46%;
     height: 100%;
     border-top: 0;
     border-left: 4px solid var(--vermilion);
@@ -849,54 +1180,59 @@ kbd {
   }
 
   .stage-inner {
-    padding: clamp(24px, 4vh, 48px) clamp(32px, 5vw, 64px);
-    grid-template-columns: minmax(0, 1.26fr) minmax(320px, 0.94fr);
+    padding: clamp(20px, 3.5vh, 44px) clamp(28px, 4.5vw, 56px);
+    grid-template-columns: minmax(0, 1.16fr) minmax(380px, 1.04fr);
     grid-template-rows: minmax(0, 1fr);
     align-items: center;
-    gap: clamp(36px, 5vw, 80px);
+    gap: clamp(28px, 4vw, 64px);
   }
 
   .beat-rail {
     padding: 4px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     box-shadow: 4px 4px 0 var(--ink);
+    gap: 3px;
   }
 
   .beat-pill {
-    font-size: 0.86rem;
-    padding: 7px 14px;
+    font-size: 0.84rem;
+    padding: 7px 12px 9px;
+  }
+
+  .pill-step {
+    font-size: 0.72rem;
   }
 
   .hero-title {
-    font-size: clamp(3.1rem, 4.85vw, 5.15rem);
+    font-size: clamp(2.9rem, 4.55vw, 4.85rem);
     line-height: 0.93;
     max-width: 14.8ch;
-    margin-bottom: 18px;
-  }
-
-  .beat-title {
-    font-size: clamp(2.7rem, 4.2vw, 4.45rem);
-    line-height: 0.94;
-    max-width: 15ch;
     margin-bottom: 16px;
   }
 
+  .beat-title {
+    font-size: clamp(2.5rem, 3.95vw, 4.2rem);
+    line-height: 0.94;
+    max-width: 15.6ch;
+    margin-bottom: 15px;
+  }
+
   .beat-lede {
-    font-size: clamp(1.16rem, 1.55vw, 1.38rem);
+    font-size: clamp(1.1rem, 1.45vw, 1.32rem);
     line-height: 1.38;
-    margin-bottom: 24px;
-    max-width: 38ch;
+    margin-bottom: 22px;
+    max-width: 39ch;
   }
 
   .beat-points {
-    gap: 11px;
-    margin-bottom: 22px;
-    max-width: 45ch;
+    gap: 10px;
+    margin-bottom: 20px;
+    max-width: 44ch;
   }
 
   .beat-points li {
-    font-size: clamp(1rem, 1.2vw, 1.12rem);
-    line-height: 1.4;
+    font-size: clamp(0.98rem, 1.16vw, 1.1rem);
+    line-height: 1.38;
     padding-left: 18px;
   }
 
@@ -912,42 +1248,92 @@ kbd {
 
   .pop-sticker {
     padding: 7px 14px;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
   }
 
-  .pinned-phone-bezel {
-    height: min(71svh, 596px);
-    padding: 9px;
-    border-radius: 35px;
-    box-shadow: 0 0 0 2px var(--paper), 10px 10px 0 2px var(--ink);
+  /* Hero & Trio sizing on desktop */
+  .hero-device-shell {
+    height: clamp(390px, min(66svh, 42vw), 556px);
   }
 
-  .pinned-phone-screen {
-    border-radius: 26px;
+  html[data-device-mode="duo"] .hero-device-shell,
+  html[data-device-mode="ipad"] .hero-device-shell {
+    height: clamp(380px, min(64svh, 38vw), 530px);
+  }
+
+  .companion-ipad .device-shell {
+    height: clamp(300px, min(51svh, 29vw), 426px);
+  }
+
+  .companion-duo .device-shell {
+    height: clamp(276px, min(47svh, 27vw), 392px);
   }
 
   .phone-corner-tag {
     top: -12px;
-    right: -26px;
+    right: -20px;
     padding: 6px 13px;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     box-shadow: 4px 4px 0 var(--ink);
   }
 
   .phone-pop-caption {
     bottom: -16px;
     padding: 6px 15px;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     box-shadow: 4px 4px 0 var(--ink);
   }
+}
 
-  .closeup-loupe {
-    width: 344px;
-    bottom: 22px;
-    border-radius: 24px;
-    border-width: 3px;
-    box-shadow: 10px 10px 0 var(--vermilion);
-  }
+/* =========================================================
+   CONTINUOUS JOURNEY PATH TAIL (Waypoints 06 -> 10)
+   ========================================================= */
+.journey-tail-wrap {
+  position: relative;
+}
+
+.journey-tail-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tail-path-guide {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2px;
+  stroke-dasharray: 6 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.22;
+}
+
+.tail-path-rim {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 12px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tail-path-casing {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tail-path-core {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* =========================================================
@@ -983,6 +1369,32 @@ kbd {
   margin-bottom: clamp(28px, 4.5vw, 48px);
 }
 
+.eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 14px;
+}
+
+.waypoint-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 900;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--paper);
+}
+
+.chip-ink {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
 .eyebrow-sticker {
   display: inline-block;
   background-color: var(--paper);
@@ -991,11 +1403,17 @@ kbd {
   box-shadow: 4px 4px 0 var(--ink);
   border-radius: 999px;
   padding: 5px 13px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 900;
   letter-spacing: -0.01em;
-  margin-bottom: 14px;
   transform: rotate(-2deg);
+}
+
+.sticker-tilt-alt {
+  background-color: var(--ink);
+  color: var(--paper);
+  box-shadow: 4px 4px 0 var(--paper);
+  transform: rotate(1.6deg);
 }
 
 .vermilion-title {
@@ -1021,6 +1439,7 @@ kbd {
   margin: 0;
   padding: 0;
   border-top: 2px solid var(--ink);
+  background-color: var(--vermilion);
 }
 
 .kinetic-row {
@@ -1099,20 +1518,22 @@ kbd {
 }
 
 .setup-sub {
-  font-size: clamp(1.02rem, 2vw, 1.28rem);
+  font-size: clamp(1.02rem, 2vw, 1.26rem);
   font-weight: 700;
   line-height: 1.38;
   letter-spacing: -0.015em;
   color: var(--ink-soft);
-  max-width: 46ch;
+  max-width: 48ch;
 }
 
-/* Editorial typographic moves ledger (not boxy form cards) */
 .moves-list {
+  position: relative;
+  z-index: 2;
   list-style: none;
   margin: 0;
   padding: 0;
   border-top: 2px solid var(--ink);
+  background-color: var(--paper);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
@@ -1128,6 +1549,8 @@ kbd {
 }
 
 .move-stamp {
+  position: relative;
+  z-index: 3;
   width: 46px;
   height: 46px;
   border: 2px solid var(--ink);
@@ -1220,6 +1643,8 @@ kbd {
 
 /* Closing Call to Action Banner */
 .closing-banner {
+  position: relative;
+  z-index: 3;
   margin-top: clamp(38px, 6vw, 68px);
   background-color: var(--blue);
   color: var(--paper);
@@ -1268,6 +1693,7 @@ kbd {
   letter-spacing: -0.01em;
   white-space: nowrap;
   transform: rotate(-2.2deg);
+  will-change: transform;
 }
 
 .closing-title {
@@ -1327,7 +1753,7 @@ kbd {
 }
 
 /* =========================================================
-   COMPACT INK FOOTER (~180px tall)
+   COMPACT INK FOOTER
    ========================================================= */
 .site-footer {
   background-color: var(--ink);
@@ -1400,14 +1826,19 @@ kbd {
   }
 
   .stage-bgs,
+  .stage-path-svg,
+  .stage-path-puck,
+  .journey-tail-svg,
   .beat-rail,
   .touch-ring,
-  .closeup-loupe,
+  .spotlight-svg,
   .phone-pop-1,
   .phone-pop-2,
   .phone-pop-3,
+  .phone-pop-4,
   .screen-home,
-  .screen-full {
+  .screen-full,
+  .screen-closeup-sublayer {
     display: none !important;
   }
 
@@ -1449,14 +1880,14 @@ kbd {
 
   .beat-1 {
     order: 3;
-    background-color: var(--paper);
+    background-color: var(--ink);
     border-top: 2px solid var(--ink);
     padding-block: 40px;
   }
 
   .beat-2 {
     order: 4;
-    background-color: var(--ink);
+    background-color: var(--paper);
     border-top: 2px solid var(--ink);
     padding-block: 40px;
   }
@@ -1464,11 +1895,19 @@ kbd {
   .beat-3 {
     order: 5;
     background-color: var(--ink);
-    border-top: 2px solid var(--ink-rule);
-    padding-block: 36px 44px;
+    border-top: 2px solid var(--ink);
+    padding-block: 40px;
   }
 
-  .pinned-phone-rig,
+  .beat-4 {
+    order: 6;
+    background-color: var(--blue);
+    border-top: 2px solid var(--ink);
+    padding-block: 40px;
+  }
+
+  .device-trio-rig,
+  .hero-device-wrap,
   .pop-sticker,
   .vermilion-title,
   .stamp-gone,
@@ -1482,7 +1921,7 @@ kbd {
 
   @media (min-width: 960px) {
     .stage-inner {
-      grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
     }
 
     .beat-0 {
@@ -1496,7 +1935,8 @@ kbd {
 
     .beat-1,
     .beat-2,
-    .beat-3 {
+    .beat-3,
+    .beat-4 {
       grid-column: 1 / -1;
       padding-inline: clamp(32px, 6vw, 80px);
     }
