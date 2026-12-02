@@ -658,9 +658,9 @@ html[data-device-mode="ipad"] .hero-video {
 
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 5.2fr) minmax(0, 6.8fr);
+    grid-template-columns: minmax(0, 5.1fr) minmax(0, 6.9fr);
     align-items: center;
-    gap: 48px;
+    gap: 40px;
   }
 
   .hero-device-shell {
@@ -675,50 +675,49 @@ html[data-device-mode="ipad"] .hero-video {
     width: 372px;
   }
 
-  /* Upright 3-device official Apple family in 'all' mode, strictly contained inside right column */
+  /* Descending left-to-right desktop family: Silver iPad Pro M5 -> Star White iPhone Duo -> Silver iPhone 18 Pro */
   html[data-device-mode="all"] .hardware-family {
     align-items: flex-end;
     justify-content: flex-end;
+  }
+
+  html[data-device-mode="all"] .companion-unit {
+    display: block;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  html[data-device-mode="all"] .companion-ipad {
+    z-index: 1;
+    width: 260px;
+  }
+
+  html[data-device-mode="all"] .companion-ipad .device-shell {
+    border-radius: 8.2% / 5.8%;
+    box-shadow: 0 24px 52px rgba(5, 24, 58, 0.44);
+  }
+
+  html[data-device-mode="all"] .companion-duo {
+    z-index: 2;
+    width: 224px;
+    margin-left: -60px;
+  }
+
+  html[data-device-mode="all"] .companion-duo .device-shell {
+    border-radius: 3.6% 15.2% 15.2% 3.6% / 2.5% 10.6% 10.6% 2.5%;
+    box-shadow: -12px 24px 52px rgba(5, 24, 58, 0.52);
   }
 
   html[data-device-mode="all"] .primary-unit {
     width: auto;
     z-index: 3;
     flex-shrink: 0;
+    margin-left: -40px;
   }
 
   html[data-device-mode="all"] .hero-device-shell {
-    width: 208px;
-    box-shadow: 0 28px 64px rgba(5, 24, 58, 0.62);
-  }
-
-  html[data-device-mode="all"] .companion-unit {
-    display: block;
-    position: relative;
-    z-index: 2;
-    flex-shrink: 0;
-  }
-
-  html[data-device-mode="all"] .companion-ipad {
-    width: 204px;
-    margin-right: -40px;
-    margin-bottom: 16px;
-  }
-
-  html[data-device-mode="all"] .companion-ipad .device-shell {
-    border-radius: 8.2% / 5.8%;
-    box-shadow: 0 20px 48px rgba(5, 24, 58, 0.45);
-  }
-
-  html[data-device-mode="all"] .companion-duo {
-    width: 184px;
-    margin-left: -36px;
-    margin-bottom: 16px;
-  }
-
-  html[data-device-mode="all"] .companion-duo .device-shell {
-    border-radius: 3.6% 15.2% 15.2% 3.6% / 2.5% 10.6% 10.6% 2.5%;
-    box-shadow: 0 20px 48px rgba(5, 24, 58, 0.45);
+    width: 128px;
+    box-shadow: -12px 24px 56px rgba(5, 24, 58, 0.62);
   }
 
   .companion-media {
@@ -728,12 +727,12 @@ html[data-device-mode="ipad"] .hero-video {
 
   .media-ipad-desktop {
     object-fit: cover;
-    object-position: center 100%;
+    object-position: left 100%;
   }
 
-  .media-duo-desktop {
+  .media-duo-menu {
     object-fit: cover;
-    object-position: right 100%;
+    object-position: left 100%;
   }
 }
 
@@ -744,18 +743,21 @@ html[data-device-mode="ipad"] .hero-video {
 }
 
 @media (min-width: 1200px) {
-  html[data-device-mode="all"] .hero-device-shell {
-    width: 232px;
-  }
-
   html[data-device-mode="all"] .companion-ipad {
-    width: 228px;
-    margin-right: -44px;
+    width: 316px;
   }
 
   html[data-device-mode="all"] .companion-duo {
-    width: 204px;
-    margin-left: -40px;
+    width: 272px;
+    margin-left: -72px;
+  }
+
+  html[data-device-mode="all"] .primary-unit {
+    margin-left: -48px;
+  }
+
+  html[data-device-mode="all"] .hero-device-shell {
+    width: 156px;
   }
 }
 
