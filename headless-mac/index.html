@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Run a headless Mac with remote desktop from iPhone</title>
-<meta name="description" content="Set up a headless Mac mini or Mac Studio with no monitor: HDMI dummy plug vs virtual display, FileVault, auto-login and permissions.">
+<meta name="description" content="Set up a headless Mac mini or Mac Studio with no monitor: display setup, FileVault, auto-login, Energy Saver and permissions.">
 <link rel="canonical" href="https://usetraversal.app/headless-mac/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
 <meta property="og:title" content="Run a headless Mac with remote desktop from iPhone">
-<meta property="og:description" content="Set up a headless Mac mini or Mac Studio with no monitor: HDMI dummy plug vs virtual display, FileVault, auto-login and permissions.">
+<meta property="og:description" content="Set up a headless Mac mini or Mac Studio with no monitor: display setup, FileVault, auto-login, Energy Saver and permissions.">
 <meta property="og:url" content="https://usetraversal.app/headless-mac/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -75,7 +75,7 @@
     {
       "@type": "Article",
       "headline": "Run a headless Mac and reach it with remote desktop",
-      "description": "Set up a headless Mac mini or Mac Studio with no monitor: HDMI dummy plug vs virtual display, FileVault, auto-login and permissions.",
+      "description": "Set up a headless Mac mini or Mac Studio with no monitor: display setup, FileVault, auto-login, Energy Saver and permissions.",
       "image": "https://usetraversal.app/assets/media/og.jpg",
       "datePublished": "2026-12-07",
       "dateModified": "2026-12-07",
@@ -100,10 +100,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Does Traversal work on a headless Mac mini without a dummy plug?",
+          "name": "What must I set up on a headless Mac mini before unplugging the monitor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We do not promise headless operation without a display because Traversal does not create a software virtual display. Plugging in an inexpensive 4K HDMI dummy plug gives macOS a real display signal and ensures reliable capture."
+            "text": "Install Traversal Host, approve Screen Recording and Accessibility permissions while a display is attached, disable automatic sleep in Energy Saver, and test connecting from your iPhone or iPad before unplugging the monitor."
           }
         },
         {
@@ -152,15 +152,15 @@
 <main id="main">
   <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / Headless Mac</p>
   <h1>Run a headless Mac and reach it with remote desktop</h1>
-  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Display detection, HDMI dummy plugs and FileVault.</p>
+  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Display setup, permissions, Energy Saver and FileVault.</p>
 
-  <p class="lede">Running a Mac headless (a Mac mini or Mac Studio with no physical monitor, keyboard or mouse attached) exposes four macOS traps that desktop users never see: <strong>no display framebuffer</strong>, <strong>FileVault pre-boot lockouts</strong>, <strong>Screen Recording dialogs nobody can click</strong>, and <strong>automatic sleep</strong>. Here is how to solve each one cleanly without relying on unconfirmed virtual-display promises.</p>
+  <p class="lede">Running a Mac headless (a Mac mini or Mac Studio with no physical monitor, keyboard or mouse attached) exposes four macOS traps that desktop users never see: <strong>no display framebuffer</strong>, <strong>FileVault pre-boot lockouts</strong>, <strong>Screen Recording dialogs nobody can click</strong>, and <strong>automatic sleep</strong>. Here is how to handle each one cleanly before moving your Mac into a closet or shelf.</p>
 
-  <h2>Trap 1: The missing display problem (dummy HDMI plug vs virtual display)</h2>
+  <h2>Trap 1: Display setup on a headless Mac</h2>
   <p>When no display is plugged into a Mac mini or Mac Studio, macOS may not initialise GPU-accelerated desktop scaling, leaving remote sessions black or stuck at a low fallback resolution.</p>
   <ul>
-    <li><strong>With Traversal (HDMI dummy plug):</strong> Because Traversal has <strong>no built-in virtual display</strong>, plug a standard 4K HDMI EDID dummy plug into the Mac's HDMI port. macOS immediately sees a real hardware monitor with full GPU acceleration, letting Traversal stream up to 120 fps and full 4:4:4 Sharp Text cleanly.</li>
-    <li><strong>If you refuse to use a hardware dongle:</strong> Use software that creates a virtual display, such as BetterDisplay alongside a remote client, or remote apps that ship built-in virtual displays like Screens 5.10+, Sill, OpenScreens, Jump Desktop or Mirage.</li>
+    <li><strong>With standard VNC or physical-display apps:</strong> Apps that only mirror a physical display (including standard macOS Screen Sharing) can drop resolution when no monitor is plugged in, which is why many Mac mini owners use a monitor or HDMI dummy plug.</li>
+    <li><strong>With Traversal and modern Mac-first apps:</strong> Configure Screen Recording and Accessibility while a display is attached and test a full session from your iPhone or iPad before moving the Mac headless. Apps like Screens 5.10+, Sill, OpenScreens, Jump Desktop and Mirage also document virtual display modes.</li>
   </ul>
 
   <h2>Trap 2: Enabling Screen Recording and Accessibility before going headless</h2>
@@ -184,8 +184,8 @@
 
   <h2>Frequently asked questions</h2>
   <section class="qa">
-    <h3>Does Traversal work on a headless Mac mini without a dummy plug?</h3>
-    <p>We do not promise headless operation without a display because Traversal does not create a software virtual display. Plugging in an inexpensive 4K HDMI dummy plug gives macOS a real display signal and ensures reliable capture.</p>
+    <h3>What must I set up on a headless Mac mini before unplugging the monitor?</h3>
+    <p>Install Traversal Host, approve Screen Recording and Accessibility permissions while a display is attached, disable automatic sleep in Energy Saver, and test connecting from your iPhone or iPad before unplugging the monitor.</p>
     <h3>Can I unlock FileVault remotely from my iPhone with Traversal?</h3>
     <p>No. FileVault pre-boot decryption happens before macOS loads user launch agents such as Traversal Host or Tailscale. You must unlock FileVault locally after a cold boot.</p>
     <h3>What happens if my headless Mac loses power while I am away?</h3>

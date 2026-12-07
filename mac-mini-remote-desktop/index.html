@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mac mini remote desktop from iPhone or iPad</title>
-<meta name="description" content="Control a Mac mini from your iPhone or iPad. Power settings, Ethernet, Tailscale and the HDMI dummy plug requirement.">
+<meta name="description" content="Control a Mac mini from your iPhone or iPad. Power settings, Ethernet, permissions, Tailscale and headless setup.">
 <link rel="canonical" href="https://usetraversal.app/mac-mini-remote-desktop/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
 <meta property="og:title" content="Mac mini remote desktop from iPhone or iPad">
-<meta property="og:description" content="Control a Mac mini from your iPhone or iPad. Power settings, Ethernet, Tailscale and the HDMI dummy plug requirement.">
+<meta property="og:description" content="Control a Mac mini from your iPhone or iPad. Power settings, Ethernet, permissions, Tailscale and headless setup.">
 <meta property="og:url" content="https://usetraversal.app/mac-mini-remote-desktop/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -75,7 +75,7 @@
     {
       "@type": "Article",
       "headline": "Mac mini remote desktop from your iPhone or iPad",
-      "description": "Control a Mac mini from your iPhone or iPad. Power settings, Ethernet, Tailscale and the HDMI dummy plug requirement.",
+      "description": "Control a Mac mini from your iPhone or iPad. Power settings, Ethernet, permissions, Tailscale and headless setup.",
       "image": "https://usetraversal.app/assets/media/og.jpg",
       "datePublished": "2026-12-07",
       "dateModified": "2026-12-07",
@@ -103,7 +103,7 @@
           "name": "Do I need a monitor plugged into my Mac mini to use Traversal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You need either a real monitor or an inexpensive HDMI dummy plug plugged into the Mac mini, because Traversal mirrors the Mac's real display and does not create a software virtual display."
+            "text": "Connect a monitor during initial setup to install Traversal Host, grant Screen Recording and Accessibility permissions, disable automatic sleep in Energy Saver, and pair your iPhone or iPad before going headless."
           }
         },
         {
@@ -154,7 +154,7 @@
   <h1>Mac mini remote desktop from your iPhone or iPad</h1>
   <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Setup for M1, M2, M4 and Intel Mac mini hosts on macOS 14+.</p>
 
-  <p class="lede">A Mac mini is the most popular always-on Mac host for remote desktop because it uses very little power, has built-in Ethernet and sits quietly on a shelf. One critical caveat before you unplug its monitor: <strong>Traversal does not create a virtual display</strong>. If you run your Mac mini completely headless with no monitor attached, plug in a cheap <strong>HDMI dummy plug</strong> so macOS keeps hardware display acceleration active.</p>
+  <p class="lede">A Mac mini is the most popular always-on Mac host for remote desktop because it uses very little power, has built-in Ethernet and sits quietly on a shelf. Before unplugging its monitor, install Traversal Host, approve macOS Screen Recording and Accessibility permissions, disable automatic sleep in Energy Saver and verify your iPhone or iPad connection.</p>
 
   <h2>Why a Mac mini works so well with remote desktop</h2>
   <ul>
@@ -166,7 +166,7 @@
   <h2>Essential Mac mini settings before you tuck it away</h2>
   <ol>
     <li><strong>Disable automatic sleep:</strong> Open <strong>System Settings &gt; Energy Saver</strong>. Turn ON <strong>Prevent automatic sleeping when the display is off</strong> and turn ON <strong>Start up automatically after a power failure</strong>.</li>
-    <li><strong>Attach a monitor OR an HDMI dummy plug:</strong> Without any display detected on HDMI or USB-C/Thunderbolt, macOS can drop resolution or fail to render frames smoothly for screen capture apps that do not inject a virtual display. A 4K HDMI dummy plug costs roughly $6 to $10 and solves hardware display detection permanently. (If you want software virtual displays with no dongle, look at Screens 5.10+, Sill, OpenScreens or taco.)</li>
+    <li><strong>Complete first-run setup with a monitor attached:</strong> Grant macOS Screen Recording and Accessibility permissions, configure Energy Saver, and test a session before moving the Mac mini headless. (If you use standard VNC or another app that only mirrors a physical monitor, a monitor or HDMI dummy plug avoids low-resolution fallbacks.)</li>
     <li><strong>Install Traversal Host and permissions locally:</strong> Connect a monitor and keyboard once, install free <a href="https://nicky-byte.github.io/traversal-support/download.html">Traversal Host</a> (macOS 14+), approve Screen Recording and Accessibility, and pair your iPhone with the PIN.</li>
     <li><strong>Install Tailscale for away-from-home access:</strong> Install free Tailscale on the Mac mini and your iPhone/iPad using the same account. See <a href="/remote-desktop-over-tailscale/">remote desktop over Tailscale</a>.</li>
   </ol>
@@ -177,7 +177,7 @@
   <h2>Frequently asked questions</h2>
   <section class="qa">
     <h3>Do I need a monitor plugged into my Mac mini to use Traversal?</h3>
-    <p>You need either a real monitor or an inexpensive HDMI dummy plug plugged into the Mac mini, because Traversal mirrors the Mac's real display and does not create a software virtual display.</p>
+    <p>Connect a monitor during initial setup to install Traversal Host, grant Screen Recording and Accessibility permissions, disable automatic sleep in Energy Saver, and pair your iPhone or iPad before going headless.</p>
     <h3>Which Mac mini models work with Traversal?</h3>
     <p>Any Apple silicon (M1, M2, M4) or Intel Mac mini running macOS 14 Sonoma or later works with Traversal Host.</p>
     <h3>Can I reach my Mac mini over 5G from my iPhone?</h3>

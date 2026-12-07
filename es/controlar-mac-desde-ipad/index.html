@@ -131,7 +131,7 @@
           "name": "¿Cómo controlo un Mac mini con iPad si no tengo monitor conectado?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Con Traversal, enchufa un adaptador HDMI dummy al puerto HDMI del Mac mini para que macOS genere señal de vídeo, desactiva el reposo automático en Ahorro de energía y vincula tu iPad."
+            "text": "Con Traversal, instala Traversal Host y concede los permisos de macOS antes de quitar el monitor, desactiva el reposo automático en Ahorro de energía y vincula tu iPad."
           }
         }
       ]
@@ -199,7 +199,7 @@
           <td><strong>Escritorio remoto (Traversal, Sill, Screens 5, Jump Desktop)</strong></td>
           <td>Control completo del escritorio de macOS desde el iPad</td>
           <td>Casa por Wi-Fi o cualquier lugar por Tailscale / internet</td>
-          <td>Sí (con conector HDMI dummy en Traversal, o pantalla virtual en Sill / Screens 5.10 / Jump)</td>
+          <td>Sí (configurando permisos y Ahorro de energía en el Mac mini)</td>
         </tr>
       </tbody>
     </table>
@@ -208,8 +208,7 @@
   <h2>Controlar un Mac mini con iPad (sin monitor físico)</h2>
   <p>Combinar un <strong>Mac mini</strong> encendido en casa con un iPad y teclado físico es uno de los usos más prácticos del escritorio remoto. Antes de desconectar el monitor del Mac mini, aplica estas cuatro reglas:</p>
   <ol>
-    <li><strong>Conector HDMI dummy si usas Traversal:</strong> Traversal refleja la pantalla real del Mac y <strong>no crea una pantalla virtual por software</strong>. Si tu Mac mini no tiene monitor conectado, coloca un adaptador HDMI dummy económico para que macOS renderice una resolución nítida. Si prefieres una pantalla virtual sin adaptador físico, revisa Sill (gratis), Screens 5.10, Jump Desktop o Remio.</li>
-    <li><strong>Permisos antes de quitar el monitor:</strong> instala Traversal Host (macOS 14 o posterior) y activa <em>Grabación de pantalla</em> y <em>Accesibilidad</em> mientras tengas pantalla conectada.</li>
+        <li><strong>Permisos antes de quitar el monitor:</strong> instala Traversal Host (macOS 14 o posterior) y activa <em>Grabación de pantalla</em> y <em>Accesibilidad</em> mientras tengas pantalla conectada.</li>
     <li><strong>Ahorro de energía y Ethernet:</strong> conecta el Mac mini por cable Ethernet al router y activa en <code>Ajustes del Sistema &gt; Ahorro de energía</code> la opción para evitar el reposo automático cuando la pantalla está apagada y reiniciar tras cortes de corriente.</li>
     <li><strong>Tailscale para usarlo fuera de casa:</strong> instala Tailscale gratis en el Mac mini y en el iPad para acceder desde cualquier red sin abrir puertos.</li>
   </ol>
@@ -228,7 +227,7 @@
     <h3>¿Necesito comprar Traversal dos veces para iPhone y iPad?</h3>
     <p>No. Una sola compra en el App Store ($7.99 USD al mes o $39.99 USD un solo pago) funciona en tu iPhone y en tu iPad, y Traversal Host en Mac es gratis.</p>
     <h3>¿Cómo controlo un Mac mini con iPad si no tengo monitor conectado?</h3>
-    <p>Con Traversal, enchufa un adaptador HDMI dummy al puerto HDMI del Mac mini para que macOS genere señal de vídeo, desactiva el reposo automático en Ahorro de energía y vincula tu iPad.</p>
+    <p>Con Traversal, instala Traversal Host y concede los permisos de macOS antes de quitar el monitor, desactiva el reposo automático en Ahorro de energía y vincula tu iPad.</p>
   </section>
 
   <section class="related">

@@ -119,7 +119,7 @@
           "name": "Does Traversal work if my Mac mini has no monitor attached?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, when paired with an inexpensive HDMI dummy plug so macOS keeps a display active. Traversal does not create a software virtual display."
+            "text": "Yes. Set up Traversal Host, grant macOS Screen Recording and Accessibility permissions while a display is attached, disable automatic sleep in Energy Saver and test a session before unplugging the monitor."
           }
         }
       ]
@@ -161,7 +161,7 @@
 
   <h2>The reliable headless Mac mini setup for remote check-ins</h2>
   <ol>
-    <li><strong>Plug in a 4K HDMI dummy plug:</strong> Traversal does not create a virtual display, so a $6 to $10 HDMI EDID plug keeps the Mac mini's display pipeline awake and sharp without a physical monitor on your desk.</li>
+    <li><strong>Finish setup before going headless:</strong> Grant Screen Recording and Accessibility permissions and verify your Traversal session while a display is attached, before moving the Mac mini into a closet or rack.</li>
     <li><strong>Wire Ethernet + disable sleep:</strong> Connect Ethernet to your router and enable <em>Prevent automatic sleeping when the display is off</em> plus <em>Start up automatically after a power failure</em> in System Settings &gt; Energy Saver.</li>
     <li><strong>Run Tailscale alongside SSH and Traversal Host:</strong> One free Tailscale tailnet gives you both low-bandwidth SSH for daily terminal checks and direct peer-to-peer Traversal sessions whenever you need to click a macOS GUI window.</li>
     <li><strong>Use Traversal's Mac keys for stuck prompts:</strong> Open Traversal's Mac key row for <code>esc</code>, <code>Control</code>, <code>Command</code>, <code>Option</code> and <code>F1</code> to <code>F12</code>, or use the two-way clipboard to copy an API token or screenshot directly between your iPhone and your Mac mini.</li>
@@ -180,7 +180,7 @@
     <h3>Why does 4:4:4 colour matter when checking logs on an iPhone?</h3>
     <p>Coloured terminal output (red errors and blue paths on a dark terminal background) turns blurry under standard 4:2:0 remote desktop encoders. Traversal's Sharp Text uses full 4:4:4 colour so small monospace text stays legible.</p>
     <h3>Does Traversal work if my Mac mini has no monitor attached?</h3>
-    <p>Yes, when paired with an inexpensive HDMI dummy plug so macOS keeps a display active. Traversal does not create a software virtual display.</p>
+    <p>Yes. Set up Traversal Host, grant macOS Screen Recording and Accessibility permissions while a display is attached, disable automatic sleep in Energy Saver and test a session before unplugging the monitor.</p>
   </section>
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>

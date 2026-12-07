@@ -122,7 +122,7 @@
           "@type": "HowToStep",
           "position": 4,
           "name": "Test the Mac's sleep and display state",
-          "text": "Ensure the Mac is awake and, on a headless Mac mini or Mac Studio, has a monitor or HDMI dummy plug attached if the screen opens black."
+          "text": "Ensure the Mac is awake and, if you use standard macOS Screen Sharing (VNC) on a headless Mac mini or Mac Studio, attach a monitor or dummy HDMI plug if the framebuffer opens black."
         }
       ]
     },
@@ -220,7 +220,7 @@
   <p>The session stays alive and may even move the mouse cursor, yet you see solid black or only the empty desktop background with no windows.</p>
   <ol>
     <li><strong>Screen Recording permission was denied or reset after a macOS update:</strong> Open <strong>System Settings &gt; Privacy &amp; Security &gt; Screen &amp; System Audio Recording</strong>. Remove your remote desktop helper with the minus (<code>-</code>) button, add it back with plus (<code>+</code>), and quit and reopen the app. See our dedicated <a href="/problems/screen-recording-permission-mac/">Screen Recording permission guide</a>.</li>
-    <li><strong>Headless Mac with no display attached:</strong> A Mac mini or Mac Studio with no monitor plugged in often fails to initialise a framebuffer or renders black on some remote clients. Plugging in an inexpensive HDMI dummy plug fixes hardware display detection. See <a href="/headless-mac/">running a Mac headless</a>.</li>
+    <li><strong>Headless Mac with no display attached:</strong> On standard macOS Screen Sharing (VNC) and other clients that only mirror a physical display, a Mac mini or Mac Studio with no monitor plugged in can fail to initialise a framebuffer or render black unless a display or HDMI dummy plug is attached. See <a href="/headless-mac/">running a Mac headless</a>.</li>
     <li><strong>MacBook lid closed without clamshell support:</strong> Shutting the lid without power and an external display suspends the display pipeline.</li>
     <li><strong>FileVault pre-boot lock screen:</strong> After a full restart with FileVault enabled, macOS pauses before loading user launch agents and Screen Sharing until someone logs in locally at the keyboard.</li>
   </ol>

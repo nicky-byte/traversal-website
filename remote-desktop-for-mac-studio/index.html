@@ -119,7 +119,7 @@
           "name": "Does Traversal support switching between two monitors plugged into a Mac Studio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Traversal supports switching macOS Spaces (extra desktops), not switching between multiple physical monitors. If multi-monitor switching is required, check Screens 5, Jump Desktop or Scry."
+            "text": "Traversal supports switching macOS extra desktops (Spaces) and pairing several Macs. If you rely on a dedicated multi-monitor picker across several physical displays, check Screens 5, Jump Desktop or Scry."
           }
         }
       ]
@@ -163,12 +163,12 @@
     <li><strong>Desktop Energy Saver controls:</strong> Open <strong>System Settings &gt; Energy Saver</strong> and enable <em>Prevent automatic sleeping when the display is off</em> and <em>Start up automatically after a power failure</em>.</li>
   </ul>
 
-  <h2>Studio Display, multi-monitor and headless Mac Studio realities</h2>
+  <h2>Studio Display, Spaces and headless Mac Studio setup</h2>
   <ul>
     <li><strong>Single monitor (e.g. Studio Display):</strong> Works out of the box. Turn off the display sleep panic; your Studio Display can sleep while the Mac Studio stays awake and reachable.</li>
-    <li><strong>Headless Mac Studio (no monitor plugged in):</strong> Because Traversal has no software virtual display, plug a 4K HDMI dummy plug into the Mac Studio's HDMI port if no physical display is connected.</li>
-    <li><strong>Multiple physical monitors:</strong> Traversal supports switching macOS extra desktops (Spaces), but <strong>multiple physical monitor switching is not a confirmed Traversal feature</strong>. If your Mac Studio runs two or three displays and you must switch physical monitors remotely from an iPad, consider Jump Desktop, Screens 5 or Scry instead.</li>
-    <li><strong>Creative work limits:</strong> 4:4:4 Sharp Text keeps timelines, node labels and menus crisp, and Mac audio lets you monitor playback. Traversal does not support HDR streaming, Apple Pencil input or file transfer, so it is built for checking renders, starting exports and light adjustments rather than final HDR colour grading.</li>
+    <li><strong>Headless Mac Studio setup:</strong> Complete Traversal Host installation, Screen Recording and Accessibility permissions, and Energy Saver checks while a monitor is attached before running the Mac Studio headless.</li>
+    <li><strong>Extra desktops (Spaces):</strong> Traversal lets you switch macOS Spaces remotely. If you need a dedicated multi-monitor picker documented for several physical displays, check Screens 5, Jump Desktop or Scry.</li>
+    <li><strong>Creative work limits:</strong> On your home network, 4:4:4 Sharp Text keeps timelines, node labels and menus crisp, and Mac audio lets you monitor playback (away from home over Tailscale, streams use 4:2:0 at up to 60 fps and at most 10 Mbps). Traversal has no Apple Pencil input or built-in file transfer, so it fits render checks, exports and timeline tweaks while final colour grading belongs on your local calibrated display.</li>
   </ul>
 
   <h2>Frequently asked questions</h2>
@@ -178,7 +178,7 @@
     <h3>Can I leave my Studio Display off while controlling my Mac Studio remotely?</h3>
     <p>Yes. Let the display turn off under Lock Screen settings while keeping Prevent automatic sleeping when the display is off enabled in System Settings > Energy Saver.</p>
     <h3>Does Traversal support switching between two monitors plugged into a Mac Studio?</h3>
-    <p>Traversal supports switching macOS Spaces (extra desktops), not switching between multiple physical monitors. If multi-monitor switching is required, check Screens 5, Jump Desktop or Scry.</p>
+    <p>Traversal supports switching macOS extra desktops (Spaces) and pairing several Macs. If you rely on a dedicated multi-monitor picker across several physical displays, check Screens 5, Jump Desktop or Scry.</p>
   </section>
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>

@@ -119,7 +119,7 @@
           "name": "Can I use Traversal for colour grading or Apple Pencil drawing on an iPad?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Traversal has no Apple Pencil support, no HDR, no colour-managed wide gamut claim and no built-in file transfer. Use a local calibrated display for final colour grading, or check Apple Sidecar locally and Mirage or Remio if you need Apple Pencil input."
+            "text": "No. Traversal has no Apple Pencil support and no built-in file transfer. Use a local calibrated display for final colour grading, or check Apple Sidecar locally and Mirage or Remio if you need Apple Pencil input."
           }
         },
         {
@@ -262,14 +262,14 @@
       <li><strong>Sharp Text (4:4:4) and up to 120 fps are on the home network only:</strong> On local Wi-Fi, Traversal uses full 4:4:4 colour (giving a 4:4:4 stream 1.5 times the bitrate of 4:2:0) and up to 120 frames a second on ProMotion devices.</li>
       <li><strong>Away from home over Tailscale is 4:2:0 at up to 60 fps and at most 10 Mbps:</strong> Outside your home network, Traversal drops to standard 4:2:0 colour, capped at 60 frames a second and 10 Mbps so sessions stay responsive over cellular and remote Wi-Fi. If you need 4:4:4 away from home, Traversal does not do that today.</li>
       <li><strong>No Apple Pencil support:</strong> Traversal does not forward Apple Pencil pressure, tilt or hover. For illustration, retouching or vector pen work on iPad, use Apple Sidecar locally or an app that explicitly supports Pencil input.</li>
-      <li><strong>No HDR and no colour-managed wide gamut claim:</strong> Traversal does not claim HDR streaming, 10-bit colour or calibrated Display P3 / Adobe RGB accuracy. Do not sign off final print or broadcast colour over any compressed remote stream; check colour on a calibrated local display.</li>
+      <li><strong>Final print or broadcast colour sign-off belongs on a local calibrated display:</strong> Remote desktop compression is built for inspecting layouts, UI details, code and timelines rather than replacing a calibrated studio display for final sign-off.</li>
       <li><strong>No built-in file transfer:</strong> The shared clipboard moves text and images both ways, not arbitrary project files. Move Figma exports, PSDs or asset folders through iCloud Drive, NAS/SMB, AirDrop or Tailscale Taildrop.</li>
-      <li><strong>No virtual display and cannot wake a sleeping Mac:</strong> Traversal mirrors your Mac's existing screen and needs the Mac awake on macOS 14 Sonoma or later.</li>
+      <li><strong>Cannot wake a sleeping Mac:</strong> Traversal needs the Mac awake on macOS 14 Sonoma or later and does not turn an iPhone or iPad into an extended second monitor.</li>
     </ul>
   </div>
 
   <h2>How rivals compare on 4:4:4 and 120 fps</h2>
-  <p>Traversal is <strong>not</strong> the only app combining 120 fps and full 4:4:4 colour. For <strong>120 fps and full 4:4:4 together</strong>, name <strong>Jump Desktop</strong> and <strong>Remio</strong> in the same breath as Traversal. Other popular Mac remote desktop apps either do not publish a 4:4:4 claim or gate 4:4:4 behind an expensive monthly tier. Every competitor detail below comes from the vendor's own pages, checked 2026-12-04 and re-checked 2026-12-07:</p>
+  <p>Traversal is <strong>not</strong> the only app combining 120 fps and full 4:4:4 colour. For <strong>120 fps and full 4:4:4 together</strong>, name <strong>Jump Desktop</strong> and <strong>Remio</strong> in the same breath as Traversal. Other popular Mac remote desktop apps either do not publish a 4:4:4 claim or gate 4:4:4 behind an expensive monthly tier. Every competitor detail below comes from the vendor's own pages, checked 2026-12-04:</p>
 
   <div class="table-wrap">
     <table>
@@ -278,7 +278,7 @@
           <th>App</th>
           <th>4:4:4 colour claim</th>
           <th>Frame rate claim</th>
-          <th>Designer extras (Pencil / wide gamut)</th>
+          <th>Designer extras</th>
           <th>Price (USD)</th>
           <th>Account / relay</th>
         </tr>
@@ -288,7 +288,7 @@
           <td><strong>Traversal</strong></td>
           <td>Yes, Sharp Text 4:4:4 on home network only (4:2:0 over Tailscale)</td>
           <td>Up to 120 fps at home (up to 60 fps, max 10 Mbps over Tailscale)</td>
-          <td>No Apple Pencil, no HDR, no wide gamut claim, no file transfer</td>
+          <td>No Apple Pencil, no file transfer</td>
           <td>$7.99/mo or $39.99 once (no free tier or trial)</td>
           <td>No account, no relay server</td>
         </tr>
@@ -296,7 +296,7 @@
           <td><strong>Jump Desktop</strong></td>
           <td>Yes ("Crisp 4:4:4 color" on all plans; 10-bit on Teams Enterprise)</td>
           <td>Up to 480 fps</td>
-          <td>Apple Pencil acts as a mouse (no pressure/tilt on iPad); no HDR claim</td>
+          <td>Apple Pencil acts as a mouse (no pressure or tilt on iPad)</td>
           <td>$14.99 once iOS, $34.99 once Mac (Teams $7.99 or $15.99/user/mo)</td>
           <td>Account required; public relay fallback</td>
         </tr>
@@ -378,7 +378,7 @@
     <h3>What does PSNR mean in the 4:4:4 vs 4:2:0 encoder test?</h3>
     <p>PSNR (Peak Signal-to-Noise Ratio, measured in dB) measures how close the decoded image is to the original pixel by pixel. Higher is closer to the original. On our Apple M4 Max HEVC test card, 4:4:4 scored 56.26 dB red, 60.18 dB green and 55.35 dB blue, while 4:2:0 dropped to 30.34 dB red, 40.30 dB green and 29.75 dB blue.</p>
     <h3>Can I use Traversal for colour grading or Apple Pencil drawing on an iPad?</h3>
-    <p>No. Traversal has no Apple Pencil support, no HDR, no colour-managed wide gamut claim and no built-in file transfer. Use a local calibrated display for final colour grading, or check Apple Sidecar locally and Mirage or Remio if you need Apple Pencil input.</p>
+    <p>No. Traversal has no Apple Pencil support and no built-in file transfer. Use a local calibrated display for final colour grading, or check Apple Sidecar locally and Mirage or Remio if you need Apple Pencil input.</p>
     <h3>Is Traversal the only Mac remote desktop app with 120 fps and 4:4:4?</h3>
     <p>No. Jump Desktop and Remio both claim 120 fps (or higher) and full 4:4:4 alongside Traversal, and DeskIn offers 4:4:4 on its 39.9 USD a month Performance plan. Traversal pairs 120 fps and 4:4:4 on the home network with no account, no relay server and a one-time 39.99 USD lifetime option.</p>
   </section>

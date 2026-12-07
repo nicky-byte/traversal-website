@@ -103,7 +103,7 @@
           "name": "Will Prevent automatic sleeping on power adapter keep my MacBook awake with the lid closed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No, not by itself. That setting prevents sleep when the display turns off with the lid open. Closing the lid still sleeps an undocked MacBook unless an external display (or HDMI dummy plug) and power adapter are connected."
+            "text": "No, not by itself. That setting prevents sleep when the display turns off with the lid open. Closing the lid still sleeps an undocked MacBook unless an external display and power adapter are connected in Apple clamshell mode."
           }
         },
         {
@@ -146,12 +146,12 @@
   <h1>Use a MacBook with the lid closed over remote desktop</h1>
   <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Plain truth about Apple clamshell mode and lid-closed sleep.</p>
 
-  <p class="lede">The short answer: <strong>an undocked MacBook goes to sleep the moment you close the lid</strong>, cutting off Wi-Fi, Tailscale and every remote desktop app. Apple's supported way to keep a MacBook awake with the lid shut is <strong>clamshell mode</strong>, which requires <strong>both a power adapter and an external display (or an HDMI dummy plug)</strong> plugged in. Traversal cannot wake a sleeping MacBook once the lid puts it to sleep.</p>
+  <p class="lede">The short answer: <strong>an undocked MacBook goes to sleep the moment you close the lid</strong>, cutting off Wi-Fi, Tailscale and every remote desktop app. Apple's supported way to keep a MacBook awake with the lid shut is <strong>clamshell mode</strong>, which requires <strong>both a power adapter and an external display</strong> plugged in. Traversal cannot wake a sleeping MacBook once the lid puts it to sleep.</p>
 
   <h2>How Apple clamshell mode actually works</h2>
   <ol>
     <li><strong>Plug in the power adapter:</strong> Clamshell mode does not stay active on battery power.</li>
-    <li><strong>Plug in an external display (or a 4K HDMI dummy plug):</strong> macOS keeps the display pipeline awake with the lid closed only when an external display signal is attached.</li>
+    <li><strong>Plug in an external display:</strong> Apple clamshell mode requires an external monitor and power adapter for macOS to stay awake with the lid closed.</li>
     <li><strong>Enable Prevent automatic sleeping on power adapter:</strong> Open <strong>System Settings &gt; Battery &gt; Options</strong> and toggle ON <em>Prevent automatic sleeping on power adapter when the display is off</em>.</li>
     <li><strong>Test before you leave home:</strong> Close the lid, wait two minutes, turn off Wi-Fi on your iPhone so it uses 5G/LTE through Tailscale, and open Traversal to confirm your MacBook stays live.</li>
   </ol>
@@ -162,7 +162,7 @@
   <h2>Frequently asked questions</h2>
   <section class="qa">
     <h3>Will Prevent automatic sleeping on power adapter keep my MacBook awake with the lid closed?</h3>
-    <p>No, not by itself. That setting prevents sleep when the display turns off with the lid open. Closing the lid still sleeps an undocked MacBook unless an external display (or HDMI dummy plug) and power adapter are connected.</p>
+    <p>No, not by itself. That setting prevents sleep when the display turns off with the lid open. Closing the lid still sleeps an undocked MacBook unless an external display and power adapter are connected in Apple clamshell mode.</p>
     <h3>Can Traversal wake my MacBook if I accidentally closed the lid?</h3>
     <p>No. Traversal has no wake feature. Someone must open the lid or press a key locally once the MacBook enters sleep.</p>
   </section>

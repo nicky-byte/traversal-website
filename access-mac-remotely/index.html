@@ -159,7 +159,7 @@
           "name": "What is the easiest way to access a Mac from an iPhone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On your home network, installing Traversal Host on macOS 14+, granting Screen Recording and Accessibility, and pairing by PIN takes about four minutes. For away-from-home access, add free Tailscale on both devices and test over cellular before leaving home."
+            "text": "On your home network, setting up Traversal takes four steps: install Traversal Host on macOS 14+, grant Screen Recording and Accessibility, and pair with the PIN. For away-from-home access, add free Tailscale on both devices and test over cellular before leaving home."
           }
         }
       ]
@@ -205,7 +205,7 @@
       <thead>
         <tr>
           <th>Route</th>
-          <th>Approx. setup</th>
+          <th>Setup steps</th>
           <th>Install on Mac</th>
           <th>Works away from home</th>
           <th>Relay server</th>
@@ -215,7 +215,7 @@
       <tbody>
         <tr>
           <td><strong>1. Built-in macOS Screen Sharing (Mac to Mac)</strong></td>
-          <td>2 minutes</td>
+          <td>2 steps</td>
           <td>None (built into macOS)</td>
           <td>Local Wi-Fi, or add Tailscale / Apple ID</td>
           <td>No (LAN)</td>
@@ -223,7 +223,7 @@
         </tr>
         <tr>
           <td><strong>2. macOS Screen Sharing + VNC iOS app (Ferry, Porthole)</strong></td>
-          <td>3 minutes</td>
+          <td>3 steps</td>
           <td>None (uses Screen Sharing)</td>
           <td>Needs Tailscale or VPN</td>
           <td>No</td>
@@ -231,15 +231,15 @@
         </tr>
         <tr>
           <td><strong>3. Direct helper app on Wi-Fi (Traversal, Sill)</strong></td>
-          <td>4 minutes</td>
+          <td>4 steps</td>
           <td>Yes (free Mac helper + 2 permissions)</td>
-          <td>Add Tailscale (+3 minutes)</td>
+          <td>Add Tailscale on both devices</td>
           <td>No</td>
           <td>Free (Sill) or $7.99/mo / $39.99 once (Traversal)</td>
         </tr>
         <tr>
           <td><strong>4. Relay-backed app (Remio, taco, Jump, Screens 5, Scry)</strong></td>
-          <td>5 minutes</td>
+          <td>4 to 5 steps</td>
           <td>Yes (most require helper; Screens Connect optional)</td>
           <td>Built in (P2P + relay fallback)</td>
           <td>Yes (fallback or cloud broker)</td>
@@ -247,7 +247,7 @@
         </tr>
         <tr>
           <td><strong>5. Browser remote desktop (Chrome Remote Desktop)</strong></td>
-          <td>5 minutes</td>
+          <td>4 to 5 steps</td>
           <td>Yes (Chrome host + Google account)</td>
           <td>Built in (Google relay)</td>
           <td>Yes (Google)</td>
@@ -255,7 +255,7 @@
         </tr>
         <tr>
           <td><strong>6. SSH / Mosh terminal access</strong></td>
-          <td>5 to 15 minutes</td>
+          <td>Terminal + key setup</td>
           <td>Turn on Remote Login in macOS</td>
           <td>Tailscale or port forwarding</td>
           <td>No</td>
@@ -271,7 +271,7 @@
   <ol>
     <li><strong>Sleep settings:</strong> Most iPhone remote desktop apps (including Traversal, Sill, Scry and Remolo) cannot wake a sleeping Mac over the internet. On a MacBook, open <code>System Settings &gt; Battery &gt; Options</code> (not Energy Saver) and enable preventing automatic sleeping on power adapter when the display is off. On a Mac mini, iMac or Mac Studio, configure <code>System Settings &gt; Energy Saver</code>. See <a href="/problems/mac-going-to-sleep/">Mac going to sleep guide</a>.</li>
     <li><strong>Screen Recording and Accessibility permissions:</strong> Any helper-based Mac app needs both toggles enabled under <code>System Settings &gt; Privacy &amp; Security</code>. Without Screen Recording, you see a blank wallpaper or black screen; without Accessibility, clicks and typing do nothing.</li>
-    <li><strong>No display on a headless Mac mini or Mac Studio:</strong> Apps that mirror your real screen (including Traversal, which has no virtual display) need either a real monitor or an inexpensive dummy HDMI plug so macOS renders a desktop. See <a href="/headless-mac/">headless Mac setup</a>.</li>
+    <li><strong>Headless Mac mini or Mac Studio:</strong> Check display, power and login settings before unplugging a monitor. Some remote desktop tools that only mirror a physical display require a monitor or dummy HDMI plug to render a desktop. See <a href="/headless-mac/">headless Mac setup</a>.</li>
   </ol>
 
   <h2>Local Wi-Fi vs away from home (CGNAT and port forwarding)</h2>
@@ -293,7 +293,7 @@
     <h3>Can I access my Mac remotely if the lid is closed or it is asleep?</h3>
     <p>A sleeping Mac cannot be woken over the internet by Traversal, Sill, Scry or Remolo. A MacBook with its lid closed stays awake only when plugged into power and connected to an external display (clamshell mode) or configured with a keep-awake utility while plugged in.</p>
     <h3>What is the easiest way to access a Mac from an iPhone?</h3>
-    <p>On your home network, installing Traversal Host on macOS 14+, granting Screen Recording and Accessibility, and pairing by PIN takes about four minutes. For away-from-home access, add free Tailscale on both devices and test over cellular before leaving home.</p>
+    <p>On your home network, setting up Traversal takes four steps: install Traversal Host on macOS 14+, grant Screen Recording and Accessibility, and pair with the PIN. For away-from-home access, add free Tailscale on both devices and test over cellular before leaving home.</p>
   </section>
 
   <section class="related">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mac mini remote access from iPad: remote desktop</title>
-<meta name="description" content="Control a Mac mini from an iPad at home or away: dummy HDMI plug requirement, Energy Saver settings, Tailscale, Magic Keyboard and app options.">
+<meta name="description" content="Control a Mac mini from an iPad at home or away: Energy Saver settings, permissions, Tailscale, Magic Keyboard and app options.">
 <link rel="canonical" href="https://usetraversal.app/ipad/mac-mini-remote-access/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
 <meta property="og:title" content="Mac mini remote access from iPad: remote desktop">
-<meta property="og:description" content="Control a Mac mini from an iPad at home or away: dummy HDMI plug requirement, Energy Saver settings, Tailscale, Magic Keyboard and app options.">
+<meta property="og:description" content="Control a Mac mini from an iPad at home or away: Energy Saver settings, permissions, Tailscale, Magic Keyboard and app options.">
 <meta property="og:url" content="https://usetraversal.app/ipad/mac-mini-remote-access/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -75,7 +75,7 @@
     {
       "@type": "Article",
       "headline": "Mac mini remote desktop access from an iPad",
-      "description": "Control a Mac mini from an iPad at home or away: dummy HDMI plug requirement, Energy Saver settings, Tailscale, Magic Keyboard and app options.",
+      "description": "Control a Mac mini from an iPad at home or away: Energy Saver settings, permissions, Tailscale, Magic Keyboard and app options.",
       "image": "https://usetraversal.app/assets/media/og.jpg",
       "datePublished": "2026-12-07",
       "dateModified": "2026-12-07",
@@ -99,13 +99,13 @@
     {
       "@type": "HowTo",
       "name": "Mac mini remote desktop access from an iPad",
-      "description": "Control a Mac mini from an iPad at home or away: dummy HDMI plug requirement, Energy Saver settings, Tailscale, Magic Keyboard and app options.",
+      "description": "Control a Mac mini from an iPad at home or away: Energy Saver settings, permissions, Tailscale, Magic Keyboard and app options.",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "Attach a monitor or dummy HDMI plug",
-          "text": "Because Traversal mirrors a real macOS display and has no virtual display, plug a physical monitor or an inexpensive HDMI dummy plug into the Mac mini so macOS renders a desktop at your preferred resolution."
+          "name": "Configure permissions while a display is attached",
+          "text": "Connect a monitor briefly during initial setup so you can install Traversal Host and enable macOS Screen Recording and Accessibility permissions."
         },
         {
           "@type": "HowToStep",
@@ -135,7 +135,7 @@
           "name": "Can I run a Mac mini with no monitor at all using Traversal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, if you plug an inexpensive HDMI dummy plug into the Mac mini HDMI port. Traversal does not include a built-in software virtual display, so a dummy plug tells macOS to render a crisp display for your iPad."
+            "text": "Yes. Grant Traversal Host macOS Screen Recording and Accessibility permissions during initial setup, disable automatic sleep in Energy Saver, and plug the Mac mini into Ethernet where possible."
           }
         },
         {
@@ -143,7 +143,7 @@
           "name": "What resolution should I set on a Mac mini for an iPad Pro?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "With a 4K-capable dummy HDMI plug, set a HiDPI scaled resolution in macOS System Settings > Displays (such as 1920x1080 or 2048x1152 scaled) so text is comfortable on an 11-inch or 13-inch iPad screen."
+            "text": "Choose a scaled resolution in macOS System Settings > Displays (such as 1920x1080 or 2048x1152 scaled) so text and interface controls remain comfortable on an 11-inch or 13-inch iPad screen."
           }
         },
         {
@@ -188,13 +188,13 @@
   <p class="byline">Published 2026-12-07. Checked 2026-12-07.</p>
 
   <div class="box">
-    <p><strong>Short answer:</strong> A Mac mini paired with an iPad and Magic Keyboard makes a capable portable Mac setup, with one hardware requirement you must know up front: <strong>Traversal has no software virtual display</strong>. If your Mac mini has no monitor plugged in, attach a cheap dummy HDMI plug (about $8 to $15) so macOS renders a full-resolution desktop cleanly. If you want a software virtual display with no dongle, look at Sill (free), Screens 5.10, Jump Desktop, Remio or BetterDisplay.</p>
+    <p><strong>Short answer:</strong> A Mac mini paired with an iPad and Magic Keyboard makes a capable portable Mac setup. Prepare two things before unplugging the monitor: grant macOS Screen Recording and Accessibility permissions while a display is attached, and disable automatic sleep in Energy Saver so the Mac mini stays reachable.</p>
   </div>
 
   <h2>Why a headless Mac mini behaves differently from a MacBook</h2>
   <p>A Mac mini has no built-in screen and no battery. That helps in one way (it stays plugged into wall power and Gigabit/10Gb Ethernet) and creates two gotchas you must fix during initial setup:</p>
   <ol>
-    <li><strong>No physical display means macOS can fall back to a low-resolution framebuffer or blank screen.</strong> With Traversal, plug in an HDMI dummy plug that supports 1920x1080 or 2560x1440 / 4K EDID modes so your iPad receives a clean, crisp screen.</li>
+    <li><strong>Display setup on headless Macs:</strong> Standard VNC and other apps that only mirror a physical display can fall back to a low-resolution screen without a monitor or HDMI dummy plug. Check your Mac mini display settings before unplugging your monitor.</li>
     <li><strong>First-run macOS permissions need an interactive screen.</strong> Grant Traversal Host both <strong>Screen Recording</strong> and <strong>Accessibility</strong> while a monitor (or local Screen Sharing session) is active, before unplugging the monitor.</li>
   </ol>
 
@@ -213,7 +213,7 @@
         <tr>
           <th>App</th>
           <th>Price</th>
-          <th>Needs dummy HDMI plug?</th>
+          <th>Headless Mac mini notes</th>
           <th>Away from home</th>
           <th>Notes for Mac mini + iPad</th>
         </tr>
@@ -222,35 +222,35 @@
         <tr>
           <td><strong>Traversal: Remote Desktop</strong></td>
           <td>$7.99/mo or $39.99 once (no free tier)</td>
-          <td>Yes (no virtual display)</td>
+          <td>Set permissions &amp; Energy Saver first</td>
           <td>Tailscale (no relay)</td>
           <td>Home 120 fps + 4:4:4 Sharp Text, Mac Dock/App Search, image clipboard, macOS 14+</td>
         </tr>
         <tr>
           <td><strong>Sill</strong></td>
           <td>Free (Apache 2.0)</td>
-          <td>No (virtual display on by default)</td>
+          <td>Virtual display on by default</td>
           <td>Tailscale (no relay)</td>
           <td>120 fps, Apple Pencil, text clipboard (256 KB), no 4:4:4 claim</td>
         </tr>
         <tr>
           <td><strong>Screens 5</strong></td>
           <td>$4.99/mo, $29.99/yr, $249.99 once</td>
-          <td>No (multiple virtual displays in v5.10)</td>
+          <td>Multiple virtual displays (v5.10+)</td>
           <td>Screens Connect or Tailscale</td>
           <td>Apple High Performance Screen Sharing + VNC</td>
         </tr>
         <tr>
           <td><strong>Jump Desktop</strong></td>
           <td>$14.99 once (iPad)</td>
-          <td>No (virtual display supported)</td>
+          <td>Virtual display supported</td>
           <td>Fluid cloud</td>
           <td>Cross-platform, 480 fps claim</td>
         </tr>
         <tr>
           <td><strong>Astropad Workbench</strong></td>
           <td>Free 20 min/day; $14.99/mo or $79.99/yr</td>
-          <td>No (built for headless Mac mini)</td>
+          <td>Built for headless Mac mini</td>
           <td>Built in (no VPN)</td>
           <td>Requires macOS 15+ and iOS/iPadOS 26+; includes terminal</td>
         </tr>
@@ -262,9 +262,9 @@
   <h2>Frequently asked questions</h2>
   <section class="qa">
     <h3>Can I run a Mac mini with no monitor at all using Traversal?</h3>
-    <p>Yes, if you plug an inexpensive HDMI dummy plug into the Mac mini HDMI port. Traversal does not include a built-in software virtual display, so a dummy plug tells macOS to render a crisp display for your iPad.</p>
+    <p>Yes. Grant Traversal Host macOS Screen Recording and Accessibility permissions during initial setup, disable automatic sleep in Energy Saver, and plug the Mac mini into Ethernet where possible.</p>
     <h3>What resolution should I set on a Mac mini for an iPad Pro?</h3>
-    <p>With a 4K-capable dummy HDMI plug, set a HiDPI scaled resolution in macOS System Settings &gt; Displays (such as 1920x1080 or 2048x1152 scaled) so text is comfortable on an 11-inch or 13-inch iPad screen.</p>
+    <p>Choose a scaled resolution in macOS System Settings &gt; Displays (such as 1920x1080 or 2048x1152 scaled) so text and interface controls remain comfortable on an 11-inch or 13-inch iPad screen.</p>
     <h3>Does Traversal work with a Mac mini running AI coding agents?</h3>
     <p>Yes. You can see the full macOS desktop, browser auth windows, Xcode and Terminal on your iPad. Traversal is a screen viewer rather than a terminal-only client; see our Mac mini AI agent server guide.</p>
   </section>
