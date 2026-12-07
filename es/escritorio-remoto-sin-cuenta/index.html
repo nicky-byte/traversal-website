@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escritorio remoto para Mac sin cuenta ni servidor</title>
+<meta name="description" content="Cómo usar escritorio remoto en tu Mac desde iPhone o iPad sin crear cuenta ni pasar por servidores relay: opciones gratis y Traversal.">
+<link rel="canonical" href="https://usetraversal.app/es/escritorio-remoto-sin-cuenta/">
+<link rel="alternate" hreflang="es" href="https://usetraversal.app/es/escritorio-remoto-sin-cuenta/">
+<link rel="alternate" hreflang="en" href="https://usetraversal.app/remote-desktop-without-account/">
+<link rel="alternate" hreflang="x-default" href="https://usetraversal.app/remote-desktop-without-account/">
+<meta name="theme-color" content="#0A84FF">
+<meta name="color-scheme" content="only light">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Escritorio remoto para Mac sin cuenta ni servidor">
+<meta property="og:description" content="Cómo usar escritorio remoto en tu Mac desde iPhone o iPad sin crear cuenta ni pasar por servidores relay: opciones gratis y Traversal.">
+<meta property="og:url" content="https://usetraversal.app/es/escritorio-remoto-sin-cuenta/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Español",
+          "item": "https://usetraversal.app/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Escritorio remoto sin cuenta",
+          "item": "https://usetraversal.app/es/escritorio-remoto-sin-cuenta/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop es una app de escritorio remoto para iPhone y iPad que controla un Mac personal con macOS 14 o posterior, sin relacion con el software empresarial de traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Escritorio remoto para Mac sin cuenta ni servidor intermedio",
+      "description": "Cómo usar escritorio remoto en tu Mac desde iPhone o iPad sin crear cuenta ni pasar por servidores relay: opciones gratis y Traversal.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "inLanguage": "es",
+      "mainEntityOfPage": "https://usetraversal.app/es/escritorio-remoto-sin-cuenta/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Traversal recopila datos de uso o telemetría?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Traversal no requiere cuenta, no usa servidores relay y no incluye SDKs de analítica."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Si Traversal no pide cuenta, ¿cómo funciona fuera de casa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En tu casa funciona directamente por Wi-Fi sin nada extra. Fuera de casa utiliza Tailscale en tu Mac y en tu iPhone o iPad (tu propia red WireGuard privada), con límite de 60 fps, 10 Mbps y color 4:2:0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿OpenScreens cifra siempre la conexión?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Según el propio README oficial de OpenScreens (https://github.com/burakgon/OpenScreens, revisado 2026-12-04), únicamente el modo High Performance cifra vídeo, portapapeles y sonido; los modos Standard y Full Quality no están cifrados. Traversal cifra siempre todas las sesiones."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">Ir al contenido</a>
+
+<header class="top-nav" id="header">
+  <div class="top-nav-pill">
+    <a class="brand" href="/es/">
+      <img class="brand-mark" src="/assets/icon.png" width="28" height="28" alt="">
+      <span class="brand-name">Traversal</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Principal">
+      <a href="/es/">Espa&ntilde;ol</a>
+      <a href="/compare/">Comparar</a>
+      <a href="/remote-desktop-one-time-purchase/">Precio</a>
+      <a href="/guides/">English</a>
+    </nav>
+
+    <a class="nav-download" href="https://apps.apple.com/app/id6841458541">Descargar</a>
+  </div>
+</header>
+
+<main id="main" class="wide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal: Remote Desktop</a> / <a href="/es/">Español</a> / <span>Escritorio remoto sin cuenta</span></nav>
+  <p class="eyebrow">Privacidad sin registro</p>
+  <h1>Escritorio remoto para Mac sin cuenta ni servidor intermedio</h1>
+  <p class="byline">Publicado 2026-12-07. Revisado 2026-12-07.</p>
+
+  <div class="short-answer">
+    <p><strong>Respuesta rápida:</strong> Muchas apps populares de escritorio remoto (TeamViewer, AnyDesk, RealVNC, Chrome Remote Desktop, Scry) exigen crear una cuenta y enrutan tus sesiones a través de servidores del fabricante. Para controlar un Mac desde iPhone o iPad <strong>sin cuenta del fabricante y sin servidor relay</strong>, tienes tres opciones reales hoy: <strong>Ferry Remote Desktop</strong> (gratis), <strong>Sill</strong> (gratis, código abierto) y <strong>Traversal: Remote Desktop</strong> ($7.99 USD/mes o $39.99 USD una vez, cifrado de extremo a extremo siempre activo).</p>
+  </div>
+
+  <h2>Qué implica realmente crear una cuenta en escritorio remoto</h2>
+  <p>Cuando una app de acceso remoto te obliga a iniciar sesión en la nube del proveedor, el servicio mantiene un directorio con tus computadoras, direcciones IP, horarios de conexión y, con frecuencia, servidores relay por los que circula la sesión (aunque el vídeo vaya cifrado). También es el mecanismo que permite alertas de uso comercial en cuentas gratuitas.</p>
+  <p>Quitar la cuenta del fabricante y el servidor relay significa que tu Mac y tu iPhone se vinculan directamente en tu red local y que el fabricante nunca recibe tu correo, tus contraseñas ni tu tráfico de pantalla.</p>
+
+  <h2>Opciones de escritorio remoto para Mac sin cuenta (revisado 2026-12-07)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>App</th>
+          <th>Cuenta del fabricante</th>
+          <th>Servidor relay del fabricante</th>
+          <th>Cifrado</th>
+          <th>Acceso fuera de casa</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Traversal: Remote Desktop</strong></td>
+          <td>No</td>
+          <td>No</td>
+          <td>Curve25519 + HKDF + AES-GCM siempre activo</td>
+          <td>Tailscale (tu propia red privada)</td>
+          <td>$7.99/mes o $39.99 una vez (sin plan gratis)</td>
+        </tr>
+        <tr>
+          <td><strong>Sill</strong></td>
+          <td>No</td>
+          <td>No</td>
+          <td>Cifrado tras emparejamiento</td>
+          <td>Tailscale</td>
+          <td>Gratis (Apache 2.0)</td>
+        </tr>
+        <tr>
+          <td><strong>Ferry Remote Desktop</strong></td>
+          <td>No</td>
+          <td>No</td>
+          <td>Según Compartir pantalla / VNC</td>
+          <td>VPN / Tailscale manual</td>
+          <td>Gratis</td>
+        </tr>
+        <tr>
+          <td><strong>OpenScreens</strong></td>
+          <td>No</td>
+          <td>No</td>
+          <td>Solo en modo High Performance (según su README; Standard y Full Quality van sin cifrar)</td>
+          <td>Tailscale integrado</td>
+          <td>Gratis (código abierto)</td>
+        </tr>
+        <tr>
+          <td><strong>Remio Free</strong></td>
+          <td>No (en plan gratis)</td>
+          <td>P2P con relay cifrado si falla directo</td>
+          <td>DTLS-SRTP de extremo a extremo</td>
+          <td>Automático (sin VPN)</td>
+          <td>Gratis (Pro $1.99/mes o $99.99 una vez)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="verified">Revisado 2026-12-07.</p>
+
+  <h2>Lo que aceptas al elegir una app sin cuenta</h2>
+  <p>No tener cuenta ni servidores en la nube tiene contrapartidas claras que conviene conocer antes de instalar:</p>
+  <ul>
+    <li><strong>Paso adicional para salir de casa:</strong> sin un servidor relay del fabricante, conectarte desde otra red requiere tu propia red privada WireGuard como Tailscale (donde sí usas tu cuenta de Tailscale para autenticar tus dispositivos entre sí).</li>
+    <li><strong>Sin panel web ni gestión de equipos:</strong> no hay consola en navegador para administrar decenas de computadoras de empresa ni códigos temporales para dar soporte a desconocidos.</li>
+    <li><strong>Sin respaldo en la nube de ajustes:</strong> si cambias de iPhone, vuelves a vincular tu Mac con el PIN en casa en menos de un minuto.</li>
+  </ul>
+
+  <h2>Nota sobre criptografía clásica frente a post-cuántica</h2>
+  <p>Traversal usa criptografía moderna clásica (intercambio de claves Curve25519, derivación HKDF y cifrado autenticado AES-GCM) sin analítica de terceros. Si el intercambio de claves post-cuántico es un requisito estricto para ti, Jump Desktop 10.17.21 añadió intercambio híbrido X25519 + ML-KEM-768 en escritorio el 2026-12-04. Consulta más detalles técnicos en nuestra guía <a href="/end-to-end-encrypted-remote-desktop/">End-to-end encrypted remote desktop</a>.</p>
+
+  <h3>Fuentes verificadas</h3>
+  <ol class="sources-list">
+    <li>Sill privacidad: https://getsill.app/privacy.html (revisado 2026-12-04)</li>
+    <li>Ferry Remote Desktop: https://ferryremote.com/ (revisado 2026-12-04)</li>
+    <li>OpenScreens README (aviso de cifrado por modo): https://github.com/burakgon/OpenScreens (revisado 2026-12-04)</li>
+    <li>Remio seguridad: https://remio.net/security (revisado 2026-12-04)</li>
+  </ol>
+
+  <h2>Preguntas frecuentes</h2>
+  <section class="qa">
+    <h3>¿Traversal recopila datos de uso o telemetría?</h3>
+    <p>No. Traversal no requiere cuenta, no usa servidores relay y no incluye SDKs de analítica.</p>
+    <h3>Si Traversal no pide cuenta, ¿cómo funciona fuera de casa?</h3>
+    <p>En tu casa funciona directamente por Wi-Fi sin nada extra. Fuera de casa utiliza Tailscale en tu Mac y en tu iPhone o iPad (tu propia red WireGuard privada), con límite de 60 fps, 10 Mbps y color 4:2:0.</p>
+    <h3>¿OpenScreens cifra siempre la conexión?</h3>
+    <p>Según el propio README oficial de OpenScreens (https://github.com/burakgon/OpenScreens, revisado 2026-12-04), únicamente el modo High Performance cifra vídeo, portapapeles y sonido; los modos Standard y Full Quality no están cifrados. Traversal cifra siempre todas las sesiones.</p>
+  </section>
+
+  <section class="related">
+    <h2>Gu&iacute;as relacionadas de escritorio remoto para Mac</h2>
+    <ul>
+      <li><a href="/es/">Todas las guías en español</a></li>
+      <li><a href="/es/controlar-mac-desde-iphone/">Cómo controlar un Mac desde iPhone</a></li>
+      <li><a href="/es/escritorio-remoto-mac/">Comparativa de escritorio remoto para Mac</a></li>
+      <li><a href="/remote-desktop-without-account/">Read this guide in English</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Deja tu Mac en casa. &Uacute;salo igual.</h2>
+    <p>$7.99 USD al mes o $39.99 USD un solo pago (sin plan gratuito). Traversal Host gratis para macOS 14 o posterior.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Descargar en App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Descargar Traversal Host</a>
+      <a href="/compare/">Comparar apps para Mac</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <a class="brand footer-brand" href="/es/">
+        <img class="brand-mark" src="/assets/icon.png" width="48" height="48" alt="">
+        <span class="brand-name">Traversal</span>
+      </a>
+
+      <nav class="footer-nav" aria-label="Pie de p&aacute;gina">
+        <ul class="footer-col">
+          <li><a href="/es/">Gu&iacute;as en espa&ntilde;ol</a></li>
+          <li><a href="/es/controlar-mac-desde-iphone/">Mac desde iPhone</a></li>
+          <li><a href="/es/controlar-mac-desde-ipad/">Mac desde iPad</a></li>
+          <li><a href="/es/escritorio-remoto-mac/">Escritorio remoto Mac</a></li>
+          <li><a href="/es/escritorio-remoto-sin-cuenta/">Sin cuenta</a></li>
+          <li><a href="/guides/">English guides</a></li>
+        </ul>
+        <ul class="footer-col">
+          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Traversal Host (Mac)</a></li>
+          <li><a href="https://nicky-byte.github.io/traversal-support/">Ayuda</a></li>
+          <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacidad</a></li>
+          <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">T&eacute;rminos</a></li>
+          <li><a href="mailto:hello@usetraversal.app">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone y iPad son marcas registradas de Apple Inc.</p>
+  </div>
+</footer>
+</body>
+</html>
