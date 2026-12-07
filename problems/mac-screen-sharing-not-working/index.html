@@ -110,7 +110,7 @@
           "@type": "HowToStep",
           "position": 2,
           "name": "Check the exact macOS permissions",
-          "text": "Open System Settings > Privacy & Security > Screen & System Audio Recording and Accessibility, toggle your remote desktop helper off and back on, then Quit and Reopen the app."
+          "text": "Open System Settings > Privacy & Security > Screen Recording (macOS 14) or Screen & System Audio Recording (macOS 15 or later) and Accessibility, toggle your remote desktop helper off and back on, then Quit and Reopen the app."
         },
         {
           "@type": "HowToStep",
@@ -193,7 +193,7 @@
   <h1>Mac Screen Sharing not working for remote desktop: fixes by symptom</h1>
   <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Covers macOS 14 Sonoma and newer.</p>
 
-  <p class="lede"><strong>Quick disambiguation:</strong> this page is about <strong>reaching and controlling your Mac from another device</strong> (macOS Screen Sharing, VNC or a remote desktop app). If your screen will not share inside a video call such as Zoom, Google Meet, Microsoft Teams or Slack in a browser, skip straight to <strong>System Settings &gt; Privacy &amp; Security &gt; Screen &amp; System Audio Recording</strong>, toggle your browser or video app off and on, and quit and reopen it. For remote desktop failures, start with the exact symptom you see below.</p>
+  <p class="lede"><strong>Quick disambiguation:</strong> this page is about <strong>reaching and controlling your Mac from another device</strong> (macOS Screen Sharing, VNC or a remote desktop app). If your screen will not share inside a video call such as Zoom, Google Meet, Microsoft Teams or Slack in a browser, skip straight to <strong>System Settings &gt; Privacy &amp; Security &gt; Screen Recording (macOS 14) or Screen &amp; System Audio Recording (macOS 15 or later)</strong>, toggle your browser or video app off and on, and quit and reopen it. For remote desktop failures, start with the exact symptom you see below.</p>
 
   <h2>Symptom 1: No window opens, or "Connection refused / Cannot connect"</h2>
   <p>Your client tries to reach the Mac and times out or refuses the connection before any screen appears.</p>
@@ -219,7 +219,7 @@
   <h2>Symptom 3: You connect, but the screen is completely black (or wallpaper only)</h2>
   <p>The session stays alive and may even move the mouse cursor, yet you see solid black or only the empty desktop background with no windows.</p>
   <ol>
-    <li><strong>Screen Recording permission was denied or reset after a macOS update:</strong> Open <strong>System Settings &gt; Privacy &amp; Security &gt; Screen &amp; System Audio Recording</strong>. Remove your remote desktop helper with the minus (<code>-</code>) button, add it back with plus (<code>+</code>), and quit and reopen the app. See our dedicated <a href="/problems/screen-recording-permission-mac/">Screen Recording permission guide</a>.</li>
+    <li><strong>Screen Recording permission was denied or reset after a macOS update:</strong> Open <strong>System Settings &gt; Privacy &amp; Security &gt; Screen Recording (macOS 14) or Screen &amp; System Audio Recording (macOS 15 or later)</strong>. Remove your remote desktop helper with the minus (<code>-</code>) button, add it back with plus (<code>+</code>), and quit and reopen the app. See our dedicated <a href="/problems/screen-recording-permission-mac/">Screen Recording permission guide</a>.</li>
     <li><strong>Headless Mac with no display attached:</strong> On standard macOS Screen Sharing (VNC) and other clients that only mirror a physical display, a Mac mini or Mac Studio with no monitor plugged in can fail to initialise a framebuffer or render black unless a display or HDMI dummy plug is attached. See <a href="/headless-mac/">running a Mac headless</a>.</li>
     <li><strong>MacBook lid closed without clamshell support:</strong> Shutting the lid without power and an external display suspends the display pipeline.</li>
     <li><strong>FileVault pre-boot lock screen:</strong> After a full restart with FileVault enabled, macOS pauses before loading user launch agents and Screen Sharing until someone logs in locally at the keyboard.</li>

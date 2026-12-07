@@ -151,7 +151,7 @@
           <td>Dedicated Mac remote desktop app (with Mac helper)</td>
           <td>Helper app on Mac + iOS app (e.g. Traversal, Sill, Remio, Jump Desktop, taco)</td>
           <td>With Tailscale (Traversal, Sill) or vendor relay (Remio, Jump, taco)</td>
-          <td>Up to 120 fps, Mac sound; 4:4:4 colour on Traversal, Jump and Remio</td>
+          <td>Up to 120 fps and 4:4:4 on home Wi-Fi on Traversal (60 fps, 10 Mbps, 4:2:0 on Tailscale); Mac sound; 4:4:4 also claimed by Jump and Remio</td>
           <td>Free (Sill, Remio Free) to $7.99/mo or $39.99 once (Traversal)</td>
         </tr>
       </tbody>
@@ -176,7 +176,7 @@
     <li><strong>OpenScreens (Free, MIT open source):</strong> Uses Apple's High Performance screen sharing plus RDP and VNC with Tailscale built in, file transfer and Wake-on-LAN. Currently requires building from source with Xcode on macOS 26 rather than downloading from the App Store (<a href="https://github.com/burakgon/OpenScreens" rel="noopener">github.com/burakgon/OpenScreens</a>, checked 2026-12-04).</li>
     <li><strong>Remio Free ($0 forever):</strong> Claims up to 6K at 120 fps, HDR, 4:4:4 where hardware supports it, image clipboard, file send and Apple Pencil with no account, using a direct path with encrypted relay fallback (<a href="https://remio.net/pricing" rel="noopener">remio.net/pricing</a>, checked 2026-12-04).</li>
   </ul>
-  <p>Traversal has no free tier and no free trial. It costs $7.99 USD a month or $39.99 USD once, and Traversal Host on the Mac is free. People choose it when they want the combination of up to 120 fps, full 4:4:4 Sharp Text, a two-way image clipboard, always-on encryption, no account and no relay server inside a Mac-only iPhone and iPad interface.</p>
+  <p>Traversal has no free tier and no free trial. It costs $7.99 USD a month or $39.99 USD once, and Traversal Host on the Mac is free. People choose it when they want the combination of up to 120 fps and full 4:4:4 Sharp Text on their home network (away from home over Tailscale: 4:2:0, up to 60 fps and at most 10 Mbps), a two-way image clipboard, always-on encryption, no account and no relay server inside a Mac-only iPhone and iPad interface.</p>
 
   <h2>How do I set up Traversal in three steps?</h2>
   <p>Traversal uses a free helper app on your Mac called <a href="https://nicky-byte.github.io/traversal-support/download.html">Traversal Host</a> (macOS 14 Sonoma or later). Unlike VNC clients that rely on built-in macOS Screen Sharing, the helper is what enables up to 120 fps and full 4:4:4 colour on your home network (up to 60 fps, 10 Mbps and standard 4:2:0 away from home over Tailscale), Mac audio on any network, and your Dock and app search on the iPhone Home screen.</p>
@@ -206,7 +206,7 @@
   <p>Typing on a Mac from an iPhone fails in most generic remote desktop apps because the iOS keyboard lacks Command, Option, Control, Esc and function keys. Traversal gives you two input methods:</p>
   <ul>
     <li><strong>Type to Mac bar:</strong> Type a word, sentence or command using iOS autocorrect and tap Send.</li>
-    <li><strong>Full Mac key row:</strong> Open the dedicated keys for <code>esc</code>, <code>F1</code> to <code>F12</code>, <code>Command</code>, <code>Option</code>, <code>Control</code>, <code>Shift</code> and the arrow keys, so shortcuts like Command C, Command V, Command Tab and Control C reach your Mac cleanly.</li>
+    <li><strong>Accessory bar and full Mac keyboard:</strong> Above the iOS keyboard sits an accessory bar with <code>esc</code>, <code>tab</code>, <code>Shift</code>, <code>Control</code>, <code>Option</code>, <code>Command</code> and arrows. Tap the <strong>Mac keys</strong> button (or open Mac keys from the Controls menu in landscape or open Duo) for the full 6-row on-screen Mac keyboard with <code>esc</code> and <code>F1</code> to <code>F12</code> across the top row, so shortcuts like Command C, Command V, Command Tab and Control C reach your Mac cleanly.</li>
     <li><strong>Hardware keyboards:</strong> Any Bluetooth keyboard or iPad Magic Keyboard paired to your iOS device types directly into macOS.</li>
   </ul>
 
@@ -232,7 +232,7 @@
   <ul>
     <li><strong>Sound:</strong> Whatever your Mac plays, you hear on your iPhone or iPad. See <a href="/hear-mac-sound-on-iphone/">Mac sound on iPhone</a>.</li>
     <li><strong>Shared clipboard:</strong> Copy text or images on your iPhone and paste on your Mac, or vice versa. See <a href="/copy-paste-between-mac-and-iphone/">copy and paste between Mac and iPhone</a>.</li>
-    <li><strong>Sharp Text (4:4:4) and 120 fps:</strong> Traversal supports up to 120 frames a second and full 4:4:4 colour so thin fonts do not blur. If text looks fuzzy in your current app, try our <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a>.</li>
+    <li><strong>Sharp Text (4:4:4) and 120 fps (home network):</strong> On your home network, Traversal supports up to 120 frames a second and full 4:4:4 colour (1.5x the bitrate of 4:2:0) so thin fonts do not blur. Away from home over Tailscale, streams use standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps. If text looks fuzzy in your current app, try our <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a>.</li>
     <li><strong>Several Macs and extra desktops:</strong> Pair multiple Macs and swipe between them on Home, or open the Controls menu to switch macOS Spaces.</li>
   </ul>
 

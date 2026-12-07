@@ -98,13 +98,13 @@
     {
       "@type": "HowTo",
       "name": "How to reset Screen Recording permission on macOS 14 or later",
-      "description": "Grant or reset Screen & System Audio Recording permission so remote desktop helpers can capture Mac windows.",
+      "description": "Grant or reset Screen Recording (macOS 14) or Screen & System Audio Recording (macOS 15 or later) permission so remote desktop helpers can capture Mac windows.",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "Open Screen & System Audio Recording",
-          "text": "Open System Settings > Privacy & Security > Screen & System Audio Recording."
+          "name": "Open Screen Recording (macOS 14) or Screen & System Audio Recording (macOS 15 or later)",
+          "text": "Open System Settings > Privacy & Security > Screen Recording (macOS 14) or Screen & System Audio Recording (macOS 15 or later)."
         },
         {
           "@type": "HowToStep",
@@ -134,7 +134,7 @@
           "name": "Why does remote desktop only show my Mac wallpaper and no windows?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because macOS grants desktop wallpaper visibility without Screen Recording permission, while hiding all application windows until Screen & System Audio Recording is enabled and the helper app is restarted."
+            "text": "Because macOS grants desktop wallpaper visibility without Screen Recording permission, while hiding all application windows until Screen Recording (macOS 14) or Screen & System Audio Recording (macOS 15 or later) is enabled and the helper app is restarted."
           }
         },
         {
@@ -185,7 +185,7 @@
   <h1>Fix Screen Recording permission for Mac remote desktop</h1>
   <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. First-hand fix for Traversal Host and Mac remote desktop helpers on macOS 14+.</p>
 
-  <p class="lede">If your iPhone connects to your Mac but shows only a black screen, an empty desktop wallpaper with no app windows, or a prompt asking for permission, macOS is blocking <strong>Screen Recording</strong>. On macOS 14 Sonoma and newer, this permission lives under <strong>System Settings &gt; Privacy &amp; Security &gt; Screen &amp; System Audio Recording</strong>.</p>
+  <p class="lede">If your iPhone connects to your Mac but shows only a black screen, an empty desktop wallpaper with no app windows, or a prompt asking for permission, macOS is blocking <strong>Screen Recording</strong>. On macOS 14 Sonoma and newer, this permission lives under <strong>System Settings &gt; Privacy &amp; Security &gt; Screen Recording (macOS 14) or Screen &amp; System Audio Recording (macOS 15 or later)</strong>.</p>
 
   <h2>Why macOS requires Screen Recording for remote desktop</h2>
   <p>Apple treats any app that reads pixels from other apps' windows as a screen recorder, including Traversal Host, Sill for Mac, Remio Host, Jump Desktop Connect and Zoom. Without this toggle enabled, macOS only exposes your desktop wallpaper and menu bar, hiding every open application window for privacy.</p>
@@ -193,14 +193,14 @@
   <h2>Step-by-step fix (including the toggle-on-but-broken bug)</h2>
   <p>Simply flipping the switch ON works on a first install. After a macOS point update or app upgrade, however, the switch frequently <em>looks</em> ON while macOS silently blocks the updated binary's code signature. Fix it cleanly in four steps:</p>
   <ol>
-    <li>Open <strong>System Settings &gt; Privacy &amp; Security &gt; Screen &amp; System Audio Recording</strong>.</li>
+    <li>Open <strong>System Settings &gt; Privacy &amp; Security &gt; Screen Recording (macOS 14) or Screen &amp; System Audio Recording (macOS 15 or later)</strong>.</li>
     <li>If Traversal Host (or your remote helper) is already listed, click it and press the <strong>minus (<code>-</code>) button</strong> at the bottom of the list to delete the stale entry completely. Turning the toggle off and on is often not enough.</li>
     <li>Click the <strong>plus (<code>+</code>) button</strong>, navigate to <code>/Applications</code>, select <strong>Traversal Host</strong> and confirm with your Mac password or Touch ID.</li>
     <li><strong>Quit and Reopen</strong> Traversal Host. macOS never applies a newly granted Screen Recording permission until the app restarts.</li>
   </ol>
 
   <h2>Monthly macOS re-approval prompts</h2>
-  <p>On macOS 15 Sequoia and newer, Apple displays periodic reminders asking whether you want to keep allowing Screen &amp; System Audio Recording for apps that use older capture APIs or background capture. If you click "Allow for One Month" or ignore a dialog while travelling, capture can pause until approved locally on the Mac. Always approve permissions locally before leaving home on a trip.</p>
+  <p>On macOS 15 Sequoia and newer, Apple displays periodic reminders asking whether you want to keep allowing Screen Recording (macOS 14) or Screen &amp; System Audio Recording (macOS 15 or later) for apps that use older capture APIs or background capture. If you click "Allow for One Month" or ignore a dialog while travelling, capture can pause until approved locally on the Mac. Always approve permissions locally before leaving home on a trip.</p>
 
   <h2>Still seeing a black screen after fixing Screen Recording?</h2>
   <ul>
@@ -212,7 +212,7 @@
   <h2>Frequently asked questions</h2>
   <section class="qa">
     <h3>Why does remote desktop only show my Mac wallpaper and no windows?</h3>
-    <p>Because macOS grants desktop wallpaper visibility without Screen Recording permission, while hiding all application windows until Screen & System Audio Recording is enabled and the helper app is restarted.</p>
+    <p>Because macOS grants desktop wallpaper visibility without Screen Recording permission, while hiding all application windows until Screen Recording (macOS 14) or Screen & System Audio Recording (macOS 15 or later) is enabled and the helper app is restarted.</p>
     <h3>Do I have to restart my Mac after allowing Screen Recording?</h3>
     <p>No. You only need to quit and reopen the remote desktop helper app (such as Traversal Host) so macOS attaches the new permission token to the running process.</p>
     <h3>Can I grant Screen Recording permission remotely from my iPhone?</h3>

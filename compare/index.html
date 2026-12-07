@@ -169,7 +169,7 @@
           "name": "Is a free Mac remote desktop app good enough?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For many Mac owners, yes. Ferry Remote Desktop (free, no Mac helper), Sill (free, open source, 120 fps per-window streaming) and Remio Free (120 fps, HDR, file send) cover most personal needs without paying. Paid apps like Traversal ($39.99 once), Jump Desktop ($14.99 iOS) or Screens 5 ($29.99/yr) make sense when you want a specific combination such as no relay plus 4:4:4 Sharp Text and image clipboard, or cross-platform business reliability."
+            "text": "For many Mac owners, yes. Ferry Remote Desktop (free, no Mac helper), Sill (free, open source, 120 fps per-window streaming) and Remio Free (120 fps, HDR, file send) cover most personal needs without paying. Paid apps like Traversal ($39.99 once), Jump Desktop ($14.99 iOS) or Screens 5 ($29.99/yr) make sense when you want a specific combination such as no relay plus home-network 4:4:4 Sharp Text and 120 fps (4:2:0, up to 60 fps and at most 10 Mbps over Tailscale) and an image clipboard, or cross-platform reliability."
           }
         },
         {
@@ -256,7 +256,7 @@
           <td>No (Tailscale away)</td>
           <td>Traversal Host (macOS 14+)</td>
           <td>Up to 120 fps, 4:4:4 at home (60 fps, 10 Mbps, 4:2:0 over Tailscale)</td>
-          <td>Mac-only, pay once, no relay, 120 fps + 4:4:4 + image clipboard</td>
+          <td>Mac-only, pay once, no relay, home 120 fps + 4:4:4 + image clipboard</td>
         </tr>
         <tr>
           <td><strong>Ferry Remote Desktop</strong></td>
@@ -366,7 +366,7 @@
       <li><strong>If you want zero cost and nothing installed on your Mac:</strong> pick <strong>Ferry Remote Desktop</strong> (free, uses built-in macOS Screen Sharing, no account, no relay, 0 analytics SDKs).</li>
       <li><strong>If you want the largest free feature set:</strong> pick <strong>Remio Free</strong> (120 fps, HDR, 4:4:4 where supported, file send, Apple Pencil, 10 platforms) or <strong>Sill</strong> (free, open source, Apache-2.0, per-window streaming).</li>
       <li><strong>If you need Windows or Linux hosts alongside your Mac:</strong> pick <strong>Jump Desktop</strong> ($14.99 once on iOS, 480 fps Fluid, 4:4:4), <strong>Screens 5</strong> ($29.99/yr or $249.99 lifetime) or <strong>Scry</strong> ($9.99/mo or $249.99 once with browser client and file transfer).</li>
-      <li><strong>If you want a Mac-only iPhone and iPad app you buy once ($39.99) with no account, no relay server, up to 120 fps, full 4:4:4 Sharp Text and a two-way image clipboard:</strong> pick <strong>Traversal: Remote Desktop</strong>.</li>
+      <li><strong>If you want a Mac-only iPhone and iPad app you buy once ($39.99) with no account, no relay server, up to 120 fps and full 4:4:4 Sharp Text on your home network (4:2:0, up to 60 fps and at most 10 Mbps away from home over Tailscale) and a two-way image clipboard:</strong> pick <strong>Traversal: Remote Desktop</strong>.</li>
     </ul>
   </div>
 
@@ -644,9 +644,9 @@
   <p class="verified">Verified 2026-12-07. Notice that several rows (virtual display, file transfer, wake, Apple Pencil, free tier) show competitors winning outright.</p>
 
   <h2>Where Traversal actually stands</h2>
-  <p>No single feature on Traversal's spec sheet is unique anymore. Every individual item exists in at least one competitor, and several exist for free. What actually survives for Traversal is a specific combination:</p>
+  <p>No single feature on Traversal's spec sheet belongs to one app alone. Every individual item exists in at least one competitor, and several exist for free. What actually survives for Traversal is a specific combination:</p>
   <ol>
-    <li><strong>The five-part combination:</strong> up to 120 frames a second, full 4:4:4 Sharp Text, a two-way image clipboard, no account and no relay server, built exclusively for controlling a Mac from an iPhone or iPad. Remio claims 120 fps, 4:4:4 and image clipboard for free, but uses a relay fallback and spans 10 cross-platform targets. Sill and Ferry have no relay and no account, but neither claims 4:4:4 colour (and Sill's clipboard is text-only up to 256 KB).</li>
+    <li><strong>The five-part combination:</strong> up to 120 frames a second and full 4:4:4 Sharp Text on your home network (4:2:0, up to 60 fps and at most 10 Mbps over Tailscale), a two-way image clipboard, no account and no relay server, built exclusively for controlling a Mac from an iPhone or iPad. Remio claims 120 fps, 4:4:4 and image clipboard for free, but uses a relay fallback and spans 10 cross-platform targets. Sill and Ferry have no relay and no account, but neither claims 4:4:4 colour (and Sill's clipboard is text-only up to 256 KB).</li>
     <li><strong>Always-on encryption:</strong> OpenScreens' own README states that its Standard and Full Quality Mac modes send picture, clipboard and sound unencrypted (only High Performance mode is encrypted). Traversal encrypts every session with Curve25519, HKDF and AES-GCM.</li>
     <li><strong>macOS 14 support:</strong> taco requires macOS 26 and iOS 27.1; OpenScreens' Mac client requires macOS 26. Traversal Host runs on macOS 14 Sonoma or later.</li>
     <li><strong>One-time price against paid lifetimes:</strong> $39.99 once against Remio Pro ($99.99 once), Mirage ($199 once), Screens 5 ($249.99 once) and Scry ($249.99 once), while conceding openly that Sill, Ferry, OpenScreens and Remio Free cost $0 and Jump Desktop's iOS app costs $14.99 once.</li>
@@ -695,7 +695,7 @@
   <h2>Frequently asked questions</h2>
   <section class="qa">
     <h3>Is a free Mac remote desktop app good enough?</h3>
-    <p>For many Mac owners, yes. Ferry Remote Desktop (free, no Mac helper), Sill (free, open source, 120 fps per-window streaming) and Remio Free (120 fps, HDR, file send) cover most personal needs without paying. Paid apps like Traversal ($39.99 once), Jump Desktop ($14.99 iOS) or Screens 5 ($29.99/yr) make sense when you want a specific combination such as no relay plus 4:4:4 Sharp Text and image clipboard, or cross-platform business reliability.</p>
+    <p>For many Mac owners, yes. Ferry Remote Desktop (free, no Mac helper), Sill (free, open source, 120 fps per-window streaming) and Remio Free (120 fps, HDR, file send) cover most personal needs without paying. Paid apps like Traversal ($39.99 once), Jump Desktop ($14.99 iOS) or Screens 5 ($29.99/yr) make sense when you want a specific combination such as no relay plus home-network 4:4:4 Sharp Text and 120 fps (4:2:0, up to 60 fps and at most 10 Mbps over Tailscale) and an image clipboard, or cross-platform reliability.</p>
     <h3>Is a remote desktop relay server safe?</h3>
     <p>Modern relays from vendors such as Remio, taco, Jump Desktop and Scry encrypt the video and input stream end to end so the relay cannot view your pixels or keystrokes. However, a relay still handles connection setup and metadata, and creates a third-party service dependency. Direct peer-to-peer apps over Tailscale (Traversal, Sill, Ferry, OpenScreens) avoid vendor relays altogether.</p>
     <h3>Which app works best on a headless Mac mini?</h3>

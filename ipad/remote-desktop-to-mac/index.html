@@ -111,7 +111,7 @@
           "@type": "HowToStep",
           "position": 2,
           "name": "Enable Screen Recording and Accessibility",
-          "text": "In macOS System Settings > Privacy & Security, enable Traversal Host under Screen & System Audio Recording and Accessibility."
+          "text": "In macOS System Settings > Privacy & Security, enable Traversal Host under Screen Recording (macOS 14) or Screen & System Audio Recording (macOS 15 or later) and Accessibility."
         },
         {
           "@type": "HowToStep",
@@ -212,13 +212,13 @@
   <ol>
     <li><strong>Check macOS version:</strong> Traversal Host requires <strong>macOS 14 Sonoma or later</strong> (Apple Silicon or Intel). Apps like taco require macOS 26.</li>
     <li><strong>Install Traversal Host (free):</strong> Download from <a href="https://nicky-byte.github.io/traversal-support/download.html">the official download page</a>, drag to Applications and open it.</li>
-    <li><strong>Grant two macOS permissions:</strong> Under <code>System Settings &gt; Privacy &amp; Security</code>, enable Traversal Host in both <strong>Screen &amp; System Audio Recording</strong> and <strong>Accessibility</strong>. Without Screen Recording you will only see your wallpaper; without Accessibility taps and clicks will not register.</li>
+    <li><strong>Grant two macOS permissions:</strong> Under <code>System Settings &gt; Privacy &amp; Security</code>, enable Traversal Host in both <strong>Screen Recording (macOS 14) or Screen &amp; System Audio Recording (macOS 15 or later)</strong> and <strong>Accessibility</strong>. Without Screen Recording you will only see your wallpaper; without Accessibility taps and clicks will not register.</li>
     <li><strong>Keep the Mac awake:</strong> Traversal cannot wake a sleeping Mac over the internet. On a MacBook, open <code>System Settings &gt; Battery &gt; Options</code> and prevent automatic sleeping on power adapter. On a Mac mini, Mac Studio or iMac, use <code>System Settings &gt; Energy Saver</code>.</li>
     <li><strong>Pair your iPad by PIN:</strong> Open Traversal: Remote Desktop on your iPad on the same Wi-Fi, tap your Mac and type the PIN shown on screen.</li>
   </ol>
 
   <h2>Using a Magic Keyboard, mouse and shortcuts on iPadOS</h2>
-  <p>With a hardware keyboard attached to your iPad, Traversal sends real Mac shortcuts (Command, Option, Control, Shift, Esc and F1 to F12) to macOS. For touch-only sessions, Traversal includes Trackpad Mode (relative cursor, tap to click, two-finger scroll and right click) alongside direct touch and an on-screen Mac key row. Note that Traversal does not support Apple Pencil input; if you need Apple Pencil pressure or hover, look at Sill, Remio, Mirage or Astropad.</p>
+  <p>With a hardware keyboard attached to your iPad, Traversal sends real Mac shortcuts (Command, Option, Control, Shift, Esc and F1 to F12) to macOS. For touch-only sessions, Traversal includes Trackpad Mode (relative cursor, tap to click, two-finger scroll and right click) alongside direct touch and an on-screen Mac keyboard. Note that Traversal does not support Apple Pencil input; if you need Apple Pencil pressure or hover, look at Sill, Remio, Mirage or Astropad.</p>
 
   <h2>Home Wi-Fi vs away from home over Tailscale</h2>
   <p>On your home network, Traversal streams directly over local Wi-Fi at up to 120 frames a second with optional 4:4:4 Sharp Text (which uses 1.5x the bitrate of standard 4:2:0 to keep small UI text and code crisp). Away from home, Traversal connects over your own free <a href="/tailscale-mac-and-iphone-setup/">Tailscale</a> tailnet with no third-party relay server; away-from-home Tailscale sessions cap at up to 60 fps, 10 Mbps and standard 4:2:0 colour.</p>
