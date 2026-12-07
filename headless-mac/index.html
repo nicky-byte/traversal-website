@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Run a headless Mac with remote desktop from iPhone</title>
+<meta name="description" content="Set up a headless Mac mini or Mac Studio with no monitor: HDMI dummy plug vs virtual display, FileVault, auto-login and permissions.">
+<link rel="canonical" href="https://usetraversal.app/headless-mac/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Run a headless Mac with remote desktop from iPhone">
+<meta property="og:description" content="Set up a headless Mac mini or Mac Studio with no monitor: HDMI dummy plug vs virtual display, FileVault, auto-login and permissions.">
+<meta property="og:url" content="https://usetraversal.app/headless-mac/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://usetraversal.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Headless Mac",
+          "item": "https://usetraversal.app/headless-mac/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Run a headless Mac and reach it with remote desktop",
+      "description": "Set up a headless Mac mini or Mac Studio with no monitor: HDMI dummy plug vs virtual display, FileVault, auto-login and permissions.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://usetraversal.app/headless-mac/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Traversal work on a headless Mac mini without a dummy plug?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We do not promise headless operation without a display because Traversal does not create a software virtual display. Plugging in an inexpensive 4K HDMI dummy plug gives macOS a real display signal and ensures reliable capture."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I unlock FileVault remotely from my iPhone with Traversal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. FileVault pre-boot decryption happens before macOS loads user launch agents such as Traversal Host or Tailscale. You must unlock FileVault locally after a cold boot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if my headless Mac loses power while I am away?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enable Start up automatically after a power failure in System Settings > Energy Saver. If FileVault is off and Automatic Login is enabled with Traversal Host and Tailscale set to launch at login, the Mac will come back online by itself."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt=""><span>Traversal</span></a>
+  <div class="bar-nav">
+    <nav class="bar-links" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / Headless Mac</p>
+  <h1>Run a headless Mac and reach it with remote desktop</h1>
+  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Honest guide covering display detection, HDMI dummy plugs and FileVault.</p>
+
+  <p class="lede">Running a Mac headless (a Mac mini or Mac Studio with no physical monitor, keyboard or mouse attached) exposes four macOS traps that desktop users never see: <strong>no display framebuffer</strong>, <strong>FileVault pre-boot lockouts</strong>, <strong>Screen Recording dialogs nobody can click</strong>, and <strong>automatic sleep</strong>. Here is how to solve each one cleanly without relying on unconfirmed virtual-display promises.</p>
+
+  <h2>Trap 1: The missing display problem (dummy HDMI plug vs virtual display)</h2>
+  <p>When no display is plugged into a Mac mini or Mac Studio, macOS may not initialise GPU-accelerated desktop scaling, leaving remote sessions black or stuck at a low fallback resolution.</p>
+  <ul>
+    <li><strong>With Traversal (HDMI dummy plug):</strong> Because Traversal has <strong>no built-in virtual display</strong>, plug a standard 4K HDMI EDID dummy plug into the Mac's HDMI port. macOS immediately sees a real hardware monitor with full GPU acceleration, letting Traversal stream up to 120 fps and full 4:4:4 Sharp Text cleanly.</li>
+    <li><strong>If you refuse to use a hardware dongle:</strong> Use software that creates a virtual display, such as BetterDisplay alongside a remote client, or remote apps that ship built-in virtual displays like Screens 5.10+, Sill, OpenScreens, Jump Desktop or Mirage.</li>
+  </ul>
+
+  <h2>Trap 2: Enabling Screen Recording and Accessibility before going headless</h2>
+  <p>macOS blocks remote apps from clicking Privacy &amp; Security permission dialogs. Before unplugging your monitor and keyboard to place the Mac in a closet or rack:</p>
+  <ol>
+    <li>Install Traversal Host (macOS 14+) locally.</li>
+    <li>Approve <strong>Screen &amp; System Audio Recording</strong> and <strong>Accessibility</strong> in System Settings &gt; Privacy &amp; Security, then quit and reopen Traversal Host.</li>
+    <li>Pair your iPhone or iPad with the PIN and verify you can see the desktop, click, scroll and type.</li>
+    <li>Install and sign into <strong>Tailscale</strong> and verify the Mac appears online from your phone on cellular data (turn Wi-Fi off on your iPhone to test).</li>
+  </ol>
+
+  <h2>Trap 3: FileVault and auto-login after a reboot</h2>
+  <p>If <strong>FileVault</strong> full-disk encryption is ON and your headless Mac restarts after a power outage or macOS update, macOS stops at the pre-boot decryption screen. Neither Traversal Host nor Tailscale runs until someone decrypts the volume. Think honestly about your physical security model:</p>
+  <ul>
+    <li>If the Mac sits in a physically secure home and unattended reboot recovery matters most, turning FileVault off and enabling Automatic Login (with Traversal Host set to Open at Login) lets the Mac boot straight back into your desktop after a power cut.</li>
+    <li>If you require FileVault on for theft protection, keep a keyboard/monitor accessible for post-reboot unlocks, or use <code>sudo fdesetup authrestart</code> for planned software restarts that bypass the pre-boot password once.</li>
+  </ul>
+
+  <h2>Trap 4: Power and sleep settings</h2>
+  <p>Open <strong>System Settings &gt; Energy Saver</strong> and enable both <strong>Prevent automatic sleeping when the display is off</strong> and <strong>Start up automatically after a power failure</strong>. Plug the Mac into Ethernet and a small UPS if your home sees brief power flickers.</p>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Does Traversal work on a headless Mac mini without a dummy plug?</h3>
+    <p>We do not promise headless operation without a display because Traversal does not create a software virtual display. Plugging in an inexpensive 4K HDMI dummy plug gives macOS a real display signal and ensures reliable capture.</p>
+    <h3>Can I unlock FileVault remotely from my iPhone with Traversal?</h3>
+    <p>No. FileVault pre-boot decryption happens before macOS loads user launch agents such as Traversal Host or Tailscale. You must unlock FileVault locally after a cold boot.</p>
+    <h3>What happens if my headless Mac loses power while I am away?</h3>
+    <p>Enable Start up automatically after a power failure in System Settings > Energy Saver. If FileVault is off and Automatic Login is enabled with Traversal Host and Tailscale set to launch at login, the Mac will come back online by itself.</p>
+  </section>
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/mac-mini-remote-desktop/">Mac mini remote desktop</a></li>
+      <li><a href="/mac-mini-ai-agent-server/">Mac mini AI agent server from iPhone</a></li>
+      <li><a href="/remote-desktop-for-mac-studio/">Remote desktop for Mac Studio</a></li>
+      <li><a href="/problems/screen-recording-permission-mac/">Screen Recording permission on Mac</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once. Free built-in demo on iPhone and iPad; free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/compare/">Compare</a>
+    <a href="/control-mac-from-iphone/">iPhone guide</a>
+    <a href="/control-mac-from-ipad/">iPad guide</a>
+    <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+    <a href="/faq/">FAQ</a>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
+  </nav>
+  <p>&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>

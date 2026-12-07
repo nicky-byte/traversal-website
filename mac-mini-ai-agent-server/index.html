@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mac mini AI agent server: remote desktop on iPhone</title>
+<meta name="description" content="Running an AI agent on a Mac mini you never see? How to reach its real macOS screen from your iPhone when a prompt or app breaks.">
+<link rel="canonical" href="https://usetraversal.app/mac-mini-ai-agent-server/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Mac mini AI agent server: remote desktop on iPhone">
+<meta property="og:description" content="Running an AI agent on a Mac mini you never see? How to reach its real macOS screen from your iPhone when a prompt or app breaks.">
+<meta property="og:url" content="https://usetraversal.app/mac-mini-ai-agent-server/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://usetraversal.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mac mini AI agent server",
+          "item": "https://usetraversal.app/mac-mini-ai-agent-server/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Mac mini AI agent server: reach it with remote desktop on iPhone",
+      "description": "Running an AI agent on a Mac mini you never see? How to reach its real macOS screen from your iPhone when a prompt or app breaks.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://usetraversal.app/mac-mini-ai-agent-server/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I use SSH or remote desktop for a Mac mini running coding agents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use SSH + tmux for day-to-day CLI work; it is faster and uses minimal data. Keep Traversal paired over the same Tailscale network for GUI-only moments: Xcode, iOS Simulator, browser logins, permission prompts and desktop apps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does 4:4:4 colour matter when checking logs on an iPhone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Coloured terminal output (red errors and blue paths on a dark terminal background) turns blurry under standard 4:2:0 remote desktop encoders. Traversal's Sharp Text uses full 4:4:4 colour so small monospace text stays legible."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Traversal work if my Mac mini has no monitor attached?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, when paired with an inexpensive HDMI dummy plug so macOS keeps a display active. Traversal does not create a software virtual display."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt=""><span>Traversal</span></a>
+  <div class="bar-nav">
+    <nav class="bar-links" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / Mac mini AI agent server</p>
+  <h1>Mac mini AI agent server: reach it with remote desktop on iPhone</h1>
+  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Focused on reaching the Mac GUI when headless workflows stall.</p>
+
+  <p class="lede">Many developers run an always-on M4 or M2 Mac mini in a closet for local models, background builds or coding agents such as Claude Code and Codex. Most of the time, SSH and tmux are faster and lighter than any screen stream. This page is for the moments SSH cannot fix: a macOS permission dialog pops up, Xcode or iOS Simulator stalls, OAuth needs a real Safari click, or a desktop app hangs and you only have your iPhone.</p>
+
+  <h2>Be clear on what Traversal is (and is not)</h2>
+  <p>Traversal: Remote Desktop does <strong>not</strong> include a built-in terminal, chat wrapper or AI agent dashboard. If you want a mobile terminal built around Claude Code or Codex, use SSH (Termius, Blink, Prompt) or terminal-first apps like <a href="/traversal-vs-macky/">Macky</a> or Astropad Workbench. Traversal's job is simpler: give you the Mac mini's <strong>real graphical screen</strong> at up to 120 fps with full 4:4:4 Sharp Text so tiny terminal logs, browser OAuth popups and Xcode error panes are actually legible on your phone, with no vendor account and no relay server.</p>
+
+  <h2>The reliable headless Mac mini setup for remote check-ins</h2>
+  <ol>
+    <li><strong>Plug in a 4K HDMI dummy plug:</strong> Traversal does not create a virtual display, so a $6 to $10 HDMI EDID plug keeps the Mac mini's display pipeline awake and sharp without a physical monitor on your desk.</li>
+    <li><strong>Wire Ethernet + disable sleep:</strong> Connect Ethernet to your router and enable <em>Prevent automatic sleeping when the display is off</em> plus <em>Start up automatically after a power failure</em> in System Settings &gt; Energy Saver.</li>
+    <li><strong>Run Tailscale alongside SSH and Traversal Host:</strong> One free Tailscale tailnet gives you both low-bandwidth SSH for daily terminal checks and direct peer-to-peer Traversal sessions whenever you need to click a macOS GUI window.</li>
+    <li><strong>Use Traversal's Mac keys for stuck prompts:</strong> Open Traversal's Mac key row for <code>esc</code>, <code>Control</code>, <code>Command</code>, <code>Option</code> and <code>F1</code> to <code>F12</code>, or use the two-way clipboard to copy an API token or screenshot directly between your iPhone and your Mac mini.</li>
+  </ol>
+
+  <h2>Honest limits on an unattended Mac mini</h2>
+  <div class="limits-box">
+    <p class="box-title">Limits to plan for before leaving the Mac mini unattended</p>
+    <p>Traversal cannot wake a sleeping Mac, cannot bypass a FileVault pre-boot prompt, does not transfer files (use Taildrop, scp or iCloud Drive for files), and requires Traversal Host running on macOS 14 or later. See <a href="/headless-mac/">our headless Mac setup guide</a> for FileVault and auto-login rules.</p>
+  </div>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Should I use SSH or remote desktop for a Mac mini running coding agents?</h3>
+    <p>Use SSH + tmux for day-to-day CLI work; it is faster and uses minimal data. Keep Traversal paired over the same Tailscale network for GUI-only moments: Xcode, iOS Simulator, browser logins, permission prompts and desktop apps.</p>
+    <h3>Why does 4:4:4 colour matter when checking logs on an iPhone?</h3>
+    <p>Coloured terminal output (red errors and blue paths on a dark terminal background) turns blurry under standard 4:2:0 remote desktop encoders. Traversal's Sharp Text uses full 4:4:4 colour so small monospace text stays legible.</p>
+    <h3>Does Traversal work if my Mac mini has no monitor attached?</h3>
+    <p>Yes, when paired with an inexpensive HDMI dummy plug so macOS keeps a display active. Traversal does not create a software virtual display.</p>
+  </section>
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/mac-mini-remote-desktop/">Mac mini remote desktop</a></li>
+      <li><a href="/headless-mac/">Run a Mac headless</a></li>
+      <li><a href="/remote-desktop-for-developers-mac/">Remote desktop for developers on Mac</a></li>
+      <li><a href="/remote-desktop-over-tailscale/">Remote desktop over Tailscale</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once. Free built-in demo on iPhone and iPad; free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/compare/">Compare</a>
+    <a href="/control-mac-from-iphone/">iPhone guide</a>
+    <a href="/control-mac-from-ipad/">iPad guide</a>
+    <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+    <a href="/faq/">FAQ</a>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
+  </nav>
+  <p>&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Control a Mac from an iPad: remote desktop guide</title>
+<meta name="description" content="Put your Mac's real screen on an iPad with hardware keyboard, trackpad and sound. Works over Wi-Fi at home and Tailscale away.">
+<link rel="canonical" href="https://usetraversal.app/control-mac-from-ipad/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Control a Mac from an iPad: remote desktop guide">
+<meta property="og:description" content="Put your Mac's real screen on an iPad with hardware keyboard, trackpad and sound. Works over Wi-Fi at home and Tailscale away.">
+<meta property="og:url" content="https://usetraversal.app/control-mac-from-ipad/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://usetraversal.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Control a Mac from an iPad",
+          "item": "https://usetraversal.app/control-mac-from-ipad/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "How to control your Mac from your iPad with remote desktop",
+      "description": "Put your Mac's real screen on an iPad with hardware keyboard, trackpad and sound. Works over Wi-Fi at home and Tailscale away.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://usetraversal.app/control-mac-from-ipad/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to control your Mac from an iPad with Traversal",
+      "description": "Install Traversal Host on macOS 14+, pair your iPad once with a PIN, and connect over Wi-Fi or Tailscale.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Install Traversal Host on your Mac",
+          "text": "Download free Traversal Host on a Mac running macOS 14 Sonoma or later and grant Screen Recording and Accessibility permissions."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Pair your iPad once with a PIN",
+          "text": "Open Traversal: Remote Desktop on your iPad, tap your Mac and enter the PIN shown on your Mac screen."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Connect your Magic Keyboard or trackpad",
+          "text": "Use touch, Trackpad Mode, or an iPad Magic Keyboard, Bluetooth keyboard or mouse to drive macOS apps."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Add Tailscale for away-from-home access",
+          "text": "Install free Tailscale on both your Mac and iPad with the same account and disable Mac automatic sleep on power."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I control my Mac from my iPad when I am away from home?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Apple Sidecar only works within roughly 10 metres, but a remote desktop app works over any Wi-Fi or cellular iPad connection. Traversal uses free Tailscale on both devices with no relay server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does an iPad Magic Keyboard work for controlling a Mac remotely?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Typing, trackpad pointing and most Mac shortcuts pass through cleanly in Traversal, and the on-screen Mac key row covers keys like esc, F1 to F12 and system combos that iPadOS intercepts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an iPad replace a MacBook when connected via remote desktop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For checking Xcode builds, running desktop browsers, reviewing documents and driving Mac-only apps over reliable Wi-Fi or 5G, yes. It does not work offline on a flight without Wi-Fi, and it requires your Mac at home to stay awake."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt=""><span>Traversal</span></a>
+  <div class="bar-nav">
+    <nav class="bar-links" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / Control a Mac from an iPad</p>
+  <h1>How to control your Mac from your iPad with remote desktop</h1>
+  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Covers iPad, iPad Air and iPad Pro with macOS 14+.</p>
+
+  <p class="lede">People searching how to control a Mac from an iPad usually mean one of <strong>three completely different Apple workflows</strong>: (1) adding the iPad as a second screen next to your Mac (<strong>Apple Sidecar</strong>), (2) moving one Mac cursor and keyboard across a nearby iPad (<strong>Universal Control</strong>), or (3) leaving your Mac at home and seeing its entire desktop live on your iPad from anywhere (<strong>remote desktop</strong>). This guide is about the third one.</p>
+
+  <h2>Which one do you actually want?</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Apple Sidecar</th>
+          <th>Universal Control</th>
+          <th>Remote Desktop (Traversal, Screens 5, Jump, etc.)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>What it does</td>
+          <td>Turns iPad into an extra Mac monitor</td>
+          <td>Shares one Mac mouse/keyboard with iPadOS apps</td>
+          <td>Streams your Mac's real desktop onto your iPad so you control macOS</td>
+        </tr>
+        <tr>
+          <td>Distance limit</td>
+          <td>Same room (~10m) or USB cable</td>
+          <td>Same desk (~10m)</td>
+          <td><strong>Anywhere</strong> (home Wi-Fi or cellular/hotel Wi-Fi via Tailscale/relay)</td>
+        </tr>
+        <tr>
+          <td>Runs full macOS apps on iPad?</td>
+          <td>Only windows dragged from nearby Mac</td>
+          <td>No (runs iPadOS apps)</td>
+          <td><strong>Yes (every Mac app, window and menu)</strong></td>
+        </tr>
+        <tr>
+          <td>Apple Pencil</td>
+          <td>Yes</td>
+          <td>No</td>
+          <td>Mirage, Sill, Remio, Screens 5: yes. <strong>Traversal: no.</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>iPad setup: Magic Keyboard, mouse, trackpad and Apple Pencil honesty</h2>
+  <ul>
+    <li><strong>Magic Keyboard and Bluetooth keyboards:</strong> Traversal forwards typing and Mac shortcuts from external keyboards, and also gives you an on-screen Mac key row (<code>esc</code>, <code>F1</code> to <code>F12</code>, <code>Command</code>, <code>Option</code>, <code>Control</code>, <code>Shift</code> and arrows) when using the iPad as a tablet. Note that iPadOS intercepts a few system shortcuts like Command-H (Home Screen) and Command-Tab (iPad app switcher); use Traversal's on-screen Mac key row whenever you need a shortcut iPadOS claims. See <a href="/use-a-hardware-keyboard-with-your-ipad/">using a hardware keyboard with your iPad</a>.</li>
+    <li><strong>Hardware mouse and trackpad:</strong> An iPad Magic Keyboard trackpad or Bluetooth mouse moves the Mac pointer directly. Without external hardware, Trackpad Mode gives you tap-to-click, two-finger right click, two-finger scroll and pinch-to-zoom. See <a href="/use-a-mouse-with-your-ipad/">using a mouse with your iPad</a>.</li>
+    <li><strong>Apple Pencil:</strong> <strong>Traversal does not support Apple Pencil input.</strong> If you need Pencil pressure, tilt or hover inside Mac creative apps on iPad Pro, use Apple Sidecar nearby, or Mirage, Sill, Remio or Screens 5 remotely.</li>
+    <li><strong>Extended second monitor:</strong> <strong>Traversal has no virtual display.</strong> It mirrors your Mac's real screen rather than extending it.</li>
+  </ul>
+
+  <h2>Setting up your iPad to control your Mac in three steps</h2>
+  <ol>
+    <li><strong>Install free Traversal Host on your Mac (macOS 14+):</strong> Approve <a href="/problems/screen-recording-permission-mac/">Screen Recording</a> and <a href="/accessibility-permission-mac/">Accessibility</a> when macOS prompts you, then disable automatic sleep on power (<a href="/problems/mac-going-to-sleep/">sleep settings guide</a>).</li>
+    <li><strong>Pair once with a PIN:</strong> Open Traversal on your iPad on the same Wi-Fi network, tap your Mac and enter the PIN displayed on your Mac. No vendor account required.</li>
+    <li><strong>Use at home or anywhere with Tailscale:</strong> At home Traversal connects straight over Wi-Fi at up to 120 fps with full 4:4:4 Sharp Text and Mac sound. Away from home, install free <a href="/remote-desktop-over-tailscale/">Tailscale</a> on both your Mac and iPad.</li>
+  </ol>
+
+  <h2>iPad-to-Mac remote desktop apps compared</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>App</th>
+          <th>Price</th>
+          <th>Account / relay</th>
+          <th>4:4:4 &amp; fps</th>
+          <th>Apple Pencil</th>
+          <th>Mac helper</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Traversal</strong></td>
+          <td>$7.99/mo or $39.99 once</td>
+          <td>No / No (Tailscale)</td>
+          <td>Up to 120 fps, 4:4:4</td>
+          <td>No</td>
+          <td>Traversal Host</td>
+        </tr>
+        <tr>
+          <td><strong>Jump Desktop</strong></td>
+          <td>$14.99 once iOS (+ $34.99 Mac)</td>
+          <td>Yes / Yes</td>
+          <td>Up to 480 fps, 4:4:4</td>
+          <td>Partly (Enterprise)</td>
+          <td>Jump Desktop Connect</td>
+        </tr>
+        <tr>
+          <td><strong>Screens 5</strong></td>
+          <td>$4.99/mo, $29.99/yr, $249.99 once</td>
+          <td>Partly / Yes</td>
+          <td>HEVC (no number)</td>
+          <td>Yes</td>
+          <td>Optional (Apple silicon)</td>
+        </tr>
+        <tr>
+          <td><strong>Sill</strong></td>
+          <td>Free (Apache-2.0)</td>
+          <td>No / No</td>
+          <td>120 fps (no 4:4:4)</td>
+          <td>Yes (hover)</td>
+          <td>Sill for Mac</td>
+        </tr>
+        <tr>
+          <td><strong>OpenScreens</strong></td>
+          <td>Free (MIT)</td>
+          <td>No / No</td>
+          <td>60 fps / 120 Hz (no 4:4:4)</td>
+          <td>Yes</td>
+          <td>Xcode build (macOS 26)</td>
+        </tr>
+        <tr>
+          <td><strong>Ferry</strong></td>
+          <td>Free</td>
+          <td>No / No</td>
+          <td>High Performance (no number)</td>
+          <td>Not stated</td>
+          <td>None</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="verified">Verified 2026-12-07. Full sources and 22-row comparison at <a href="/compare/">/compare/</a>.</p>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Can I control my Mac from my iPad when I am away from home?</h3>
+    <p>Yes. Apple Sidecar only works within roughly 10 metres, but a remote desktop app works over any Wi-Fi or cellular iPad connection. Traversal uses free Tailscale on both devices with no relay server.</p>
+    <h3>Does an iPad Magic Keyboard work for controlling a Mac remotely?</h3>
+    <p>Yes. Typing, trackpad pointing and most Mac shortcuts pass through cleanly in Traversal, and the on-screen Mac key row covers keys like esc, F1 to F12 and system combos that iPadOS intercepts.</p>
+    <h3>Can an iPad replace a MacBook when connected via remote desktop?</h3>
+    <p>For checking Xcode builds, running desktop browsers, reviewing documents and driving Mac-only apps over reliable Wi-Fi or 5G, yes. It does not work offline on a flight without Wi-Fi, and it requires your Mac at home to stay awake.</p>
+  </section>
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/best-remote-desktop-app-for-ipad/">Best remote desktop app for iPad</a></li>
+      <li><a href="/use-cases/code-on-a-mac-from-an-ipad/">Code on a Mac from an iPad</a></li>
+      <li><a href="/use-a-hardware-keyboard-with-your-ipad/">Use a hardware keyboard with your iPad</a></li>
+      <li><a href="/alternatives/sidecar/">Sidecar alternative for iPad</a></li>
+      <li><a href="/control-mac-from-iphone/">Control a Mac from an iPhone</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once. Free built-in demo on iPhone and iPad; free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/compare/">Compare</a>
+    <a href="/control-mac-from-iphone/">iPhone guide</a>
+    <a href="/control-mac-from-ipad/">iPad guide</a>
+    <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+    <a href="/faq/">FAQ</a>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
+  </nav>
+  <p>&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>
