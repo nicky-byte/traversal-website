@@ -3796,14 +3796,14 @@ html[data-device-mode="ipad"] .hero-video {
    ========================================================= */
 .film-kicker {
   display: inline-block;
-  margin-bottom: 14px;
-  padding: 6px 14px;
+  margin-bottom: 10px;
+  padding: 5px 13px;
   border-radius: 999px;
   background-color: var(--paper);
   color: var(--ink);
   border: 2px solid var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.1;
@@ -3817,17 +3817,34 @@ html[data-device-mode="ipad"] .hero-video {
 .film-sub {
   position: relative;
   z-index: 1;
-  margin: -10px 0 0;
-  font-size: clamp(1rem, 0.9vw + 0.8rem, 1.375rem);
+  margin: -6px 0 0;
+  font-size: clamp(1rem, 0.8vw + 0.8rem, 1.25rem);
   font-weight: 600;
   line-height: 1.32;
   letter-spacing: -0.015em;
   color: var(--paper-subtle);
-  max-width: 34ch;
+  max-width: 22ch;
   text-shadow:
     0 2px 6px rgba(0, 24, 70, 0.45),
     0 8px 24px rgba(0, 24, 70, 0.45);
   will-change: opacity, transform;
+}
+
+@media (min-width: 768px) {
+  .film-copy {
+    top: calc(var(--nav-h) + 12px);
+    gap: 16px;
+  }
+
+  .film-title {
+    font-size: clamp(2.25rem, min(4.2vw + 0.2rem, 6.2vh), 3.75rem);
+    line-height: 0.98;
+    max-width: 15em;
+  }
+
+  .film-sub {
+    max-width: 22ch;
+  }
 }
 
 @media (max-width: 767px) {
@@ -3840,6 +3857,7 @@ html[data-device-mode="ipad"] .hero-video {
   .film-sub {
     margin-top: -8px;
     font-size: 0.96875rem;
+    max-width: 34ch;
   }
 }
 
@@ -3921,7 +3939,7 @@ body.article-page .crumbs a:hover {
   text-decoration: underline;
 }
 
-body.article-page h1 {
+body.article-page main h1 {
   margin: 0 0 16px;
   font-size: clamp(2rem, 3.6vw + 0.5rem, 3.25rem);
   font-weight: 700;
@@ -3931,7 +3949,7 @@ body.article-page h1 {
   text-wrap: balance;
 }
 
-body.article-page .meta-line {
+body.article-page main .meta-line {
   margin: 0 0 26px;
   padding-bottom: 18px;
   border-bottom: 2px solid var(--ink);
@@ -3941,7 +3959,7 @@ body.article-page .meta-line {
   color: var(--ink-soft);
 }
 
-body.article-page .lede {
+body.article-page main .lede {
   margin: 0 0 24px;
   font-size: clamp(1.0625rem, 0.7vw + 0.9rem, 1.3125rem);
   font-weight: 500;
@@ -3950,7 +3968,7 @@ body.article-page .lede {
   text-wrap: pretty;
 }
 
-body.article-page h2 {
+body.article-page main h2 {
   margin: 48px 0 14px;
   font-size: clamp(1.5rem, 2.2vw + 0.75rem, 2.125rem);
   font-weight: 700;
@@ -3960,7 +3978,7 @@ body.article-page h2 {
   text-wrap: balance;
 }
 
-body.article-page h3 {
+body.article-page main h3 {
   margin: 28px 0 8px;
   font-size: 1.25rem;
   font-weight: 700;
@@ -3969,7 +3987,7 @@ body.article-page h3 {
   color: var(--ink);
 }
 
-body.article-page p {
+body.article-page main p {
   margin: 0 0 16px;
   font-size: 1.0625rem;
   font-weight: 400;
@@ -3978,7 +3996,7 @@ body.article-page p {
   text-wrap: pretty;
 }
 
-body.article-page strong {
+body.article-page main strong {
   color: var(--ink);
   font-weight: 700;
 }
@@ -4136,14 +4154,18 @@ body.article-page table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 0.96875rem;
-  line-height: 1.46;
-  min-width: 540px;
+  font-size: 0.9375rem;
+  line-height: 1.44;
+  min-width: 480px;
+}
+
+body.article-page main.wide table {
+  min-width: 720px;
 }
 
 body.article-page th,
 body.article-page td {
-  padding: 12px 15px;
+  padding: 12px 14px;
   border-bottom: 1.5px solid var(--ink);
   vertical-align: top;
 }
@@ -4157,7 +4179,6 @@ body.article-page th {
   color: var(--paper);
   font-weight: 700;
   border-bottom: 2px solid var(--ink);
-  white-space: nowrap;
 }
 
 body.article-page td {
@@ -4404,7 +4425,7 @@ body.article-page .cta .btn:active {
   box-shadow: 2px 2px 0 var(--ink);
 }
 
-body.article-page .cta .actions a:not(.btn) {
+body.article-page main .cta .actions a:not(.btn):not(.card):not(.mac-helper-btn) {
   color: var(--paper);
   font-weight: 700;
   text-decoration: underline;
@@ -4412,7 +4433,7 @@ body.article-page .cta .actions a:not(.btn) {
   text-underline-offset: 4px;
 }
 
-body.article-page .cta .actions a:not(.btn):hover {
+body.article-page main .cta .actions a:not(.btn):not(.card):not(.mac-helper-btn):hover {
   color: var(--vermilion);
 }
 
