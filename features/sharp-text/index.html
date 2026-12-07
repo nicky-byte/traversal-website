@@ -111,7 +111,7 @@
           "name": "Does 120Hz remote desktop work on every iPhone and iPad?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ProMotion iPhones and iPads display up to 120 frames a second; 60Hz models display up to 60 frames a second. Network conditions also affect real-time frame rate."
+            "text": "ProMotion iPhones and iPads display up to 120 frames a second on your home network; 60Hz models display up to 60 frames a second. Away from home over Tailscale, Traversal streams standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps."
           }
         },
         {
@@ -150,10 +150,10 @@
   <p class="lede">Two picture specifications decide whether a remote Mac session feels crisp or exhausting to read: <strong>full 4:4:4 colour</strong> (which keeps small coloured text and 1px lines sharp instead of smearing them) and <strong>up to 120Hz / 120 frames a second</strong> (which keeps scrolling, cursor tracking and animations fluid on ProMotion iPhones and iPads). Traversal: Remote Desktop ships both together in a Mac-only, no-account, no-relay app.</p>
 
   <h2>Why 4:4:4 Sharp Text matters more than raw resolution</h2>
-  <p>Standard video codecs use 4:2:0 chroma subsampling: every pixel keeps its brightness, but four neighbouring pixels share a single colour value. That works fine for movies and ruins macOS interface legibility, especially syntax-highlighted code, red badges, blue hyperlinks and small spreadsheet cells. Traversal's <strong>Sharp Text</strong> uses full <strong>4:4:4 colour</strong> on your home network with devices that support it, preserving exact per-pixel colour alongside brightness. Away from home over Tailscale, Traversal switches to standard 4:2:0 at up to 60 frames a second, because 4:4:4 needs about 1.5 times the data. See the <a href="/remote-desktop-for-designers-mac/">measured 4:4:4 vs 4:2:0 colour test</a>. Want to see whether your current remote desktop app drops colour resolution? Run the <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a> on your Mac right now.</p>
+  <p>Standard video codecs use 4:2:0 chroma subsampling: every pixel keeps its brightness, but four neighbouring pixels share a single colour value. That works fine for movies and ruins macOS interface legibility, especially syntax-highlighted code, red badges, blue hyperlinks and small spreadsheet cells. Traversal's <strong>Sharp Text</strong> uses full <strong>4:4:4 colour</strong> on your home network with devices that support it, preserving exact per-pixel colour alongside brightness (Traversal gives a 4:4:4 stream 1.5 times the bitrate it would give 4:2:0). Away from home over Tailscale, Traversal switches to standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps. See the <a href="/remote-desktop-for-designers-mac/">measured Apple M4 Max 4:4:4 vs 4:2:0 colour test</a>. Want to see whether your current remote desktop app drops colour resolution? Run the <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a> on your Mac right now.</p>
 
   <h2>What 120Hz (120 frames a second) actually changes on a phone</h2>
-  <p>Most basic VNC clients and browser viewers run at 30 to 60 frames a second. On an iPhone Pro or iPad Pro with a 120Hz ProMotion display, streaming up to 120 frames a second halves frame intervals during Trackpad Mode cursor movement, webpage scrolling and window dragging. On slower cellular connections, frame rate naturally adapts to available bandwidth rather than freezing the session.</p>
+  <p>Most basic VNC clients and browser viewers run at 30 to 60 frames a second. On an iPhone Pro or iPad Pro with a 120Hz ProMotion display on your home network, streaming up to 120 frames a second halves frame intervals during Trackpad Mode cursor movement, webpage scrolling and window dragging. Away from home over Tailscale or cellular, Traversal caps the stream at 60 frames a second, at most 10 Mbps and standard 4:2:0 colour, adapting down on weak signal rather than freezing the session.</p>
 
   <h2>Honest market check: who else claims 4:4:4 and 120Hz?</h2>
   <p>Traversal is <strong>not</strong> the only app claiming 4:4:4 or 120 frames a second. Here is where every major Mac option stands (verified 2026-12-04, re-checked 2026-12-07):</p>
@@ -170,8 +170,8 @@
       <tbody>
         <tr>
           <td><strong>Traversal</strong></td>
-          <td>Up to 120 frames a second</td>
-          <td><strong>Yes (Sharp Text)</strong></td>
+          <td>Up to 120 fps at home (up to 60 fps, max 10 Mbps over Tailscale)</td>
+          <td><strong>Yes (Sharp Text, home network only; 4:2:0 over Tailscale)</strong></td>
           <td><strong>Yes</strong> (Tailscale away)</td>
         </tr>
         <tr>
@@ -220,13 +220,14 @@
     <h3>What is Sharp Text in Traversal?</h3>
     <p>Sharp Text is Traversal's full 4:4:4 chroma colour mode, used on your home network with devices that support it, preserving per-pixel colour detail so small Mac fonts and coloured code stay legible instead of blurring under 4:2:0 compression.</p>
     <h3>Does 120Hz remote desktop work on every iPhone and iPad?</h3>
-    <p>ProMotion iPhones and iPads display up to 120 frames a second; 60Hz models display up to 60 frames a second. Network conditions also affect real-time frame rate.</p>
+    <p>ProMotion iPhones and iPads display up to 120 frames a second on your home network; 60Hz models display up to 60 frames a second. Away from home over Tailscale, Traversal streams standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps.</p>
     <h3>Is blurry text always caused by missing 4:4:4?</h3>
     <p>Not always. Downscaling a Retina screen or congested Wi-Fi can also soften text. Use our 15-second blurry text test card to diagnose the exact cause.</p>
   </section>
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>
     <ul>
+      <li><a href="/remote-desktop-for-designers-mac/">Mac remote desktop for designers (4:4:4 vs 4:2:0 test)</a></li>
       <li><a href="/problems/blurry-text-remote-desktop/">Blurry text in remote desktop (15-second test card)</a></li>
       <li><a href="/remote-desktop-for-developers-mac/">Remote desktop for developers on Mac</a></li>
       <li><a href="/remote-desktop-for-photo-and-video-work/">Remote desktop for photo and video work</a></li>

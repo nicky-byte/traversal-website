@@ -189,7 +189,7 @@
           <td><strong>Traversal: Remote Desktop</strong></td>
           <td>Mac-only GUI from iPhone/iPad with sharp code text, no account, no relay</td>
           <td>$7.99/mo or <strong>$39.99 once</strong></td>
-          <td><strong>Up to 120 fps, full 4:4:4 Sharp Text</strong></td>
+          <td><strong>Up to 120 fps, 4:4:4 Sharp Text at home (60 fps, max 10 Mbps, 4:2:0 over Tailscale)</strong></td>
           <td>Mac host only (macOS 14+); no file transfer, no virtual display, no wake, no free tier</td>
         </tr>
         <tr>
@@ -226,7 +226,7 @@
   <p class="verified">Verified 2026-12-07.</p>
 
   <h2>Why 4:4:4 Sharp Text and Mac modifier keys decide developer usability</h2>
-  <p>Developers hate remote desktop for two specific reasons: <strong>smeared syntax highlighting</strong> and <strong>missing keys</strong>. Standard 4:2:0 video codecs destroy red error lines, blue terminal paths and 10pt monospace fonts on dark editors. Traversal ships <strong>Sharp Text (full 4:4:4 colour)</strong> at up to 120 fps so monospace syntax stays crisp. You can verify the difference yourself right now using our <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a> (note: our own side-by-side zoomed Xcode screenshot benchmark and 50-keypress latency measurement are pending hardware capture, so we do not invent numbers here).</p>
+  <p>Developers hate remote desktop for two specific reasons: <strong>smeared syntax highlighting</strong> and <strong>missing keys</strong>. Standard 4:2:0 video codecs destroy red error lines, blue terminal paths and 10pt monospace fonts on dark editors. On your home network, Traversal ships <strong>Sharp Text (full 4:4:4 colour)</strong> at up to 120 fps so monospace syntax stays crisp (away from home over Tailscale, Traversal switches to standard 4:2:0 colour at up to 60 fps and at most 10 Mbps). See our <a href="/remote-desktop-for-designers-mac/">measured Apple M4 Max HEVC 4:4:4 vs 4:2:0 encoder test</a> (including Menlo code crops and PSNR figures), or verify your current app right now with our <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a> (note: live over-the-network Xcode and 50-keypress latency measurements are still pending hardware capture, so we do not invent latency numbers here).</p>
   <p>On input, Traversal provides the full Mac key row (<code>esc</code>, <code>F1</code> to <code>F12</code>, <code>Command</code>, <code>Option</code>, <code>Control</code>, <code>Shift</code> and arrows) plus hardware keyboard and mouse support on iPad, alongside a two-way text and image clipboard for pasting error screenshots or stack traces straight between devices.</p>
 
   <h2>Xcode over remote desktop: the honest verdict</h2>
@@ -256,6 +256,7 @@
     <ul>
       <li><a href="/use-cases/code-on-a-mac-from-an-ipad/">Code on a Mac from an iPad</a></li>
       <li><a href="/mac-mini-ai-agent-server/">Mac mini AI agent server from iPhone</a></li>
+      <li><a href="/remote-desktop-for-designers-mac/">Mac remote desktop for designers (4:4:4 vs 4:2:0 test)</a></li>
       <li><a href="/features/sharp-text/">Sharp Text (4:4:4) and 120Hz remote desktop</a></li>
       <li><a href="/mac-keyboard-shortcuts-on-iphone/">Mac keyboard shortcuts on iPhone</a></li>
       <li><a href="/remote-desktop-over-tailscale/">Remote desktop over Tailscale</a></li>

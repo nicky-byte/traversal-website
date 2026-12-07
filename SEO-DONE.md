@@ -1,8 +1,14 @@
 # SEO-DONE: Implemented SEO Research Map
 
+## Summary of changes on 2026-12-07
+
+- **Built `/remote-desktop-for-designers-mac/` (Job A):** Added the designers remote desktop page backed by the measured Apple M4 Max hardware HEVC encoder test (1720 x 1210 test card, 1 s at 120 fps, 40 Mbps target: 4:4:4 PSNR R 56.26 / G 60.18 / B 55.35 dB, Cb 0.046 / Cr 0.036, 2,153,163 bytes vs 4:2:0 PSNR R 30.34 / G 40.30 / B 29.75 dB, Cb 0.747 / Cr 0.824, 1,190,931 bytes), four lossless measured PNG renders in `assets/media/`, honest designer limits (home-only 4:4:4 and 120 fps, Tailscale 4:2:0 / 60 fps / 10 Mbps, 1.5x 4:4:4 bitrate, no Apple Pencil/HDR/wide gamut/file transfer) and a sourced rival comparison naming Jump Desktop, Remio, Sill, Mirage, taco, Scry and DeskIn.
+- **Synced hubs, sitemap, llms.txt & audited away-from-home claims (Job B):** Linked `/remote-desktop-for-designers-mac/` from `/guides/`, `/use-cases/`, `/features/sharp-text/`, `/problems/blurry-text-remote-desktop/`, `/remote-desktop-for-photo-and-video-work/` and `/remote-desktop-for-developers-mac/`; updated `sitemap.xml` (78 URLs), `llms.txt` and `SEO-OPEN.md`; audited every page on `seo-1207` and corrected remaining away-from-home / Tailscale 4:4:4 and 120 fps claims (including `/hear-mac-sound-on-iphone/`, `/features/sharp-text/`, `/problems/blurry-text-remote-desktop/`, `/use-cases/code-on-a-mac-from-an-ipad/`, `/remote-desktop-for-developers-mac/`, `/remote-desktop-for-photo-and-video-work/`, `/control-mac-from-iphone/`, `/best-remote-desktop-app-for-ipad/`, `/control-mac-from-ipad/`, `/remote-desktop-over-tailscale/`, `/faq/`, `/compare/` and `llms.txt`).
+- **Validated entire branch (Job C):** Served locally over HTTP and verified all 78 pages return HTTP 200, every JSON-LD block parses cleanly, zero broken internal links or media paths, all meta descriptions are 155 characters or fewer, `sitemap.xml` is valid XML matching all 78 production pages, and zero em or en dashes exist in visible text.
+
 Branch: `seo-1207` (local commits only; not pushed, not merged, IndexNow not pinged, `/v/` untouched).
 Date completed: 2026-12-07.
-Total production pages: **77** (3 existing pages fixed/rebuilt + 74 new production pages).
+Total production pages: **78** (3 existing pages fixed/rebuilt + 75 new production pages).
 
 Every page carries:
 - Unique `<title>` (60 characters or fewer) containing `"remote desktop"`
@@ -146,6 +152,7 @@ Every page carries:
 | `/hear-mac-sound-on-iphone/` (Mac system audio on iPhone/iPad & checks) | `hear-mac-sound-on-iphone/index.html` |
 | `/features/sharp-text/` (merged 4:4:4 Sharp Text & 120Hz picture quality page) | `features/sharp-text/index.html` |
 | `/help-a-parent-with-their-mac-remotely/` (iPhone-only helper story, parent scam-safety checklist, sleep honesty) | `help-a-parent-with-their-mac-remotely/index.html` |
+| `/remote-desktop-for-designers-mac/` (Apple M4 Max HEVC 4:4:4 vs 4:2:0 encoder test: PSNR, Cb/Cr error, 4 lossless PNG zooms, home vs Tailscale limits, sourced rival table) | `remote-desktop-for-designers-mac/index.html` |
 | `/remote-desktop-for-developers-mac/` (agrees SSH wins shells, 4 GUI jobs, Xcode honesty, options table) | `remote-desktop-for-developers-mac/index.html` |
 | `/remote-desktop-for-students-mac/` (campus Windows lab concession, free tools first, verified 4-year degree cost table with sources & arithmetic) | `remote-desktop-for-students-mac/index.html` |
 | `/use-cases/code-on-a-mac-from-an-ipad/` (iPad + Magic Keyboard coding workflow) | `use-cases/code-on-a-mac-from-an-ipad/index.html` |
@@ -181,7 +188,7 @@ Every page carries:
 
 ## 5. Technical Files Updated
 
-- `sitemap.xml`: regenerated with all 77 production URLs (`lastmod` 2026-12-07), `/v/` excluded, XML validated.
-- `llms.txt`: updated with entity disambiguation, verified Traversal facts, honest limits and all 77 URLs.
+- `sitemap.xml`: regenerated with all 78 production URLs (`lastmod` 2026-12-07), `/v/` excluded, XML validated.
+- `llms.txt`: updated with entity disambiguation, verified Traversal facts (including home-only 4:4:4 / 120 fps vs Tailscale 4:2:0 / 60 fps / 10 Mbps), honest limits and all 78 URLs.
 - `robots.txt`: unchanged (already welcomes search & AI crawlers and disallows `/v/`).
 - `SEO-OPEN.md`: tracks every owner decision, price line inventory, conditional page and hardware measurement still needed.

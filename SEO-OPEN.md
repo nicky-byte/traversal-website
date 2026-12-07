@@ -37,6 +37,7 @@ Below is the complete, exact inventory of every file and line on branch `seo-120
 | `mirror-mac-to-iphone/index.html` | L244, L258 | L64, L70, L284 |
 | `pricing/index.html` | L6, L7, L14, L15, L72, L121, L149, L170, L176, L178, L209 | L58, L64, L82, L90, L223 |
 | `problems/remote-desktop-without-commercial-use-detection/index.html` | L114, L186, L193, L225, L242 | L64, L70, L258 |
+| `remote-desktop-for-designers-mac/index.html` | L130, L285, L376 | L64, L70, L393 |
 | `remote-desktop-for-developers-mac/index.html` | L191 | L64, L70, L267 |
 | `remote-desktop-for-mac/index.html` | L106, L184, L219, L290, L297 | L64, L70, L319 |
 | `remote-desktop-for-students-mac/index.html` | L174, L304, L305, L306, L312, L313, L397, L409, L411, L417, L484 | L64, L70, L111, L119, L499 |
@@ -126,12 +127,11 @@ The research folder flagged these items as unconfirmed in `GOAL.md`, so the site
 
 ## 4. Conditional pages NOT built yet (waiting on real measurements or tests)
 
-Per `seo-build-brief.md` item 4, no numbers were invented. These three conditional pages are held until real hardware measurements exist:
+Per `seo-build-brief.md` item 4, no numbers were invented. These two conditional pages are held until real on-device network measurements exist (`/remote-desktop-for-designers-mac/` moved to `SEO-DONE.md` after the Apple M4 Max HEVC 4:4:4 vs 4:2:0 encoder test was run):
 
 | Conditional page | What measurement / evidence is required before building |
 |---|---|
 | `/mac-remote-desktop-latency/` | A reproducible glass-to-glass / keypress-to-character input latency measurement (named Mac model, named iPhone/iPad model, camera/timestamp method, median and worst across 6 network rows: Ethernet-to-5GHz Wi-Fi, Wi-Fi-to-Wi-Fi, 5G Tailscale, 4G LTE Tailscale, throttled hotspot, cross-region) |
-| `/remote-desktop-for-designers-mac/` | A real measured colour and text fidelity test comparing Traversal 4:4:4 against 4:2:0 rivals (zoomed 100% screenshot pairs on real devices), since Jump Desktop and Remio both claim 4:4:4 on paper |
 | `/remote-desktop-data-usage/` | Real measured megabytes per hour over 5G/LTE at a named resolution, frame rate and workload (static reading/coding vs active scrolling vs video playback) |
 
 ---
@@ -141,7 +141,7 @@ Per `seo-build-brief.md` item 4, no numbers were invented. These three condition
 Existing pages are honest and complete today, and will become significantly harder to beat once these real measurements and captures are added:
 
 1. **60 to 90 second YouTube demo video: 4:4:4 vs 4:2:0 side by side** (`ACTION-PLAN.md` section 2c): highest-leverage asset in the research (modelled on Sill's 83-second video that reached 790K views). Record real Mac small text/code at 4:4:4 vs 4:2:0 and embed/link on `/features/sharp-text/`, `/problems/blurry-text-remote-desktop/` and `/compare/`.
-2. **Real 4:4:4 vs 4:2:0 zoomed screenshot pair** of the 15-second test card and an Xcode/Terminal window for `/problems/blurry-text-remote-desktop/`, `/compare/` and `/remote-desktop-for-developers-mac/`.
+2. **Live over-the-network Xcode/Terminal 4:4:4 vs 4:2:0 captures:** Encoder-level Apple M4 Max HEVC 4:4:4 vs 4:2:0 renders are now published on `/remote-desktop-for-designers-mac/`; capturing full-app over-Wi-Fi screenshots on real devices will further strengthen `/problems/blurry-text-remote-desktop/`, `/compare/` and `/remote-desktop-for-developers-mac/`.
 3. **Cellular MB/hour & carrier latency log** (5G, LTE, throttled hotspot) to add to `/remote-desktop-on-cellular/` and unlock `/remote-desktop-data-usage/`.
 4. **50-keypress typing latency & 20-click 44pt Trackpad Mode precision log** to enrich `/use-iphone-as-keyboard-for-mac/` and `/use-iphone-as-mouse-for-mac/`.
 5. **Re-measure home page LCP after deploy** (Audit Finding 8): `assets/media/mac.mp4` was switched to `preload="none"` so `assets/media/mac-poster.jpg` stays LCP; re-test in Chrome DevTools / PageSpeed Insights after deploying.
