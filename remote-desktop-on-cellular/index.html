@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remote desktop on cellular data: Mac to iPhone</title>
+<meta name="description" content="Use your Mac from an iPhone or iPad on 4G or 5G: Tailscale over CGNAT, hotspot throttling, Wi-Fi handoff and Mac sleep rules.">
+<link rel="canonical" href="https://usetraversal.app/remote-desktop-on-cellular/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Remote desktop on cellular data: Mac to iPhone">
+<meta property="og:description" content="Use your Mac from an iPhone or iPad on 4G or 5G: Tailscale over CGNAT, hotspot throttling, Wi-Fi handoff and Mac sleep rules.">
+<meta property="og:url" content="https://usetraversal.app/remote-desktop-on-cellular/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://usetraversal.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Remote desktop on cellular",
+          "item": "https://usetraversal.app/remote-desktop-on-cellular/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Remote desktop on cellular data: Mac to iPhone and iPad",
+      "description": "Use your Mac from an iPhone or iPad on 4G or 5G: Tailscale over CGNAT, hotspot throttling, Wi-Fi handoff and Mac sleep rules.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://usetraversal.app/remote-desktop-on-cellular/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Traversal work on 5G and 4G cellular data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Install free Tailscale on both your Mac and your iPhone or iPad with the same account, and Traversal connects directly over 5G or 4G LTE with no relay server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Traversal proxy or charge extra for cellular remote access?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Traversal has no paid away-from-home relay add-on; your cellular connection goes straight over your own Tailscale tailnet using your normal mobile data plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if my phone switches from Wi-Fi to 5G during a session?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Traversal detects the drop and reconnects automatically once your cellular Tailscale link is active, as long as your Mac stays awake."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt=""><span>Traversal</span></a>
+  <div class="bar-nav">
+    <nav class="bar-links" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / Remote desktop on cellular</p>
+  <h1>Remote desktop on cellular data: Mac to iPhone and iPad</h1>
+  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Written specifically for Mac hosts reached from an iPhone or cellular iPad.</p>
+
+  <p class="lede">Yes, you can control your Mac from an iPhone or cellular iPad over 5G or 4G LTE. Every other guide on this topic is written for Windows RDP or Android. On a Mac, the four things that decide whether cellular remote desktop works reliably are <strong>Carrier-Grade NAT (CGNAT)</strong>, <strong>Tailscale vs a relay</strong>, <strong>keeping the Mac awake</strong>, and <strong>how much screen motion you stream over mobile data</strong>.</p>
+
+  <h2>Why cellular remote desktop fails with port forwarding (CGNAT explained)</h2>
+  <p>Mobile carriers share public IPv4 addresses across thousands of phones using Carrier-Grade NAT (CGNAT), and many home ISPs do the same on your home broadband. That breaks manual router port forwarding outright. To reach your Mac on 5G without opening ports, you use either:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Cellular route</th>
+          <th>Account needed</th>
+          <th>Relay in path</th>
+          <th>Apps using it</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tailscale mesh VPN</strong></td>
+          <td>Tailscale account (no remote desktop account)</td>
+          <td>Direct P2P preferred; Tailscale encrypted DERP only if blocked</td>
+          <td>Traversal, Sill, Ferry, OpenScreens</td>
+        </tr>
+        <tr>
+          <td><strong>Vendor cloud relay</strong></td>
+          <td>Depends on app (No on Remio/taco; Yes on Jump/Scry)</td>
+          <td>Yes (encrypted vendor/Cloudflare relay)</td>
+          <td>Remio, taco, Jump Desktop, Screens 5, Scry</td>
+        </tr>
+        <tr>
+          <td><strong>Built-in Screen Sharing + own WireGuard</strong></td>
+          <td>None</td>
+          <td>None (needs public IP at home)</td>
+          <td>Ferry, Porthole, Screens 5</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How Traversal works on 5G and LTE (owning the Tailscale step)</h2>
+  <p>Traversal has no relay server and charges no monthly relay tier. Your mobile data stays your own and Traversal never proxies your stream. To connect on 5G or LTE, install free <a href="/remote-desktop-over-tailscale/">Tailscale</a> on your Mac and on your iPhone or iPad under the same account. Before leaving the house, turn off Wi-Fi on your iPhone and test one connection over cellular so you know it works before you need it.</p>
+
+  <h2>Data usage and latency on 5G, LTE and throttled hotspots</h2>
+  <p><strong>Honest measurement note:</strong> we do not invent megabytes-per-hour or millisecond latency numbers. A live hardware test measuring Traversal's exact MB/hour at fixed resolutions/frame rates and round-trip latency across 5G, LTE and a throttled hotspot is still pending and tracked in our open measurement list. What holds true across every hardware-encoded remote desktop stream on cellular:</p>
+  <ul>
+    <li><strong>Static text uses far less data than scrolling or video:</strong> Reading an email, checking a terminal log or clicking a button sends very few changing pixels. Scrolling long web pages or watching Mac video over 5G multiplies bitrate quickly.</li>
+    <li><strong>4:4:4 Sharp Text vs weak LTE signal:</strong> Full 4:4:4 colour carries more chroma data than 4:2:0; it shines on strong 5G and Wi-Fi, while a 1-bar rural LTE tower or carrier-throttled hotspot will drop frame rate first to keep control responsive.</li>
+    <li><strong>Switching from Wi-Fi to cellular mid-session:</strong> When you walk out your front door and iOS drops home Wi-Fi for 5G, the active socket briefly breaks. Traversal reconnects automatically once Tailscale re-establishes the cellular route, without asking for your pairing PIN again.</li>
+    <li><strong>Cellular iPad advantage:</strong> A cellular iPad with a hardware keyboard gives you a full Mac screen on trains and flights with Wi-Fi without tethering to your phone battery.</li>
+  </ul>
+
+  <h2>Do not forget Mac sleep on cellular</h2>
+  <p>When you are miles away on 5G, nobody is at home to tap your Mac's spacebar. <strong>Traversal cannot wake a sleeping Mac.</strong> Disable automatic sleep on power adapter in System Settings &gt; Battery &gt; Options (MacBook) or Energy Saver (desktop Mac) before you leave. Read <a href="/problems/mac-going-to-sleep/">our Mac sleep guide</a>.</p>
+
+  <div class="limits-box">
+    <p class="box-title">Traversal limits on cellular</p>
+    <p>Mac host only (macOS 14+), iPhone and iPad clients only. $7.99/month or $39.99 once (free built-in demo, no free tier). No Windows or Linux, no file transfer, no virtual display and no wake feature.</p>
+  </div>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Does Traversal work on 5G and 4G cellular data?</h3>
+    <p>Yes. Install free Tailscale on both your Mac and your iPhone or iPad with the same account, and Traversal connects directly over 5G or 4G LTE with no relay server.</p>
+    <h3>Does Traversal proxy or charge extra for cellular remote access?</h3>
+    <p>No. Traversal has no paid away-from-home relay add-on; your cellular connection goes straight over your own Tailscale tailnet using your normal mobile data plan.</p>
+    <h3>What happens if my phone switches from Wi-Fi to 5G during a session?</h3>
+    <p>Traversal detects the drop and reconnects automatically once your cellular Tailscale link is active, as long as your Mac stays awake.</p>
+  </section>
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/remote-desktop-over-tailscale/">Remote desktop over Tailscale</a></li>
+      <li><a href="/remote-desktop-while-travelling/">Remote desktop while travelling</a></li>
+      <li><a href="/remote-desktop-from-a-hotel/">Use your Mac from a hotel room</a></li>
+      <li><a href="/problems/mac-going-to-sleep/">Mac goes to sleep and connection drops</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once. Free built-in demo on iPhone and iPad; free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/compare/">Compare</a>
+    <a href="/control-mac-from-iphone/">iPhone guide</a>
+    <a href="/control-mac-from-ipad/">iPad guide</a>
+    <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+    <a href="/faq/">FAQ</a>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
+  </nav>
+  <p>&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>

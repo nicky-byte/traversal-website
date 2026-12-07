@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remote desktop without port forwarding on a Mac</title>
+<meta name="description" content="Why router port forwarding fails behind CGNAT, and the three safe ways to reach a Mac from iPhone: Tailscale, relay or tunnel.">
+<link rel="canonical" href="https://usetraversal.app/remote-desktop-without-port-forwarding/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Remote desktop without port forwarding on a Mac">
+<meta property="og:description" content="Why router port forwarding fails behind CGNAT, and the three safe ways to reach a Mac from iPhone: Tailscale, relay or tunnel.">
+<meta property="og:url" content="https://usetraversal.app/remote-desktop-without-port-forwarding/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://usetraversal.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Without port forwarding",
+          "item": "https://usetraversal.app/remote-desktop-without-port-forwarding/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Remote desktop without port forwarding on a Mac",
+      "description": "Why router port forwarding fails behind CGNAT, and the three safe ways to reach a Mac from iPhone: Tailscale, relay or tunnel.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://usetraversal.app/remote-desktop-without-port-forwarding/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Traversal require port forwarding on my router?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Traversal never needs router port forwarding. At home it connects over local Wi-Fi, and away from home it connects through Tailscale, which punches through CGNAT and home routers automatically."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know if my home internet uses CGNAT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check your router's WAN IP address. If it falls in 100.64.0.0 to 100.127.255.255 or differs from what an external IP checker shows, your ISP uses CGNAT and router port forwarding will not work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is exposing Mac Screen Sharing port 5900 safe with a strong password?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Automated bots scan port 5900 continuously, and legacy VNC passwords have weak cryptography and length limits. Always tunnel through Tailscale, WireGuard, SSH or an end-to-end encrypted app."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt=""><span>Traversal</span></a>
+  <div class="bar-nav">
+    <nav class="bar-links" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / Without port forwarding</p>
+  <h1>Remote desktop without port forwarding on a Mac</h1>
+  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Plain explanation of CGNAT and the three safer alternatives.</p>
+
+  <p class="lede">Opening TCP port 5900 on your home router for Mac Screen Sharing is both unsafe and increasingly impossible: modern fibre, cable, 5G home internet and cellular ISPs place residential lines behind <strong>Carrier-Grade NAT (CGNAT)</strong>, meaning your router does not even have a public IPv4 address to forward. You have three ways around port forwarding on a Mac: a <strong>mesh VPN (Tailscale)</strong>, an <strong>encrypted vendor relay</strong>, or a <strong>self-hosted tunnel</strong>.</p>
+
+  <h2>Why port forwarding fails in 2026</h2>
+  <p>Even if your ISP still gives you a public IPv4 address, forwarding VNC port 5900 exposes your Mac's login prompt to automated internet scanners within minutes, breaks every time your ISP rotates your dynamic IP, and fails behind apartment or university double-NAT routers. Behind CGNAT, port forwarding does not work at all.</p>
+
+  <h2>Three ways to reach a Mac without port forwarding</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Route</th>
+          <th>Who runs the servers</th>
+          <th>Cost</th>
+          <th>Privacy &amp; metadata</th>
+          <th>Difficulty</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Mesh VPN (Tailscale)</strong> + Traversal, Sill, Ferry or OpenScreens</td>
+          <td>Tailscale coordinates keys; media stays direct P2P where possible</td>
+          <td>Tailscale free (up to 100 devices) + app price</td>
+          <td>No remote desktop vendor relay or vendor account</td>
+          <td>Low (3-minute app install on both devices)</td>
+        </tr>
+        <tr>
+          <td><strong>Encrypted vendor relay</strong> (Remio, taco, Jump Desktop, Screens 5, Scry, TeamViewer)</td>
+          <td>The app vendor (or Cloudflare TURN)</td>
+          <td>Free to $249.99 lifetime / annual subs</td>
+          <td>Stream is encrypted; vendor sees connection metadata</td>
+          <td>Lowest (no extra VPN app)</td>
+        </tr>
+        <tr>
+          <td><strong>Self-hosted tunnel or relay</strong> (RustDesk OSS, WireGuard VPS, Cloudflare Tunnel)</td>
+          <td>You (your own server/VPS)</td>
+          <td>$0 software + VPS cost (~$5/mo)</td>
+          <td>Full control if you administer it properly</td>
+          <td>High (server setup, keys &amp; updates)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="verified">Verified 2026-12-07.</p>
+
+  <h2>Why Traversal uses Tailscale instead of a vendor relay</h2>
+  <p>Traversal pairs directly over Wi-Fi at home and uses <a href="/remote-desktop-over-tailscale/">Tailscale</a> away from home with zero port forwarding and zero Traversal relay servers. That keeps your screen path direct, works cleanly behind CGNAT and double NAT, and avoids putting a vendor relay in the middle. If you prefer zero extra VPN install and accept an encrypted vendor relay, Remio Free, taco (macOS 26+), Jump Desktop and Scry are solid options.</p>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Does Traversal require port forwarding on my router?</h3>
+    <p>No. Traversal never needs router port forwarding. At home it connects over local Wi-Fi, and away from home it connects through Tailscale, which punches through CGNAT and home routers automatically.</p>
+    <h3>How do I know if my home internet uses CGNAT?</h3>
+    <p>Check your router's WAN IP address. If it falls in 100.64.0.0 to 100.127.255.255 or differs from what an external IP checker shows, your ISP uses CGNAT and router port forwarding will not work.</p>
+    <h3>Is exposing Mac Screen Sharing port 5900 safe with a strong password?</h3>
+    <p>No. Automated bots scan port 5900 continuously, and legacy VNC passwords have weak cryptography and length limits. Always tunnel through Tailscale, WireGuard, SSH or an end-to-end encrypted app.</p>
+  </section>
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/remote-desktop-over-tailscale/">Remote desktop over Tailscale</a></li>
+      <li><a href="/remote-desktop-without-account/">Remote desktop without an account</a></li>
+      <li><a href="/end-to-end-encrypted-remote-desktop/">End-to-end encrypted remote desktop</a></li>
+      <li><a href="/remote-desktop-on-cellular/">Remote desktop on cellular data</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once. Free built-in demo on iPhone and iPad; free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/compare/">Compare</a>
+    <a href="/control-mac-from-iphone/">iPhone guide</a>
+    <a href="/control-mac-from-ipad/">iPad guide</a>
+    <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+    <a href="/faq/">FAQ</a>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
+  </nav>
+  <p>&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>

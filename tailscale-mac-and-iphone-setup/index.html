@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tailscale on Mac and iPhone: remote desktop setup</title>
+<meta name="description" content="Detailed walkthrough: install Tailscale on macOS and iOS, verify both devices in your tailnet, test on 5G and fix common snags.">
+<link rel="canonical" href="https://usetraversal.app/tailscale-mac-and-iphone-setup/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Tailscale on Mac and iPhone: remote desktop setup">
+<meta property="og:description" content="Detailed walkthrough: install Tailscale on macOS and iOS, verify both devices in your tailnet, test on 5G and fix common snags.">
+<meta property="og:url" content="https://usetraversal.app/tailscale-mac-and-iphone-setup/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://usetraversal.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tailscale Mac and iPhone setup",
+          "item": "https://usetraversal.app/tailscale-mac-and-iphone-setup/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Set up Tailscale on a Mac and iPhone for remote desktop",
+      "description": "Detailed walkthrough: install Tailscale on macOS and iOS, verify both devices in your tailnet, test on 5G and fix common snags.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://usetraversal.app/tailscale-mac-and-iphone-setup/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I use the Mac App Store version or standalone version of Tailscale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both work cleanly with Traversal Host. The Mac App Store version updates automatically through Apple; the standalone version is handy if you also run CLI scripts or SSH servers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to leave Tailscale running on my iPhone all day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Leave Tailscale running on your Mac at home; on your iPhone you only need to toggle Tailscale on right before opening Traversal away from home (or set iOS VPN On Demand in Tailscale settings)."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt=""><span>Traversal</span></a>
+  <div class="bar-nav">
+    <nav class="bar-links" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / Tailscale Mac and iPhone setup</p>
+  <h1>Set up Tailscale on a Mac and iPhone for remote desktop</h1>
+  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Companion setup walkthrough to our Tailscale remote desktop guide.</p>
+
+  <p class="lede">Installing Tailscale on a Mac and an iPhone takes about three minutes once you know which Mac installer to pick and how to verify the connection on 5G before leaving home. Follow these steps in order so you never discover a misconfiguration from an airport.</p>
+
+  <h2>Step 1: Install Tailscale on your Mac</h2>
+  <ol>
+    <li>Download Tailscale from the Mac App Store or the standalone installer at <a href="https://tailscale.com/download/mac" rel="noopener">tailscale.com/download/mac</a>. Both work for personal Mac remote desktop; enable <strong>Start Tailscale at login</strong> in its menu bar preferences so a reboot does not leave it off.</li>
+    <li>Sign in with Apple, Google, GitHub or Microsoft to create your private tailnet.</li>
+    <li>Click the Tailscale icon in the Mac menu bar and verify it says <strong>Connected</strong> and shows a <code>100.x.y.z</code> Tailscale IP next to your Mac's name.</li>
+  </ol>
+
+  <h2>Step 2: Install Tailscale on your iPhone or iPad</h2>
+  <ol>
+    <li>Install Tailscale from the iOS App Store.</li>
+    <li>Sign in with the <strong>exact same identity provider and email</strong> you used on the Mac.</li>
+    <li>Tap <strong>Allow</strong> when iOS asks to add the Tailscale VPN configuration, then toggle the main switch to <strong>Active</strong>.</li>
+    <li>Look at the device list inside the Tailscale iOS app: your Mac must appear in that list with a green status dot.</li>
+  </ol>
+
+  <h2>Step 3: Pair Traversal at home, then test on cellular</h2>
+  <ol>
+    <li>With both devices on home Wi-Fi, install free Traversal Host on your Mac (macOS 14+), allow Screen Recording and Accessibility, and pair your iPhone with the PIN.</li>
+    <li><strong>The 30-second real-world test:</strong> turn <strong>Wi-Fi OFF</strong> on your iPhone so it drops to 5G or LTE, verify Tailscale is Active on your iPhone, and open Traversal. Tap your Mac. If the live screen opens over cellular, your away-from-home path works.</li>
+    <li>Leave your Mac plugged into power with automatic sleep disabled (<a href="/problems/mac-going-to-sleep/">sleep settings guide</a>).</li>
+  </ol>
+
+  <h2>Common Tailscale setup mistakes</h2>
+  <ul>
+    <li><strong>Key expiry after 180 days:</strong> By default Tailscale asks you to re-authenticate devices every 6 months. For an always-on home Mac mini or Mac Studio, open the Tailscale Admin Console and select <em>Disable key expiry</em> on that Mac so it never disconnects silently while you are travelling.</li>
+    <li><strong>Another VPN fighting iOS VPN slot:</strong> iOS allows only one active personal VPN profile at a time. Turning on a commercial privacy VPN disconnects Tailscale until you toggle Tailscale back on.</li>
+  </ul>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Should I use the Mac App Store version or standalone version of Tailscale?</h3>
+    <p>Both work cleanly with Traversal Host. The Mac App Store version updates automatically through Apple; the standalone version is handy if you also run CLI scripts or SSH servers.</p>
+    <h3>Do I have to leave Tailscale running on my iPhone all day?</h3>
+    <p>No. Leave Tailscale running on your Mac at home; on your iPhone you only need to toggle Tailscale on right before opening Traversal away from home (or set iOS VPN On Demand in Tailscale settings).</p>
+  </section>
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/remote-desktop-over-tailscale/">Remote desktop over Tailscale</a></li>
+      <li><a href="/remote-desktop-on-cellular/">Remote desktop on cellular data</a></li>
+      <li><a href="/remote-desktop-while-travelling/">Remote desktop while travelling</a></li>
+      <li><a href="/problems/mac-remote-desktop-cant-connect/">Mac remote desktop cannot connect</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once. Free built-in demo on iPhone and iPad; free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/compare/">Compare</a>
+    <a href="/control-mac-from-iphone/">iPhone guide</a>
+    <a href="/control-mac-from-ipad/">iPad guide</a>
+    <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+    <a href="/faq/">FAQ</a>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
+  </nav>
+  <p>&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>

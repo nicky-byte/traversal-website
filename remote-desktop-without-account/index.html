@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remote desktop without an account or login for Mac</title>
+<meta name="description" content="Why most remote desktop apps force an account, what you trade away without a login, and the no-account Mac options compared honestly.">
+<link rel="canonical" href="https://usetraversal.app/remote-desktop-without-account/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Remote desktop without an account or login for Mac">
+<meta property="og:description" content="Why most remote desktop apps force an account, what you trade away without a login, and the no-account Mac options compared honestly.">
+<meta property="og:url" content="https://usetraversal.app/remote-desktop-without-account/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://usetraversal.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Without an account",
+          "item": "https://usetraversal.app/remote-desktop-without-account/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Remote desktop without an account or login for Mac",
+      "description": "Why most remote desktop apps force an account, what you trade away without a login, and the no-account Mac options compared honestly.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://usetraversal.app/remote-desktop-without-account/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I control my Mac from my iPhone with no login or sign-up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. On your home Wi-Fi, Traversal, Ferry, Sill, OpenScreens and Porthole all pair directly without creating any account. Away from home, Tailscale handles private device discovery without creating a Traversal account."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Traversal pair without an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Traversal Host displays a short-lived PIN on your Mac screen. Typing that PIN on your iPhone exchanges Curve25519 keys directly between the two devices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do Jump Desktop or Scry work without an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Both Jump Desktop and Scry require signing into a vendor account to discover and connect to your machines."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt=""><span>Traversal</span></a>
+  <div class="bar-nav">
+    <nav class="bar-links" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / Without an account</p>
+  <h1>Remote desktop without an account or login for Mac</h1>
+  <p class="meta-line">Published 2026-12-07. Verified 2026-12-07. Honest comparison of no-account Mac remote desktop tools.</p>
+
+  <p class="lede">Most mainstream remote desktop tools (TeamViewer, AnyDesk, Splashtop, Jump Desktop, Scry, Chrome Remote Desktop, Macky) require you to create a vendor account and sign in on both devices so their cloud servers can catalogue your machines. For a personal Mac and iPhone, you do not need a vendor account. <strong>Traversal, Ferry Remote Desktop, Sill, OpenScreens, Remio, Porthole, taco and Apple Screen Sharing</strong> all work without creating a remote desktop vendor account.</p>
+
+  <h2>Remote desktop without login: what an account actually costs you</h2>
+  <p>A mandatory login is not just an extra password to remember. It turns your personal computer into a row in a vendor's cloud database: email address, device names, IP history, session timestamps, and a central credential that becomes an attractive target for credential-stuffing attacks. Skipping the vendor account removes that entire surface.</p>
+  <p><strong>Honest nuance for away-from-home use:</strong> on your home Wi-Fi, Traversal requires zero accounts of any kind (you pair once with a PIN displayed on your Mac). When you connect away from home over 5G or hotel Wi-Fi, Traversal uses Tailscale, which requires signing into Tailscale for your private WireGuard network (while Traversal itself still has no account and no server).</p>
+
+  <h2>No-account Mac remote desktop apps compared</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>App</th>
+          <th>Vendor account</th>
+          <th>Vendor relay</th>
+          <th>Price</th>
+          <th>Trade-off</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Traversal</strong></td>
+          <td>No (PIN pairing)</td>
+          <td>No (Tailscale away)</td>
+          <td>$7.99/mo or $39.99 once</td>
+          <td>Mac host only; no free tier, no file transfer, needs Mac helper</td>
+        </tr>
+        <tr>
+          <td><strong>Ferry Remote Desktop</strong></td>
+          <td>No</td>
+          <td>No</td>
+          <td>Free</td>
+          <td>Uses built-in Screen Sharing (no helper); no 120 fps/4:4:4 claim</td>
+        </tr>
+        <tr>
+          <td><strong>Sill</strong></td>
+          <td>No</td>
+          <td>No (VPN/Tailscale)</td>
+          <td>Free (Apache-2.0)</td>
+          <td>Per-window Mac streaming; no 4:4:4 colour or image clipboard</td>
+        </tr>
+        <tr>
+          <td><strong>OpenScreens</strong></td>
+          <td>No</td>
+          <td>No (Tailscale built in)</td>
+          <td>Free (MIT)</td>
+          <td>Not on App Store (Xcode build on macOS 26); Standard/Full modes unencrypted</td>
+        </tr>
+        <tr>
+          <td><strong>Remio</strong></td>
+          <td>No</td>
+          <td>Yes (encrypted fallback)</td>
+          <td>Free; Pro $99.99 once</td>
+          <td>Full free feature set across 10 platforms; uses relay fallback</td>
+        </tr>
+        <tr>
+          <td><strong>taco</strong></td>
+          <td>No</td>
+          <td>Yes (Cloudflare fallback)</td>
+          <td>$19/yr launch ($39/yr reg)</td>
+          <td>Requires macOS 26+ and iOS 27.1+; subscription only</td>
+        </tr>
+        <tr>
+          <td><strong>Porthole</strong></td>
+          <td>No</td>
+          <td>No (VPN/SSH)</td>
+          <td>$14.99 once (7-day trial)</td>
+          <td>No Mac helper; VNC only with no audio or 4:4:4 claim</td>
+        </tr>
+        <tr>
+          <td><strong>Apple Screen Sharing</strong></td>
+          <td>No</td>
+          <td>No</td>
+          <td>Free (built in)</td>
+          <td>Mac to Mac only; no Apple iPhone/iPad app</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="verified">Verified 2026-12-07. Note: for cross-platform Windows/Linux passwordless tools without vendor accounts, look at HopToDesk or self-hosted RustDesk.</p>
+
+  <h2>What you genuinely give up when you skip an account</h2>
+  <ul>
+    <li><strong>No web dashboard or team management:</strong> You cannot manage 20 employee Macs, assign role permissions or export audit logs from a browser console.</li>
+    <li><strong>No instant ad-hoc support codes for strangers:</strong> Account-based support tools let you type a 9-digit session ID to help a customer's PC; PIN pairing is built for devices you physically own.</li>
+    <li><strong>Slightly more setup away from home:</strong> Avoiding a vendor relay means installing free Tailscale once on your Mac and iPhone.</li>
+  </ul>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Can I control my Mac from my iPhone with no login or sign-up?</h3>
+    <p>Yes. On your home Wi-Fi, Traversal, Ferry, Sill, OpenScreens and Porthole all pair directly without creating any account. Away from home, Tailscale handles private device discovery without creating a Traversal account.</p>
+    <h3>How does Traversal pair without an account?</h3>
+    <p>Traversal Host displays a short-lived PIN on your Mac screen. Typing that PIN on your iPhone exchanges Curve25519 keys directly between the two devices.</p>
+    <h3>Do Jump Desktop or Scry work without an account?</h3>
+    <p>No. Both Jump Desktop and Scry require signing into a vendor account to discover and connect to your machines.</p>
+  </section>
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/end-to-end-encrypted-remote-desktop/">End-to-end encrypted remote desktop</a></li>
+      <li><a href="/remote-desktop-over-tailscale/">Remote desktop over Tailscale</a></li>
+      <li><a href="/remote-desktop-without-port-forwarding/">Remote desktop without port forwarding</a></li>
+      <li><a href="/compare/">Compare Mac remote desktop apps</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once. Free built-in demo on iPhone and iPad; free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/compare/">Compare</a>
+    <a href="/control-mac-from-iphone/">iPhone guide</a>
+    <a href="/control-mac-from-ipad/">iPad guide</a>
+    <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+    <a href="/faq/">FAQ</a>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
+  </nav>
+  <p>&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>
