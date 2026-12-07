@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Traversal vs taco: Mac remote desktop compared</title>
+<meta name="description" content="taco app costs $19/yr launch and needs macOS 26. Traversal is $39.99 once with macOS 14+, 120 fps and 4:4:4. Honest comparison.">
+<link rel="canonical" href="https://usetraversal.app/vs/taco/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Traversal vs taco: Mac remote desktop compared">
+<meta property="og:description" content="taco app costs $19/yr launch and needs macOS 26. Traversal is $39.99 once with macOS 14+, 120 fps and 4:4:4. Honest comparison.">
+<meta property="og:url" content="https://usetraversal.app/vs/taco/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compare",
+          "item": "https://usetraversal.app/compare/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Traversal vs taco",
+          "item": "https://usetraversal.app/vs/taco/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Traversal vs taco: Mac remote desktop comparison",
+      "description": "taco app costs $19/yr launch and needs macOS 26. Traversal is $39.99 once with macOS 14+, 120 fps and 4:4:4. Honest comparison.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://usetraversal.app/vs/taco/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the taco Mac remote desktop app safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "According to https://taco.click/security (checked 2026-12-04), taco encrypts sessions end to end with Noise_XX and AES-256-GCM and requires no account. Its away-from-home internet cascade uses Cloudflare signalling and can fall back to Cloudflare TURN relays when direct peer-to-peer fails."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does taco work without a relay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On local Wi-Fi and when direct peer-to-peer succeeds (or when using its optional Tailscale route), taco avoids the relay. When firewalls block peer-to-peer in its built-in internet mode, it falls back to turn.cloudflare.com."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which is cheaper after two years: Traversal or taco?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Traversal's $39.99 one-time purchase is cheaper after two years at taco's regular $39/year rate ($78 over two years), and roughly equal to two years at taco's $19/year launch rate ($38 over two years, rising to $57 in year three). On monthly billing, Traversal ($7.99/mo) is more expensive than taco."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does either Traversal or taco require an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Neither Traversal nor taco requires creating a vendor account. If you use Traversal away from home, you sign into Tailscale for the private network tunnel."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt=""><span>Traversal</span></a>
+  <div class="bar-nav">
+    <nav class="bar-links" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/compare/">Compare</a> / Traversal vs taco</p>
+  <h1>Traversal vs taco: Mac remote desktop comparison</h1>
+  <p class="meta-line">Published 2026-12-07. Verified 2026-12-07. Neutral fact table for the taco Mac remote desktop app (taco.click) vs Traversal: Remote Desktop.</p>
+
+  <p class="lede">Both the <strong>taco app</strong> (taco.click, by Float Tech, LLC) and <strong>Traversal: Remote Desktop</strong> (usetraversal.app) are Mac-only remote desktop apps built specifically for controlling a Mac from an iPhone, iPad or iPhone Duo. Pick <strong>taco</strong> if you run macOS 26 and iOS 27.1, want built-in away-from-home access with no VPN setup, want Wake for Network Access, a privacy curtain and dictation, and prefer $19/year during its launch window. Pick <strong>Traversal</strong> if your Mac runs macOS 14 or 15, you want no relay server in the path, you want up to 120 fps and full 4:4:4 Sharp Text, or you prefer $39.99 once over an annual renewal.</p>
+
+  <h2>Traversal vs taco side by side</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>taco (taco.click)</th>
+          <th>Traversal: Remote Desktop</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Price</td>
+          <td>$19/year launch sale (50% off $39/year regular through Dec 7); 7-day free trial, no card; up to 10 Macs</td>
+          <td>$39.99 once (lifetime) or $7.99/month; free built-in demo, no free trial on your Mac</td>
+        </tr>
+        <tr>
+          <td>Mac requirement</td>
+          <td><strong>macOS 26 or later</strong></td>
+          <td><strong>macOS 14 Sonoma or later</strong></td>
+        </tr>
+        <tr>
+          <td>iPhone/iPad requirement</td>
+          <td>iOS / iPadOS 27.1 or later</td>
+          <td>iOS / iPadOS (current App Store release)</td>
+        </tr>
+        <tr>
+          <td>Away from home</td>
+          <td><strong>Built in without VPN</strong> (v1.6.1, 2026-12-02): cascade tries local Wi-Fi, then P2P, then Cloudflare TURN relay; Tailscale also optional</td>
+          <td>Tailscale installed on both devices; <strong>no relay server</strong> and no built-in relay fallback</td>
+        </tr>
+        <tr>
+          <td>Account required</td>
+          <td>No</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Encryption</td>
+          <td>End-to-end encrypted (Noise_XX with AES-256-GCM)</td>
+          <td>End-to-end encrypted (Curve25519, HKDF, AES-GCM via Apple CryptoKit)</td>
+        </tr>
+        <tr>
+          <td>Frame rate claim</td>
+          <td>Not stated on taco.click (hardware HEVC)</td>
+          <td><strong>Up to 120 frames a second</strong></td>
+        </tr>
+        <tr>
+          <td>Full 4:4:4 colour</td>
+          <td>Not claimed on taco.click</td>
+          <td><strong>Yes (Sharp Text, full 4:4:4)</strong></td>
+        </tr>
+        <tr>
+          <td>Mac sound</td>
+          <td>Yes (added in v1.1.0 on 2026-11-29; mutes Mac speakers while streaming)</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td>Dock &amp; app search</td>
+          <td>Yes (pinned Dock apps in compact bar, Spotlight, Mission Control)</td>
+          <td>Yes (Mac Dock apps and app search on Home)</td>
+        </tr>
+        <tr>
+          <td>Clipboard</td>
+          <td>Named on security page; no feature bullet for images</td>
+          <td>Two-way text and images</td>
+        </tr>
+        <tr>
+          <td>Wake &amp; unlock</td>
+          <td><strong>Yes</strong> (Wake for Network Access onboarding + saved Mac unlock password, v1.2.0)</td>
+          <td><strong>No</strong></td>
+        </tr>
+        <tr>
+          <td>Virtual display scaling</td>
+          <td><strong>Yes</strong> (reshapes display to phone aspect ratio, HiDPI scaling)</td>
+          <td><strong>No</strong> (mirrors existing display; supports extra macOS Spaces)</td>
+        </tr>
+        <tr>
+          <td>Dictation &amp; privacy curtain</td>
+          <td><strong>Yes</strong> (on-device speech-to-text + Privacy Curtain blanking the Mac screen)</td>
+          <td><strong>No</strong></td>
+        </tr>
+        <tr>
+          <td>iPhone Duo layout</td>
+          <td>Yes (keyboard doubles as trackpad; note: taco.click/iphone-duo-laptop-mode returned 404 on 2026-12-04)</td>
+          <td>Yes (folded Dock/search side panel; unfolded full screen)</td>
+        </tr>
+        <tr>
+          <td>Windows or Linux hosts</td>
+          <td>No</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Mac helper required</td>
+          <td>Yes (taco for Mac)</td>
+          <td>Yes (Traversal Host)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="verified">Verified 2026-12-07.</p>
+
+  <h3>Sources checked</h3>
+  <ol class="sources-list">
+    <li>taco home, pricing and OS requirements: https://taco.click/ (checked 2026-12-04)</li>
+    <li>taco security and Cloudflare TURN relay documentation: https://taco.click/security (checked 2026-12-04)</li>
+    <li>taco changelog (v1.0.7 Dock, v1.1.0 audio/Tailscale, v1.1.4 dictation, v1.2.0 unlock/HiDPI, v1.6.1 no-VPN internet cascade, v1.7.2 privacy curtain): https://taco.click/changelog (checked 2026-12-04)</li>
+    <li>taco iPhone Duo page: https://taco.click/iphone-duo (checked 2026-12-04)</li>
+    <li>taco App Store listing: https://apps.apple.com/us/app/taco-mac-remote-desktop/id6831844861 (checked 2026-12-04)</li>
+  </ol>
+
+  <h2>Where taco beats Traversal plainly</h2>
+  <p>Any honest comparison has to admit that taco ships several features Traversal does not have today, at a lower first-year price:</p>
+  <ul>
+    <li><strong>No-VPN away-from-home fallback:</strong> Since v1.6.1 (2026-12-02), taco connects away from home without requiring Tailscale. Traversal requires installing free Tailscale on both devices.</li>
+    <li><strong>Wake, unlock and privacy curtain:</strong> taco includes Wake for Network Access onboarding, a saved Mac unlock password and a Privacy Curtain that blacks out the Mac screen. Traversal cannot wake a sleeping Mac and has no privacy curtain.</li>
+    <li><strong>Display reshaping and dictation:</strong> taco reshapes a virtual display to match your phone's aspect ratio and includes on-device speech-to-text. Traversal mirrors your Mac's real display without creating a virtual display.</li>
+    <li><strong>Free 7-day trial:</strong> taco gives 7 days free with no card before $19/year (regular $39/year). Traversal has a built-in demo, not a 7-day trial on your Mac.</li>
+  </ul>
+
+  <h2>Where Traversal beats taco (three sourced differences)</h2>
+  <ol>
+    <li><strong>macOS 14 Sonoma vs macOS 26:</strong> taco requires macOS 26 and iOS 27.1 (https://taco.click/). That excludes every Mac running macOS 14 or 15. Traversal Host runs on macOS 14 or later.</li>
+    <li><strong>No relay server vs Cloudflare signalling and TURN:</strong> taco's own security page (https://taco.click/security) documents a Cloudflare-hosted signalling service and a fallback to <code>turn.cloudflare.com</code> when firewalls block peer-to-peer. The media stream is end-to-end encrypted, so Cloudflare cannot view your screen, but a third-party relay sits in the connection path. Traversal has no relay server at all; your devices talk directly over Wi-Fi or your own Tailscale tailnet.</li>
+    <li><strong>One-time $39.99 price plus 120 fps and 4:4:4 Sharp Text:</strong> taco is subscription-only ($19/year launch, $39/year regular; two years at regular pricing is $78, three years is $117) and publishes no frame rate or 4:4:4 colour claim on its site. Traversal offers a $39.99 one-time licence, up to 120 frames a second, full 4:4:4 Sharp Text and a two-way image clipboard.</li>
+  </ol>
+
+  <h2>Two Traversal limits neither side hides</h2>
+  <p>Both taco and Traversal are Mac-only (neither controls Windows or Linux), and both require installing a helper app on your Mac with Screen Recording and Accessibility permissions. If you want zero Mac install, consider Ferry Remote Desktop or Porthole instead.</p>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Is the taco Mac remote desktop app safe?</h3>
+    <p>According to https://taco.click/security (checked 2026-12-04), taco encrypts sessions end to end with Noise_XX and AES-256-GCM and requires no account. Its away-from-home internet cascade uses Cloudflare signalling and can fall back to Cloudflare TURN relays when direct peer-to-peer fails.</p>
+    <h3>Does taco work without a relay?</h3>
+    <p>On local Wi-Fi and when direct peer-to-peer succeeds (or when using its optional Tailscale route), taco avoids the relay. When firewalls block peer-to-peer in its built-in internet mode, it falls back to turn.cloudflare.com.</p>
+    <h3>Which is cheaper after two years: Traversal or taco?</h3>
+    <p>Traversal's $39.99 one-time purchase is cheaper after two years at taco's regular $39/year rate ($78 over two years), and roughly equal to two years at taco's $19/year launch rate ($38 over two years, rising to $57 in year three). On monthly billing, Traversal ($7.99/mo) is more expensive than taco.</p>
+    <h3>Does either Traversal or taco require an account?</h3>
+    <p>Neither Traversal nor taco requires creating a vendor account. If you use Traversal away from home, you sign into Tailscale for the private network tunnel.</p>
+  </section>
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/compare/">Compare Mac remote desktop apps</a></li>
+      <li><a href="/control-mac-from-iphone-duo/">Control your Mac from iPhone Duo</a></li>
+      <li><a href="/remote-desktop-without-account/">Remote desktop without an account</a></li>
+      <li><a href="/remote-desktop-over-tailscale/">Remote desktop over Tailscale</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once. Free built-in demo on iPhone and iPad; free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/compare/">Compare</a>
+    <a href="/control-mac-from-iphone/">iPhone guide</a>
+    <a href="/control-mac-from-ipad/">iPad guide</a>
+    <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+    <a href="/faq/">FAQ</a>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
+  </nav>
+  <p>&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>
