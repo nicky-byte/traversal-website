@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remote desktop blurry text: the real cause & test</title>
+<meta name="description" content="Why small text turns to mush in a remote desktop session, what 4:2:0 chroma subsampling does, and a live 15-second test card.">
+<link rel="canonical" href="https://usetraversal.app/problems/blurry-text-remote-desktop/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Remote desktop blurry text: the real cause & test">
+<meta property="og:description" content="Why small text turns to mush in a remote desktop session, what 4:2:0 chroma subsampling does, and a live 15-second test card.">
+<meta property="og:url" content="https://usetraversal.app/problems/blurry-text-remote-desktop/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Problems",
+          "item": "https://usetraversal.app/problems/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Blurry text",
+          "item": "https://usetraversal.app/problems/blurry-text-remote-desktop/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Remote desktop blurry text on a Mac: the real cause",
+      "description": "Why small text turns to mush in a remote desktop session, what 4:2:0 chroma subsampling does, and a live 15-second test card.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://usetraversal.app/problems/blurry-text-remote-desktop/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is red or blue text especially blurry over remote desktop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because standard 4:2:0 video compression keeps full brightness resolution (so white-on-black text looks okay) while discarding 75% of colour resolution, smearing thin coloured text and 1px coloured lines."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will increasing my internet speed fix blurry remote desktop text?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if the blur is caused by low bitrate on a weak network. If your remote desktop app encodes in 4:2:0, red and blue small text will remain smeared even on gigabit Ethernet until you use an app that supports full 4:4:4 colour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Mac remote desktop apps for iPhone support 4:4:4 colour?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Traversal (Sharp Text), Jump Desktop and Remio (where hardware supports it) claim 4:4:4 on iPhone and iPad, alongside RustDesk and Moonlight. Splashtop and Parsec include 4:4:4 on paid tiers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my Retina Mac look low-resolution on my phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Either the remote client caps the maximum resolution of the stream, or the entire 16:9 desktop is shrunk to fit a small phone viewport. Zoom in to 100% and verify the app is not running in a low-resolution compatibility mode."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt=""><span>Traversal</span></a>
+  <div class="bar-nav">
+    <nav class="bar-links" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/problems/">Problems</a> / Blurry text</p>
+  <h1>Remote desktop blurry text on a Mac: the real cause</h1>
+  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Symptom guide and live browser test card.</p>
+
+  <p class="lede">Small menu labels, code editors, spreadsheets and thin coloured lines turn fuzzy, grey or fringed in most remote desktop apps even on fast home Wi-Fi. Changing resolution rarely fixes it because the primary culprit is <strong>4:2:0 chroma subsampling</strong> inside the video encoder, not your internet speed.</p>
+
+  <h2>The 15-second blurry text test card</h2>
+  <p>You do not have to guess whether your current remote desktop app is blurring text with 4:2:0 compression or simply downscaling your Retina screen. Open <strong>this exact page on your Mac</strong>, then look at the black box below <strong>through your remote desktop app on your iPhone or iPad</strong> at 100% zoom:</p>
+
+  <div class="test-card" aria-label="15-second 4:4:4 chroma subsampling and scaling test card">
+    <p class="test-card-label">15-SECOND TEST CARD (open on Mac, view through your remote desktop app at 100% zoom)</p>
+    <p class="test-9pt">9pt white text: The quick brown fox jumps over 128 lazy dogs. 0O1lI | {} [] () ;:., -&gt; === != #0A84FF</p>
+    <hr class="test-rule">
+    <p class="test-red">Red text on pure black: Error line 42: unexpected token in config.json (0xFF2D20 on #000000)</p>
+    <p class="test-blue">Blue monospace on pure black: ssh mac-mini.tailnet.ts.net &amp;&amp; pmset -g custom</p>
+  </div>
+
+  <ul>
+    <li><strong>If the 9pt white text stays readable, but the red text on black and the 1px red line turn muddy, dark or smeared:</strong> your remote desktop app is using <strong>4:2:0 chroma subsampling</strong>. Brightness stayed crisp; colour resolution was thrown away.</li>
+    <li><strong>If the 9pt white text itself looks chunky, soft or stair-stepped:</strong> your session is suffering from <strong>downscaling or low-resolution capture</strong> (common when Retina HiDPI displays are crushed into a 1080p or 1600px stream).</li>
+    <li><strong>If everything turns blocky only while scrolling or moving windows:</strong> your connection or bitrate ceiling is starving the encoder.</li>
+  </ul>
+
+  <h2>Chroma subsampling explained without maths (4:4:4 vs 4:2:0)</h2>
+  <p>Video codecs such as H.264 and HEVC were invented for movies and television, where human eyes notice brightness (luma) far more than colour (chroma). To cut bandwidth in half, standard <strong>4:2:0 video</strong> keeps full sharpness for brightness but throws away <strong>75% of the colour detail</strong>, averaging colour across every 2x2 block of four pixels.</p>
+  <p>In a movie, nobody notices. On a Mac screen, crisp 1-pixel-wide syntax highlighting, red notification badges, blue hyperlinks and subpixel-antialiased text rely on sharp colour transitions between adjacent pixels. Averaging colour across four pixels smears red-on-black and blue-on-black text into illegible mush.</p>
+  <p><strong>Full 4:4:4 colour</strong> keeps one full colour sample for every single pixel, matching the brightness grid 1-to-1. Thin coloured text and 1px interface borders survive intact. Read our feature page on <a href="/features/sharp-text/">Sharp Text (4:4:4) and 120Hz remote desktop</a> for the technical detail.</p>
+
+  <h2>The other four causes of blurry or low-resolution remote desktop</h2>
+  <ol>
+    <li><strong>Retina scaling and low-resolution caps:</strong> A 5K iMac or Retina MacBook Pro renders at 2x HiDPI. If a remote app caps its stream at 1080p or 1600px on the long edge (as some lightweight apps do), fine Mac UI text is blurred before compression even begins.</li>
+    <li><strong>Non-integer zoom on an iPhone screen:</strong> Squeezing a 2560x1440 Mac display onto a 390pt-wide iPhone screen without zooming forces tiny text below one physical pixel. Pinch to zoom in to 1:1 when reading dense code or spreadsheets.</li>
+    <li><strong>Aggressive quality presets:</strong> VNC clients set to 8-bit or "Low quality" colour intentionally crush gradients and thin glyphs to save bandwidth.</li>
+    <li><strong>Congested 2.4 GHz Wi-Fi or throttled cellular:</strong> When packet loss spikes, encoders drop bitrate automatically, softening every frame until the network stabilises. See <a href="/remote-desktop-lag-on-wifi/">fixing remote desktop lag on Wi-Fi</a>.</li>
+  </ol>
+
+  <h2>What Traversal does about blurry text (and what it does not)</h2>
+  <p>Traversal includes <strong>Sharp Text (full 4:4:4 colour)</strong> alongside up to 120 frames a second on devices that support it, attacking the real cause of coloured text smear directly. We are not the only app claiming 4:4:4: Jump Desktop, RustDesk, Apple's own High Performance Screen Sharing (Mac to Mac), Moonlight and Remio (where hardware supports it) also claim 4:4:4, while Splashtop and Parsec put 4:4:4 on paid tiers. Sill, taco, Scry, Porthole, Poket PC and OpenScreens do not claim a 4:4:4 chroma mode on their pages.</p>
+  <p><strong>What 4:4:4 cannot fix:</strong> if your cellular connection has weak signal, high packet loss or heavy carrier throttling, any 4:4:4 stream requires more bandwidth than 4:2:0 and will still soften or drop frames until you move to stronger 5G or 5 GHz Wi-Fi. And Traversal does not create a custom-scaled virtual display for headless Macs.</p>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Why is red or blue text especially blurry over remote desktop?</h3>
+    <p>Because standard 4:2:0 video compression keeps full brightness resolution (so white-on-black text looks okay) while discarding 75% of colour resolution, smearing thin coloured text and 1px coloured lines.</p>
+    <h3>Will increasing my internet speed fix blurry remote desktop text?</h3>
+    <p>Only if the blur is caused by low bitrate on a weak network. If your remote desktop app encodes in 4:2:0, red and blue small text will remain smeared even on gigabit Ethernet until you use an app that supports full 4:4:4 colour.</p>
+    <h3>Which Mac remote desktop apps for iPhone support 4:4:4 colour?</h3>
+    <p>Traversal (Sharp Text), Jump Desktop and Remio (where hardware supports it) claim 4:4:4 on iPhone and iPad, alongside RustDesk and Moonlight. Splashtop and Parsec include 4:4:4 on paid tiers.</p>
+    <h3>Why does my Retina Mac look low-resolution on my phone?</h3>
+    <p>Either the remote client caps the maximum resolution of the stream, or the entire 16:9 desktop is shrunk to fit a small phone viewport. Zoom in to 100% and verify the app is not running in a low-resolution compatibility mode.</p>
+  </section>
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/features/sharp-text/">Sharp Text (4:4:4) and 120Hz remote desktop</a></li>
+      <li><a href="/remote-desktop-for-developers-mac/">Remote desktop for developers on Mac</a></li>
+      <li><a href="/remote-desktop-lag-on-wifi/">Remote desktop lag on Wi-Fi</a></li>
+      <li><a href="/compare/">Compare Mac remote desktop apps</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once. Free built-in demo on iPhone and iPad; free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/compare/">Compare</a>
+    <a href="/control-mac-from-iphone/">iPhone guide</a>
+    <a href="/control-mac-from-ipad/">iPad guide</a>
+    <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+    <a href="/faq/">FAQ</a>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
+  </nav>
+  <p>&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accessibility permission for Mac remote desktop</title>
+<meta name="description" content="Can see your Mac screen on iPhone but clicks and typing do nothing? Fix macOS Accessibility permission on macOS 14 Sonoma and newer.">
+<link rel="canonical" href="https://usetraversal.app/accessibility-permission-mac/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Accessibility permission for Mac remote desktop">
+<meta property="og:description" content="Can see your Mac screen on iPhone but clicks and typing do nothing? Fix macOS Accessibility permission on macOS 14 Sonoma and newer.">
+<meta property="og:url" content="https://usetraversal.app/accessibility-permission-mac/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Problems",
+          "item": "https://usetraversal.app/problems/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Accessibility permission",
+          "item": "https://usetraversal.app/accessibility-permission-mac/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Fix Accessibility permission for Mac remote desktop",
+      "description": "Can see your Mac screen on iPhone but clicks and typing do nothing? Fix macOS Accessibility permission on macOS 14 Sonoma and newer.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://usetraversal.app/accessibility-permission-mac/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to enable or reset Accessibility permission on macOS 14+",
+      "description": "Allow your Mac remote desktop helper to send mouse clicks, trackpad gestures and keyboard shortcuts.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Open Accessibility settings",
+          "text": "On your Mac, open System Settings > Privacy & Security > Accessibility."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Remove any broken entry",
+          "text": "If Traversal Host (or your remote helper) is already listed and switched on yet clicks fail, select it and click the minus (-) button to remove the stale entry."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Add the app back",
+          "text": "Click the plus (+) button, choose Traversal Host from /Applications, authenticate and verify the toggle is ON."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Quit and Reopen",
+          "text": "Quit the Mac helper from the menu bar and launch it again so macOS activates input injection."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why can I see my Mac screen on my iPhone but cannot click anything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Screen Recording permission is working, while Accessibility permission is either turned off or stale after an update. Remove and re-add the helper under System Settings > Privacy & Security > Accessibility, then quit and reopen it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is granting Accessibility permission to Traversal Host safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Traversal Host only forwards input from iPhones and iPads you explicitly paired using a PIN shown on your Mac, over end-to-end encrypted direct connections with no account, no relay server and no analytics."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt=""><span>Traversal</span></a>
+  <div class="bar-nav">
+    <nav class="bar-links" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/problems/">Problems</a> / Accessibility permission</p>
+  <h1>Fix Accessibility permission for Mac remote desktop</h1>
+  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. First-hand fix for Traversal Host and Mac remote helpers.</p>
+
+  <p class="lede">When you can see your Mac's live screen clearly on your iPhone or iPad, yet <strong>taps, cursor clicks, scrolling and keyboard shortcuts do nothing</strong>, macOS is blocking <strong>Accessibility permission</strong>. Screen Recording lets an app see the screen; Accessibility is the separate macOS permission that lets it click and type.</p>
+
+  <h2>Why macOS splits Screen Recording and Accessibility</h2>
+  <p>Apple separates viewing from controlling so a screenshot utility cannot inject keystrokes into your Mac. Every Mac remote desktop helper that simulates mouse movement, trackpad gestures or Mac shortcuts (Command, Option, Control, Esc, F1 to F12) must be approved locally in <strong>System Settings &gt; Privacy &amp; Security &gt; Accessibility</strong>.</p>
+
+  <h2>How to fix it (especially after a macOS update)</h2>
+  <ol>
+    <li>Open <strong>System Settings &gt; Privacy &amp; Security &gt; Accessibility</strong> on your Mac.</li>
+    <li>If Traversal Host is already listed with the switch turned ON, do not trust the switch alone. Click the app and press the <strong>minus (<code>-</code>) button</strong> to delete the stale TCC record.</li>
+    <li>Click the <strong>plus (<code>+</code>) button</strong>, select <strong>Traversal Host</strong> inside <code>/Applications</code>, and unlock with Touch ID or your Mac password.</li>
+    <li>Quit Traversal Host completely from the menu bar and reopen it.</li>
+  </ol>
+
+  <h2>Why you cannot approve Accessibility from your iPhone</h2>
+  <p>macOS blocks remote input inside Privacy &amp; Security dialogs by design so malicious software cannot grant itself permissions. Always complete the Screen Recording and Accessibility toggles directly on your Mac before leaving home. Also remember that a FileVault pre-boot login screen runs before user helpers start, so remote input only begins once macOS is booted and unlocked.</p>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Why can I see my Mac screen on my iPhone but cannot click anything?</h3>
+    <p>Screen Recording permission is working, while Accessibility permission is either turned off or stale after an update. Remove and re-add the helper under System Settings > Privacy & Security > Accessibility, then quit and reopen it.</p>
+    <h3>Is granting Accessibility permission to Traversal Host safe?</h3>
+    <p>Traversal Host only forwards input from iPhones and iPads you explicitly paired using a PIN shown on your Mac, over end-to-end encrypted direct connections with no account, no relay server and no analytics.</p>
+  </section>
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/problems/screen-recording-permission-mac/">Screen Recording permission on Mac</a></li>
+      <li><a href="/problems/mac-screen-sharing-not-working/">Mac Screen Sharing not working</a></li>
+      <li><a href="/use-iphone-as-keyboard-for-mac/">Use your iPhone as a keyboard for Mac</a></li>
+      <li><a href="/control-mac-from-iphone/">Control a Mac from an iPhone</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once. Free built-in demo on iPhone and iPad; free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/compare/">Compare</a>
+    <a href="/control-mac-from-iphone/">iPhone guide</a>
+    <a href="/control-mac-from-ipad/">iPad guide</a>
+    <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+    <a href="/faq/">FAQ</a>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
+  </nav>
+  <p>&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>

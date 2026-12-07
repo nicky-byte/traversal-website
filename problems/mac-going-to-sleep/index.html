@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mac goes to sleep during remote desktop: how to fix</title>
+<meta name="description" content="Your Mac sleeps and remote desktop dies. No phone app reliably wakes a sleeping Mac over the internet. Exact macOS settings that prevent it.">
+<link rel="canonical" href="https://usetraversal.app/problems/mac-going-to-sleep/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Mac goes to sleep during remote desktop: how to fix">
+<meta property="og:description" content="Your Mac sleeps and remote desktop dies. No phone app reliably wakes a sleeping Mac over the internet. Exact macOS settings that prevent it.">
+<meta property="og:url" content="https://usetraversal.app/problems/mac-going-to-sleep/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Problems",
+          "item": "https://usetraversal.app/problems/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mac going to sleep",
+          "item": "https://usetraversal.app/problems/mac-going-to-sleep/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Mac goes to sleep and remote desktop drops: the honest fix",
+      "description": "Your Mac sleeps and remote desktop dies. No phone app reliably wakes a sleeping Mac over the internet. Exact macOS settings that prevent it.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://usetraversal.app/problems/mac-going-to-sleep/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to stop your Mac from sleeping while using remote desktop",
+      "description": "Configure macOS Battery Options on MacBook or Energy Saver on desktop Macs so remote desktop sessions stay reachable.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Plug in power",
+          "text": "Keep a MacBook plugged into its power adapter whenever you plan to reach it remotely."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Disable automatic sleep on power",
+          "text": "On a MacBook go to System Settings > Battery > Options and enable Prevent automatic sleeping on power adapter when the display is off. On a desktop Mac (iMac, Mac mini, Mac Studio) go to System Settings > Energy Saver and enable Prevent automatic sleeping when the display is off."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Allow the display to turn off safely",
+          "text": "Under Lock Screen settings you can still let the display sleep to save power while the Mac itself stays awake."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Use caffeinate for temporary sessions",
+          "text": "For a one-off trip or long export, run caffeinate -s in Terminal to keep the system awake on AC power until you close the command."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can an iPhone remote desktop app wake a sleeping Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not reliably over the internet by itself, and Traversal has no wake feature. When macOS sleeps, background apps and Tailscale pause. Prevent system sleep on AC power before leaving your Mac."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is Energy Saver on a MacBook running macOS 14 or later?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apple moved it. On MacBooks, open System Settings > Battery > Options and enable Prevent automatic sleeping on power adapter when the display is off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does turning off the Mac display break remote desktop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, as long as automatic system sleep is disabled. Display sleep turns off the monitor backlight while macOS, Wi-Fi, Tailscale and Traversal Host keep running."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much power does an awake idle Mac mini or MacBook use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apple silicon Macs idle at very low power when the display is off, which is why preventing system sleep on power adapter is the standard solution for always-reachable personal Macs."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt=""><span>Traversal</span></a>
+  <div class="bar-nav">
+    <nav class="bar-links" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/problems/">Problems</a> / Mac going to sleep</p>
+  <h1>Mac goes to sleep and remote desktop drops: the honest fix</h1>
+  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Written for macOS 14 Sonoma or later.</p>
+
+  <p class="lede">When your Mac goes to sleep, its network stack suspends and your remote desktop connection dies. Here is the plain truth most vendors hide: <strong>Traversal cannot wake a sleeping or shut-down Mac, and no iPhone app reliably wakes a sleeping Mac over cellular or the public internet by itself.</strong> The real fix is setting macOS not to sleep before you leave your desk.</p>
+
+  <h2>Where the sleep setting actually lives on macOS 14+</h2>
+  <p>Older guides send everyone to "Energy Saver", which no longer exists on MacBooks. The exact path depends on whether your Mac has a battery:</p>
+  <ul>
+    <li><strong>MacBook Air and MacBook Pro:</strong> Open <strong>System Settings &gt; Battery &gt; Options</strong> (at the bottom right of the Battery pane). Turn on <strong>Prevent automatic sleeping on power adapter when the display is off</strong>. Keep the MacBook plugged into power and leave the lid open (unless connected to an external display; see <a href="/macbook-lid-closed-remote-desktop/">MacBook lid-closed rules</a>).</li>
+    <li><strong>Mac mini, Mac Studio and iMac:</strong> Open <strong>System Settings &gt; Energy Saver</strong>. Turn on <strong>Prevent automatic sleeping when the display is off</strong> and <strong>Start up automatically after a power failure</strong> so a brief outage does not leave your Mac dark while you are travelling.</li>
+  </ul>
+  <p>Allowing the <em>display</em> to turn off in System Settings &gt; Lock Screen saves electricity and screen wear without putting the Mac's CPU or Wi-Fi/Ethernet to sleep, as long as automatic system sleep is disabled.</p>
+
+  <h2>Check your real sleep state with pmset and caffeinate</h2>
+  <p>If your Mac still drops offline after changing System Settings, open Terminal and check what macOS is actually enforcing:</p>
+  <pre><code>pmset -g custom</code></pre>
+  <p>Under <code>AC Power</code>, look for <code>sleep 0</code>. A value of <code>0</code> means the Mac will not enter system sleep while plugged into power. If you want a temporary keep-awake session only while a render, download or weekend trip is running, use Apple's built-in <code>caffeinate</code> command:</p>
+  <pre><code>caffeinate -s</code></pre>
+  <p>The <code>-s</code> flag keeps the Mac awake on AC power (even if the display dims) until you press Control-C. You can also wrap a single command or set a timer in seconds, such as <code>caffeinate -s -t 14400</code> for four hours.</p>
+
+  <h2>Wake on LAN and Bonjour Sleep Proxy: what actually works</h2>
+  <p>Many people search for "Wake on LAN Mac remote desktop" hoping an iPhone tap over 5G will boot a sleeping Mac mini at home. Here is how Wake on LAN (WoL) behaves on modern Macs:</p>
+  <ul>
+    <li><strong>Same local network only (Magic Packet):</strong> Standard Wake-on-LAN sends a Layer-2 broadcast frame that does not cross internet routers or cellular networks. On the same Wi-Fi/Ethernet network, Apple's <em>Wake for network access</em> setting (under Battery Options or Energy Saver) works best when an Apple TV or HomePod acts as a <strong>Bonjour Sleep Proxy</strong> on your LAN, or when the Mac is wired over Ethernet.</li>
+    <li><strong>Over the internet / Tailscale:</strong> A sleeping Mac drops its Tailscale daemon, so Tailscale cannot deliver a connection to a sleeping machine directly. To wake a Mac remotely over the internet, you need a separate always-on device on your home LAN (such as a Raspberry Pi, router with WoL UI, or another awake computer) to send the Magic Packet inside your home network.</li>
+    <li><strong>What Traversal does:</strong> Traversal has <strong>no Wake-on-LAN feature</strong> and cannot wake a sleeping Mac. Apps like taco (v1.1.0/1.2.0) and OpenScreens (from the Mac app) document Wake-on-LAN / Wake for Network Access helpers, while Scry, Sill and Traversal all state plainly that a sleeping Mac cannot be reached.</li>
+  </ul>
+
+  <h2>Why a MacBook still sleeps when you close the lid</h2>
+  <p>Preventing automatic sleep on power adapter keeps a MacBook awake when the <em>display</em> turns off, not when you physically shut the lid. Without an external monitor attached in Apple's clamshell mode, closing the lid puts the MacBook to sleep. Read <a href="/control-macbook-from-iphone/">control a MacBook from your iPhone</a> and <a href="/macbook-lid-closed-remote-desktop/">use a MacBook with the lid closed</a> before leaving home.</p>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Can an iPhone remote desktop app wake a sleeping Mac?</h3>
+    <p>Not reliably over the internet by itself, and Traversal has no wake feature. When macOS sleeps, background apps and Tailscale pause. Prevent system sleep on AC power before leaving your Mac.</p>
+    <h3>Where is Energy Saver on a MacBook running macOS 14 or later?</h3>
+    <p>Apple moved it. On MacBooks, open System Settings > Battery > Options and enable Prevent automatic sleeping on power adapter when the display is off.</p>
+    <h3>Does turning off the Mac display break remote desktop?</h3>
+    <p>No, as long as automatic system sleep is disabled. Display sleep turns off the monitor backlight while macOS, Wi-Fi, Tailscale and Traversal Host keep running.</p>
+    <h3>How much power does an awake idle Mac mini or MacBook use?</h3>
+    <p>Apple silicon Macs idle at very low power when the display is off, which is why preventing system sleep on power adapter is the standard solution for always-reachable personal Macs.</p>
+  </section>
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/control-macbook-from-iphone/">Control a MacBook from your iPhone</a></li>
+      <li><a href="/macbook-lid-closed-remote-desktop/">Use a MacBook with the lid closed</a></li>
+      <li><a href="/remote-desktop-while-travelling/">Remote desktop while travelling</a></li>
+      <li><a href="/problems/mac-remote-desktop-cant-connect/">Mac remote desktop cannot connect</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once. Free built-in demo on iPhone and iPad; free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/compare/">Compare</a>
+    <a href="/control-mac-from-iphone/">iPhone guide</a>
+    <a href="/control-mac-from-ipad/">iPad guide</a>
+    <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+    <a href="/faq/">FAQ</a>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
+  </nav>
+  <p>&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>

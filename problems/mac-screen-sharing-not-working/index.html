@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mac Screen Sharing not working: remote desktop fixes</title>
+<meta name="description" content="Fixing Mac Screen Sharing for remote desktop (not Zoom or Meet calls). Diagnose by symptom: no window, instant close, black screen or errors.">
+<link rel="canonical" href="https://usetraversal.app/problems/mac-screen-sharing-not-working/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Mac Screen Sharing not working: remote desktop fixes">
+<meta property="og:description" content="Fixing Mac Screen Sharing for remote desktop (not Zoom or Meet calls). Diagnose by symptom: no window, instant close, black screen or errors.">
+<meta property="og:url" content="https://usetraversal.app/problems/mac-screen-sharing-not-working/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Problems",
+          "item": "https://usetraversal.app/problems/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mac Screen Sharing not working",
+          "item": "https://usetraversal.app/problems/mac-screen-sharing-not-working/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Mac Screen Sharing not working for remote desktop: fixes by symptom",
+      "description": "Fixing Mac Screen Sharing for remote desktop (not Zoom or Meet calls). Diagnose by symptom: no window, instant close, black screen or errors.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://usetraversal.app/problems/mac-screen-sharing-not-working/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to fix Mac Screen Sharing not working for remote desktop",
+      "description": "Diagnose and repair macOS Screen Sharing and remote desktop failures based on the exact symptom on screen.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Confirm Screen Sharing is enabled and not blocked by Remote Management",
+          "text": "Open System Settings > General > Sharing. Make sure Remote Management is OFF if you want Screen Sharing ON, because macOS disables Screen Sharing whenever Remote Management is active."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Check the exact macOS permissions",
+          "text": "Open System Settings > Privacy & Security > Screen & System Audio Recording and Accessibility, toggle your remote desktop helper off and back on, then Quit and Reopen the app."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Verify network reachability and firewall rules",
+          "text": "Confirm both devices are on the same Wi-Fi subnet or signed into the same Tailscale account, and check System Settings > Network > Firewall to ensure Screen Sharing or your helper app is not blocked."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Test the Mac's sleep and display state",
+          "text": "Ensure the Mac is awake and, on a headless Mac mini or Mac Studio, has a monitor or HDMI dummy plug attached if the screen opens black."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is Screen Sharing greyed out on my Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Almost always because Remote Management is turned on in System Settings > General > Sharing. macOS does not allow Remote Management and Screen Sharing to run at the same time; turn Remote Management off to unlock Screen Sharing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did Mac Screen Sharing stop working after a macOS update?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Major macOS updates frequently invalidate existing Screen Recording and Accessibility TCC entries or reset Sharing toggles. Remove and re-add your remote app in Privacy & Security, then quit and reopen it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Mac Screen Sharing from an iPhone without third-party apps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Apple does not ship a Screen Sharing client for iOS or iPadOS. You need a third-party iPhone client such as Ferry, Screens 5, Porthole, Sill or Traversal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What ports does macOS Screen Sharing use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard macOS Screen Sharing (VNC) uses TCP port 5900, and High Performance mode uses UDP ports 5900 to 5902. Never forward those ports directly to the public internet; use Tailscale or an encrypted remote desktop app instead."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt=""><span>Traversal</span></a>
+  <div class="bar-nav">
+    <nav class="bar-links" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/problems/">Problems</a> / Mac Screen Sharing not working</p>
+  <h1>Mac Screen Sharing not working for remote desktop: fixes by symptom</h1>
+  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Covers macOS 14 Sonoma and newer.</p>
+
+  <p class="lede"><strong>Quick disambiguation:</strong> this page is about <strong>reaching and controlling your Mac from another device</strong> (macOS Screen Sharing, VNC or a remote desktop app). If your screen will not share inside a video call such as Zoom, Google Meet, Microsoft Teams or Slack in a browser, skip straight to <strong>System Settings &gt; Privacy &amp; Security &gt; Screen &amp; System Audio Recording</strong>, toggle your browser or video app off and on, and quit and reopen it. For remote desktop failures, start with the exact symptom you see below.</p>
+
+  <h2>Symptom 1: No window opens, or "Connection refused / Cannot connect"</h2>
+  <p>Your client tries to reach the Mac and times out or refuses the connection before any screen appears.</p>
+  <ol>
+    <li><strong>Remote Management is overriding Screen Sharing:</strong> Open <strong>System Settings &gt; General &gt; Sharing</strong>. On macOS, turning on <em>Remote Management</em> (used by Apple Remote Desktop) automatically locks out standard <em>Screen Sharing</em>. Turn Remote Management off first, then turn Screen Sharing on.</li>
+    <li><strong>Wrong user allowed:</strong> Click the <strong>Info (i)</strong> button next to Screen Sharing and confirm <em>Allow access for</em> includes your macOS user account (or <em>All users</em>).</li>
+    <li><strong>macOS Firewall is blocking incoming connections:</strong> Go to <strong>System Settings &gt; Network &gt; Firewall &gt; Options</strong>. Confirm <em>Block all incoming connections</em> is OFF, and that Screen Sharing (or Traversal Host) is set to <em>Allow incoming connections</em>.</li>
+    <li><strong>You are off your home Wi-Fi:</strong> Built-in Screen Sharing only works on the same local network unless you connect through a VPN such as <a href="/remote-desktop-over-tailscale/">Tailscale</a>. Hotel or office Wi-Fi networks with AP/client isolation also block local device-to-device connections.</li>
+    <li><strong>Your Mac went to sleep:</strong> If the Mac entered sleep mode, no screen sharing service responds. See <a href="/problems/mac-going-to-sleep/">how to stop your Mac from sleeping</a>.</li>
+  </ol>
+
+  <h2>Symptom 2: The connection opens, then closes immediately</h2>
+  <p>You enter your password or tap the Mac, the window flashes for a second, and drops back to the connection list.</p>
+  <ol>
+    <li><strong>macOS High Performance vs Standard mode mismatch:</strong> Apple's High Performance Screen Sharing requires an <strong>Apple silicon Mac on macOS 14 Sonoma or later</strong> and a fast network link (Apple documents 75 Mbps+ for High Performance). On Intel Macs or slower networks, switch your client to Standard mode, or use an app with its own helper like Traversal Host.</li>
+    <li><strong>Stale VNC password or macOS account name:</strong> When logging into macOS Screen Sharing, macOS expects your short account username (the name of your Home folder in <code>/Users/</code>) or full display name and your Mac login password, not your Apple Account password.</li>
+    <li><strong>Stuck screensharingd daemon:</strong> On the Mac, open Terminal and restart the Screen Sharing daemon without rebooting:
+      <pre><code>sudo launchctl kickstart -k system/com.apple.screensharing</code></pre>
+    </li>
+    <li><strong>Conflicting VPN or Private Relay routing:</strong> If a commercial privacy VPN (NordVPN, Mullvad, ExpressVPN) is active on the Mac without LAN access allowed, local Screen Sharing packets drop immediately.</li>
+  </ol>
+
+  <h2>Symptom 3: You connect, but the screen is completely black (or wallpaper only)</h2>
+  <p>The session stays alive and may even move the mouse cursor, yet you see solid black or only the empty desktop background with no windows.</p>
+  <ol>
+    <li><strong>Screen Recording permission was denied or reset after a macOS update:</strong> Open <strong>System Settings &gt; Privacy &amp; Security &gt; Screen &amp; System Audio Recording</strong>. Remove your remote desktop helper with the minus (<code>-</code>) button, add it back with plus (<code>+</code>), and quit and reopen the app. See our dedicated <a href="/problems/screen-recording-permission-mac/">Screen Recording permission guide</a>.</li>
+    <li><strong>Headless Mac with no display attached:</strong> A Mac mini or Mac Studio with no monitor plugged in often fails to initialise a framebuffer or renders black on some remote clients. Plugging in an inexpensive HDMI dummy plug fixes hardware display detection. See <a href="/headless-mac/">running a Mac headless</a>.</li>
+    <li><strong>MacBook lid closed without clamshell support:</strong> Shutting the lid without power and an external display suspends the display pipeline.</li>
+    <li><strong>FileVault pre-boot lock screen:</strong> After a full restart with FileVault enabled, macOS pauses before loading user launch agents and Screen Sharing until someone logs in locally at the keyboard.</li>
+  </ol>
+
+  <h2>Symptom 4: You see the screen, but cannot click or type</h2>
+  <p>The video stream looks sharp and updates live, yet tapping, scrolling and typing do nothing on the Mac.</p>
+  <ol>
+    <li><strong>Accessibility permission missing:</strong> On the Mac, go to <strong>System Settings &gt; Privacy &amp; Security &gt; Accessibility</strong> and make sure your remote helper (such as Traversal Host) is toggled ON. Quit and reopen the helper afterward. Read our <a href="/accessibility-permission-mac/">Accessibility permission fix</a>.</li>
+    <li><strong>Observe-only mode enabled:</strong> In Apple's Screen Sharing viewer or third-party VNC apps, verify you connected in <em>Control</em> mode rather than <em>Observe</em> mode.</li>
+    <li><strong>macOS Secure Input active:</strong> When a password field or password manager has focus on the Mac, macOS blocks synthetic keystrokes from some background utilities until focus leaves that field.</li>
+  </ol>
+
+  <h2>Symptom 5: Trying to use Apple Screen Sharing from an iPhone</h2>
+  <p>Apple Screen Sharing has no official Apple app on iPhone or iPad. To reach your Mac from an iPhone, you either pair macOS Screen Sharing with a third-party VNC/High Performance client (such as Ferry Remote Desktop, Porthole or Screens 5) or use a dedicated Mac remote desktop app with its own helper (such as Traversal, Sill or Remio). Traversal avoids VNC configuration and Screen Sharing password prompts entirely: you install free Traversal Host (macOS 14+), allow Screen Recording and Accessibility once, and pair with a PIN. See <a href="/alternatives/apple-screen-sharing/">Apple Screen Sharing alternatives</a> for a side-by-side table.</p>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Why is Screen Sharing greyed out on my Mac?</h3>
+    <p>Almost always because Remote Management is turned on in System Settings > General > Sharing. macOS does not allow Remote Management and Screen Sharing to run at the same time; turn Remote Management off to unlock Screen Sharing.</p>
+    <h3>Why did Mac Screen Sharing stop working after a macOS update?</h3>
+    <p>Major macOS updates frequently invalidate existing Screen Recording and Accessibility TCC entries or reset Sharing toggles. Remove and re-add your remote app in Privacy & Security, then quit and reopen it.</p>
+    <h3>Can I use Mac Screen Sharing from an iPhone without third-party apps?</h3>
+    <p>No. Apple does not ship a Screen Sharing client for iOS or iPadOS. You need a third-party iPhone client such as Ferry, Screens 5, Porthole, Sill or Traversal.</p>
+    <h3>What ports does macOS Screen Sharing use?</h3>
+    <p>Standard macOS Screen Sharing (VNC) uses TCP port 5900, and High Performance mode uses UDP ports 5900 to 5902. Never forward those ports directly to the public internet; use Tailscale or an encrypted remote desktop app instead.</p>
+  </section>
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/problems/screen-recording-permission-mac/">Screen Recording permission on Mac</a></li>
+      <li><a href="/accessibility-permission-mac/">Accessibility permission on Mac</a></li>
+      <li><a href="/problems/mac-remote-desktop-cant-connect/">Mac remote desktop cannot connect</a></li>
+      <li><a href="/alternatives/apple-screen-sharing/">Apple Screen Sharing alternative</a></li>
+      <li><a href="/problems/mac-going-to-sleep/">Mac goes to sleep and connection drops</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once. Free built-in demo on iPhone and iPad; free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/compare/">Compare</a>
+    <a href="/control-mac-from-iphone/">iPhone guide</a>
+    <a href="/control-mac-from-ipad/">iPad guide</a>
+    <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+    <a href="/faq/">FAQ</a>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
+  </nav>
+  <p>&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>

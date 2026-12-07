@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>End-to-end encrypted remote desktop: what it covers</title>
+<meta name="description" content="What end-to-end encryption protects in Mac remote desktop, what metadata relays see, direct vs relay architectures and buyer checklist.">
+<link rel="canonical" href="https://usetraversal.app/end-to-end-encrypted-remote-desktop/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="End-to-end encrypted remote desktop: what it covers">
+<meta property="og:description" content="What end-to-end encryption protects in Mac remote desktop, what metadata relays see, direct vs relay architectures and buyer checklist.">
+<meta property="og:url" content="https://usetraversal.app/end-to-end-encrypted-remote-desktop/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://usetraversal.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "End-to-end encrypted remote desktop",
+          "item": "https://usetraversal.app/end-to-end-encrypted-remote-desktop/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "End-to-end encrypted remote desktop: architecture and limits",
+      "description": "What end-to-end encryption protects in Mac remote desktop, what metadata relays see, direct vs relay architectures and buyer checklist.",
+      "url": "https://usetraversal.app/end-to-end-encrypted-remote-desktop/",
+      "about": {
+        "@type": "Thing",
+        "name": "End-to-end encrypted remote desktop security architecture"
+      }
+    },
+    {
+      "@type": "Article",
+      "headline": "End-to-end encrypted remote desktop: architecture and limits",
+      "description": "What end-to-end encryption protects in Mac remote desktop, what metadata relays see, direct vs relay architectures and buyer checklist.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://usetraversal.app/end-to-end-encrypted-remote-desktop/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can Traversal see my Mac screen or keystrokes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Traversal has no relay server and no accounts. Traffic travels directly from your Mac to your iPhone or iPad, encrypted end to end with Curve25519, HKDF and AES-GCM via Apple CryptoKit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What can Tailscale see when I use Traversal away from home?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tailscale's coordination servers exchange WireGuard public keys and network addresses so your Mac and iPhone can connect directly, and Tailscale does not hold your WireGuard private keys or Traversal's CryptoKit session keys."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a remote desktop relay automatically unsafe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. End-to-end encrypted relays (such as those used by Remio, taco, Scry and Jump Desktop) cannot view your screen contents. The difference is metadata exposure, service availability dependency and trust boundary."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Traversal support post-quantum encryption?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not currently. Traversal uses classical Curve25519, HKDF and AES-GCM via Apple CryptoKit. Jump Desktop added hybrid X25519 + ML-KEM-768 key exchange to its desktop Fluid client in v10.17.21 on 2026-12-04."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt=""><span>Traversal</span></a>
+  <div class="bar-nav">
+    <nav class="bar-links" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / End-to-end encrypted remote desktop</p>
+  <h1>End-to-end encrypted remote desktop: architecture and limits</h1>
+  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Trust and architecture page, not a generic definition.</p>
+
+  <p class="lede">End-to-end encryption (E2EE) means your Mac encrypts screen frames, audio, clipboard contents and keystrokes before they leave the Mac, using keys negotiated directly with your iPhone or iPad, so no router, ISP or relay server can read them. That is the easy part to claim. What almost every remote desktop page skips is <strong>what E2EE does not cover</strong>: how the two devices find each other, who holds the account directory, and what connection metadata leaks during the handshake.</p>
+
+  <h2>What end-to-end encryption does NOT cover</h2>
+  <ul>
+    <li><strong>The introduction (signalling and metadata):</strong> Even when a vendor relay cannot decrypt your pixels, a vendor-hosted account and signalling server still knows <em>which</em> account connected, <em>when</em> sessions started and ended, how long they lasted and from which IP addresses.</li>
+    <li><strong>Mode-dependent fallbacks:</strong> Not every "encrypted" app encrypts every mode. For example, OpenScreens' own GitHub README table (checked 2026-12-04 at https://github.com/burakgon/OpenScreens) states plainly that its Mac Standard and Full Quality modes send picture, clipboard and sound <em>Not encrypted</em>, while High Performance mode is encrypted. Always check whether encryption is always on or mode-dependent.</li>
+    <li><strong>Endpoint security:</strong> E2EE protects data in transit, not an unlocked Mac left unattended in a public office or a compromised device.</li>
+  </ul>
+
+  <h2>Three remote desktop security architectures compared</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>Vendor relay (TeamViewer, Remio, taco, Jump, Scry)</th>
+          <th>Self-hosted relay (RustDesk OSS)</th>
+          <th>No vendor relay + private network (Traversal, Sill, Ferry)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Who runs the servers</td>
+          <td>The app vendor (or Cloudflare TURN)</td>
+          <td>You (your own VPS / server)</td>
+          <td>None at home; Tailscale coordination server away from home</td>
+        </tr>
+        <tr>
+          <td>Works through strict corporate firewalls</td>
+          <td>Usually yes (relay fallback)</td>
+          <td>Usually yes (your relay)</td>
+          <td>Only if Tailscale / WireGuard is permitted</td>
+        </tr>
+        <tr>
+          <td>Setup effort</td>
+          <td>Lowest (no VPN step)</td>
+          <td>Highest (deploy &amp; patch server)</td>
+          <td>Medium (3-minute Tailscale install on both devices)</td>
+        </tr>
+        <tr>
+          <td>Who is it for</td>
+          <td>People who prioritise zero network setup or traverse locked-down networks</td>
+          <td>Sysadmins and organisations wanting full server ownership across Windows/Linux/Mac</td>
+          <td>Personal Mac owners who want no vendor account, no vendor relay and minimal admin work</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="verified">Verified 2026-12-07.</p>
+
+  <h2>How Traversal: Remote Desktop encrypts sessions (and an honest crypto note)</h2>
+  <ul>
+    <li><strong>Direct pairing with no account:</strong> You pair your iPhone or iPad to your Mac once using a short-lived PIN shown physically on your Mac. Traversal keeps no user accounts, no cloud device list and no analytics.</li>
+    <li><strong>Always-on encryption:</strong> Every session uses <strong>Curve25519</strong> key exchange, <strong>HKDF</strong> key derivation and <strong>AES-GCM</strong> authenticated encryption implemented through Apple CryptoKit. There is no unencrypted fallback mode.</li>
+    <li><strong>Away from home via Tailscale:</strong> Traversal has no relay server. Outside home Wi-Fi, you install Tailscale on both your Mac and your iPhone/iPad. Per Tailscale's published architecture (https://tailscale.com/security), Tailscale coordinates WireGuard public keys and peer discovery (and encrypted DERP relays when direct UDP hole-punching fails), while WireGuard encrypts the tunnel end to end and Traversal's own CryptoKit layer stays encrypted inside it.</li>
+    <li><strong>Honest note on post-quantum key exchange:</strong> On 2026-12-04, Jump Desktop 10.17.21 shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) for desktop Fluid connections (https://docs.jumpdesktop.com/whats-new/changelog/jump-desktop/). Traversal currently uses classical Curve25519, HKDF and AES-GCM. Classical Curve25519 is standard today, not broken, but we state plainly where we stand rather than pretending we ship post-quantum exchange.</li>
+  </ul>
+
+  <h2>Five-question buyer checklist before trusting any remote desktop</h2>
+  <ol>
+    <li><strong>Who holds the session keys?</strong> Keys should be negotiated device-to-device, never escrowed on vendor servers.</li>
+    <li><strong>Is an account required?</strong> Accounts create a central directory of your devices and session history.</li>
+    <li><strong>Is there a vendor relay in the path?</strong> If yes, check whether the relay is strictly encrypted and whether you can see when a relay is used.</li>
+    <li><strong>What telemetry or analytics SDKs are bundled?</strong> Check the App Store privacy label and privacy policy.</li>
+    <li><strong>What is the business model?</strong> Running global video relays costs real money. Traversal charges $7.99/month or $39.99 once (with no free tier) and operates no relay servers, so there is no ad or data-monetisation incentive. Free open-source tools like HopToDesk, Sill, OpenScreens and Ferry Remote Desktop (0 analytics SDKs) are also transparent about funding.</li>
+  </ol>
+
+  <h2>Honest limits of Traversal's architecture</h2>
+  <div class="limits-box">
+    <p class="box-title">Where Traversal's security model is a trade-off</p>
+    <p>Because Traversal has no relay server, it will not punch through a corporate firewall that blocks Tailscale. Because it has no account, there is no web admin console, no SSO, no audit logs and no ad-hoc remote support for strangers. And Traversal only supports Mac hosts (macOS 14+) from iPhone and iPad. If you need free cross-platform E2EE with file transfer, look at HopToDesk or self-hosted RustDesk.</p>
+  </div>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Can Traversal see my Mac screen or keystrokes?</h3>
+    <p>No. Traversal has no relay server and no accounts. Traffic travels directly from your Mac to your iPhone or iPad, encrypted end to end with Curve25519, HKDF and AES-GCM via Apple CryptoKit.</p>
+    <h3>What can Tailscale see when I use Traversal away from home?</h3>
+    <p>Tailscale's coordination servers exchange WireGuard public keys and network addresses so your Mac and iPhone can connect directly, and Tailscale does not hold your WireGuard private keys or Traversal's CryptoKit session keys.</p>
+    <h3>Is a remote desktop relay automatically unsafe?</h3>
+    <p>No. End-to-end encrypted relays (such as those used by Remio, taco, Scry and Jump Desktop) cannot view your screen contents. The difference is metadata exposure, service availability dependency and trust boundary.</p>
+    <h3>Does Traversal support post-quantum encryption?</h3>
+    <p>Not currently. Traversal uses classical Curve25519, HKDF and AES-GCM via Apple CryptoKit. Jump Desktop added hybrid X25519 + ML-KEM-768 key exchange to its desktop Fluid client in v10.17.21 on 2026-12-04.</p>
+  </section>
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/remote-desktop-without-account/">Remote desktop without an account</a></li>
+      <li><a href="/remote-desktop-over-tailscale/">Remote desktop over Tailscale</a></li>
+      <li><a href="/remote-desktop-without-port-forwarding/">Remote desktop without port forwarding</a></li>
+      <li><a href="/compare/">Compare Mac remote desktop apps</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once. Free built-in demo on iPhone and iPad; free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/compare/">Compare</a>
+    <a href="/control-mac-from-iphone/">iPhone guide</a>
+    <a href="/control-mac-from-ipad/">iPad guide</a>
+    <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+    <a href="/faq/">FAQ</a>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
+  </nav>
+  <p>&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>

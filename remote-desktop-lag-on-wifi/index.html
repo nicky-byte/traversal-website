@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remote desktop lag on Wi-Fi: fixes for Mac & iPhone</title>
+<meta name="description" content="Why Mac remote desktop feels sluggish on home Wi-Fi: 2.4 GHz vs 5/6 GHz bands, Ethernet on the Mac, VNC overhead and real fixes.">
+<link rel="canonical" href="https://usetraversal.app/remote-desktop-lag-on-wifi/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Remote desktop lag on Wi-Fi: fixes for Mac & iPhone">
+<meta property="og:description" content="Why Mac remote desktop feels sluggish on home Wi-Fi: 2.4 GHz vs 5/6 GHz bands, Ethernet on the Mac, VNC overhead and real fixes.">
+<meta property="og:url" content="https://usetraversal.app/remote-desktop-lag-on-wifi/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Problems",
+          "item": "https://usetraversal.app/problems/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Remote desktop lag on Wi-Fi",
+          "item": "https://usetraversal.app/remote-desktop-lag-on-wifi/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Fix remote desktop lag on Wi-Fi for Mac and iPhone",
+      "description": "Why Mac remote desktop feels sluggish on home Wi-Fi: 2.4 GHz vs 5/6 GHz bands, Ethernet on the Mac, VNC overhead and real fixes.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://usetraversal.app/remote-desktop-lag-on-wifi/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does plugging my Mac into Ethernet reduce iPhone remote desktop lag?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Wiring the Mac removes one full Wi-Fi hop, cuts jitter and prevents dropped frames when other devices on your home Wi-Fi are streaming or uploading."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is VNC slow on a Mac even on gigabit Wi-Fi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard VNC was not designed for 60 to 120 fps Retina video streaming. Switching to hardware-accelerated streaming (such as Traversal at up to 120 fps or Apple High Performance Screen Sharing) eliminates most protocol stutter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can background Mac uploads cause remote desktop stutter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Large iCloud Drive syncs, cloud backups or torrent uploads saturate Wi-Fi airtime and router buffers, causing sudden latency spikes in interactive screen streams."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt=""><span>Traversal</span></a>
+  <div class="bar-nav">
+    <nav class="bar-links" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/problems/">Problems</a> / Remote desktop lag on Wi-Fi</p>
+  <h1>Fix remote desktop lag on Wi-Fi for Mac and iPhone</h1>
+  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Practical network fixes with no invented millisecond claims.</p>
+
+  <p class="lede">Remote desktop lag on your own home Wi-Fi usually comes from one of four bottlenecks: <strong>2.4 GHz Wi-Fi congestion</strong>, <strong>two wireless hops instead of Ethernet on the Mac</strong>, <strong>standard VNC protocol overhead</strong>, or <strong>traffic accidentally hairpinning through a cloud relay instead of staying local</strong>. Fix the network path first before blaming your Mac or iPhone.</p>
+
+  <h2>Four causes of Wi-Fi remote desktop lag (and how to test each)</h2>
+  <ol>
+    <li><strong>Your Mac and iPhone are both on Wi-Fi (double wireless hop):</strong> Every video frame travels from the Mac to your router over Wi-Fi, then from your router to your iPhone over Wi-Fi. Plugging a Mac mini, Mac Studio, iMac or docked MacBook into your router with an Ethernet cable cuts wireless airtime contention in half immediately.</li>
+    <li><strong>2.4 GHz Wi-Fi congestion:</strong> 2.4 GHz travels farther through walls but has narrow channels crowded by neighbours, Bluetooth and microwaves. Move your iPhone (and Mac, if wireless) onto a 5 GHz or 6 GHz (Wi-Fi 6E / Wi-Fi 7) SSID. On your Mac, Option-click the Wi-Fi icon in the menu bar to see the active band and RSSI signal strength.</li>
+    <li><strong>Legacy VNC vs hardware video encoding:</strong> Standard VNC sends compressed screen tiles rather than hardware-accelerated video frames, causing noticeable stutter during scrolling or animations even on fast Wi-Fi. Modern Mac remote desktop apps (Traversal up to 120 fps, Sill, Remio, Jump Desktop Fluid, OpenScreens High Performance) use Apple's hardware video encoders instead.</li>
+    <li><strong>Unintended relay hairpinning:</strong> If your remote desktop app routes through a cloud relay server even while you are sitting in the same house (common when a VPN or strict router firewall blocks local peer discovery), every frame leaves your house to a remote data centre and comes back. Traversal has no relay server and connects straight over your LAN at home.</li>
+  </ol>
+
+  <h2>Quick Wi-Fi diagnostic on your Mac</h2>
+  <p>Open Terminal on your Mac and ping your router's IP address (for example <code>ping -c 20 192.168.1.1</code>). On a healthy local network, ping times stay low and consistent with zero packet loss. Spikes or lost packets mean Wi-Fi interference, a weak mesh backhaul node or heavy background uploads (such as iCloud Photos or Time Machine backups) are choking real-time video frames.</p>
+
+  <p><strong>Honest note on latency figures:</strong> we do not publish unverified millisecond numbers. Our own reproducible input-latency test across 5 GHz Wi-Fi, 2.4 GHz Wi-Fi, Ethernet and 5G is pending hardware measurement; until we publish the full method and device log, we report only what we can verify.</p>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Does plugging my Mac into Ethernet reduce iPhone remote desktop lag?</h3>
+    <p>Yes. Wiring the Mac removes one full Wi-Fi hop, cuts jitter and prevents dropped frames when other devices on your home Wi-Fi are streaming or uploading.</p>
+    <h3>Why is VNC slow on a Mac even on gigabit Wi-Fi?</h3>
+    <p>Standard VNC was not designed for 60 to 120 fps Retina video streaming. Switching to hardware-accelerated streaming (such as Traversal at up to 120 fps or Apple High Performance Screen Sharing) eliminates most protocol stutter.</p>
+    <h3>Can background Mac uploads cause remote desktop stutter?</h3>
+    <p>Yes. Large iCloud Drive syncs, cloud backups or torrent uploads saturate Wi-Fi airtime and router buffers, causing sudden latency spikes in interactive screen streams.</p>
+  </section>
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/problems/mac-remote-desktop-cant-connect/">Mac remote desktop cannot connect</a></li>
+      <li><a href="/features/sharp-text/">Sharp Text (4:4:4) and 120Hz remote desktop</a></li>
+      <li><a href="/control-mac-from-another-room/">Control your Mac from another room</a></li>
+      <li><a href="/remote-desktop-on-cellular/">Remote desktop on cellular</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once. Free built-in demo on iPhone and iPad; free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/compare/">Compare</a>
+    <a href="/control-mac-from-iphone/">iPhone guide</a>
+    <a href="/control-mac-from-ipad/">iPad guide</a>
+    <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+    <a href="/faq/">FAQ</a>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
+  </nav>
+  <p>&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>
