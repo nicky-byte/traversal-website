@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Getting started with Traversal: Remote Desktop</title>
+<meta name="description" content="Set up Traversal: Remote Desktop on your Mac, iPhone and iPad. Permissions, PIN pairing, Tailscale away-from-home setup and troubleshooting.">
+<link rel="canonical" href="https://usetraversal.app/getting-started/">
+<meta name="theme-color" content="#0A84FF">
+<meta name="color-scheme" content="only light">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Getting started with Traversal: Remote Desktop">
+<meta property="og:description" content="Set up Traversal: Remote Desktop on your Mac, iPhone and iPad. Permissions, PIN pairing, Tailscale away-from-home setup and troubleshooting.">
+<meta property="og:url" content="https://usetraversal.app/getting-started/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://usetraversal.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Getting started",
+          "item": "https://usetraversal.app/getting-started/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "name": "Getting started with Traversal: Remote Desktop",
+      "description": "Set up Traversal: Remote Desktop on your Mac, iPhone and iPad. Permissions, PIN pairing, Tailscale away-from-home setup and troubleshooting.",
+      "url": "https://usetraversal.app/getting-started/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Traversal need an account to get started?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Traversal requires no vendor account, no email address and no relay server. Pairing happens directly over your local Wi-Fi with an on-screen PIN and end-to-end encryption."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Traversal Host free on Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Traversal Host for macOS 14 or later is free to download and install on as many of your own Macs as you want. The paid purchase ($7.99/month or $39.99 once) is on the iPhone and iPad App Store app."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my Mac is not showing up in Traversal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Verify both devices are on the same Wi-Fi network (and not a guest network with client isolation), check that Traversal Host is running in the Mac menu bar, and verify macOS Local Network permission is allowed for Traversal on iOS."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top-nav" id="header">
+  <div class="top-nav-pill">
+    <a class="brand" href="/">
+      <img class="brand-mark" src="/assets/icon.png" width="28" height="28" alt="">
+      <span class="brand-name">Traversal</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+
+    <a class="nav-download" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main id="main" class="wide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / <span>Getting started</span></nav>
+  <p class="eyebrow">Setup hub</p>
+  <h1>Getting started with Traversal: Remote Desktop</h1>
+  <p class="byline">Published 2026-12-07. Checked 2026-12-07.</p>
+
+  <p class="lead">Everything you need to install Traversal Host on your Mac, grant the two macOS permissions, pair your iPhone or iPad with a PIN, and optionally connect away from home over Tailscale.</p>
+
+  <div class="short-answer">
+    <p><strong>Requirements:</strong> One Mac running <strong>macOS 14 Sonoma or later</strong> (Apple Silicon or Intel), one iPhone or iPad, the free Traversal Host app on the Mac, and Traversal: Remote Desktop on iPhone/iPad ($7.99/month or $39.99 once; no free tier and no free trial). Both devices need the same Wi-Fi at home, or free Tailscale on both devices away from home.</p>
+  </div>
+
+  <h2>Step-by-step setup guides</h2>
+  <div class="grid">
+    <a class="card" href="/traversal-setup/">
+      <h3>Full Traversal setup walkthrough</h3>
+      <p>Download Traversal Host, approve Screen Recording and Accessibility, pair by PIN and verify audio and input in under five minutes.</p>
+    </a>
+    <a class="card" href="/problems/screen-recording-permission-mac/">
+      <h3>Screen Recording permission on Mac</h3>
+      <p>Exact macOS 14+ steps when you see a blank wallpaper or macOS re-prompts after an update.</p>
+    </a>
+    <a class="card" href="/accessibility-permission-mac/">
+      <h3>Accessibility permission on Mac</h3>
+      <p>Fix taps, clicks and keyboard shortcuts not registering on the Mac desktop.</p>
+    </a>
+    <a class="card" href="/tailscale-mac-and-iphone-setup/">
+      <h3>Tailscale Mac and iPhone setup</h3>
+      <p>Install free Tailscale on both devices, confirm both show online, and test over 5G before leaving home.</p>
+    </a>
+    <a class="card" href="/macos-version-and-mac-requirements/">
+      <h3>Mac and macOS version requirements</h3>
+      <p>Check macOS 14+ compatibility on Apple Silicon and Intel Macs, plus iPhone, iPad and iPhone Duo support.</p>
+    </a>
+    <a class="card" href="/problems/mac-going-to-sleep/">
+      <h3>Preventing Mac sleep</h3>
+      <p>Traversal cannot wake a sleeping Mac. Configure Battery Options (MacBook) or Energy Saver (desktop Mac) before you leave.</p>
+    </a>
+  </div>
+
+  <h2>Why Traversal needs a free Mac helper</h2>
+  <p>Some iOS VNC clients connect directly to macOS's built-in Screen Sharing with zero install on the Mac (for example Ferry Remote Desktop and Porthole). Traversal installs the free <strong>Traversal Host</strong> menu-bar app on your Mac instead so it can encode your screen with hardware HEVC (supporting up to 120 fps and 4:4:4 Sharp Text on your home network), stream Mac system audio, sync a two-way text and image clipboard, and display your Mac's Dock and App Search directly inside the iOS app.</p>
+
+  <h2>Quick first-run checklist</h2>
+  <ol>
+    <li>Install Traversal Host from <a href="https://nicky-byte.github.io/traversal-support/download.html">the official download page</a> and drag it to Applications.</li>
+    <li>Open Traversal Host and grant <strong>Screen Recording</strong> and <strong>Accessibility</strong> in <code>System Settings &gt; Privacy &amp; Security</code>.</li>
+    <li>Install <a href="https://apps.apple.com/app/id6841458541">Traversal: Remote Desktop</a> on your iPhone or iPad on the same Wi-Fi network.</li>
+    <li>Select your Mac in Traversal and type the pairing PIN displayed on the Mac screen.</li>
+    <li>If you plan to connect away from home, follow the <a href="/tailscale-mac-and-iphone-setup/">Tailscale setup guide</a> and verify over cellular before leaving.</li>
+  </ol>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Does Traversal need an account to get started?</h3>
+    <p>No. Traversal requires no vendor account, no email address and no relay server. Pairing happens directly over your local Wi-Fi with an on-screen PIN and end-to-end encryption.</p>
+    <h3>Is Traversal Host free on Mac?</h3>
+    <p>Yes. Traversal Host for macOS 14 or later is free to download and install on as many of your own Macs as you want. The paid purchase ($7.99/month or $39.99 once) is on the iPhone and iPad App Store app.</p>
+    <h3>What if my Mac is not showing up in Traversal?</h3>
+    <p>Verify both devices are on the same Wi-Fi network (and not a guest network with client isolation), check that Traversal Host is running in the Mac menu bar, and verify macOS Local Network permission is allowed for Traversal on iOS.</p>
+  </section>
+
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/traversal-setup/">Step-by-step Traversal setup</a></li>
+      <li><a href="/control-mac-from-iphone/">Control your Mac from an iPhone</a></li>
+      <li><a href="/control-mac-from-ipad/">Control your Mac from an iPad</a></li>
+      <li><a href="/problems/mac-remote-desktop-cant-connect/">Mac remote desktop cannot connect fixes</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once (no free tier). Free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <a class="brand footer-brand" href="/">
+        <img class="brand-mark" src="/assets/icon.png" width="48" height="48" alt="">
+        <span class="brand-name">Traversal</span>
+      </a>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <ul class="footer-col">
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/compare/">Compare</a></li>
+          <li><a href="/control-mac-from-iphone/">iPhone guide</a></li>
+          <li><a href="/control-mac-from-ipad/">iPad guide</a></li>
+          <li><a href="/remote-desktop-one-time-purchase/">Pricing</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+        <ul class="footer-col">
+          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
+          <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
+          <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>
+          <li><a href="mailto:hello@usetraversal.app">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+</body>
+</html>
