@@ -1,0 +1,186 @@
+# SEO-DONE: Implemented SEO Research Map
+
+Branch: `seo-1207` (local commits only; not pushed, not merged, IndexNow not pinged, `/v/` untouched).
+Date completed: 2026-12-07.
+Total production pages: **76** (3 existing pages fixed/rebuilt + 73 new production pages).
+
+Every page carries:
+- Unique `<title>` (60 characters or fewer) containing `"remote desktop"`
+- Unique `<meta name="description">` (155 characters or fewer)
+- Unique `<h1>` containing `"remote desktop"` (entity disambiguation against traversal.com)
+- Canonical URL, Open Graph tags, Twitter Card, `apple-itunes-app` meta tag
+- Valid JSON-LD (`BreadcrumbList`, `SoftwareApplication` with `sameAs` App Store URL, `alternateName`, `disambiguatingDescription` and `Offer` entries, plus page-specific `Article`, `FAQPage`, `HowTo`, `ItemList`, `Product`, `CollectionPage`, `VideoObject` or `WebPage`)
+- Zero em dashes or en dashes anywhere in visible text
+- Only verified Traversal facts from `GOAL.md`, sourced competitor facts with URLs and `Verified 2026-12-07` dates, and only existing media assets in `assets/media/`
+
+---
+
+## 1. Site Audit Findings (`site-audit/usetraversal-app.md`)
+
+| Audit finding | Status | Implementing file(s) |
+|---|---|---|
+| Finding 1: Only 3 pages, no comparison/problem/use-case clusters | Done (76 pages built) | All hubs and pages listed below + `sitemap.xml` |
+| Finding 2: All 3 meta descriptions over 155 characters | Done (152, 143, 141 chars) | `index.html`, `control-mac-from-iphone/index.html`, `faq/index.html` |
+| Finding 3: Home missing keyword H2 above the fold & head term in H1/body | Done | `index.html`, `style.css` (`.hero-sub` + H1 carries "Remote desktop for Mac") |
+| Finding 4: No in-body links from home to guide & FAQ | Done | `index.html` (`.zero` links `/faq/` & `/end-to-end-encrypted-remote-desktop/`; `#get` links `/control-mac-from-iphone/`, `/compare/`, `/remote-desktop-one-time-purchase/`, `/guides/`) |
+| Finding 5: Empty H2 elements on home page | Done (verified zero empty H2s) | `index.html` |
+| Finding 6: Home `og:title` was bare "Traversal" | Done (`Traversal: Remote Desktop for Mac on iPhone and iPad`) | `index.html` |
+| Finding 7: Mobile body text 15px | Done (raised `.tag`, `.fine`, `.steps li::before`, body/table text to >= 16px) | `style.css?v=11`, `assets/page.css?v=2` |
+| Finding 8: 925 KB video preload competing with LCP | Done (`preload="none"`, plays on IntersectionObserver visibility) | `index.html`, `main.js?v=11` (post-deploy LCP re-measure logged in `SEO-OPEN.md`) |
+| Finding 9: Short one-sentence FAQ answers | Done (all 23 FAQ answers expanded to 45-85 words) | `faq/index.html` |
+| Finding 10: Keep `robots.txt` and sync `llms.txt` | Done (`robots.txt` unchanged; `llms.txt` updated with all 76 pages) | `robots.txt`, `llms.txt` |
+| Finding 11: Structured data upgrades (`Offer`, `VideoObject`, `HowTo`, entity disambiguation) | Done | `index.html`, `control-mac-from-iphone/index.html`, `faq/index.html`, all 73 new pages |
+| Finding 12: Technical housekeeping & cache-bust `?v=` | Done (`style.css?v=11`, `main.js?v=11`, `dust.js?v=11`, `assets/page.css?v=2`) | `index.html`, `assets/page.css`, all subpages |
+| Finding 13: App Store link 404 while v1.0 is in review | Kept download buttons per brief; tracked for owner | `SEO-OPEN.md` |
+| Finding 14: Site unchanged since 2026-12-02 | Done (76 pages, `lastmod` 2026-12-07) | `sitemap.xml` |
+
+---
+
+## 2. Entity Disambiguation & Honest Positioning (`ACTION-PLAN.md` sections 1, 4b, 5)
+
+| Plan requirement | Implementing file(s) |
+|---|---|
+| Never claim a single feature is unique; state 5-part combination + name rivals | `compare/index.html`, `remote-desktop-for-mac/index.html`, `features/sharp-text/index.html`, all comparison pages |
+| Every title, H1 and schema carries "remote desktop" (`traversal.com` collision) | All 76 HTML pages |
+| `sameAs` App Store, `disambiguatingDescription`, `SoftwareApplication` on every page | All 76 HTML pages |
+| Trial vs built-in demo objection paragraph | `compare/index.html`, `pricing/index.html`, `remote-desktop-one-time-purchase/index.html`, `iphone-remote-desktop-app/index.html`, `vs/taco/index.html`, `scry-alternative/index.html`, `screens-5-alternative/index.html`, `jump-desktop-alternative/index.html` |
+| "Does Traversal need an app on my Mac?" FAQ & "Install on Mac" compare row | `faq/index.html`, `compare/index.html`, `control-mac-from-iphone/index.html` |
+| Classical Curve25519/HKDF/AES-GCM vs Jump Desktop 10.17.21 post-quantum honesty | `end-to-end-encrypted-remote-desktop/index.html`, `jump-desktop-alternative/index.html`, `compare/index.html` |
+| `Verified 2026-12-07` date + full printed source URLs on comparisons | `compare/index.html` and all comparison/pricing pages |
+
+---
+
+## 3. Rebuilt Core Guide & New Production Pages (Complete Item-to-File Map)
+
+### Core & Hubs
+| Plan item / URL | File |
+|---|---|
+| `/` (home audit fixes) | `index.html` |
+| `/faq/` (expanded answers + all required refusals) | `faq/index.html` |
+| `/control-mac-from-iphone/` (rebuilt: question H2s, 3 ways, 4 routes from `use-mac-from-phone`, free options, right click, where rivals win, HowTo + FAQPage) | `control-mac-from-iphone/index.html` |
+| `/guides/` (master hub linking all 76 pages) | `guides/index.html` |
+| `/compare/` (2-piece AI-citable source table + `Traversal limits` + 18 printed URLs + Astropad answer + 22-row matrix) | `compare/index.html` |
+| `/alternatives/` (alternatives hub) | `alternatives/index.html` |
+| `/problems/` (troubleshooting hub) | `problems/index.html` |
+| `/use-cases/` (use-cases hub) | `use-cases/index.html` |
+| `/pricing/` (pricing parent page) | `pricing/index.html` |
+| `/remote-desktop-for-mac/` (Mac head hub + 250-350w iMac section + MacBook H2) | `remote-desktop-for-mac/index.html` |
+
+### Price & Category Pages
+| Plan item / URL | File |
+|---|---|
+| `/remote-desktop-one-time-purchase/` ($39.99 once, 5-mo break-even, trial objection, dated table) | `remote-desktop-one-time-purchase/index.html` |
+| `/remote-desktop-no-subscription/` (no free tier in first 100w, free tools, 3-yr cost table) | `remote-desktop-no-subscription/index.html` |
+| `/remote-desktop-lifetime-license/` (RDS CAL disambiguation, App Store licence terms, 36-mo math) | `remote-desktop-lifetime-license/index.html` |
+| `/iphone-remote-desktop-app/` (host-OS split, corrects Windows App / RemotePC SERP) | `iphone-remote-desktop-app/index.html` |
+| `/best-remote-desktop-app-for-ipad/` (Mac host bound, Jump Desktop answer, 3-yr cost, Apple Pencil no) | `best-remote-desktop-app-for-ipad/index.html` |
+| `/mac-remote-desktop-app/` (3-bucket sort, ARD vs Screen Sharing, 10-app neutral table) | `mac-remote-desktop-app/index.html` |
+
+### Comparisons & Alternatives
+| Plan item / URL | File |
+|---|---|
+| `/vs/taco/` (neutral citation, `taco app` first sentence, honest concessions + macOS 14/no relay/4:4:4) | `vs/taco/index.html` |
+| `/vs/mighty-mouse/` (native app vs browser AI workspace) | `vs/mighty-mouse/index.html` |
+| `/scry-alternative/` ($249.99 & mandatory accounts vs $39.99 & no account) | `scry-alternative/index.html` |
+| `/traversal-vs-macky/` (screen-first vs terminal-first, every claim cited) | `traversal-vs-macky/index.html` |
+| `/jump-desktop-alternative/` (Fluid 480 fps + post-quantum vs no account/no relay Mac focus) | `jump-desktop-alternative/index.html` |
+| `/screens-5-alternative/` (cost over time, corrects stale $74 price, Screens 5.10 & 5.10.8 updates) | `screens-5-alternative/index.html` |
+| `/alternatives/splashtop/` (narrow Mac/iPhone angle conceding IT/fleet/Windows up front) | `alternatives/splashtop/index.html` |
+| `/alternatives/apple-screen-sharing/` (built-in VNC limits + Screen Sharing password H2) | `alternatives/apple-screen-sharing/index.html` |
+| `/alternatives/teamviewer/` (personal Mac exit from commercial flags & annual auto-renew) | `alternatives/teamviewer/index.html` |
+| `/alternatives/sidecar/` (Sidecar nearby 2nd display vs remote desktop from anywhere) | `alternatives/sidecar/index.html` |
+| `/chrome-remote-desktop-on-iphone/` (HTTP 404 dead App Store link, Help threads, Mac host touch limits) | `chrome-remote-desktop-on-iphone/index.html` |
+
+### Troubleshooting & Trust Pages
+| Plan item / URL | File |
+|---|---|
+| `/problems/mac-going-to-sleep/` (no wake honesty, Battery Options & Energy Saver, pmset/caffeinate, Wake on LAN H2) | `problems/mac-going-to-sleep/index.html` |
+| `/problems/mac-screen-sharing-not-working/` (call vs remote disambiguation, 5 symptoms, HowTo + FAQPage) | `problems/mac-screen-sharing-not-working/index.html` |
+| `/problems/blurry-text-remote-desktop/` (live 15-second 4:4:4 test card, 4:2:0 explained, Retina scaling folded in) | `problems/blurry-text-remote-desktop/index.html` |
+| `/problems/screen-recording-permission-mac/` (first-hand macOS 14+ Screen Recording fix) | `problems/screen-recording-permission-mac/index.html` |
+| `/accessibility-permission-mac/` (first-hand macOS 14+ Accessibility fix) | `accessibility-permission-mac/index.html` |
+| `/problems/mac-remote-desktop-cant-connect/` (merged Wi-Fi + Tailscale + Firewall diagnosis) | `problems/mac-remote-desktop-cant-connect/index.html` |
+| `/problems/remote-desktop-without-commercial-use-detection/` (respectful framing, temporary resets, cost table, Mac angle) | `problems/remote-desktop-without-commercial-use-detection/index.html` |
+| `/remote-desktop-lag-on-wifi/` (2.4 vs 5/6 GHz, Ethernet, VNC overhead) | `remote-desktop-lag-on-wifi/index.html` |
+| `/end-to-end-encrypted-remote-desktop/` (trust/architecture page: metadata, 3 architectures, classical vs PQ crypto, 5-question checklist) | `end-to-end-encrypted-remote-desktop/index.html` |
+| `/remote-desktop-file-transfer-mac/` (trust page: first 60 words state Traversal does not transfer files; 4-row decision table) | `remote-desktop-file-transfer-mac/index.html` |
+
+### Devices, Hosts, Networks & Apple Disambiguation
+| Plan item / URL | File |
+|---|---|
+| `/control-mac-from-ipad/` (Sidecar vs Universal Control vs remote desktop, Magic Keyboard, Pencil honesty) | `control-mac-from-ipad/index.html` |
+| `/control-macbook-from-iphone/` (`System Settings > Battery > Options`, lid closed, battery vs power, MacBook Pro & Air H2s) | `control-macbook-from-iphone/index.html` |
+| `/macbook-lid-closed-remote-desktop/` (clamshell mode external display + power rules) | `macbook-lid-closed-remote-desktop/index.html` |
+| `/control-mac-from-iphone-duo/` (120 fps + 4:4:4 + Mac keys inside Duo; concedes Screens 5.10.8, OpenScreens, Remio, Sill, taco) | `control-mac-from-iphone-duo/index.html` |
+| `/mac-mini-remote-desktop/` (Mac mini host + dummy HDMI plug caveat) | `mac-mini-remote-desktop/index.html` |
+| `/headless-mac/` (display detection, dummy plug vs virtual display, FileVault & auto-login) | `headless-mac/index.html` |
+| `/mac-mini-ai-agent-server/` (reaching GUI on always-on Mac mini running coding agents) | `mac-mini-ai-agent-server/index.html` |
+| `/remote-desktop-for-mac-studio/` (10Gb Ethernet, Energy Saver, headless & multi-monitor limits) | `remote-desktop-for-mac-studio/index.html` |
+| `/macos-version-and-mac-requirements/` (macOS 14+, Intel Mac folded in, vs macOS 26 rivals) | `macos-version-and-mac-requirements/index.html` |
+| `/several-macs-one-app/` (multiple Macs on Home, contrasted with refused multi-monitor page) | `several-macs-one-app/index.html` |
+| `/remote-desktop-over-tailscale/` (Mac Tailscale guide, 4 failure modes, VPN H2 section) | `remote-desktop-over-tailscale/index.html` |
+| `/tailscale-mac-and-iphone-setup/` (step-by-step Mac + iOS Tailscale install & 5G test) | `tailscale-mac-and-iphone-setup/index.html` |
+| `/remote-desktop-without-port-forwarding/` (CGNAT first, 3 routes table) | `remote-desktop-without-port-forwarding/index.html` |
+| `/remote-desktop-without-account/` (`without login` H2, honest comparison & trade-offs) | `remote-desktop-without-account/index.html` |
+| `/remote-desktop-on-cellular/` (4G/5G over Tailscale, CGNAT, hotspot throttling, Wi-Fi handoff) | `remote-desktop-on-cellular/index.html` |
+| `/remote-desktop-while-travelling/` (pre-trip checklist, hotel Wi-Fi, 3 PAA H2s, HowTo + FAQPage) | `remote-desktop-while-travelling/index.html` |
+| `/remote-desktop-from-a-hotel/` (captive portal fix for Tailscale & hotspot fallback) | `remote-desktop-from-a-hotel/index.html` |
+| `/control-mac-from-another-room/` (zero-VPN local Wi-Fi home use) | `control-mac-from-another-room/index.html` |
+| `/sidecar-for-iphone/` (first 100w: Sidecar is iPad-only & no virtual display; Universal Control folded in; links OpenDisplay & Duet) | `sidecar-for-iphone/index.html` |
+| `/iphone-mirroring-vs-remote-desktop/` (decision page: direction, proximity, EU restriction, second-monitor refusal linking OpenDisplay & Duet) | `iphone-mirroring-vs-remote-desktop/index.html` |
+| `/mirror-mac-to-iphone/` (reverse of iPhone Mirroring, direction table, spec table vs Poket PC) | `mirror-mac-to-iphone/index.html` |
+| `/airplay-mac-to-iphone/` (Apple says no; interactive remote desktop alternative) | `airplay-mac-to-iphone/index.html` |
+
+### Input, Features & Use Cases
+| Plan item / URL | File |
+|---|---|
+| `/use-iphone-as-keyboard-for-mac/` (full Mac key row, Bluetooth HID myth, 3 architectures, FileVault limit) | `use-iphone-as-keyboard-for-mac/index.html` |
+| `/use-iphone-as-mouse-for-mac/` (blind pointer vs live screen, folded Trackpad Mode section, gesture table, right click) | `use-iphone-as-mouse-for-mac/index.html` |
+| `/mac-keyboard-shortcuts-on-iphone/` (macOS shortcut reference from iOS) | `mac-keyboard-shortcuts-on-iphone/index.html` |
+| `/use-a-hardware-keyboard-with-your-ipad/` (Magic Keyboard & iPadOS intercepted shortcuts) | `use-a-hardware-keyboard-with-your-ipad/index.html` |
+| `/use-a-mouse-with-your-ipad/` (Bluetooth & USB-C mouse pointer setup on iPadOS) | `use-a-mouse-with-your-ipad/index.html` |
+| `/mac-dock-on-iphone/` (Mac Dock on Traversal Home, honest taco/Sill note) | `mac-dock-on-iphone/index.html` |
+| `/mac-app-search-from-iphone/` (App search from Home & Controls menu) | `mac-app-search-from-iphone/index.html` |
+| `/mac-spaces-from-iphone/` (macOS extra desktops/Spaces, distinct from multiple monitors) | `mac-spaces-from-iphone/index.html` |
+| `/copy-paste-between-mac-and-iphone/` (two-way text & images, explicitly not file transfer) | `copy-paste-between-mac-and-iphone/index.html` |
+| `/hear-mac-sound-on-iphone/` (Mac system audio on iPhone/iPad & checks) | `hear-mac-sound-on-iphone/index.html` |
+| `/features/sharp-text/` (merged 4:4:4 Sharp Text & 120Hz picture quality page) | `features/sharp-text/index.html` |
+| `/help-a-parent-with-their-mac-remotely/` (iPhone-only helper story, parent scam-safety checklist, sleep honesty) | `help-a-parent-with-their-mac-remotely/index.html` |
+| `/remote-desktop-for-developers-mac/` (agrees SSH wins shells, 4 GUI jobs, Xcode honesty, options table) | `remote-desktop-for-developers-mac/index.html` |
+| `/use-cases/code-on-a-mac-from-an-ipad/` (iPad + Magic Keyboard coding workflow) | `use-cases/code-on-a-mac-from-an-ipad/index.html` |
+| `/use-cases/check-a-render-from-your-phone/` (monitoring renders, exports & downloads) | `use-cases/check-a-render-from-your-phone/index.html` |
+| `/remote-desktop-for-photo-and-video-work/` (4:4:4 & 120 fps review + HDR/Pencil limits) | `remote-desktop-for-photo-and-video-work/index.html` |
+| `/use-cases/present-from-your-mac/` (live slides + demos vs Keynote Remote) | `use-cases/present-from-your-mac/index.html` |
+
+---
+
+## 4. Sections-Not-Pages & Refusals Implemented (Per Plan)
+
+| Plan item | Where implemented |
+|---|---|
+| iMac (250-350 words, not a page) | `remote-desktop-for-mac/index.html` (`Remote desktop for iMac`) |
+| MacBook Air & MacBook Pro (sections, not pages) | `control-macbook-from-iphone/index.html` + `remote-desktop-for-mac/index.html` |
+| Right click on Mac from iPhone (section, not page) | `control-mac-from-iphone/index.html` + `use-iphone-as-mouse-for-mac/index.html` |
+| Trackpad Mode (folded 500+ words, no standalone `/problems/trackpad-mode/`) | `use-iphone-as-mouse-for-mac/index.html` |
+| Wake on LAN (section, not page) | `problems/mac-going-to-sleep/index.html` |
+| VPN for Mac remote desktop (section, not page) | `remote-desktop-over-tailscale/index.html` |
+| Screen Sharing password (section, not page) | `alternatives/apple-screen-sharing/index.html` |
+| Intel Mac (folded into requirements page) | `macos-version-and-mac-requirements/index.html` |
+| Universal Control for iPhone (folded into Sidecar page) | `sidecar-for-iphone/index.html` |
+| Use Mac from phone 4-route comparison (folded into iPhone guide) | `control-mac-from-iphone/index.html` |
+| Retina / low resolution (folded into blurry text) | `problems/blurry-text-remote-desktop/index.html` |
+| Second monitor / virtual display refusal (50-80w linking OpenDisplay & Duet) | `iphone-mirroring-vs-remote-desktop/index.html`, `sidecar-for-iphone/index.html`, `control-mac-from-iphone/index.html`, `faq/index.html` |
+| Apple Watch refusal FAQ (~60 words) | `faq/index.html` |
+| Chromebook / web browser refusal FAQ (~60 words) | `faq/index.html` |
+| Two users concurrent Mac refusal FAQ (~60 words) | `faq/index.html` |
+| "Does Traversal need an app on my Mac?" FAQ | `faq/index.html` |
+| Explicitly dropped pages NOT built (per ACTION-PLAN 2b, 2g, 2h, 4b, 4c, 10b) | No standalone pages built for dropped Windows problem queries, dead 9/10 alternative queries, rival reviews, bare brand-collision `/vs/` pairs, or refused virtual-display/file-transfer/wake promises |
+
+---
+
+## 5. Technical Files Updated
+
+- `sitemap.xml`: regenerated with all 76 production URLs (`lastmod` 2026-12-07), `/v/` excluded, XML validated.
+- `llms.txt`: updated with entity disambiguation, verified Traversal facts, honest limits and all 76 URLs.
+- `robots.txt`: unchanged (already welcomes search & AI crawlers and disallows `/v/`).
+- `SEO-OPEN.md`: tracks every owner decision, price line inventory, conditional page and hardware measurement still needed.
