@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Screen sharing Mac with iPad: remote desktop guide</title>
+<meta name="description" content="How to share a Mac screen with an iPad: macOS built-in Screen Sharing limits, zero-install VNC apps vs Mac-helper remote desktop apps compared.">
+<link rel="canonical" href="https://usetraversal.app/ipad/screen-sharing-with-mac/">
+<meta name="theme-color" content="#0A84FF">
+<meta name="color-scheme" content="only light">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Screen sharing Mac with iPad: remote desktop guide">
+<meta property="og:description" content="How to share a Mac screen with an iPad: macOS built-in Screen Sharing limits, zero-install VNC apps vs Mac-helper remote desktop apps compared.">
+<meta property="og:url" content="https://usetraversal.app/ipad/screen-sharing-with-mac/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "iPad remote desktop",
+          "item": "https://usetraversal.app/ipad/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Screen sharing Mac with iPad",
+          "item": "https://usetraversal.app/ipad/screen-sharing-with-mac/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Screen sharing a Mac with an iPad: remote desktop options",
+      "description": "How to share a Mac screen with an iPad: macOS built-in Screen Sharing limits, zero-install VNC apps vs Mac-helper remote desktop apps compared.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://usetraversal.app/ipad/screen-sharing-with-mac/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Apple have a Screen Sharing app for iPad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Apple ships Screen Sharing on macOS only. To view a Mac screen on an iPad over the network, you need a third-party iPad client such as Ferry, Porthole, OpenScreens, Screens 5, Sill, Remio, Jump Desktop or Traversal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I share my Mac screen with an iPad over the internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use Tailscale with Traversal, Sill, OpenScreens or Screens 5 to connect privately without port forwarding, or use an app with a built-in cloud relay such as Jump Desktop, Remio or Scry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does macOS Screen Sharing work if my Mac is locked or asleep?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If the Mac is asleep, remote clients cannot wake it over the internet without local Wake for Network Access support. Leave your Mac awake on power using System Settings Battery Options (MacBook) or Energy Saver (desktop Mac)."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top-nav" id="header">
+  <div class="top-nav-pill">
+    <a class="brand" href="/">
+      <img class="brand-mark" src="/assets/icon.png" width="28" height="28" alt="">
+      <span class="brand-name">Traversal</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+
+    <a class="nav-download" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main id="main" class="wide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal: Remote Desktop</a> / <a href="/ipad/">iPad remote desktop</a> / <span>Screen sharing Mac with iPad</span></nav>
+  <p class="eyebrow">iPad screen sharing</p>
+  <h1>Screen sharing a Mac with an iPad: remote desktop options</h1>
+  <p class="byline">Published 2026-12-07. Checked 2026-12-07.</p>
+
+  <div class="short-answer">
+    <p><strong>Short answer:</strong> macOS includes a built-in Screen Sharing server, but Apple does not ship an iPad Screen Sharing app. To view and control your Mac screen on an iPad, either connect a third-party iPad client to macOS Screen Sharing (zero Mac install: Ferry, Porthole, OpenScreens, Screens 5) or install a Mac helper app for higher frame rates, system audio and Mac-native controls (Traversal, Sill, Remio, Jump Desktop).</p>
+  </div>
+
+  <h2>Why macOS Screen Sharing alone is not enough on an iPad</h2>
+  <p>Turning on <strong>Screen Sharing</strong> under <code>System Settings &gt; General &gt; Sharing</code> lets another Mac connect immediately via the macOS Screen Sharing app. On an iPad, there is no built-in Screen Sharing app at all. Even if you use a standard VNC client from the App Store to connect to macOS Screen Sharing, standard VNC on a Mac has clear limits:</p>
+  <ul>
+    <li><strong>No system sound on standard VNC:</strong> Apple's Screen Sharing documentation covers clipboard and file exchange between Macs, not audio over standard third-party VNC clients (High Performance mode on macOS 14+ Apple Silicon adds audio for clients that support it, such as Screens 5.10 and OpenScreens).</li>
+    <li><strong>Slower frame rate and soft text on legacy VNC:</strong> Standard VNC feels sluggish when scrolling long code or web pages and lacks 4:4:4 Sharp Text controls.</li>
+    <li><strong>No away-from-home routing out of the box:</strong> You still need Tailscale or a VPN to reach a Mac Screen Sharing server outside your home Wi-Fi.</li>
+  </ul>
+
+  <h2>Two ways to share your Mac screen with an iPad</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Approach</th>
+          <th>Examples</th>
+          <th>Install on Mac</th>
+          <th>Audio &amp; frame rate</th>
+          <th>Best when</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Built-in macOS Screen Sharing + iPad client</strong></td>
+          <td>Ferry (free), Porthole ($14.99 once), OpenScreens (free), Screens 5 ($4.99/mo or $249.99 once)</td>
+          <td>None on LAN (Screens Connect optional)</td>
+          <td>Varies: standard VNC has no sound; Screens 5.10 &amp; OpenScreens support Apple High Performance mode (up to 60 fps)</td>
+          <td>You cannot or do not want to install any helper app on the Mac</td>
+        </tr>
+        <tr>
+          <td><strong>Mac helper + iPad remote desktop app</strong></td>
+          <td>Traversal ($7.99/mo or $39.99 once), Sill (free), Remio (free tier), Jump Desktop ($14.99 iOS)</td>
+          <td>Yes (free Mac helper + Screen Recording &amp; Accessibility)</td>
+          <td>Mac system sound included; Traversal &amp; Sill up to 120 fps at home (Traversal adds home 4:4:4 Sharp Text)</td>
+          <td>You want smoother scrolling, crisp code text, Mac sound and Mac-specific controls</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="verified">Verified 2026-12-07.</p>
+
+  <h2>Using Traversal for iPad-to-Mac screen sharing</h2>
+  <p>With Traversal, you install the free Traversal Host app on your Mac (macOS 14 or later), approve Screen Recording and Accessibility, and pair your iPad with a PIN. On your home Wi-Fi, you get up to 120 fps, optional 4:4:4 Sharp Text, Mac system audio, a two-way text and image clipboard, Trackpad Mode, full Mac modifier keys and your Mac's Dock and App Search. Away from home over Tailscale, Traversal stays end-to-end encrypted with no relay server and caps at 60 fps, 10 Mbps and standard 4:2:0 colour.</p>
+  <p><strong>Trade-offs to note:</strong> Traversal has no free tier and no free trial ($7.99/month or $39.99 once), requires Traversal Host on the Mac, does not transfer files, does not add a virtual display and does not support Apple Pencil. If you want zero Mac install for free, start with Ferry Remote Desktop; if you want a free open-source helper app with a virtual display and Apple Pencil, look at Sill.</p>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Does Apple have a Screen Sharing app for iPad?</h3>
+    <p>No. Apple ships Screen Sharing on macOS only. To view a Mac screen on an iPad over the network, you need a third-party iPad client such as Ferry, Porthole, OpenScreens, Screens 5, Sill, Remio, Jump Desktop or Traversal.</p>
+    <h3>Can I share my Mac screen with an iPad over the internet?</h3>
+    <p>Yes. Use Tailscale with Traversal, Sill, OpenScreens or Screens 5 to connect privately without port forwarding, or use an app with a built-in cloud relay such as Jump Desktop, Remio or Scry.</p>
+    <h3>Does macOS Screen Sharing work if my Mac is locked or asleep?</h3>
+    <p>If the Mac is asleep, remote clients cannot wake it over the internet without local Wake for Network Access support. Leave your Mac awake on power using System Settings Battery Options (MacBook) or Energy Saver (desktop Mac).</p>
+  </section>
+
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/ipad/">iPad remote desktop hub</a></li>
+      <li><a href="/alternatives/apple-screen-sharing/">Apple Screen Sharing alternatives</a></li>
+      <li><a href="/problems/mac-screen-sharing-not-working/">Fix Mac Screen Sharing not working</a></li>
+      <li><a href="/ipad/remote-desktop-to-mac/">iPad remote desktop to Mac setup</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once (no free tier). Free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <a class="brand footer-brand" href="/">
+        <img class="brand-mark" src="/assets/icon.png" width="48" height="48" alt="">
+        <span class="brand-name">Traversal</span>
+      </a>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <ul class="footer-col">
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/compare/">Compare</a></li>
+          <li><a href="/control-mac-from-iphone/">iPhone guide</a></li>
+          <li><a href="/control-mac-from-ipad/">iPad guide</a></li>
+          <li><a href="/remote-desktop-one-time-purchase/">Pricing</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+        <ul class="footer-col">
+          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
+          <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
+          <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>
+          <li><a href="mailto:hello@usetraversal.app">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+</body>
+</html>
