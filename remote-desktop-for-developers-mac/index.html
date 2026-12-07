@@ -160,12 +160,12 @@
 <main id="main">
   <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/use-cases/">Use cases</a> / Developers on Mac</p>
   <h1>Remote desktop for developers on a Mac</h1>
-  <p class="meta-line">Published 2026-12-07. Verified 2026-12-07. Architecture guide: SSH first, GUI remote desktop only where SSH cannot reach.</p>
+  <p class="meta-line">Published 2026-12-07. Competitor data checked 2026-12-04. Architecture guide: SSH first, GUI remote desktop only where SSH cannot reach.</p>
 
   <p class="lede"><strong>Start with the short answer:</strong> if all you need is a shell, Git, Vim, Docker or a CLI build on your Mac, <strong>use SSH and tmux over Tailscale</strong>. It is free, uses kilobytes of bandwidth, survives flaky train cellular and beats every GUI remote desktop ever built. This page is strictly for the four Mac developer jobs SSH cannot do: <strong>Xcode and iOS Simulator</strong>, <strong>GUI-only signing or notarisation dialogs</strong>, <strong>desktop coding agents or browser OAuth prompts</strong>, and <strong>inspecting rendered apps and UI layouts</strong>.</p>
 
   <h2>Developer remote access options for a Mac compared</h2>
-  <p>Prices and capabilities verified 2026-12-04 and re-checked 2026-12-07.</p>
+  <p>Prices and capabilities verified 2026-12-04.</p>
   <div class="table-wrap">
     <table>
       <thead>
@@ -230,7 +230,7 @@
       </tbody>
     </table>
   </div>
-  <p class="verified">Verified 2026-12-07.</p>
+  <p class="verified">Checked 2026-12-04.</p>
 
   <h2>Why 4:4:4 Sharp Text and Mac modifier keys decide developer usability</h2>
   <p>Developers hate remote desktop for two specific reasons: <strong>smeared syntax highlighting</strong> and <strong>missing keys</strong>. Standard 4:2:0 video codecs destroy red error lines, blue terminal paths and 10pt monospace fonts on dark editors. On your home network, Traversal ships <strong>Sharp Text (full 4:4:4 colour)</strong> at up to 120 fps so monospace syntax stays crisp (away from home over Tailscale, Traversal switches to standard 4:2:0 colour at up to 60 fps and at most 10 Mbps). See our <a href="/remote-desktop-for-designers-mac/">measured Apple M4 Max HEVC 4:4:4 vs 4:2:0 encoder test</a> (including Menlo code crops and PSNR figures), or verify your current app right now with our <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a> (note: live over-the-network Xcode and 50-keypress latency measurements are still pending hardware capture, so we do not invent latency numbers here).</p>
