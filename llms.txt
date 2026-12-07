@@ -6,7 +6,7 @@
 
 - App Store name: Traversal: Remote Desktop (https://apps.apple.com/app/id6841458541).
 - Platforms: iPhone, iPad and iPhone Duo clients. Controls Macs running macOS 14 Sonoma or later (Apple silicon and Intel Macs supported by macOS 14+) via the free Mac helper, Traversal Host (https://nicky-byte.github.io/traversal-support/download.html).
-- Pricing: $7.99 USD a month or $39.99 USD once (lifetime). No free tier and no 7-day trial on your own Mac; a free built-in demo is included inside the app. Traversal Host is free.
+- Pricing: $7.99 USD a month or $39.99 USD once (lifetime). No free tier and no free trial (no built-in demo in the release build). Traversal Host for macOS 14+ is free; App Store billing and refund policies are Apple's.
 - Setup: install Traversal Host on the Mac, grant Screen Recording and Accessibility permissions, pair once with a PIN shown on the Mac, and tap the Mac on Home. No Traversal account, no router settings and no port forwarding.
 - Networking: connects directly over local Wi-Fi at home (up to 120 frames a second and Sharp Text full 4:4:4 colour, given 1.5 times the bitrate of 4:2:0). Away from home (cellular or remote Wi-Fi), connects directly through Tailscale (free personal plan) installed on both devices, streaming standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps. Traversal operates no relay server.
 - Security and privacy: end-to-end encrypted using Curve25519, HKDF and AES-GCM through Apple CryptoKit. No accounts, no relay servers, no analytics. Reconnects automatically if the network drops while the Mac stays awake.
