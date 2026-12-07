@@ -1,281 +1,508 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-device-mode="all">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Traversal: Remote Desktop for Mac on iPhone and iPad</title>
-<meta name="description" content="Remote desktop for your Mac on iPhone and iPad. Your Mac's real screen, live, with its keyboard, trackpad and sound. No account, no relay, no analytics.">
-<link rel="canonical" href="https://usetraversal.app/">
-<meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark">
-<meta name="apple-itunes-app" content="app-id=6841458541">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:url" content="https://usetraversal.app/">
-<meta property="og:title" content="Traversal: Remote Desktop for Mac on iPhone and iPad">
-<meta property="og:description" content="Remote desktop for your Mac on iPhone and iPad. Your Mac's real screen, live, with its keyboard, trackpad and sound. No account, no relay, no analytics.">
-<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/media/home.webp" fetchpriority="high">
-<style>html,body{background:#000}</style>
-<link rel="stylesheet" href="style.css?v=11">
-<script>
-  /* The scroll scene only runs for people who have not asked for less motion. Everyone else gets the same story as a still page. */
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://usetraversal.app/#org",
-      "name": "Traversal: Remote Desktop",
-      "alternateName": "Traversal",
-      "url": "https://usetraversal.app/",
-      "logo": "https://usetraversal.app/assets/icon-512.png",
-      "email": "hello@usetraversal.app",
-      "sameAs": [
-        "https://apps.apple.com/app/id6841458541"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://usetraversal.app/#site",
-      "name": "Traversal: Remote Desktop",
-      "url": "https://usetraversal.app/",
-      "publisher": {"@id": "https://usetraversal.app/#org"}
-    },
-    {
-      "@type": ["SoftwareApplication", "MobileApplication"],
-      "@id": "https://usetraversal.app/#app",
-      "name": "Traversal: Remote Desktop",
-      "alternateName": "Traversal Remote Desktop",
-      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
-      "url": "https://usetraversal.app/",
-      "sameAs": "https://apps.apple.com/app/id6841458541",
-      "downloadUrl": "https://apps.apple.com/app/id6841458541",
-      "operatingSystem": "iOS, iPadOS",
-      "applicationCategory": "UtilitiesApplication",
-      "description": "Remote desktop for your Mac on iPhone and iPad. See your Mac's real screen live at up to 120 frames a second with Sharp Text (full 4:4:4 colour), Mac sound, two-way text and image clipboard, and full Mac keys. Works at home over Wi-Fi and away from home with Tailscale. No account, no relay server, encrypted end to end.",
-      "image": "https://usetraversal.app/assets/media/og.jpg",
-      "screenshot": ["https://usetraversal.app/assets/media/home.webp", "https://usetraversal.app/assets/media/full.webp"],
-      "featureList": [
-        "Your Mac's real screen, live, up to 120 frames a second",
-        "Sharp Text with full 4:4:4 colour",
-        "Full Mac keys: esc, F1 to F12, Command, Option, Control, Shift, arrows",
-        "Trackpad Mode and hardware keyboard, mouse and trackpad support",
-        "Shared clipboard for text and images both ways",
-        "Mac sound",
-        "Mac Dock and app search on Home",
-        "Several Macs and extra desktops",
-        "Layout for iPhone Duo",
-        "Works away from home through Tailscale with no relay server",
-        "End to end encryption (Curve25519, HKDF, AES-GCM), no accounts, no analytics"
-      ],
-      "offers": [
-        {
-          "@type": "Offer",
-          "name": "Traversal Monthly",
-          "price": "7.99",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://apps.apple.com/app/id6841458541"
-        },
-        {
-          "@type": "Offer",
-          "name": "Traversal Lifetime (One-Time Purchase)",
-          "price": "39.99",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://apps.apple.com/app/id6841458541"
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="only light">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>Traversal: Remote Desktop for Mac on iPhone and iPad</title>
+  <meta name="description" content="Remote desktop for your Mac on iPhone and iPad. Your Mac's real screen, live, with its keyboard, trackpad and sound. No account, no relay, no analytics.">
+  <link rel="canonical" href="https://usetraversal.app/">
+  <meta name="theme-color" content="#0A84FF">
+  <meta name="apple-itunes-app" content="app-id=6841458541">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Traversal: Remote Desktop">
+  <meta property="og:url" content="https://usetraversal.app/">
+  <meta property="og:title" content="Traversal: Remote Desktop for Mac on iPhone and iPad">
+  <meta property="og:description" content="Remote desktop for your Mac on iPhone and iPad. Your Mac's real screen, live, with its keyboard, trackpad and sound. No account, no relay, no analytics.">
+  <meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>
+    (function () {
+      function isDuoBox(w, h) {
+        var lo = Math.min(w, h), hi = Math.max(w, h);
+        if (hi <= 0) return false;
+        if ((lo === 466 && hi === 678) || (lo === 344 && hi === 678) || (lo === 669 && hi === 951)) return true;
+        var r = lo / hi;
+        if (lo <= 414 && hi <= 736 && Math.abs(r - 0.5625) < 0.014) return false;
+        return r >= 0.62 || (r >= 0.495 && r <= 0.545);
+      }
+      try {
+        var root = document.documentElement;
+        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('motion');
         }
-      ],
-      "publisher": {"@id": "https://usetraversal.app/#org"}
-    },
-    {
-      "@type": "VideoObject",
-      "name": "Traversal: Remote Desktop for Mac on iPhone preview",
-      "description": "Screen recording of Traversal on an iPhone showing a live Mac on Home, tapping to open the Mac full screen, and returning to Home.",
-      "thumbnailUrl": "https://usetraversal.app/assets/media/mac-poster.jpg",
-      "contentUrl": "https://usetraversal.app/assets/media/mac.mp4",
-      "uploadDate": "2026-12-02"
-    }
-  ]
-}
-</script>
+        var q = new URLSearchParams(window.location.search).get('device');
+        if (q === 'iphone' || q === 'duo' || q === 'ipad' || q === 'all') {
+          root.setAttribute('data-device-mode', q);
+          root.setAttribute('data-device-forced', '1');
+          return;
+        }
+        var ua = navigator.userAgent || '';
+        var mtp = navigator.maxTouchPoints || 0;
+        var dpr = window.devicePixelRatio || 1;
+        var sw = (window.screen && window.screen.width) || 0;
+        var sh = (window.screen && window.screen.height) || 0;
+        var sHi = Math.max(sw, sh);
+        var vw = window.innerWidth || sw || 390;
+        var vh = window.innerHeight || sh || 844;
+        if (/\biPad\b/i.test(ua)) {
+          root.setAttribute('data-device-mode', 'ipad');
+          return;
+        }
+        if (/\bMacintosh\b/i.test(ua) && mtp > 1) {
+          if (sHi > 0 && sHi <= 980 && (dpr >= 2.8 || isDuoBox(sw, sh))) {
+            root.setAttribute('data-device-mode', 'duo');
+          } else {
+            root.setAttribute('data-device-mode', 'ipad');
+          }
+          return;
+        }
+        var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        var isPhone = /\b(iPhone|iPod)\b/i.test(ua) || (coarse && mtp > 1 && Math.min(vw, vh) < 740);
+        if (isPhone) {
+          var duo = sHi > 0 && sHi <= 1000 ? isDuoBox(sw, sh) : isDuoBox(vw, vh);
+          root.setAttribute('data-device-mode', duo ? 'duo' : 'iphone');
+          return;
+        }
+        root.setAttribute('data-device-mode', vw < 960 ? 'iphone' : 'all');
+      } catch (e) {
+        document.documentElement.setAttribute('data-device-mode', 'all');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/v5d/site.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://usetraversal.app/#org",
+        "name": "Traversal: Remote Desktop",
+        "alternateName": "Traversal",
+        "url": "https://usetraversal.app/",
+        "logo": "https://usetraversal.app/assets/icon-512.png",
+        "email": "hello@usetraversal.app",
+        "sameAs": [
+          "https://apps.apple.com/app/id6841458541"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://usetraversal.app/#site",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "publisher": {"@id": "https://usetraversal.app/#org"}
+      },
+      {
+        "@type": ["SoftwareApplication", "MobileApplication"],
+        "@id": "https://usetraversal.app/#app",
+        "name": "Traversal: Remote Desktop",
+        "alternateName": "Traversal Remote Desktop",
+        "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+        "url": "https://usetraversal.app/",
+        "sameAs": "https://apps.apple.com/app/id6841458541",
+        "downloadUrl": "https://apps.apple.com/app/id6841458541",
+        "operatingSystem": "iOS, iPadOS",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "Remote desktop for your Mac on iPhone and iPad. See your Mac's real screen live at up to 120 frames a second with Sharp Text (full 4:4:4 colour) on your home network, or up to 60 frames a second in standard 4:2:0 colour away from home over Tailscale. No account, no relay server, encrypted end to end.",
+        "image": "https://usetraversal.app/assets/media/og.jpg",
+        "screenshot": [
+          "https://usetraversal.app/assets/media/home.webp",
+          "https://usetraversal.app/assets/media/full.webp"
+        ],
+        "featureList": [
+          "Your Mac's real screen, live, up to 120 frames a second on your home network",
+          "Sharp Text with full 4:4:4 colour on your home network",
+          "Full Mac keys: esc, F1 to F12, Command, Option, Control, Shift, arrows",
+          "Trackpad Mode and hardware keyboard, mouse and trackpad support",
+          "Shared clipboard for text and images both ways",
+          "Mac sound",
+          "Mac Dock and app search on Home",
+          "Several Macs and extra desktops",
+          "Layout for iPhone Duo",
+          "Works away from home through Tailscale (up to 60 fps, max 10 Mbps, 4:2:0) with no relay server",
+          "End to end encryption (Curve25519, HKDF, AES-GCM), no accounts, no analytics"
+        ],
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Traversal Monthly",
+            "price": "7.99",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://apps.apple.com/app/id6841458541"
+          },
+          {
+            "@type": "Offer",
+            "name": "Traversal Lifetime (One-Time Purchase)",
+            "price": "39.99",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://apps.apple.com/app/id6841458541"
+          }
+        ],
+        "publisher": {"@id": "https://usetraversal.app/#org"}
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Traversal: Remote Desktop for Mac on iPhone preview",
+        "description": "Screen recording of Traversal on an iPhone showing a live Mac on Home, tapping to open the Mac full screen, and returning to Home.",
+        "thumbnailUrl": "https://usetraversal.app/assets/media/mac-poster.jpg",
+        "contentUrl": "https://usetraversal.app/assets/media/mac.mp4",
+        "uploadDate": "2026-12-02"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-<a class="skip" href="#after-film">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="bar" id="bar">
-  <a class="brand" href="#top" aria-label="Traversal, back to top">
-    <img src="assets/icon.png" width="28" height="28" alt="">
-    <span>Traversal</span>
-  </a>
-  <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
-</header>
+  <header class="top-nav" id="header">
+    <div class="top-nav-pill">
+      <a class="brand" href="#film" aria-label="Traversal, back to top">
+        <img class="brand-mark" src="/assets/icon.png" width="28" height="28" alt="">
+        <span class="brand-name">Traversal</span>
+      </a>
 
-<main id="main">
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#controls">Controls</a>
+        <a href="#engine">Engine</a>
+        <a href="#setup">Setup</a>
+        <a href="/guides/">Guides</a>
+        <a href="/compare/">Compare</a>
+        <a href="/faq/">FAQ</a>
+      </nav>
 
-  <section class="film" id="top">
-    <div class="stage" id="stage">
-      <canvas class="film-dust" id="dust" aria-hidden="true"></canvas>
+      <a class="nav-download" href="https://apps.apple.com/app/id6841458541">Download</a>
+    </div>
+  </header>
 
-      <div class="wrap film-copy" id="film-copy">
-        <h1 id="headline">Remote desktop for Mac.<br> Leave it at home. Use it anyway.</h1>
-        <h2 class="hero-sub">Control your Mac from your iPhone and iPad</h2>
-        <p class="lede">Traversal puts your Mac's real screen on your iPhone and iPad, live. Tap, type and click as if you were sitting in front of it, with no account and no relay server.</p>
-        <div class="actions">
-          <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
-          <a class="link" href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+  <main id="main">
+    <!-- 1. HERO BAND: the film (full screen, scrubbed by scroll, forwards and backwards), then the moments on the same blue -->
+    <section class="film" id="film">
+      <div class="film-track" id="film-track">
+        <div class="film-stage">
+          <div class="film-copy" id="film-copy-block">
+            <h1 class="hero-title film-title"><span class="film-kicker">Remote desktop for Mac</span><span class="film-title-main">Your Mac just learned how to fit in your jeans</span></h1>
+            <h2 class="film-sub">Control your Mac from your iPhone and iPad</h2>
+            <div class="get-stack film-badge">
+              <a class="app-store-badge" href="https://apps.apple.com/app/id6841458541"><img src="/assets/app-store-badge-black.svg" width="168" height="56" alt="Download on the App Store"></a>
+              <a class="mac-helper-btn" href="/downloads/Traversal-Host-1.0.dmg" download><svg class="mac-helper-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Get the Mac helper</a>
+            </div>
+          </div>
+          <div class="film-media" role="img" aria-label="Traversal on an iPhone: the Mac's Excel up close, a cell is picked, 42000 is typed on the iPhone keyboard and the Mac's sheet updates.">
+            <canvas class="film-canvas" id="film-canvas" aria-hidden="true"></canvas>
+          </div>
         </div>
       </div>
 
-      <figure class="device" id="device">
-        <div class="screen">
-          <img class="still" id="still-home" src="assets/media/home.webp" width="720" height="1565" alt="Traversal's Home screen showing a Mac as a live picture, with the Mac's apps in a dock below." decoding="async">
-          <img class="still still-top" id="still-full" src="assets/media/full.webp" width="720" height="1565" alt="The same Mac, now filling the whole iPhone screen." decoding="async">
-          <video class="clip" id="clip" src="assets/media/mac.mp4" poster="assets/media/mac-poster.jpg" width="660" height="1434" muted loop playsinline preload="none" aria-label="Traversal on an iPhone: Home shows a real Mac as a live picture. A tap opens the Mac full screen, then returns to Home."></video>
-          <i class="tap" id="tap" aria-hidden="true"></i>
+      <div class="container hero-moments" id="moments">
+        <h2 class="section-title moments-title">
+          All those annoying trips back to your desk?
+          <span class="stamp-gone">Gone</span>
+        </h2>
+        <ul class="moments-grid" aria-label="Moments">
+          <li class="moment-card moment-vermilion has-photo">
+            <img class="moment-photo" src="/assets/v5d/moments/m1-cafe.webp?v=4" width="600" height="750" alt="Holding an iPhone at a cafe table in the evening, the Files app showing the Mac's drives through Traversal" loading="lazy" decoding="async">
+            <div class="moment-body">
+              <span class="moment-prompt">Forgot a file on your Mac?</span>
+              <span class="moment-answer">Grab it from anywhere and send it.</span>
+            </div>
+          </li>
+          <li class="moment-card moment-paper has-photo">
+            <img class="moment-photo" src="/assets/v5d/moments/m2-couch.webp?v=4" width="600" height="750" alt="Holding an iPhone on the couch, Traversal showing the Mac's desktop" loading="lazy" decoding="async">
+            <div class="moment-body">
+              <span class="moment-prompt">Big download or export taking forever?</span>
+              <span class="moment-answer">Check on it from the couch.</span>
+            </div>
+          </li>
+          <li class="moment-card moment-deep has-photo">
+            <img class="moment-photo" src="/assets/v5d/moments/m3-bed.webp?v=4" width="600" height="750" alt="Holding an iPhone in bed by a lamp, Excel from the Mac open on it through Traversal" loading="lazy" decoding="async">
+            <div class="moment-body">
+              <span class="moment-prompt">Need an app that's only on your Mac?</span>
+              <span class="moment-answer">Open it from bed on your iPhone or iPad.</span>
+            </div>
+          </li>
+          <li class="moment-card moment-ink has-photo">
+            <img class="moment-photo" src="/assets/v5d/moments/m4-street.webp?v=5" width="600" height="750" alt="Tapping an iPhone with a thumb at an airport gate in the evening, the Mac's app menu open with Force Quit" loading="lazy" decoding="async">
+            <div class="moment-body">
+              <span class="moment-prompt">Something froze while you were out?</span>
+              <span class="moment-answer">Force quit it from your phone in seconds.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. HOW IT FEELS: the controls (tabs row with the device switch on the right, then the pinned stage),
+         then the engine cards right under them, on the same paper -->
+    <section class="chapter chapter-paper chapter-how" id="controls">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="section-title">Touch controls built around macOS</h2>
+          <p class="section-lead">Instead of shrinking a desktop cursor onto a tiny screen and leaving you to pinch around menus, Traversal brings your Mac's Dock, shortcuts, and Spaces into native iOS controls.</p>
         </div>
-      </figure>
 
-      <ol class="wrap beats" id="beats">
-        <li>
-          <p class="tag">New to remote desktop? Here is the whole idea.</p>
-          <h2>This is your Mac.</h2>
-          <p class="lede">Its real screen, live, on your phone. Not a photo of it. Not a copy of it.</p>
-        </li>
-        <li>
-          <h2>Tap it.</h2>
-        </li>
-        <li>
-          <h2>Now you're sitting at it.</h2>
-          <p class="lede">Every app, every file, every window. On your Wi-Fi at home, or from anywhere with Tailscale.</p>
-        </li>
-      </ol>
+        <div class="deck-pin" id="deck-pin">
+          <div class="deck" id="deck" data-active="dock">
+            <div class="deck-bar">
+              <div class="deck-list" role="tablist" aria-label="Touch controls">
+                <button type="button" class="deck-item is-active" role="tab" id="deck-tab-dock" aria-selected="true" aria-controls="deck-scene-dock" data-deck="dock" data-caption="Every app on your Mac is one tap away on Home, with dots for the ones running. Hold an icon to quit it.">Your Dock</button>
+                <button type="button" class="deck-item" role="tab" id="deck-tab-menu" aria-selected="false" aria-controls="deck-scene-menu" data-deck="menu" data-caption="On a phone, the Mac&#39;s own Dock is a strip of tiny icons that eats the bottom of your screen. Traversal gives your apps a Dock made for fingers: hold one and slide to any window, Hide, Quit or Force Quit." tabindex="-1">Hold any app</button>
+                <button type="button" class="deck-item" role="tab" id="deck-tab-keys" aria-selected="false" aria-controls="deck-scene-keys" data-deck="keys" data-caption="Your Mac&#39;s Home folder, Macintosh HD and every connected drive show up in the iPhone Files app. Open a file, save one, or move it, without starting a stream." tabindex="-1">Your Mac in Files</button>
+              </div>
+              <div class="dock-tabs" role="group" aria-label="Show the Dock on">
+                <button type="button" class="dock-tab is-active" data-dock-pick="iphone" aria-pressed="true">iPhone</button>
+                <button type="button" class="dock-tab" data-dock-pick="duo" aria-pressed="false">iPhone Duo</button>
+              </div>
+            </div>
+
+            <div class="deck-card">
+              <p class="deck-caption" id="deck-caption" aria-live="polite">Every app on your Mac is one tap away on Home, with dots for the ones running. Hold an icon to quit it.</p>
+
+              <div class="deck-stage" data-ui>
+                <div class="deck-scene is-active" id="deck-scene-dock" role="tabpanel" aria-labelledby="deck-tab-dock" data-scene="dock">
+                  <div class="dock-stage">
+                    <canvas class="dock-video" id="dock-canvas-iphone" width="720" height="720" style="background-image:url(/assets/v5d/dock-iphone-poster.webp)" role="img" aria-label="Close-up of Traversal's Home Dock with Brave, Claude, Discord and Terminal on an iPhone."></canvas>
+                    <canvas class="dock-video is-second" id="dock-canvas-duo" width="720" height="720" style="background-image:url(/assets/v5d/dock-duo-poster.webp)" role="img" aria-label="The same Dock on an iPhone Duo."></canvas>
+                  </div>
+                </div>
+
+                <div class="deck-scene" id="deck-scene-keys" role="tabpanel" aria-labelledby="deck-tab-keys" data-scene="keys" hidden>
+                  <canvas class="files-video" id="files-canvas" width="900" height="900" style="background-image:url(/assets/v5d/files-frames/f001.webp?v=5)" role="img" aria-label="The iPhone Files app: tapping Traversal shows the Mac&#39;s Backup, Home, Macintosh HD, Photos SSD and SD Card."></canvas>
+                </div>
+
+                <div class="deck-scene" id="deck-scene-menu" role="tabpanel" aria-labelledby="deck-tab-menu" data-scene="menu" hidden>
+                  <div class="scene-shot scene-shot-duo">
+                    <div class="device-shell" data-hw="duo">
+                      <div class="device-screen">
+                        <canvas class="duo-shot" id="menu-canvas" width="800" height="1164" style="background-image:url(/assets/v5d/menu-frames/f001.webp?v=2)" role="img" aria-label="Traversal on an iPhone Duo: holding the Brave icon in the side Dock opens its Mac menu, and a finger slides across the red, yellow and green buttons, the window name, Options, Show All Windows, Hide, Hide Others, Quit and Force Quit."></canvas>
+                      </div>
+                      <img class="device-bezel" src="/assets/v5d/bezel-duo-white.webp" width="1074" height="1500" alt="" decoding="async">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ENGINE: three big cards with live demos, then three smaller cards -->
+        <div class="engine-block" id="engine">
+          <div class="section-intro">
+            <h2 class="section-title">Remote desktop, minus the nerd stuff</h2>
+            <p class="section-lead">You don't need to know how any of it works. Here's what you'll notice.</p>
+          </div>
+
+          <ul class="engine-grid">
+            <li class="engine-card engine-blue">
+              <div class="engine-copy">
+                <h3 class="engine-title">Smooth as your iPhone</h3>
+                <p class="engine-body">Your Mac moves as smoothly as your iPhone does, up to 120 frames a second on your home network (up to 60 frames a second away from home over Tailscale). Scrolling and dragging feel instant.</p>
+              </div>
+              <div class="engine-art feat-fps">
+                <div class="fps-lane"><div class="fps-head"><span>60 fps</span><span>Most remote desktops</span></div><canvas class="fps-canvas" data-fps="60" aria-hidden="true"></canvas></div>
+                <div class="fps-lane"><div class="fps-head"><span>120 fps</span><span>Traversal</span></div><canvas class="fps-canvas" data-fps="120" aria-hidden="true"></canvas></div>
+                <p class="feat-note" id="fps-note" hidden>Played at half speed, so this screen can show every frame.</p>
+              </div>
+            </li>
+
+            <li class="engine-card engine-vermilion">
+              <div class="engine-copy">
+                <h3 class="engine-title">Text stays sharp</h3>
+                <p class="engine-body">On your home network, with iPhones and iPads that support it, Traversal streams in full colour (4:4:4): every pixel keeps its own colour instead of sharing one colour between four pixels. Away from home over Tailscale, Traversal switches to standard 4:2:0 at up to 60 fps and at most 10 Mbps.</p>
+              </div>
+              <div class="engine-art feat-text">
+                <div class="cmp" style="--pos: 50%">
+                  <div class="cmp-view">
+                    <canvas class="chroma-canvas" data-chroma="444" aria-hidden="true"></canvas>
+                    <canvas class="chroma-canvas cmp-top" data-chroma="420" aria-hidden="true"></canvas>
+                    <span class="cmp-line" aria-hidden="true"><span class="cmp-knob"></span></span>
+                    <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare shared colour with full colour">
+                  </div>
+                  <div class="cmp-tags" aria-hidden="true"><span>Shared colour</span><span>Traversal 4:4:4</span></div>
+                </div>
+              </div>
+            </li>
+
+            <li class="engine-card engine-ink">
+              <div class="engine-copy">
+                <h3 class="engine-title">Private by default</h3>
+                <p class="engine-body">Your iPhone talks straight to your Mac, locked with encryption. No account to make, and nothing passes through our servers.</p>
+              </div>
+              <div class="engine-art feat-lock" aria-hidden="true">
+                <div class="lock-row">
+                  <span class="lock-device lock-phone"></span>
+                  <span class="lock-line"></span>
+                  <svg class="lock-icon" viewBox="0 0 64 72" width="64" height="72"><rect x="6" y="30" width="52" height="38" rx="9" fill="#fffdf7" stroke="#0e0f12" stroke-width="3"/><path d="M18 31V22a14 14 0 0 1 28 0v9" fill="none" stroke="#fffdf7" stroke-width="7" stroke-linecap="round"/><circle cx="32" cy="46" r="5" fill="#0e0f12"/><rect x="30" y="48" width="4" height="10" rx="2" fill="#0e0f12"/></svg>
+                  <span class="lock-line"></span>
+                  <span class="lock-device lock-mac"></span>
+                </div>
+                <span class="lock-label">End to end, no servers</span>
+              </div>
+            </li>
+          </ul>
+
+          <ul class="mini-grid">
+            <li class="mini-card">
+              <div class="mini-head">
+                <h3 class="mini-title">Plug in a display.<br>Your Mac fills it.</h3>
+                <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+              </div>
+              <p class="mini-body">Connect a display to your iPhone or iPad and your Mac takes its shape. Your device becomes the keyboard and trackpad.</p>
+            </li>
+
+            <li class="mini-card">
+              <div class="mini-head">
+                <h3 class="mini-title">Sound both ways.</h3>
+                <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+              </div>
+              <p class="mini-body">Hear your Mac on your iPhone or iPad, or keep the sound on your Mac. Your device is the microphone for Mac apps, and it records only while one is listening.</p>
+            </li>
+
+            <li class="mini-card mini-clip">
+              <div class="mini-head">
+                <h3 class="mini-title">Copy and paste.</h3>
+                <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h14m-4-4 4 4-4 4M20 15H6m4-4-4 4 4 4"/></svg></span>
+              </div>
+              <p class="mini-body">Copy text and images between devices. Use &#8984;V to paste on your Mac.</p>
+              <div class="feat-clip" role="group" aria-label="Try it: copy something on either side">
+                <div class="sync-dev">
+                  <span class="clip-tag">iPhone</span>
+                  <div class="sync-board" data-side="phone" aria-live="polite"></div>
+                  <div class="sync-items">
+                    <button type="button" class="sync-item" data-item="0">Copy address</button>
+                    <button type="button" class="sync-item" data-item="1">Copy photo</button>
+                  </div>
+                </div>
+                <div class="sync-mid" aria-hidden="true">
+                  <svg viewBox="0 0 40 28" width="40" height="28"><path d="M4 9h28m-6-6 6 6-6 6" fill="none" stroke="#0e0f12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 19H8m6-6-6 6 6 6" fill="none" stroke="#0e0f12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="sync-state">In sync</span>
+                </div>
+                <div class="sync-dev">
+                  <span class="clip-tag">Mac</span>
+                  <div class="sync-board" data-side="mac" aria-live="polite"></div>
+                  <div class="sync-items">
+                    <button type="button" class="sync-item" data-item="2">Copy link</button>
+                    <button type="button" class="sync-item" data-item="3">Copy code</button>
+                  </div>
+                </div>
+              </div>
+              <p class="mini-try">While you're connected, your iPhone and your Mac share one clipboard. Try it: copy something on either side.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SETUP + CLOSING: one card on blue. Setup on top, the closing under it -->
+    <section class="chapter chapter-cobalt chapter-finish" id="setup">
+      <div class="container">
+        <div class="finish-card">
+          <div class="setup-grid">
+            <div class="setup-main">
+              <h2 class="section-title setup-heading">
+                <span class="text-cobalt">Zero accounts,</span>
+                <span class="stamp-pin">one PIN,</span>
+                three quick moves
+              </h2>
+              <p class="section-lead">Set up Traversal once in under two minutes. After your first pairing, your iPhone and iPad reconnect to your Mac automatically.</p>
+
+              <ol class="setup-steps">
+                <li class="setup-step">
+                  <div class="setup-step-head">
+                    <span class="setup-num">1</span>
+                    <h3 class="setup-title">Install Traversal Host</h3>
+                  </div>
+                  <p class="setup-body">A free helper for macOS 14 Sonoma or later. It runs quietly in the background.</p>
+                  <a class="btn btn-paper-outline btn-sm setup-action" href="/downloads/Traversal-Host-1.0.dmg" download>Get the Mac helper</a>
+                  <div class="setup-art setup-art-host" aria-hidden="true">
+                    <img class="setup-host" src="/assets/v5d/host-icon.webp" width="360" height="360" alt="" loading="lazy" decoding="async">
+                  </div>
+                </li>
+                <li class="setup-step">
+                  <div class="setup-step-head">
+                    <span class="setup-num">2</span>
+                    <h3 class="setup-title">Pair once with a code</h3>
+                  </div>
+                  <p class="setup-body">Type the six-digit code your Mac shows. The link between your devices is encrypted end to end.</p>
+                  <div class="setup-art setup-art-code" aria-hidden="true">
+                    <div class="step-code">
+                      <span>4</span><span>8</span><span>1</span><span>2</span><span>7</span><span class="is-caret"></span>
+                    </div>
+                  </div>
+                </li>
+                <li class="setup-step">
+                  <div class="setup-step-head">
+                    <span class="setup-num">3</span>
+                    <h3 class="setup-title">Your Mac, in your pocket</h3>
+                  </div>
+                  <p class="setup-body">It reconnects on its own after that. At home over Wi-Fi, anywhere else over free <a href="https://tailscale.com" rel="noopener">Tailscale</a>.</p>
+                  <div class="setup-art setup-art-link" aria-hidden="true">
+                    <div class="step-switch-wrap">
+                      <span class="step-switch"><span class="step-knob"></span></span>
+                      <span class="step-switch-label">Connected</span>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="closing-panel" aria-labelledby="closing-title">
+            <img class="closing-app-icon" src="/assets/icon-512.png" width="72" height="72" alt="Traversal app icon" loading="lazy" decoding="async">
+            <h2 class="closing-title" id="closing-title">Your desk is wherever you stand</h2>
+            <p class="closing-sub">Reach every Mac app, window, and screen from your iPhone and iPad whenever you step away.</p>
+            <div class="closing-actions">
+              <div class="get-stack">
+                <a class="app-store-badge" href="https://apps.apple.com/app/id6841458541"><img src="/assets/app-store-badge-black.svg" width="168" height="56" alt="Download on the App Store" loading="lazy"></a>
+                <a class="mac-helper-btn" href="/downloads/Traversal-Host-1.0.dmg" download><svg class="mac-helper-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Get the Mac helper</a>
+              </div>
+            </div>
+            <p class="closing-links">Want the full setup walkthrough, sleep settings, 4:4:4 colour test and limits? Browse <a href="/guides/">all Mac remote desktop guides</a>, read <a href="/control-mac-from-iphone/">how to control a Mac from an iPhone</a>, <a href="/compare/">compare Mac remote desktop apps</a>, or check <a href="/end-to-end-encrypted-remote-desktop/">how end-to-end encryption works</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <a class="brand footer-brand" href="#film" aria-label="Traversal, back to top">
+          <img class="brand-mark" src="/assets/icon.png" width="48" height="48" alt="">
+          <span class="brand-name">Traversal</span>
+        </a>
+
+        <nav class="footer-nav" aria-label="Footer">
+          <ul class="footer-col">
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href="/compare/">Compare</a></li>
+            <li><a href="/control-mac-from-iphone/">iPhone guide</a></li>
+            <li><a href="/control-mac-from-ipad/">iPad guide</a></li>
+            <li><a href="/remote-desktop-one-time-purchase/">Pricing</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+          </ul>
+          <ul class="footer-col">
+            <li><a href="/downloads/Traversal-Host-1.0.dmg" download>Mac helper</a></li>
+            <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
+            <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
+            <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>
+            <li><a href="mailto:hello@usetraversal.app">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
     </div>
-  </section>
+  </footer>
 
-  <section class="back wrap" id="after-film">
-    <h2>Things that used to mean going back to your desk.</h2>
-    <p class="lines lit"><span>Opening the project you forgot.</span> <span>Checking if the download finished.</span> <span>Using the app that only runs on your Mac.</span> <span>Restarting the thing that got stuck.</span></p>
-    <p class="closer lit">Now you just reach for your phone.</p>
-  </section>
-
-  <section class="tour wrap">
-    <h2>Everything you do at your desk, from your hand.</h2>
-    <div class="tour-grid">
-      <figure class="shot">
-        <img src="assets/media/close-dock.webp" width="900" height="1000" alt="Close view of Traversal's Home screen: the Mac's own Dock apps in a row, with a search button beside them." loading="lazy" decoding="async">
-        <figcaption>
-          <h3>Any app, right on Home</h3>
-          <p>The apps in your Mac's Dock sit under its picture. Tap one to open it full screen, or search for anything installed on your Mac.</p>
-        </figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="assets/media/close-type.webp" width="900" height="1000" alt="Close view of the Mac full screen in Traversal, with a Type to Mac field, a Send button and a Mac keys button below it." loading="lazy" decoding="async">
-        <figcaption>
-          <h3>Every key a Mac expects</h3>
-          <p>Type in the bar and send it, or open the full set of Mac keys: esc, F1 to F12, Command, Option, Control, Shift and the arrows.</p>
-        </figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="assets/media/close-menu.webp" width="900" height="1000" alt="Traversal's menu open over the Mac: More, Search Apps, Keyboard, Touch Mode, Desktops, Home and Mac Controls." loading="lazy" decoding="async">
-        <figcaption>
-          <h3>The controls stay out of the way</h3>
-          <p>One button opens search, the keyboard, extra desktops and Mac controls. The rest of the time, the screen is all Mac.</p>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="ledger wrap">
-    <ul class="ledger-grid">
-      <li>
-        <h3>Your fingers are the trackpad</h3>
-        <p>In Trackpad Mode, tap to click, use two fingers to scroll or right click, and pinch to zoom. Keyboards, mice and trackpads work too.</p>
-      </li>
-      <li>
-        <h3>One clipboard</h3>
-        <p>Copy on your phone and paste on your Mac, or the other way round. Text and images both ways.</p>
-      </li>
-      <li>
-        <h3>Sound, and up to 120 frames a second</h3>
-        <p>Whatever your Mac plays, you hear. Sharp Text uses full 4:4:4 colour so small type stays crisp on devices that support it.</p>
-      </li>
-      <li>
-        <h3>Every Mac you own</h3>
-        <p>Home shows each of your Macs as a live picture. Swipe sideways for the next one.</p>
-      </li>
-      <li>
-        <h3>Made for iPhone Duo</h3>
-        <p>Folded, your Mac sits beside a side panel with your Dock and search. Open, it fills the whole inner screen.</p>
-      </li>
-      <li>
-        <h3>Touch Mode <span class="soon">Coming soon</span></h3>
-        <p>Your fingers reach the Mac as real touches, the way a touchscreen Mac works on macOS 27. Not in the public Mac helper yet.</p>
-      </li>
-    </ul>
-  </section>
-
-  <section class="zero wrap">
-    <h2 class="zeros"><span>Zero accounts.</span> <span>Zero servers in between.</span> <span>Zero analytics.</span></h2>
-    <p class="lede">You pair once, with a PIN shown on your Mac. After that your iPhone or iPad talks straight to your Mac, encrypted end to end. If the connection drops, it reconnects on its own.</p>
-    <p class="fine">Encryption: Curve25519, HKDF and AES-GCM through Apple CryptoKit. Read <a href="/end-to-end-encrypted-remote-desktop/">how end-to-end encryption works</a> or check the <a href="/faq/">security and setup FAQ</a>.</p>
-  </section>
-
-  <section class="get wrap" id="get">
-    <img class="get-icon" src="assets/icon-512.png" width="112" height="112" alt="Traversal app icon" loading="lazy">
-    <h2>Set up Mac remote desktop in three steps.</h2>
-    <div class="actions">
-      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
-      <a class="link" href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
-    </div>
-    <ol class="steps">
-      <li>
-        <h3>Install the Mac helper</h3>
-        <p><a href="https://nicky-byte.github.io/traversal-support/download.html">Traversal Host</a> is free and runs on macOS 14 Sonoma or later. Allow Screen Recording and Accessibility when it asks.</p>
-      </li>
-      <li>
-        <h3>Pair with a PIN</h3>
-        <p>Open Traversal on your iPhone or iPad, pick your Mac and type the PIN it shows.</p>
-      </li>
-      <li>
-        <h3>Tap your Mac</h3>
-        <p>At home it works on your Wi-Fi. Away from home, install <a href="https://tailscale.com" rel="noopener">Tailscale</a> (free) on your Mac and on your iPhone or iPad, and Traversal connects through it.</p>
-      </li>
-    </ol>
-    <p class="guide-note">Want the walkthrough with permissions, sleep settings and limits? Read <a href="/control-mac-from-iphone/">the full guide to controlling your Mac from an iPhone</a>, <a href="/compare/">compare Mac remote desktop apps</a>, see <a href="/remote-desktop-one-time-purchase/">one-time pricing</a>, or browse <a href="/guides/">all Mac remote desktop guides</a>.</p>
-  </section>
-
-</main>
-
-<footer class="foot wrap">
-  <a class="brand" href="#top" aria-label="Traversal, back to top">
-    <img src="assets/icon.png" width="24" height="24" alt="">
-    <span>Traversal</span>
-  </a>
-  <nav class="foot-links" aria-label="Footer">
-    <a href="/guides/">Guides</a>
-    <a href="/compare/">Compare</a>
-    <a href="/control-mac-from-iphone/">iPhone guide</a>
-    <a href="/control-mac-from-ipad/">iPad guide</a>
-    <a href="/remote-desktop-one-time-purchase/">Pricing</a>
-    <a href="/faq/">FAQ</a>
-    <a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a>
-    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
-    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
-    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
-    <a href="mailto:hello@usetraversal.app">Contact</a>
-  </nav>
-  <p class="legal">&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
-</footer>
-
-<script src="dust.js?v=11" defer></script>
-<script src="main.js?v=11" defer></script>
+  <script src="/assets/v5d/main.js?v=1" defer></script>
 </body>
 </html>
