@@ -34,10 +34,21 @@
 - [Alternatives hub](https://usetraversal.app/alternatives/): every head-to-head and alternative page
 - [Troubleshooting hub](https://usetraversal.app/problems/): Mac sleep, Screen Sharing, blurry text, permissions and Wi-Fi lag
 - [Use cases hub](https://usetraversal.app/use-cases/): parents, developers, iPad coding, renders, creative review and presenting
+- [Getting started hub](https://usetraversal.app/getting-started/): Mac helper installation, permissions, PIN pairing and Tailscale
+- [Traversal setup walkthrough](https://usetraversal.app/traversal-setup/): step-by-step first-run Mac and iPhone setup
+- [Features hub](https://usetraversal.app/features/): shipped Traversal features, home vs Tailscale limits and explicit boundaries
+- [iPad remote desktop hub](https://usetraversal.app/ipad/): iPad-to-Mac guides, Screen Sharing, remote control and Mac mini
+- [Head-to-head comparisons hub](https://usetraversal.app/vs/): direct sourced comparisons with the 2026 Mac cohort
+- [Mac app shortcuts hub](https://usetraversal.app/shortcuts/): 12 verified macOS app shortcut guides sourced from official docs
+- [Guías en español (Spanish hub)](https://usetraversal.app/es/): Spanish guides for controlling a Mac from iPhone and iPad
 
 ## Pricing and category pages
 
 - [Traversal Remote Desktop pricing](https://usetraversal.app/pricing/)
+- [Best remote desktop app for Mac](https://usetraversal.app/best-remote-desktop-app-for-mac/)
+- [Free remote desktop for Mac](https://usetraversal.app/free-remote-desktop-for-mac/)
+- [Access a Mac remotely: every route ranked](https://usetraversal.app/access-mac-remotely/)
+- [Remote desktop for Mac: what changed in 2026](https://usetraversal.app/remote-desktop-for-mac-2026/)
 - [Remote desktop one-time purchase](https://usetraversal.app/remote-desktop-one-time-purchase/)
 - [Remote desktop with no subscription](https://usetraversal.app/remote-desktop-no-subscription/)
 - [Remote desktop lifetime license](https://usetraversal.app/remote-desktop-lifetime-license/)
@@ -48,16 +59,34 @@
 ## Comparisons and alternatives
 
 - [Traversal vs taco](https://usetraversal.app/vs/taco/)
+- [Traversal vs Remolo](https://usetraversal.app/vs/remolo/)
+- [Traversal vs Sill](https://usetraversal.app/vs/sill/)
+- [Traversal vs Remio Remote Desktop](https://usetraversal.app/vs/remio/)
+- [Traversal vs Mirage Remote Display](https://usetraversal.app/vs/mirage/)
 - [Traversal vs Macky](https://usetraversal.app/traversal-vs-macky/)
 - [Traversal vs MightyMouse](https://usetraversal.app/vs/mighty-mouse/)
+- [Jump Desktop vs Screens 5](https://usetraversal.app/jump-desktop-vs-screens-5/)
 - [Jump Desktop alternative](https://usetraversal.app/jump-desktop-alternative/)
 - [Screens 5 alternative](https://usetraversal.app/screens-5-alternative/)
 - [Scry alternative](https://usetraversal.app/scry-alternative/)
 - [Splashtop alternative for Mac](https://usetraversal.app/alternatives/splashtop/)
 - [Apple Screen Sharing alternative](https://usetraversal.app/alternatives/apple-screen-sharing/)
 - [TeamViewer alternative for Mac](https://usetraversal.app/alternatives/teamviewer/)
+- [AnyDesk alternative for Mac](https://usetraversal.app/alternatives/anydesk/)
+- [RustDesk alternative for Mac](https://usetraversal.app/alternatives/rustdesk/)
+- [Chrome Remote Desktop alternative for Mac](https://usetraversal.app/alternatives/chrome-remote-desktop/)
+- [RealVNC alternative for Mac](https://usetraversal.app/alternatives/realvnc/)
+- [Parsec alternative for Mac and iPhone](https://usetraversal.app/alternatives/parsec/)
+- [Astropad Workbench alternative for Mac](https://usetraversal.app/alternatives/astropad-workbench/)
 - [Sidecar alternative for iPad](https://usetraversal.app/alternatives/sidecar/)
 - [Chrome Remote Desktop on iPhone](https://usetraversal.app/chrome-remote-desktop-on-iphone/)
+
+## iPad remote desktop cluster
+
+- [iPad remote desktop to Mac](https://usetraversal.app/ipad/remote-desktop-to-mac/)
+- [Screen sharing Mac with iPad](https://usetraversal.app/ipad/screen-sharing-with-mac/)
+- [Use an iPad as a remote control for Mac](https://usetraversal.app/ipad/as-remote-control-for-mac/)
+- [Mac mini remote access from iPad](https://usetraversal.app/ipad/mac-mini-remote-access/)
 
 ## Devices and Mac hosts
 
@@ -126,6 +155,28 @@
 - [Check a render from your phone](https://usetraversal.app/use-cases/check-a-render-from-your-phone/)
 - [Remote desktop for photo and video work](https://usetraversal.app/remote-desktop-for-photo-and-video-work/)
 - [Present from your Mac on your iPhone](https://usetraversal.app/use-cases/present-from-your-mac/)
+
+## Mac app keyboard shortcuts (verified from official docs)
+
+- [Xcode shortcuts on iPhone](https://usetraversal.app/shortcuts/xcode/)
+- [Adobe Photoshop shortcuts on iPhone](https://usetraversal.app/shortcuts/photoshop/)
+- [Final Cut Pro shortcuts on iPhone](https://usetraversal.app/shortcuts/final-cut-pro/)
+- [Blender shortcuts on iPhone](https://usetraversal.app/shortcuts/blender/)
+- [Visual Studio Code shortcuts on iPhone](https://usetraversal.app/shortcuts/vscode/)
+- [Figma shortcuts on iPhone](https://usetraversal.app/shortcuts/figma/)
+- [Logic Pro shortcuts on iPhone](https://usetraversal.app/shortcuts/logic-pro/)
+- [Adobe Lightroom Classic shortcuts on iPhone](https://usetraversal.app/shortcuts/lightroom/)
+- [DaVinci Resolve shortcuts on iPhone](https://usetraversal.app/shortcuts/davinci-resolve/)
+- [Terminal shortcuts on iPhone](https://usetraversal.app/shortcuts/terminal/)
+- [Finder shortcuts on iPhone](https://usetraversal.app/shortcuts/finder/)
+- [Safari shortcuts on iPhone](https://usetraversal.app/shortcuts/safari/)
+
+## Guías en español (Spanish)
+
+- [Controlar un Mac desde iPhone](https://usetraversal.app/es/controlar-mac-desde-iphone/)
+- [Controlar un Mac desde iPad (y Mac mini)](https://usetraversal.app/es/controlar-mac-desde-ipad/)
+- [Escritorio remoto para Mac (2026)](https://usetraversal.app/es/escritorio-remoto-mac/)
+- [Escritorio remoto para Mac sin cuenta](https://usetraversal.app/es/escritorio-remoto-sin-cuenta/)
 
 ## Support and downloads
 
