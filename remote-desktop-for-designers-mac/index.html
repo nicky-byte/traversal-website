@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mac remote desktop for designers: 4:4:4 colour test</title>
+<meta name="description" content="Measured Apple M4 Max HEVC 4:4:4 vs 4:2:0 colour test for Mac designers: PSNR numbers, 8x zooms, home vs Tailscale limits and honest rival table.">
+<link rel="canonical" href="https://usetraversal.app/remote-desktop-for-designers-mac/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Mac remote desktop for designers: 4:4:4 colour test">
+<meta property="og:description" content="Measured Apple M4 Max HEVC 4:4:4 vs 4:2:0 colour test for Mac designers: PSNR numbers, 8x zooms, home vs Tailscale limits and honest rival table.">
+<meta property="og:url" content="https://usetraversal.app/remote-desktop-for-designers-mac/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/chroma-444-vs-420-red-on-blue-8x.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://usetraversal.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mac remote desktop for designers",
+          "item": "https://usetraversal.app/remote-desktop-for-designers-mac/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Mac remote desktop for designers: 4:4:4 vs 4:2:0 colour test",
+      "description": "Measured Apple M4 Max HEVC 4:4:4 vs 4:2:0 colour test for Mac designers: PSNR numbers, 8x zooms, home vs Tailscale limits and honest rival table.",
+      "image": "https://usetraversal.app/assets/media/chroma-444-vs-420-red-on-blue-8x.png",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://usetraversal.app/remote-desktop-for-designers-mac/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Traversal Sharp Text (4:4:4) work away from home over Tailscale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Sharp Text (4:4:4) and up to 120 frames a second work on your home network only. Away from home over Tailscale, Traversal streams standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does PSNR mean in the 4:4:4 vs 4:2:0 encoder test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PSNR (Peak Signal-to-Noise Ratio, measured in dB) measures how close the decoded image is to the original pixel by pixel. Higher is closer to the original. On our Apple M4 Max HEVC test card, 4:4:4 scored 56.26 dB red, 60.18 dB green and 55.35 dB blue, while 4:2:0 dropped to 30.34 dB red, 40.30 dB green and 29.75 dB blue."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Traversal for colour grading or Apple Pencil drawing on an iPad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Traversal has no Apple Pencil support, no HDR, no colour-managed wide gamut claim and no built-in file transfer. Use a local calibrated display for final colour grading, or check Apple Sidecar locally and Mirage or Remio if you need Apple Pencil input."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Traversal the only Mac remote desktop app with 120 fps and 4:4:4?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Jump Desktop and Remio both claim 120 fps (or higher) and full 4:4:4 alongside Traversal, and DeskIn offers 4:4:4 on its 39.9 USD a month Performance plan. Traversal pairs 120 fps and 4:4:4 on the home network with no account, no relay server and a one-time 39.99 USD lifetime option."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt=""><span>Traversal</span></a>
+  <div class="bar-nav">
+    <nav class="bar-links" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main>
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / Mac remote desktop for designers</p>
+  <h1>Mac remote desktop for designers: 4:4:4 vs 4:2:0 colour test</h1>
+  <p class="meta-line">Published 2026-12-07. Checked 2026-12-07. Measured HEVC encoder test on Apple M4 Max, honest product boundaries and sourced rival table.</p>
+
+  <p class="lede">UI designers, product designers and design-system engineers run into a specific remote desktop problem: thin 1 px rules, red error states, coloured Figma annotations and small inspector labels turn fuzzy or washed out long before photographs do. That blur comes from 4:2:0 chroma subsampling. Below is a measured Apple M4 Max hardware HEVC encoder test comparing the 4:4:4 profile <strong>Traversal: Remote Desktop</strong> uses for Sharp Text against standard 4:2:0, alongside the exact limits designers should know before buying.</p>
+
+  <h2>What we actually measured (and what we did not)</h2>
+  <p>Be clear about the scope of this measurement: <strong>this is an encoder-level test on an Apple M4 Max, not a test of the full Traversal app over a live network</strong>. It isolates what Apple's hardware HEVC encoder does to crisp UI elements and coloured text under 4:4:4 versus 4:2:0, without Wi-Fi packet loss, display scaling or end-to-end network jitter.</p>
+  <p>We generated a 1720 x 1210 sRGB test card containing a dark editor background, Menlo code at 11, 13 and 16 px in six colours (red, blue, green, orange, purple and white), red text on a blue panel, and 60 vertical 1 px coloured lines. The Mac's hardware HEVC encoder (VideoToolbox in real-time mode, frame reordering off, ITU-R BT.709 / sRGB colour tags) encoded that card for one second at 120 frames a second with a 40 Mbps bitrate target: once with the HEVC Main 4:4:4 profile Traversal uses for <a href="/features/sharp-text/">Sharp Text</a>, and once with standard HEVC Main 4:2:0. Each 120-frame stream was decoded back in order to 32-bit BGRA and the final decoded frame was compared pixel by pixel with the original.</p>
+
+  <h2>Measured results: 4:4:4 vs 4:2:0 at 1720 x 1210, 120 fps</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Metric (1 second, 120 fps, 40 Mbps target)</th>
+          <th>HEVC Main 4:4:4 (Sharp Text profile)</th>
+          <th>Standard HEVC 4:2:0</th>
+          <th>Difference</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Red channel PSNR</td>
+          <td><strong>56.26 dB</strong></td>
+          <td>30.34 dB</td>
+          <td>+25.92 dB higher in 4:4:4</td>
+        </tr>
+        <tr>
+          <td>Green channel PSNR</td>
+          <td><strong>60.18 dB</strong></td>
+          <td>40.30 dB</td>
+          <td>+19.88 dB higher in 4:4:4</td>
+        </tr>
+        <tr>
+          <td>Blue channel PSNR</td>
+          <td><strong>55.35 dB</strong></td>
+          <td>29.75 dB</td>
+          <td>+25.60 dB higher in 4:4:4</td>
+        </tr>
+        <tr>
+          <td>Mean colour error (Cb)</td>
+          <td><strong>0.046</strong></td>
+          <td>0.747</td>
+          <td>4:2:0 error is about 16 times larger</td>
+        </tr>
+        <tr>
+          <td>Mean colour error (Cr)</td>
+          <td><strong>0.036</strong></td>
+          <td>0.824</td>
+          <td>4:2:0 error is about 23 times larger</td>
+        </tr>
+        <tr>
+          <td>Encoded stream size (1 second)</td>
+          <td>2,153,163 bytes (about 17.2 Mbps)</td>
+          <td>1,190,931 bytes (about 9.5 Mbps)</td>
+          <td>4:4:4 used about 1.81 times the bytes on this card</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="verified">Measured on Apple M4 Max hardware HEVC encoder (VideoToolbox). Encoder-level test only, not a full-app over-the-network capture. Checked 2026-12-07.</p>
+
+  <h3>What PSNR means in plain English</h3>
+  <p><strong>PSNR</strong> (Peak Signal-to-Noise Ratio, in decibels) compares every decoded pixel against the original frame. <strong>Higher is closer to the original.</strong> Because the decibel scale is logarithmic, a drop from 56 dB to 30 dB is not a subtle difference: it is the jump from near-original letter edges to smeared, desaturated strokes.</p>
+  <p>Notice that <strong>red and blue suffer most under 4:2:0</strong> (dropping to 30.34 dB and 29.75 dB, with mean Cb and Cr colour errors about 16 to 23 times larger than 4:4:4). Standard 4:2:0 keeps full brightness for every pixel, but shares one pair of colour values across every 2 x 2 block of 4 pixels. Green carries most of the perceived brightness signal, so green survives slightly better (40.30 dB). Red and blue carry the chromatic detail, so red badges, blue links, coloured syntax tokens and 1 px coloured borders bleed into neighbouring pixels.</p>
+  <p>Full 4:4:4 costs more bandwidth: on this static test card it produced 2,153,163 bytes for one second versus 1,190,931 bytes for 4:2:0. In the real app, Traversal gives a 4:4:4 stream <strong>1.5 times the bitrate</strong> it would give 4:2:0.</p>
+
+  <h2>Zoomed renders from the test</h2>
+  <p>The images below are lossless PNG crops from the actual Apple M4 Max encoder output, zoomed with nearest-neighbour scaling so individual pixels stay visible.</p>
+
+  <figure>
+    <img src="/assets/media/chroma-444-vs-420-red-on-blue-8x.png" width="1520" height="856" alt="8x nearest-neighbour zoom comparing red text on a blue panel: top strip original reference, middle strip HEVC Main 4:4:4 with sharp red edges, bottom strip standard HEVC 4:2:0 with smeared and washed-out red letters bleeding into the blue background.">
+    <figcaption>8x zoom of the red-on-blue panel from the 1720 x 1210 test card. Top: original. Middle: HEVC Main 4:4:4 (Sharp Text profile). Bottom: standard HEVC 4:2:0, where sharing colour across 4 pixels visibly smears the red strokes into the blue background.</figcaption>
+  </figure>
+
+  <p>The same effect appears on coloured Menlo code on a dark editor background. Look closely at the horizontal bars of the <code>=</code> signs and the thin vertical strokes of the blue, green and orange characters:</p>
+
+  <figure>
+    <img src="/assets/media/chroma-test-code-original.png" width="1600" height="336" loading="lazy" alt="Zoomed original reference crop showing blue, green and orange Menlo code text on a dark editor background with crisp, evenly saturated pixel edges.">
+    <figcaption>Original reference crop: coloured Menlo code on the dark editor background before encoding.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="/assets/media/chroma-test-code-444.png" width="1600" height="336" loading="lazy" alt="Zoomed crop of the same blue, green and orange Menlo code text after HEVC Main 4:4:4 encode and decode, preserving crisp edges and saturated colour on every character.">
+    <figcaption>HEVC Main 4:4:4 decode: per-pixel colour stays intact on thin glyphs and the coloured equals signs.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="/assets/media/chroma-test-code-420.png" width="1600" height="336" loading="lazy" alt="Zoomed crop of the same blue, green and orange Menlo code text after standard HEVC 4:2:0 encode and decode, showing grey desaturated bars on equals signs and colour bleed along character edges.">
+    <figcaption>Standard HEVC 4:2:0 decode: thin coloured strokes and equals signs lose saturation and bleed grey against the dark background.</figcaption>
+  </figure>
+
+  <p>Want to test whatever remote desktop app you already use on your own Mac? Open our <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a> and look at it from your phone or iPad.</p>
+
+  <h2>What Traversal does and does not do for designers</h2>
+  <p>Traversal works well on your home Wi-Fi for checking Figma layouts, inspecting spacing tokens, nudging components in Sketch or Affinity, reviewing design builds in Xcode or a browser, and copying UI screenshots back to your phone with the two-way image clipboard. Before paying for it, know the exact boundaries:</p>
+
+  <div class="limits-box">
+    <p class="box-title">Honest product facts for Mac designers</p>
+    <ul>
+      <li><strong>Sharp Text (4:4:4) and up to 120 fps are on the home network only:</strong> On local Wi-Fi, Traversal uses full 4:4:4 colour (giving a 4:4:4 stream 1.5 times the bitrate of 4:2:0) and up to 120 frames a second on ProMotion devices.</li>
+      <li><strong>Away from home over Tailscale is 4:2:0 at up to 60 fps and at most 10 Mbps:</strong> Outside your home network, Traversal drops to standard 4:2:0 colour, capped at 60 frames a second and 10 Mbps so sessions stay responsive over cellular and remote Wi-Fi. If you need 4:4:4 away from home, Traversal does not do that today.</li>
+      <li><strong>No Apple Pencil support:</strong> Traversal does not forward Apple Pencil pressure, tilt or hover. For illustration, retouching or vector pen work on iPad, use Apple Sidecar locally or an app that explicitly supports Pencil input.</li>
+      <li><strong>No HDR and no colour-managed wide gamut claim:</strong> Traversal does not claim HDR streaming, 10-bit colour or calibrated Display P3 / Adobe RGB accuracy. Do not sign off final print or broadcast colour over any compressed remote stream; check colour on a calibrated local display.</li>
+      <li><strong>No built-in file transfer:</strong> The shared clipboard moves text and images both ways, not arbitrary project files. Move Figma exports, PSDs or asset folders through iCloud Drive, NAS/SMB, AirDrop or Tailscale Taildrop.</li>
+      <li><strong>No virtual display and cannot wake a sleeping Mac:</strong> Traversal mirrors your Mac's existing screen and needs the Mac awake on macOS 14 Sonoma or later.</li>
+    </ul>
+  </div>
+
+  <h2>How rivals compare on 4:4:4 and 120 fps</h2>
+  <p>Traversal is <strong>not</strong> the only app combining 120 fps and full 4:4:4 colour. For <strong>120 fps and full 4:4:4 together</strong>, name <strong>Jump Desktop</strong> and <strong>Remio</strong> in the same breath as Traversal. Other popular Mac remote desktop apps either do not publish a 4:4:4 claim or gate 4:4:4 behind an expensive monthly tier. Every competitor detail below comes from the vendor's own pages, checked 2026-12-04 and re-checked 2026-12-07:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>App</th>
+          <th>4:4:4 colour claim</th>
+          <th>Frame rate claim</th>
+          <th>Designer extras (Pencil / wide gamut)</th>
+          <th>Price (USD)</th>
+          <th>Account / relay</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Traversal</strong></td>
+          <td>Yes, Sharp Text 4:4:4 on home network only (4:2:0 over Tailscale)</td>
+          <td>Up to 120 fps at home (up to 60 fps, max 10 Mbps over Tailscale)</td>
+          <td>No Apple Pencil, no HDR, no wide gamut claim, no file transfer</td>
+          <td>$7.99/mo or $39.99 once (no free tier; built-in demo)</td>
+          <td>No account, no relay server</td>
+        </tr>
+        <tr>
+          <td><strong>Jump Desktop</strong></td>
+          <td>Yes ("Crisp 4:4:4 color" on all plans; 10-bit on Teams Enterprise)</td>
+          <td>Up to 480 fps</td>
+          <td>Apple Pencil acts as a mouse (no pressure/tilt on iPad); no HDR claim</td>
+          <td>$14.99 once iOS, $34.99 once Mac (Teams $7.99 or $15.99/user/mo)</td>
+          <td>Account required; public relay fallback</td>
+        </tr>
+        <tr>
+          <td><strong>Remio</strong></td>
+          <td>Claimed on free tier where hardware supports it; changelog still lists true 4:4:4 under "On the roadmap" for some device pairs</td>
+          <td>120 fps (up to 240 fps on Mac/Windows apps)</td>
+          <td>HDR from Apple silicon Mac; Apple Pencil on iPad (free tier); file transfer</td>
+          <td>Free tier is whole product; Pro $1.99/mo, $19.99/yr or $99.99 once</td>
+          <td>No account required; encrypted relay fallback</td>
+        </tr>
+        <tr>
+          <td><strong>Sill</strong></td>
+          <td>No 4:4:4 claim published</td>
+          <td>Up to 120 fps on ProMotion</td>
+          <td>Apple Pencil with hover; per-window streaming; USB cable option</td>
+          <td>Free, open source (Apache-2.0)</td>
+          <td>No account, no relay server</td>
+        </tr>
+        <tr>
+          <td><strong>Mirage</strong></td>
+          <td>No 4:4:4 claim published</td>
+          <td>No fps number published ("dynamic ProMotion frame rates")</td>
+          <td>Claims 10-bit Display P3, Apple Pencil pressure/tilt/orientation, USB-C cable</td>
+          <td>Free (720p/30fps); Pro $7.99/mo, $59/yr or $199 once</td>
+          <td>No Mirage account; never relayed through Mirage servers</td>
+        </tr>
+        <tr>
+          <td><strong>taco</strong></td>
+          <td>No 4:4:4 claim published</td>
+          <td>No fps number published</td>
+          <td>Virtual display reshaped to device; requires macOS 26 / iOS 27.1</td>
+          <td>$19/yr launch sale through Dec 7, regular $39/yr (7-day trial)</td>
+          <td>No account; Cloudflare signalling and TURN relay fallback</td>
+        </tr>
+        <tr>
+          <td><strong>Scry</strong></td>
+          <td>No 4:4:4 claim published</td>
+          <td>No fps number published</td>
+          <td>File transfer (up to 5 files, 2 GB over relay); no Pencil claim</td>
+          <td>$9.99/mo, $95.99/yr or $249.99 once</td>
+          <td>Account required; encrypted relay fallback</td>
+        </tr>
+        <tr>
+          <td><strong>DeskIn</strong></td>
+          <td>Yes ("4:4:4 True Color"), only on Performance plan</td>
+          <td>4K 60 fps / 2K 240 fps on Gaming and Performance (1080p 30 fps free)</td>
+          <td>Digital/graphics tablet support on Performance; file transfer</td>
+          <td>Free; Standard $9.9/mo; Gaming $23.3/mo; Performance $39.9/mo (no lifetime)</td>
+          <td>Account required; relay servers</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="verified">Checked 2026-12-07 (vendor pages read 2026-12-04, re-checked 2026-12-07). See the full <a href="/compare/">Mac remote desktop comparison</a> for all 22 rows.</p>
+
+  <h3>Sources checked for the table</h3>
+  <ul class="sources-list">
+    <li>Jump Desktop pricing, 4:4:4 and 10-bit plans: <a href="https://jumpdesktop.com/pricing-plans.html">https://jumpdesktop.com/pricing-plans.html</a> and Apple Pencil docs: <a href="https://docs.jumpdesktop.com/viewer/session/pen-and-stylus/">https://docs.jumpdesktop.com/viewer/session/pen-and-stylus/</a> (checked 2026-12-04, re-checked 2026-12-07).</li>
+    <li>Remio pricing, features and changelog roadmap note: <a href="https://remio.net/pricing">https://remio.net/pricing</a>, <a href="https://remio.net/features">https://remio.net/features</a> and <a href="https://remio.net/changelog">https://remio.net/changelog</a> (checked 2026-12-04, re-checked 2026-12-07).</li>
+    <li>Sill home page and GitHub repository: <a href="https://getsill.app/">https://getsill.app/</a> and <a href="https://github.com/Saffsanity/sill">https://github.com/Saffsanity/sill</a> (checked 2026-12-04, re-checked 2026-12-07).</li>
+    <li>Mirage home page and App Store listing: <a href="https://mirage.ethanlipnik.com/">https://mirage.ethanlipnik.com/</a> and <a href="https://apps.apple.com/us/app/mirage-remote-display/id6757893115">https://apps.apple.com/us/app/mirage-remote-display/id6757893115</a> (checked 2026-12-04, re-checked 2026-12-07).</li>
+    <li>taco home page, changelog and security page: <a href="https://taco.click/">https://taco.click/</a>, <a href="https://taco.click/changelog">https://taco.click/changelog</a> and <a href="https://taco.click/security">https://taco.click/security</a> (checked 2026-12-04, re-checked 2026-12-07).</li>
+    <li>Scry product and security pages: <a href="https://bravely.dev/scry">https://bravely.dev/scry</a> and <a href="https://bravely.dev/scry/security">https://bravely.dev/scry/security</a> (checked 2026-12-04, re-checked 2026-12-07).</li>
+    <li>DeskIn personal pricing (4:4:4 True Color on Performance at $39.9/mo): <a href="https://deskin.io/pricing/deskin-personal">https://deskin.io/pricing/deskin-personal</a> (checked 2026-12-04, re-checked 2026-12-07).</li>
+  </ul>
+
+  <h2>When to pick another tool instead</h2>
+  <ul>
+    <li><strong>You need Apple Pencil pressure, tilt or 10-bit P3 claims on an iPad:</strong> Use Apple Sidecar at the same desk, or test Mirage ($7.99/month or $199 once) or Remio (free tier includes Apple Pencil and HDR).</li>
+    <li><strong>You need 4:4:4 away from home over the internet:</strong> Traversal switches to 4:2:0 (up to 60 fps, max 10 Mbps) over Tailscale. Check Jump Desktop or Remio if remote-network 4:4:4 is a requirement.</li>
+    <li><strong>You want a free tool or a 7-day trial on your own Mac first:</strong> Traversal has a free built-in demo inside the iOS app, not a 7-day trial on your Mac. Try Remio Free, Sill (free, Apache-2.0) or Jump Desktop ($14.99 once on iOS) if you want a different pricing model.</li>
+  </ul>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Does Traversal Sharp Text (4:4:4) work away from home over Tailscale?</h3>
+    <p>No. Sharp Text (4:4:4) and up to 120 frames a second work on your home network only. Away from home over Tailscale, Traversal streams standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps.</p>
+    <h3>What does PSNR mean in the 4:4:4 vs 4:2:0 encoder test?</h3>
+    <p>PSNR (Peak Signal-to-Noise Ratio, measured in dB) measures how close the decoded image is to the original pixel by pixel. Higher is closer to the original. On our Apple M4 Max HEVC test card, 4:4:4 scored 56.26 dB red, 60.18 dB green and 55.35 dB blue, while 4:2:0 dropped to 30.34 dB red, 40.30 dB green and 29.75 dB blue.</p>
+    <h3>Can I use Traversal for colour grading or Apple Pencil drawing on an iPad?</h3>
+    <p>No. Traversal has no Apple Pencil support, no HDR, no colour-managed wide gamut claim and no built-in file transfer. Use a local calibrated display for final colour grading, or check Apple Sidecar locally and Mirage or Remio if you need Apple Pencil input.</p>
+    <h3>Is Traversal the only Mac remote desktop app with 120 fps and 4:4:4?</h3>
+    <p>No. Jump Desktop and Remio both claim 120 fps (or higher) and full 4:4:4 alongside Traversal, and DeskIn offers 4:4:4 on its 39.9 USD a month Performance plan. Traversal pairs 120 fps and 4:4:4 on the home network with no account, no relay server and a one-time 39.99 USD lifetime option.</p>
+  </section>
+
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/features/sharp-text/">Sharp Text (4:4:4) and 120Hz remote desktop</a></li>
+      <li><a href="/problems/blurry-text-remote-desktop/">Blurry text in remote desktop (15-second test card)</a></li>
+      <li><a href="/compare/">Compare Mac remote desktop apps</a></li>
+      <li><a href="/remote-desktop-for-photo-and-video-work/">Remote desktop for photo and video work</a></li>
+      <li><a href="/remote-desktop-for-developers-mac/">Remote desktop for developers on Mac</a></li>
+      <li><a href="/guides/">All Mac remote desktop guides</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once. Free built-in demo on iPhone and iPad; free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/compare/">Compare</a>
+    <a href="/control-mac-from-iphone/">iPhone guide</a>
+    <a href="/control-mac-from-ipad/">iPad guide</a>
+    <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+    <a href="/faq/">FAQ</a>
+    <a href="https://nicky-byte.github.io/traversal-support/">Help</a>
+    <a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a>
+    <a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a>
+    <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
+  </nav>
+  <p>&copy; 2026 Traversal. Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>
