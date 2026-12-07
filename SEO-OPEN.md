@@ -28,7 +28,7 @@ Below is the complete, exact inventory of every file and line on branch `seo-120
 | `control-mac-from-iphone/index.html` | L145, L169, L241 | L68, L69, L283 |
 | `end-to-end-encrypted-remote-desktop/index.html` | L232 | L64, L70, L264 |
 | `faq/index.html` | L54, L109 | L45, L46 |
-| `guides/index.html` | L142, L154, L178, L182 | L58, L64, L441 |
+| `guides/index.html` | L142, L154, L178, L182 | L58, L64, L445 |
 | `help-a-parent-with-their-mac-remotely/index.html` | L122, L164, L204 | L64, L70, L220 |
 | `iphone-mirroring-vs-remote-desktop/index.html` | L181, L205 | L64, L70, L229 |
 | `iphone-remote-desktop-app/index.html` | L223, L294 | L64, L70, L319 |
@@ -39,6 +39,7 @@ Below is the complete, exact inventory of every file and line on branch `seo-120
 | `problems/remote-desktop-without-commercial-use-detection/index.html` | L114, L186, L193, L225, L242 | L64, L70, L258 |
 | `remote-desktop-for-developers-mac/index.html` | L191 | L64, L70, L267 |
 | `remote-desktop-for-mac/index.html` | L106, L184, L219, L290, L297 | L64, L70, L319 |
+| `remote-desktop-for-students-mac/index.html` | L174, L304, L305, L306, L312, L313, L397, L409, L411, L417, L484 | L64, L70, L111, L119, L499 |
 | `remote-desktop-lifetime-license/index.html` | L7, L15, L78, L101, L134, L191, L213, L214, L215, L216, L278, L292 | L64, L70, L111, L119, L312 |
 | `remote-desktop-no-subscription/index.html` | L7, L15, L78, L101, L142, L158, L186, L216, L217, L218, L219, L220, L223, L297, L301 | L64, L70, L111, L119, L315 |
 | `remote-desktop-on-cellular/index.html` | L204 | L64, L70, L228 |
@@ -95,7 +96,7 @@ Every remaining production page carries `"price": "7.99"` and `"price": "39.99"`
 | `use-a-mouse-with-your-ipad/index.html` | L64, L70, L173 |
 | `use-cases/check-a-render-from-your-phone/index.html` | L64, L70, L178 |
 | `use-cases/code-on-a-mac-from-an-ipad/index.html` | L64, L70, L173 |
-| `use-cases/index.html` | L58, L64, L157 |
+| `use-cases/index.html` | L58, L64, L161 |
 | `use-cases/present-from-your-mac/index.html` | L64, L70, L174 |
 
 Also note: `llms.txt` line 9 states `$7.99 USD a month or $39.99 USD once (lifetime)`.
@@ -125,13 +126,12 @@ The research folder flagged these items as unconfirmed in `GOAL.md`, so the site
 
 ## 4. Conditional pages NOT built yet (waiting on real measurements or tests)
 
-Per `seo-build-brief.md` item 4, no numbers were invented. These four conditional pages are held until real tests exist:
+Per `seo-build-brief.md` item 4, no numbers were invented. These three conditional pages are held until real hardware measurements exist:
 
 | Conditional page | What measurement / evidence is required before building |
 |---|---|
 | `/mac-remote-desktop-latency/` | A reproducible glass-to-glass / keypress-to-character input latency measurement (named Mac model, named iPhone/iPad model, camera/timestamp method, median and worst across 6 network rows: Ethernet-to-5GHz Wi-Fi, Wi-Fi-to-Wi-Fi, 5G Tailscale, 4G LTE Tailscale, throttled hotspot, cross-region) |
 | `/remote-desktop-for-designers-mac/` | A real measured colour and text fidelity test comparing Traversal 4:4:4 against 4:2:0 rivals (zoomed 100% screenshot pairs on real devices), since Jump Desktop and Remio both claim 4:4:4 on paper |
-| `/remote-desktop-for-students-mac/` | A verified 4-year student cost comparison table scoped honestly to Mac-owning students (7 of 8 Google results are Macs connecting to campus Windows labs, which Traversal cannot do) |
 | `/remote-desktop-data-usage/` | Real measured megabytes per hour over 5G/LTE at a named resolution, frame rate and workload (static reading/coding vs active scrolling vs video playback) |
 
 ---

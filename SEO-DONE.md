@@ -2,7 +2,7 @@
 
 Branch: `seo-1207` (local commits only; not pushed, not merged, IndexNow not pinged, `/v/` untouched).
 Date completed: 2026-12-07.
-Total production pages: **76** (3 existing pages fixed/rebuilt + 73 new production pages).
+Total production pages: **77** (3 existing pages fixed/rebuilt + 74 new production pages).
 
 Every page carries:
 - Unique `<title>` (60 characters or fewer) containing `"remote desktop"`
@@ -19,7 +19,7 @@ Every page carries:
 
 | Audit finding | Status | Implementing file(s) |
 |---|---|---|
-| Finding 1: Only 3 pages, no comparison/problem/use-case clusters | Done (76 pages built) | All hubs and pages listed below + `sitemap.xml` |
+| Finding 1: Only 3 pages, no comparison/problem/use-case clusters | Done (77 pages built) | All hubs and pages listed below + `sitemap.xml` |
 | Finding 2: All 3 meta descriptions over 155 characters | Done (152, 143, 141 chars) | `index.html`, `control-mac-from-iphone/index.html`, `faq/index.html` |
 | Finding 3: Home missing keyword H2 above the fold & head term in H1/body | Done | `index.html`, `style.css` (`.hero-sub` + H1 carries "Remote desktop for Mac") |
 | Finding 4: No in-body links from home to guide & FAQ | Done | `index.html` (`.zero` links `/faq/` & `/end-to-end-encrypted-remote-desktop/`; `#get` links `/control-mac-from-iphone/`, `/compare/`, `/remote-desktop-one-time-purchase/`, `/guides/`) |
@@ -28,11 +28,11 @@ Every page carries:
 | Finding 7: Mobile body text 15px | Done (raised `.tag`, `.fine`, `.steps li::before`, body/table text to >= 16px) | `style.css?v=11`, `assets/page.css?v=2` |
 | Finding 8: 925 KB video preload competing with LCP | Done (`preload="none"`, plays on IntersectionObserver visibility) | `index.html`, `main.js?v=11` (post-deploy LCP re-measure logged in `SEO-OPEN.md`) |
 | Finding 9: Short one-sentence FAQ answers | Done (all 23 FAQ answers expanded to 45-85 words) | `faq/index.html` |
-| Finding 10: Keep `robots.txt` and sync `llms.txt` | Done (`robots.txt` unchanged; `llms.txt` updated with all 76 pages) | `robots.txt`, `llms.txt` |
-| Finding 11: Structured data upgrades (`Offer`, `VideoObject`, `HowTo`, entity disambiguation) | Done | `index.html`, `control-mac-from-iphone/index.html`, `faq/index.html`, all 73 new pages |
+| Finding 10: Keep `robots.txt` and sync `llms.txt` | Done (`robots.txt` unchanged; `llms.txt` updated with all 77 pages) | `robots.txt`, `llms.txt` |
+| Finding 11: Structured data upgrades (`Offer`, `VideoObject`, `HowTo`, entity disambiguation) | Done | `index.html`, `control-mac-from-iphone/index.html`, `faq/index.html`, all 74 new pages |
 | Finding 12: Technical housekeeping & cache-bust `?v=` | Done (`style.css?v=11`, `main.js?v=11`, `dust.js?v=11`, `assets/page.css?v=2`) | `index.html`, `assets/page.css`, all subpages |
 | Finding 13: App Store link 404 while v1.0 is in review | Kept download buttons per brief; tracked for owner | `SEO-OPEN.md` |
-| Finding 14: Site unchanged since 2026-12-02 | Done (76 pages, `lastmod` 2026-12-07) | `sitemap.xml` |
+| Finding 14: Site unchanged since 2026-12-02 | Done (77 pages, `lastmod` 2026-12-07) | `sitemap.xml` |
 
 ---
 
@@ -41,8 +41,8 @@ Every page carries:
 | Plan requirement | Implementing file(s) |
 |---|---|
 | Never claim a single feature is unique; state 5-part combination + name rivals | `compare/index.html`, `remote-desktop-for-mac/index.html`, `features/sharp-text/index.html`, all comparison pages |
-| Every title, H1 and schema carries "remote desktop" (`traversal.com` collision) | All 76 HTML pages |
-| `sameAs` App Store, `disambiguatingDescription`, `SoftwareApplication` on every page | All 76 HTML pages |
+| Every title, H1 and schema carries "remote desktop" (`traversal.com` collision) | All 77 HTML pages |
+| `sameAs` App Store, `disambiguatingDescription`, `SoftwareApplication` on every page | All 77 HTML pages |
 | Trial vs built-in demo objection paragraph | `compare/index.html`, `pricing/index.html`, `remote-desktop-one-time-purchase/index.html`, `iphone-remote-desktop-app/index.html`, `vs/taco/index.html`, `scry-alternative/index.html`, `screens-5-alternative/index.html`, `jump-desktop-alternative/index.html` |
 | "Does Traversal need an app on my Mac?" FAQ & "Install on Mac" compare row | `faq/index.html`, `compare/index.html`, `control-mac-from-iphone/index.html` |
 | Classical Curve25519/HKDF/AES-GCM vs Jump Desktop 10.17.21 post-quantum honesty | `end-to-end-encrypted-remote-desktop/index.html`, `jump-desktop-alternative/index.html`, `compare/index.html` |
@@ -58,7 +58,7 @@ Every page carries:
 | `/` (home audit fixes) | `index.html` |
 | `/faq/` (expanded answers + all required refusals) | `faq/index.html` |
 | `/control-mac-from-iphone/` (rebuilt: question H2s, 3 ways, 4 routes from `use-mac-from-phone`, free options, right click, where rivals win, HowTo + FAQPage) | `control-mac-from-iphone/index.html` |
-| `/guides/` (master hub linking all 76 pages) | `guides/index.html` |
+| `/guides/` (master hub linking all 77 pages) | `guides/index.html` |
 | `/compare/` (2-piece AI-citable source table + `Traversal limits` + 18 printed URLs + Astropad answer + 22-row matrix) | `compare/index.html` |
 | `/alternatives/` (alternatives hub) | `alternatives/index.html` |
 | `/problems/` (troubleshooting hub) | `problems/index.html` |
@@ -147,6 +147,7 @@ Every page carries:
 | `/features/sharp-text/` (merged 4:4:4 Sharp Text & 120Hz picture quality page) | `features/sharp-text/index.html` |
 | `/help-a-parent-with-their-mac-remotely/` (iPhone-only helper story, parent scam-safety checklist, sleep honesty) | `help-a-parent-with-their-mac-remotely/index.html` |
 | `/remote-desktop-for-developers-mac/` (agrees SSH wins shells, 4 GUI jobs, Xcode honesty, options table) | `remote-desktop-for-developers-mac/index.html` |
+| `/remote-desktop-for-students-mac/` (campus Windows lab concession, free tools first, verified 4-year degree cost table with sources & arithmetic) | `remote-desktop-for-students-mac/index.html` |
 | `/use-cases/code-on-a-mac-from-an-ipad/` (iPad + Magic Keyboard coding workflow) | `use-cases/code-on-a-mac-from-an-ipad/index.html` |
 | `/use-cases/check-a-render-from-your-phone/` (monitoring renders, exports & downloads) | `use-cases/check-a-render-from-your-phone/index.html` |
 | `/remote-desktop-for-photo-and-video-work/` (4:4:4 & 120 fps review + HDR/Pencil limits) | `remote-desktop-for-photo-and-video-work/index.html` |
@@ -180,7 +181,7 @@ Every page carries:
 
 ## 5. Technical Files Updated
 
-- `sitemap.xml`: regenerated with all 76 production URLs (`lastmod` 2026-12-07), `/v/` excluded, XML validated.
-- `llms.txt`: updated with entity disambiguation, verified Traversal facts, honest limits and all 76 URLs.
+- `sitemap.xml`: regenerated with all 77 production URLs (`lastmod` 2026-12-07), `/v/` excluded, XML validated.
+- `llms.txt`: updated with entity disambiguation, verified Traversal facts, honest limits and all 77 URLs.
 - `robots.txt`: unchanged (already welcomes search & AI crawlers and disallows `/v/`).
 - `SEO-OPEN.md`: tracks every owner decision, price line inventory, conditional page and hardware measurement still needed.

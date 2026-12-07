@@ -120,6 +120,7 @@
 
 - [Help a parent with their Mac from your iPhone](https://usetraversal.app/help-a-parent-with-their-mac-remotely/)
 - [Remote desktop for developers on Mac](https://usetraversal.app/remote-desktop-for-developers-mac/)
+- [Remote desktop for students on a Mac (4-year cost guide)](https://usetraversal.app/remote-desktop-for-students-mac/)
 - [Code on a Mac from an iPad](https://usetraversal.app/use-cases/code-on-a-mac-from-an-ipad/)
 - [Check a render from your phone](https://usetraversal.app/use-cases/check-a-render-from-your-phone/)
 - [Remote desktop for photo and video work](https://usetraversal.app/remote-desktop-for-photo-and-video-work/)
