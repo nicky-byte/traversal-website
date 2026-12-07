@@ -234,7 +234,7 @@
   <ul>
     <li><strong>Magic Keyboard and Bluetooth keyboards:</strong> Traversal forwards typing and Mac shortcuts from external keyboards, and also gives you an on-screen Mac keyboard (<code>esc</code>, <code>F1</code> to <code>F12</code>, <code>Command</code>, <code>Option</code>, <code>Control</code>, <code>Shift</code> and arrows) when using the iPad as a tablet. Note that iPadOS intercepts a few system shortcuts like Command-H (Home Screen) and Command-Tab (iPad app switcher); use Traversal's on-screen Mac keyboard whenever you need a shortcut iPadOS claims. See <a href="/use-a-hardware-keyboard-with-your-ipad/">using a hardware keyboard with your iPad</a>.</li>
     <li><strong>Hardware mouse and trackpad:</strong> An iPad Magic Keyboard trackpad or Bluetooth mouse moves the Mac pointer directly. Without external hardware, Trackpad Mode gives you tap-to-click, two-finger right click, two-finger scroll and pinch-to-zoom. See <a href="/use-a-mouse-with-your-ipad/">using a mouse with your iPad</a>.</li>
-    <li><strong>Apple Pencil:</strong> <strong>Traversal does not support Apple Pencil input.</strong> If you need Pencil pressure, tilt or hover inside Mac creative apps on iPad Pro, use Apple Sidecar nearby, or Mirage, Sill, Remio or Screens 5 remotely.</li>
+    <li><strong>Apple Pencil:</strong> <strong>Traversal does not support Apple Pencil input.</strong> If you need Apple Pencil pressure and tilt inside Mac creative apps on iPad Pro, use Apple Sidecar nearby or Mirage remotely (Sill supports Pencil pointer with hover; Remio, Screens 5 and Jump Desktop also accept Pencil input without claiming full pressure/tilt pen support).</li>
     <li><strong>Extended second monitor:</strong> <strong>Traversal has no virtual display.</strong> It mirrors your Mac's real screen rather than extending it.</li>
   </ul>
 
@@ -272,7 +272,7 @@
           <td>$14.99 once iOS (+ $34.99 Mac)</td>
           <td>Yes / Yes</td>
           <td>Up to 480 fps, 4:4:4</td>
-          <td>Partly (Enterprise)</td>
+          <td>Yes (mouse pointer on all plans; no pressure or tilt)</td>
           <td>Jump Desktop Connect</td>
         </tr>
         <tr>
@@ -287,7 +287,7 @@
           <td><strong>Sill</strong></td>
           <td>Free (Apache-2.0)</td>
           <td>No / No</td>
-          <td>120 fps (no 4:4:4)</td>
+          <td>Up to 120 fps (no 4:4:4 claim)</td>
           <td>Yes (hover)</td>
           <td>Sill for Mac</td>
         </tr>
@@ -295,9 +295,9 @@
           <td><strong>OpenScreens</strong></td>
           <td>Free (MIT)</td>
           <td>No / No</td>
-          <td>60 fps / 120 Hz (no 4:4:4)</td>
+          <td>Up to 60 fps HEVC (no 4:4:4 claim)</td>
           <td>Yes</td>
-          <td>Xcode build (macOS 26)</td>
+          <td>None on Mac host (uses macOS Screen Sharing; client built with Xcode)</td>
         </tr>
         <tr>
           <td><strong>Ferry</strong></td>

@@ -228,7 +228,7 @@
   <h1>Best Mac remote desktop apps for iPhone and iPad, compared</h1>
   <p class="meta-line">By Nicholas Calota (Traversal: Remote Desktop). Published 2026-12-07. Verified 2026-12-07. Disclosure: we build Traversal, so every competitor claim below carries its source URL and our own gaps are listed directly under the table.</p>
 
-  <p class="lede">The best app to control a Mac from an iPhone or iPad depends on whether you want a free tool, zero software installed on your Mac, cross-platform PC access, or a one-time paid Mac app with no relay server. The eight apps Mac owners shortlist most often are Traversal, Ferry Remote Desktop, Sill, OpenScreens, Remio, taco, Jump Desktop and Screens 5, alongside Scry and Astropad Workbench.</p>
+  <p class="lede">The best app to control a Mac from an iPhone or iPad depends on whether you want a free tool, zero software installed on your Mac, cross-platform PC access, or a one-time paid Mac app with no relay server. This page compares eight Mac remote desktop apps in detail: Traversal, Ferry Remote Desktop, Sill, OpenScreens, Remio, taco, Jump Desktop and Screens 5, alongside Scry and Astropad Workbench.</p>
 
   <h2>Quick comparison table: 8 Mac remote desktop apps for iPhone</h2>
   <p>Prices and capabilities below were read directly from each vendor's public pages and US App Store listings on 2026-12-04 and re-verified on 2026-12-07. Cells marked <em>not stated</em> mean the vendor publishes no claim on the pages checked.</p>
@@ -284,8 +284,8 @@
           <td>Yes (all free)</td>
           <td>No</td>
           <td>No (Tailscale built in)</td>
-          <td>Build with Xcode (macOS 26 client)</td>
-          <td>60 fps HEVC / 120 Hz ProMotion (no 4:4:4)</td>
+          <td>None on Mac host (uses macOS Screen Sharing); build client with Xcode</td>
+          <td>Up to 60 fps HEVC (no 4:4:4 claim)</td>
           <td>Technical users wanting free open-source Mac + Windows + Linux</td>
         </tr>
         <tr>
@@ -300,7 +300,7 @@
         </tr>
         <tr>
           <td><strong>taco</strong></td>
-          <td>$19/yr launch ($39/yr regular), 7-day trial</td>
+          <td>$39/yr regular ($19/yr launch sale through 2026-12-07), 7-day trial</td>
           <td>No (trial only)</td>
           <td>No</td>
           <td>Yes (Cloudflare TURN fallback)</td>
@@ -396,7 +396,7 @@
         <tr>
           <td>iPhone/iPad price</td>
           <td><strong>$39.99 once</strong> or $7.99/mo</td>
-          <td>$19/yr launch, $39/yr regular</td>
+          <td>$39/yr regular ($19/yr launch sale through 2026-12-07)</td>
           <td>Free; Pro $1.99/mo, $19.99/yr, $99.99 once</td>
           <td>Free</td>
           <td>Free</td>
@@ -433,7 +433,7 @@
           <td>taco for Mac</td>
           <td>Remio Host</td>
           <td>Sill for Mac</td>
-          <td>Xcode build from GitHub</td>
+          <td>Nothing installed on Mac host (uses macOS Screen Sharing; client built with Xcode from GitHub)</td>
           <td><strong>Nothing installed</strong></td>
           <td>Jump Desktop Connect</td>
           <td>Optional (Screens Connect for some setups)</td>
@@ -501,8 +501,8 @@
           <td>Yes (DTLS-SRTP)</td>
           <td>Yes (paired)</td>
           <td>Mode dependent: Standard &amp; Full Quality unencrypted; High Performance encrypted</td>
-          <td>Yes (direct)</td>
-          <td>Yes (hybrid post-quantum X25519 + ML-KEM-768 in desktop 10.17.21)</td>
+          <td>Yes, over SSH</td>
+          <td>Yes (hybrid post-quantum X25519 + ML-KEM-768 in v10.17.21 for Mac, Windows, iPhone and iPad per changelog)</td>
           <td>Yes (High Performance built in)</td>
         </tr>
         <tr>
@@ -534,7 +534,7 @@
           <td>None stated</td>
           <td>120 fps (240 desktop)</td>
           <td>Up to 120 fps on ProMotion</td>
-          <td>60 fps HEVC / 120 Hz ProMotion</td>
+          <td>Up to 60 fps HEVC</td>
           <td>None stated</td>
           <td>Up to 480 fps</td>
           <td>None stated</td>
@@ -633,10 +633,10 @@
           <td>Yes (compact Dock bar &amp; Spotlight)</td>
           <td>App quit &amp; Control Board</td>
           <td>Yes (Apps drawer &amp; search)</td>
-          <td>No</td>
-          <td>No</td>
-          <td>No</td>
-          <td>No</td>
+          <td>Not stated</td>
+          <td>Not stated</td>
+          <td>Not stated</td>
+          <td>Not stated</td>
         </tr>
       </tbody>
     </table>
@@ -653,16 +653,16 @@
   </ol>
 
   <h2>If privacy is what you care about</h2>
-  <p>Three apps in this table operate with <strong>no account and no relay server of their own</strong>: <strong>Traversal</strong>, <strong>Sill</strong> and <strong>Ferry Remote Desktop</strong> (plus OpenScreens if you build from GitHub). taco, Remio, Jump Desktop, Screens 5 and Scry all operate or fall back to relay infrastructure when direct connections fail. Even encrypted relays see connection metadata (when you connect and from which IP). Note one new development on cryptography: on 2026-12-04, Jump Desktop 10.17.21 shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) for desktop Fluid connections. Traversal currently uses classical Curve25519, HKDF and AES-GCM through Apple CryptoKit. Read our <a href="/end-to-end-encrypted-remote-desktop/">encryption architecture guide</a> for the full picture.</p>
+  <p>Four apps in this table operate with <strong>no account and no relay server of their own</strong>: <strong>Traversal</strong>, <strong>Sill</strong>, <strong>Ferry Remote Desktop</strong> and <strong>OpenScreens</strong> (client built from GitHub), alongside <strong>Porthole</strong> and <strong>Mirage</strong> outside the main eight-app table. taco, Remio, Jump Desktop, Screens 5 and Scry all operate or fall back to relay infrastructure when direct connections fail. Even encrypted relays see connection metadata (when you connect and from which IP). Note one new development on cryptography: on 2026-12-04, Jump Desktop 10.17.21 shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) for Fluid connections across Mac, Windows, iPhone and iPad (per changelog). Traversal currently uses classical Curve25519, HKDF and AES-GCM through Apple CryptoKit. Read our <a href="/end-to-end-encrypted-remote-desktop/">encryption architecture guide</a> for the full picture.</p>
 
   <h2>If you want the most features for $0</h2>
   <p>Two free options beat paid apps on raw checklist length. <strong>Remio Free</strong> includes 120 fps, HDR, 4:4:4 where hardware supports it, file send, image clipboard and Apple Pencil across 10 platforms, trading away a relay-free architecture. <strong>OpenScreens</strong> (MIT open source) gives you High Performance Mac streaming, Windows RDP, Linux VNC, SFTP file transfer, virtual displays and Wake-on-LAN, trading away App Store convenience (you build it yourself in Xcode on macOS 26) and always-on encryption in Standard/Full Quality modes. <strong>Sill</strong> (Apache-2.0) and <strong>Ferry</strong> are both on the App Store for free.</p>
 
   <h2>If you are on an older Mac</h2>
-  <p>Check the macOS floor before downloading. <strong>taco</strong> and <strong>MacGo</strong> require macOS 26, which excludes millions of working Macs. <strong>OpenScreens</strong> requires macOS 26 for its Mac client. <strong>Macky</strong> and <strong>Remolo</strong> require macOS 15. <strong>Traversal</strong>, <strong>Sill</strong> and <strong>Scry</strong> support macOS 14 Sonoma or later. <strong>Screens 5</strong> supports standard VNC back to OS X 10.4 (while requiring Apple silicon and macOS 14+ for High Performance mode).</p>
+  <p>Check the macOS floor before downloading. <strong>taco</strong> and <strong>MacGo</strong> require macOS 26, which rules out Macs still running macOS 14 or 15. <strong>OpenScreens</strong> requires macOS 26 for its Mac client. <strong>Macky</strong> and <strong>Remolo</strong> require macOS 15. <strong>Traversal</strong>, <strong>Sill</strong> and <strong>Scry</strong> support macOS 14 Sonoma or later. <strong>Screens 5</strong> supports standard VNC back to OS X 10.4 (while requiring Apple silicon and macOS 14+ for High Performance mode).</p>
 
   <h2>If you want to pay once instead of subscribing</h2>
-  <p>Compare lifetime totals side by side: <strong>Porthole</strong> ($14.99 once, VNC only, no audio), <strong>Jump Desktop</strong> ($14.99 once on iOS + $34.99 once on Mac), <strong>Macky Pro</strong> ($29 once, terminal-first, account required), <strong>Traversal</strong> ($39.99 once), <strong>Remolo Pro</strong> ($79.99 once, capped at 60 fps), <strong>Remio Pro</strong> ($99.99 once), <strong>MiniRemote</strong> ($119 once; note $39.99 is yearly), <strong>Mirage</strong> ($199 once), <strong>Screens 5</strong> ($249.99 once; 8.3-year break-even vs $29.99/yr) and <strong>Scry</strong> ($249.99 once). See <a href="/remote-desktop-one-time-purchase/">remote desktop one-time purchase</a> for the full arithmetic.</p>
+  <p>Compare lifetime totals side by side: <strong>Porthole</strong> ($14.99 once, VNC only, audio not stated), <strong>Jump Desktop</strong> ($14.99 once on iOS + $34.99 once on Mac), <strong>Macky Pro</strong> ($29 once, terminal-first, account required), <strong>Traversal</strong> ($39.99 once), <strong>Remolo Pro</strong> ($79.99 once, capped at 60 fps), <strong>Remio Pro</strong> ($99.99 once), <strong>MiniRemote</strong> ($119 once; note $39.99 is yearly), <strong>Mirage</strong> ($199 once), <strong>Screens 5</strong> ($249.99 once; 8.3-year break-even vs $29.99/yr) and <strong>Scry</strong> ($249.99 once). See <a href="/remote-desktop-one-time-purchase/">remote desktop one-time purchase</a> for the full arithmetic.</p>
 
   <h2>The five things almost every Mac app does now</h2>
   <p>If you are reading a comparison written in 2024 or early 2025, it is outdated. By December 2026, five features have become common across the category:</p>
@@ -683,8 +683,8 @@
     <li><strong>OpenScreens:</strong> Wins on MIT open source, Windows/Linux support, SFTP file transfer and Wake-on-LAN.</li>
     <li><strong>Remio:</strong> Wins on free tier depth (120 fps, HDR, file send, Apple Pencil) and 10 native platforms. <a href="/vs/remio/">Read Traversal vs Remio Remote Desktop</a>.</li>
     <li><strong>Sill:</strong> Wins on free Apache-2.0 per-window Mac streaming, USB cable fallback and Apple Pencil hover. <a href="/vs/sill/">Read Traversal vs Sill</a>.</li>
-    <li><strong>taco:</strong> Wins on zero-VPN internet access (with relay fallback), Wake for Network Access, privacy curtain and $19/yr launch price. <a href="/vs/taco/">Read Traversal vs taco</a>.</li>
-    <li><strong>Jump Desktop:</strong> Wins on Windows/Linux/Android/web reach, 480 fps claim and post-quantum desktop key exchange. <a href="/jump-desktop-alternative/">Read Jump Desktop alternative</a> or <a href="/jump-desktop-vs-screens-5/">Jump Desktop vs Screens 5</a>.</li>
+    <li><strong>taco:</strong> Wins on zero-VPN internet access (with relay fallback), Wake for Network Access, privacy curtain and built-in Cloudflare fallback ($39/yr regular; $19/yr launch sale ran through 2026-12-07). <a href="/vs/taco/">Read Traversal vs taco</a>.</li>
+    <li><strong>Jump Desktop:</strong> Wins on Windows/Linux/Android/web reach, 480 fps claim and post-quantum key exchange (v10.17.21). <a href="/jump-desktop-alternative/">Read Jump Desktop alternative</a> or <a href="/jump-desktop-vs-screens-5/">Jump Desktop vs Screens 5</a>.</li>
     <li><strong>Screens 5:</strong> Wins on 15 years of polish, Apple Vision Pro support, virtual displays and Screen Sharing compatibility without a helper. <a href="/screens-5-alternative/">Read Screens 5 alternative</a>.</li>
     <li><strong>Scry:</strong> Wins on browser viewer, lock-screen unlock, file transfer and Windows/Linux/Android support. <a href="/scry-alternative/">Read Scry alternative</a>.</li>
     <li><strong>Astropad Workbench:</strong> Wins if you want Astropad's terminal workflow on iPad and headless Mac mini. <a href="/alternatives/astropad-workbench/">Read Astropad Workbench alternative</a>.</li>

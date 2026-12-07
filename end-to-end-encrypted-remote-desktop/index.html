@@ -137,7 +137,7 @@
           "name": "Does Traversal support post-quantum encryption?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not currently. Traversal uses classical Curve25519, HKDF and AES-GCM via Apple CryptoKit. Jump Desktop added hybrid X25519 + ML-KEM-768 key exchange to its desktop Fluid client in v10.17.21 on 2026-12-04."
+            "text": "Not currently. Traversal uses classical Curve25519, HKDF and AES-GCM via Apple CryptoKit. Jump Desktop added hybrid X25519 + ML-KEM-768 key exchange for Fluid connections across Mac, Windows, iPhone and iPad in v10.17.21 on 2026-12-04 (per changelog)."
           }
         }
       ]
@@ -227,7 +227,7 @@
     <li><strong>Direct pairing with no account:</strong> You pair your iPhone or iPad to your Mac once using a short-lived PIN shown physically on your Mac. Traversal keeps no user accounts, no cloud device list and no analytics.</li>
     <li><strong>Always-on encryption:</strong> Every session uses <strong>Curve25519</strong> key exchange, <strong>HKDF</strong> key derivation and <strong>AES-GCM</strong> authenticated encryption implemented through Apple CryptoKit. There is no unencrypted fallback mode.</li>
     <li><strong>Away from home via Tailscale:</strong> Traversal has no relay server. Outside home Wi-Fi, you install Tailscale on both your Mac and your iPhone/iPad. Per Tailscale's published architecture (https://tailscale.com/security), Tailscale coordinates WireGuard public keys and peer discovery (and encrypted DERP relays when direct UDP hole-punching fails), while WireGuard encrypts the tunnel end to end and Traversal's own CryptoKit layer stays encrypted inside it.</li>
-    <li><strong>Note on post-quantum key exchange:</strong> On 2026-12-04, Jump Desktop 10.17.21 shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) for desktop Fluid connections (https://docs.jumpdesktop.com/whats-new/changelog/jump-desktop/). Traversal currently uses classical Curve25519, HKDF and AES-GCM. Classical Curve25519 is standard today, not broken, but we state plainly where we stand rather than pretending we ship post-quantum exchange.</li>
+    <li><strong>Note on post-quantum key exchange:</strong> On 2026-12-04, Jump Desktop 10.17.21 shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) for Fluid connections across Mac, Windows, iPhone and iPad per its changelog (https://docs.jumpdesktop.com/whats-new/changelog/jump-desktop/). Traversal currently uses classical Curve25519, HKDF and AES-GCM. Classical Curve25519 is standard today, not broken, but we state plainly where we stand rather than pretending we ship post-quantum exchange.</li>
   </ul>
 
   <h2>Five-question buyer checklist before trusting any remote desktop</h2>
@@ -254,7 +254,7 @@
     <h3>Is a remote desktop relay automatically unsafe?</h3>
     <p>No. End-to-end encrypted relays (such as those used by Remio, taco, Scry and Jump Desktop) cannot view your screen contents. The difference is metadata exposure, service availability dependency and trust boundary.</p>
     <h3>Does Traversal support post-quantum encryption?</h3>
-    <p>Not currently. Traversal uses classical Curve25519, HKDF and AES-GCM via Apple CryptoKit. Jump Desktop added hybrid X25519 + ML-KEM-768 key exchange to its desktop Fluid client in v10.17.21 on 2026-12-04.</p>
+    <p>Not currently. Traversal uses classical Curve25519, HKDF and AES-GCM via Apple CryptoKit. Jump Desktop added hybrid X25519 + ML-KEM-768 key exchange for Fluid connections across Mac, Windows, iPhone and iPad in v10.17.21 on 2026-12-04 (per changelog).</p>
   </section>
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>

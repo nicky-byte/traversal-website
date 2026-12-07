@@ -165,7 +165,7 @@
   <p class="byline">Published 2026-12-07. Checked 2026-12-07.</p>
 
   <div class="box">
-    <p><strong>Short answer:</strong> <strong>Remolo</strong> (https://remolo.app/, solo developer Kiril Treitiak) is a touch-first Mac remote desktop with a real free tier (1 Mac at home, 10 minutes a day away), file movement, custom hotkey buttons and a built-in encrypted relay, capped at 60 fps and requiring macOS 15+. <strong>Traversal: Remote Desktop</strong> has no free tier and no free trial ($7.99/month or $39.99 once), runs on macOS 14+, uses no relay server (Wi-Fi or Tailscale), and supports up to 120 fps and 4:4:4 Sharp Text on your home network.</p>
+    <p><strong>Short answer:</strong> <strong>Remolo</strong> (https://remolo.app/, solo developer Kiril Treitiak) is a touch-first Mac remote desktop with a real free tier (1 Mac at home, 10 minutes a day away), file movement, custom hotkey buttons and direct connections with a built-in encrypted relay fallback, capped at 60 fps and requiring macOS 15+. <strong>Traversal: Remote Desktop</strong> has no free tier and no free trial ($7.99/month or $39.99 once), runs on macOS 14+, uses no relay server (Wi-Fi or Tailscale), and supports up to 120 fps and 4:4:4 Sharp Text on your home network.</p>
   </div>
 
   <h2>Two-year cost math on screen</h2>
@@ -219,7 +219,7 @@
         </tr>
         <tr>
           <td><strong>Away from home</strong></td>
-          <td>Built-in end-to-end encrypted relay (no VPN setup)</td>
+          <td>Direct connection where possible, with built-in end-to-end encrypted relay fallback (no VPN setup)</td>
           <td>Direct over your own Tailscale tailnet (no relay server)</td>
         </tr>
         <tr>
@@ -251,7 +251,7 @@
   <p>Remolo's biggest advantage for an undecided buyer is risk: you can install Remolo Free on your own Mac at home, test 10 minutes a day away from home, or take the 7-day free trial on the $29.99/year plan. Traversal has no free tier and no free trial ($7.99/month or $39.99 once; Traversal Host on Mac is free; App Store refund policies are Apple's). If you want to test on your own Mac for $0 before paying anything, Remolo Free (or Sill / Ferry) lets you do that.</p>
 
   <h2>Relay vs Tailscale, and 60 fps vs home 120 fps + 4:4:4</h2>
-  <p>Remolo connects away from home through its own encrypted relay with no VPN step required. Traversal runs no relay server at all: your devices talk directly on home Wi-Fi or over your own free Tailscale tailnet, which adds a Tailscale setup step on both devices in exchange for keeping third-party relays out of your traffic path.</p>
+  <p>Remolo connects directly when possible and falls back to its own end-to-end encrypted relay when a direct line fails, with no VPN step required. Traversal runs no relay server at all: your devices talk directly on home Wi-Fi or over your own free Tailscale tailnet, which adds a Tailscale setup step on both devices in exchange for keeping third-party relays out of your traffic path.</p>
   <p>On your home network, Traversal pushes up to 120 fps and full 4:4:4 Sharp Text for small code and UI lines, and costs $39.99 once versus Remolo's $79.99 one-time price. Away from home over Tailscale, Traversal drops to 60 fps, 10 Mbps and standard 4:2:0 colour.</p>
 
   <h2>Who should pick which</h2>

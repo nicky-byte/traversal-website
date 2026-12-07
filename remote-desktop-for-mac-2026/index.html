@@ -157,7 +157,7 @@
   <p class="byline">Published 2026-12-07. Checked 2026-12-07.</p>
 
   <div class="box">
-    <p><strong>Short answer:</strong> Mac remote desktop changed more in 2026 than in the previous five years combined. Six concrete shifts reshaped the category: Chrome Remote Desktop retired its native iPhone app; Apple's High Performance Screen Sharing opened up to third-party iOS clients; the iPhone Duo created a wave of fold-aware laptop decks; Tailscale became the default away-from-home tunnel for no-relay apps; free high-spec rivals (Remio and Sill) arrived; and Jump Desktop shipped hybrid post-quantum key exchange on desktop.</p>
+    <p><strong>Short answer:</strong> Six concrete shifts shaped Mac remote desktop in 2026: Chrome Remote Desktop no longer has a native iPhone app on the App Store; Apple's High Performance Screen Sharing is used by third-party clients; the iPhone Duo prompted fold-aware laptop decks; Tailscale became a common away-from-home tunnel alongside direct-only apps; free rivals (including Sill, launched in 2026, and Remio, started in 2024 with a broad free tier) raised the $0 baseline; and Jump Desktop 10.17.21 shipped hybrid post-quantum key exchange (Mac, Windows, iPhone and iPad per changelog).</p>
   </div>
 
   <h2>1. Chrome Remote Desktop retired its native iPhone and iPad app</h2>
@@ -167,25 +167,25 @@
   <p>Apple's iPhone Mirroring puts an iPhone screen on a nearby Mac (with EU availability restrictions), which left many Mac owners searching for the opposite direction: controlling their Mac from an iPhone or iPad away from home. Apple still does not ship an official iOS Screen Sharing client, and Sidecar remains iPad-only and nearby-only. See <a href="/iphone-mirroring-vs-remote-desktop/">iPhone Mirroring vs remote desktop</a>.</p>
 
   <h2>3. A wave of 2026 Mac-first indie apps and free high-spec rivals</h2>
-  <p>Between June and December 2026, more than two dozen new Mac-focused remote desktop apps launched or shipped major overhauls. Two reshaped the baseline for everyone:</p>
+  <p>Several Mac-focused remote desktop apps launched or shipped major updates in 2026, raising the free and low-cost baseline:</p>
   <ul>
-    <li><strong>Remio Remote Desktop</strong> (https://remio.net/pricing) made 6K at 120 fps, HDR, 4:4:4, image clipboard, file send and Apple Pencil free with no account and no time limit, using direct peer-to-peer with an encrypted relay fallback.</li>
+    <li><strong>Remio Remote Desktop</strong> (started in 2024; https://remio.net/pricing) offers 6K at 120 fps, HDR, true 4:4:4 where hardware supports it, image clipboard, file send and Apple Pencil free with no account and no time limit, using direct peer-to-peer with an encrypted relay fallback.</li>
     <li><strong>Sill</strong> (https://getsill.app/) launched free and Apache-2.0 open source with no account, no server, up to 120 fps, virtual display, Apple Pencil and iPhone Duo support, reaching 5,299 GitHub stars and 790K YouTube views within weeks.</li>
     <li><strong>Ferry Remote Desktop</strong>, <strong>OpenScreens</strong> and <strong>Porthole</strong> targeted macOS's built-in Screen Sharing with zero Mac helper install.</li>
-    <li><strong>taco</strong> (macOS 26+) added a no-VPN Cloudflare cascade, wake/unlock and privacy curtain; <strong>Screens 5.10</strong> added Apple High Performance Screen Sharing and virtual displays on iOS (2026-11-10) plus Adaptive Laptop Mode on iPhone Duo (2026-12-04).</li>
+    <li><strong>taco</strong> (macOS 26+) added a no-VPN Cloudflare cascade, wake/unlock and privacy curtain; <strong>Screens 5.10.1</strong> added Apple High Performance Screen Sharing and virtual displays (2026-11-10 release notes) and <strong>5.10.8</strong> added Adaptive Laptop Mode on iPhone Duo for iOS and iPadOS (2026-12-04).</li>
   </ul>
 
   <h2>4. Tailscale replaced router port forwarding</h2>
-  <p>Because residential CGNAT breaks traditional port forwarding, free WireGuard mesh networks (especially Tailscale) became the standard way for no-relay apps like Traversal, Sill, OpenScreens and Screens 5 to reach a Mac away from home without opening router ports or trusting a vendor's relay server.</p>
+  <p>Because residential CGNAT breaks traditional port forwarding, free WireGuard mesh networks (especially Tailscale) became the standard way for no-relay apps like Traversal, Sill and OpenScreens (and as an alternative to Screens Connect in Screens 5) to reach a Mac away from home without opening router ports or trusting a vendor's relay server.</p>
 
   <h2>5. The iPhone Duo laptop deck became table stakes</h2>
   <p>By December 2026, Screens 5 (v5.10.8), OpenScreens (v1.6.0), Remio (v3.8), Sill, taco, Jump Desktop, Scry and Traversal all offered iPhone Duo layouts. Having a Duo mode is no longer a differentiator on its own; frame rate, chroma accuracy (4:4:4 vs 4:2:0) and full Mac modifier keys inside the layout are what separate them.</p>
 
-  <h2>6. Post-quantum key exchange arrived on desktop</h2>
-  <p>On 2026-12-04, Jump Desktop 10.17.21 shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) on desktop. Most indie Mac apps, including Traversal (Curve25519 + HKDF + AES-GCM), still use classical modern cryptography. See <a href="/end-to-end-encrypted-remote-desktop/">end-to-end encrypted remote desktop</a>.</p>
+  <h2>6. Post-quantum key exchange shipped in Jump Desktop 10.17.21</h2>
+  <p>On 2026-12-04, Jump Desktop 10.17.21 shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) for Fluid connections across Mac, Windows, iPhone and iPad (per changelog). Most indie Mac apps, including Traversal (Curve25519 + HKDF + AES-GCM), still use classical modern cryptography. See <a href="/end-to-end-encrypted-remote-desktop/">end-to-end encrypted remote desktop</a>.</p>
 
   <h2>What this means if you are picking a Mac app today</h2>
-  <p>No single feature is exclusive to one app in 2026. Pick on the exact combination of trade-offs you care about: free and open source (Sill, Ferry, OpenScreens), widest free cross-platform spec sheet (Remio), cross-platform legacy polish (Jump Desktop, Screens 5), or a Mac-only one-time purchase ($39.99 once) with no account, no relay server, home-network 120 fps + 4:4:4 Sharp Text and two-way image clipboard (Traversal: Remote Desktop).</p>
+  <p>No single feature is exclusive to one app in 2026. Pick on the exact combination of trade-offs you care about: free options including open source (Sill and OpenScreens are open source; Ferry is free), widest free cross-platform spec sheet (Remio), cross-platform legacy polish (Jump Desktop, Screens 5), or a Mac-only one-time purchase ($39.99 once) with no account, no relay server, home-network 120 fps + 4:4:4 Sharp Text and two-way image clipboard (Traversal: Remote Desktop).</p>
   <p class="verified">Verified 2026-12-07.</p>
 
   <h3>Sources checked</h3>

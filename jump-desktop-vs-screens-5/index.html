@@ -104,7 +104,7 @@
           "name": "Is Screens 5 really $249.99 for lifetime?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. According to Edovia support FAQ (https://support.edovia.com/en/screens-5/faq/s5-pricing, checked 2026-12-04), Screens 5 costs $4.99/month, $29.99/year or $249.99 lifetime. Older search results quoting $74 to $79 are outdated."
+            "text": "Yes. According to Edovia support FAQ (https://support.edovia.com/en/screens-5/faq/s5-pricing, checked 2026-12-04), Screens 5 costs $4.99/month, $29.99/year or $249.99 lifetime. Older search results quoting about $74 are outdated."
           }
         },
         {
@@ -128,7 +128,7 @@
           "name": "Do Jump Desktop or Screens 5 work without an account?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Both work on a local network without an account, and Screens 5 supports Tailscale. Their built-in away-from-home features (Fluid and Screens Connect) use vendor accounts and cloud discovery/relays."
+            "text": "Jump Desktop requires a Jump Desktop account signed in on both the host and client for Fluid connections. Screens 5 can connect directly on a local network or over Tailscale without a Screens Connect account, while Screens Connect adds a vendor account and relay."
           }
         }
       ]
@@ -165,7 +165,7 @@
   <p class="byline">Published 2026-12-07. Checked 2026-12-07.</p>
 
   <div class="box">
-    <p><strong>Short answer:</strong> For an owner with one Mac and an iPhone or iPad, <strong>Jump Desktop</strong> is dramatically cheaper ($14.99 once on iOS, $34.99 once on Mac) and uses its own Fluid protocol with desktop post-quantum key exchange and Windows/Linux support. <strong>Screens 5</strong> ($4.99/month, $29.99/year, or $249.99 lifetime) is a polished Apple-ecosystem client that added Apple High Performance screen sharing, multiple virtual displays and remote Mac audio in version 5.10 (2026-11-10) plus iPhone Duo Adaptive Laptop Mode in 5.10.8 (2026-12-04). Pick neither if you want zero vendor accounts and zero relay servers.</p>
+    <p><strong>Short answer:</strong> For an owner with one Mac and an iPhone or iPad, <strong>Jump Desktop</strong> is dramatically cheaper ($14.99 once on iOS, $34.99 once on Mac) and uses its own Fluid protocol with post-quantum key exchange (Mac, Windows, iPhone and iPad per changelog) and Windows/Linux support. <strong>Screens 5</strong> ($4.99/month, $29.99/year, or $249.99 lifetime) is a polished Apple-ecosystem client that added Apple High Performance screen sharing, multiple virtual displays and remote Mac audio in version 5.10 (2026-11-10) plus iPhone Duo Adaptive Laptop Mode in 5.10.8 (2026-12-04). Pick neither if you want zero vendor accounts and zero relay servers.</p>
   </div>
 
   <h2>Jump Desktop vs Screens 5 side by side (checked 2026-12-07)</h2>
@@ -218,7 +218,7 @@
         </tr>
         <tr>
           <td><strong>Encryption update</strong></td>
-          <td>Hybrid post-quantum X25519 + ML-KEM-768 on desktop v10.17.21 (2026-12-04)</td>
+          <td>Hybrid post-quantum X25519 + ML-KEM-768 in v10.17.21 (2026-12-04; Mac, Windows, iPhone and iPad per changelog)</td>
           <td>SSH tunnel / TLS encryption</td>
           <td>Classical Curve25519 + HKDF + AES-GCM end to end</td>
         </tr>
@@ -236,7 +236,7 @@
         </tr>
         <tr>
           <td><strong>Account / relay</strong></td>
-          <td>Optional account + Fluid cloud relay</td>
+          <td>Required (both ends) + Fluid cloud relay</td>
           <td>Optional Screens Connect account + relay; supports Tailscale</td>
           <td>No account, no relay server (Wi-Fi or Tailscale)</td>
         </tr>
@@ -249,8 +249,8 @@
   <p>Jump Desktop's iPhone and iPad app is a single $14.99 purchase on the App Store (with free Jump Desktop Connect on your Mac). If you also control machines from a second Mac, add $34.99 once ($49.98 total). Screens 5 bundles iPhone, iPad, Mac and Vision Pro into one plan: $4.99/month, $29.99/year ($89.97 over three years), or $249.99 lifetime, which takes roughly 8.3 years of annual billing to break even.</p>
 
   <h2>Protocol and picture quality</h2>
-  <p>Historically, Jump Desktop's Fluid protocol was much smoother than Screens's VNC stream and supported Mac audio and 4:4:4 colour. That gap narrowed sharply on 2026-11-10 when <strong>Screens 5.10</strong> added Apple's High Performance Screen Sharing on iOS and iPadOS alongside multiple virtual displays and remote Mac audio. Jump Desktop still claims up to 480 fps on Fluid and shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) on desktop version 10.17.21 on 2026-12-04.</p>
-  <p>Note on public vendor activity: both products are maintained through releases, though neither actively runs video marketing (Jump Desktop's YouTube channel has no uploads in six years and Edovia's X account has been inactive since 2022-06-24, per checks on 2026-12-04).</p>
+  <p>Historically, Jump Desktop's Fluid protocol was much smoother than Screens's VNC stream and supported Mac audio and 4:4:4 colour. That gap narrowed sharply on 2026-11-10 when <strong>Screens 5.10</strong> added Apple's High Performance Screen Sharing on iOS and iPadOS alongside multiple virtual displays and remote Mac audio. Jump Desktop still claims up to 480 fps on Fluid and shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) in version 10.17.21 on 2026-12-04 (covering Mac, Windows, iPhone and iPad per changelog).</p>
+  <p>Note on public vendor activity: both products are maintained through releases, though neither actively runs video marketing (Jump Desktop's YouTube channel has no uploads in six years and the @screensvnc X account has been inactive since 2022-06-24, while @edovia posted on 2026-11-25 and 2026-11-27, per checks on 2026-12-04).</p>
 
   <h2>Who should pick Jump Desktop, Screens 5, or neither?</h2>
   <ul>
@@ -269,13 +269,13 @@
   <h2>Frequently asked questions</h2>
   <section class="qa">
     <h3>Is Screens 5 really $249.99 for lifetime?</h3>
-    <p>Yes. According to Edovia support FAQ (https://support.edovia.com/en/screens-5/faq/s5-pricing, checked 2026-12-04), Screens 5 costs $4.99/month, $29.99/year or $249.99 lifetime. Older search results quoting $74 to $79 are outdated.</p>
+    <p>Yes. According to Edovia support FAQ (https://support.edovia.com/en/screens-5/faq/s5-pricing, checked 2026-12-04), Screens 5 costs $4.99/month, $29.99/year or $249.99 lifetime. Older search results quoting about $74 are outdated.</p>
     <h3>Does Jump Desktop require a subscription for personal Mac use?</h3>
     <p>No. Jump Desktop charges $14.99 once for iPhone and iPad and $34.99 once for Mac. Jump Desktop for Teams is a separate paid subscription for organisations.</p>
     <h3>Which is smoother on a Mac: Jump Desktop or Screens 5?</h3>
     <p>Both are smooth in 2026. Jump Desktop uses Fluid (claiming up to 480 fps and 4:4:4). Screens 5 added Apple High Performance Screen Sharing in version 5.10 (2026-11-10) for modern Apple Silicon Macs alongside traditional VNC.</p>
     <h3>Do Jump Desktop or Screens 5 work without an account?</h3>
-    <p>Both work on a local network without an account, and Screens 5 supports Tailscale. Their built-in away-from-home features (Fluid and Screens Connect) use vendor accounts and cloud discovery/relays.</p>
+    <p>Jump Desktop requires a Jump Desktop account signed in on both the host and client for Fluid connections. Screens 5 can connect directly on a local network or over Tailscale without a Screens Connect account, while Screens Connect adds a vendor account and relay.</p>
   </section>
 
   <section class="related">

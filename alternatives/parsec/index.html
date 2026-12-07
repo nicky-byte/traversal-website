@@ -120,7 +120,7 @@
           "name": "Does Traversal support 4:4:4 colour like Parsec Warp?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, on your home network Traversal Sharp Text uses HEVC Main 4:4:4 at up to 120 fps (1.5x the bitrate of 4:2:0) for $39.99 once, compared to Parsec Warp at $9.99/month. Away from home over Tailscale, Traversal uses standard 4:2:0 at up to 60 fps and 10 Mbps."
+            "text": "Yes, on your home network Traversal Sharp Text uses HEVC Main 4:4:4 at up to 120 fps (1.5x the bitrate of 4:2:0) for $39.99 once, compared to Parsec Warp at $9.99/month ($99.96/year, and Parsec Warp 4:4:4 requires a Windows host rather than a Mac host). Away from home over Tailscale, Traversal uses standard 4:2:0 at up to 60 fps and 10 Mbps."
           }
         }
       ]
@@ -189,14 +189,14 @@
         </tr>
         <tr>
           <td><strong>4:4:4 colour</strong></td>
-          <td>Yes, on Warp ($9.99/mo) and Teams</td>
+          <td>Yes, on Warp ($9.99/mo or $99.96/yr) and Teams, Windows hosts only (not supported on Mac hosts)</td>
           <td>Yes, Sharp Text 4:4:4 on home Wi-Fi (4:2:0 over Tailscale)</td>
-          <td>Yes, true 4:4:4 claimed on Free tier</td>
+          <td>Yes, true 4:4:4 where hardware supports it (claimed on Free tier)</td>
           <td>Yes, on Fluid</td>
         </tr>
         <tr>
           <td><strong>Host OS</strong></td>
-          <td>Windows 10+, macOS 10.15+ (Metal), Linux</td>
+          <td>Windows 10+ and macOS 10.15+ (Metal) only; no Linux host</td>
           <td>macOS 14+ only</td>
           <td>macOS, Windows, Linux</td>
           <td>macOS, Windows, Linux</td>
@@ -206,14 +206,14 @@
           <td>Parsec account required</td>
           <td>No account, no relay server (Wi-Fi or Tailscale)</td>
           <td>No account; P2P + encrypted relay</td>
-          <td>Optional account + Fluid cloud</td>
+          <td>Required (both ends) + Fluid cloud</td>
         </tr>
         <tr>
           <td><strong>Gamepads &amp; co-op gaming</strong></td>
           <td>Yes (core purpose)</td>
           <td>Not built as a co-op gaming service</td>
           <td>Yes</td>
-          <td>Limited</td>
+          <td>Supported on all plans</td>
         </tr>
       </tbody>
     </table>
@@ -222,7 +222,7 @@
 
   <h2>Be clear on the use case: gaming vs Mac work</h2>
   <p>Parsec is built for low-latency PC gaming, creative studio teams on Windows/macOS desktops, and game controller passthrough. Traversal is <strong>not</strong> a game-streaming app: it controls macOS 14+ Macs only (no Windows or Linux host) and has no free tier or free trial ($7.99/month or $39.99 once; Mac helper is free; App Store refund policies are Apple's).</p>
-  <p>Where Traversal replaces Parsec Warp ($9.99/month, $100/year) cleanly is for a single Mac owner who wants <strong>4:4:4 sharp text and up to 120 fps on an iPhone or iPad on their home network</strong> for coding, editing timelines, Terminal or checking renders, with no vendor account and a $39.99 one-time payment (less than five months of Parsec Warp). See our <a href="/remote-desktop-for-designers-mac/">measured 4:4:4 vs 4:2:0 Apple M4 Max test</a>.</p>
+  <p>Where Traversal replaces Parsec Warp ($9.99/month, or $99.96/year billed annually; note that Parsec Warp 4:4:4 requires a Windows host and is not supported on Mac hosts) cleanly is for a single Mac owner who wants <strong>4:4:4 sharp text and up to 120 fps on an iPhone or iPad on their home network</strong> for coding, editing timelines, Terminal or checking renders, with no vendor account and a $39.99 one-time payment (less than five months of Parsec Warp). See our <a href="/remote-desktop-for-designers-mac/">measured 4:4:4 vs 4:2:0 Apple M4 Max test</a>.</p>
 
   <h3>Sources checked</h3>
   <ol class="sources-list">
@@ -237,7 +237,7 @@
     <h3>What is the best Parsec alternative for streaming a Windows gaming PC to an iPhone?</h3>
     <p>Moonlight with Sunshine is the standard free, open-source game-streaming stack for Windows PCs to iPhone and iPad. Traversal controls macOS 14+ Macs only.</p>
     <h3>Does Traversal support 4:4:4 colour like Parsec Warp?</h3>
-    <p>Yes, on your home network Traversal Sharp Text uses HEVC Main 4:4:4 at up to 120 fps (1.5x the bitrate of 4:2:0) for $39.99 once, compared to Parsec Warp at $9.99/month. Away from home over Tailscale, Traversal uses standard 4:2:0 at up to 60 fps and 10 Mbps.</p>
+    <p>Yes, on your home network Traversal Sharp Text uses HEVC Main 4:4:4 at up to 120 fps (1.5x the bitrate of 4:2:0) for $39.99 once, compared to Parsec Warp at $9.99/month ($99.96/year, and Parsec Warp 4:4:4 requires a Windows host rather than a Mac host). Away from home over Tailscale, Traversal uses standard 4:2:0 at up to 60 fps and 10 Mbps.</p>
   </section>
 
   <section class="related">
