@@ -52,7 +52,7 @@
   }
 
   const film = $('top'), stage = $('stage'), clip = $('clip');
-  const play = v => { if (v && v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } };
+  const play = v => { if (v && v.paused) { if (v.preload === 'none') v.preload = 'metadata'; const p = v.play(); if (p && p.catch) p.catch(() => {}); } };
 
   /* Still page: the recording simply plays while it is on screen. */
   if (!motion || !film || !stage || !hasIO) {

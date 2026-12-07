@@ -47,8 +47,12 @@ h2 { font-size: clamp(2.125rem, 5.4vw + 0.7rem, 4.25rem); line-height: 1.05; let
 h3 { font-size: 1.3125rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.006em; }
 p { color: var(--ink-2); text-wrap: pretty; }
 .lede { font-size: clamp(1.1875rem, 0.9vw + 1rem, 1.5rem); line-height: 1.36; letter-spacing: -0.003em; max-width: 26em; text-wrap: balance; }
-.tag { color: var(--blue-hi); font-size: 0.9375rem; font-weight: 600; }
-.soon { display: inline-block; margin-left: 6px; color: var(--blue-hi); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; vertical-align: 1px; }
+.hero-sub { font-size: clamp(1.0625rem, 0.8vw + 0.95rem, 1.3125rem); line-height: 1.3; font-weight: 600; color: var(--blue-hi); letter-spacing: -0.008em; }
+.tag { color: var(--blue-hi); font-size: 1rem; font-weight: 600; }
+.fine { color: var(--ink-3); font-size: 1rem; line-height: 1.5; }
+.fine a, .lede a { color: var(--blue-hi); }
+.fine a:hover, .lede a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.soon { display: inline-block; margin-left: 6px; color: var(--blue-hi); font-size: 0.875rem; font-weight: 600; letter-spacing: 0; vertical-align: 1px; }
 
 /* Buttons */
 
@@ -194,9 +198,12 @@ p { color: var(--ink-2); text-wrap: pretty; }
 .steps { counter-reset: step; margin-top: clamp(40px, 6vw, 72px); display: grid; gap: 28px clamp(28px, 4vw, 56px); grid-template-columns: 1fr; justify-self: stretch; }
 @media (min-width: 880px) { .steps { grid-template-columns: repeat(3, 1fr); } }
 .steps li { counter-increment: step; display: grid; gap: 8px; align-content: start; padding-top: 20px; border-top: 1px solid var(--line); }
-.steps li::before { content: counter(step); font-size: 0.9375rem; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.steps li::before { content: counter(step); font-size: 1rem; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .steps a { color: var(--blue-hi); }
 .steps a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.guide-note { margin-top: 28px; color: var(--ink-2); font-size: 1rem; line-height: 1.55; max-width: 44em; }
+.guide-note a { color: var(--blue-hi); }
+.guide-note a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Footer */
 
@@ -216,6 +223,7 @@ p { color: var(--ink-2); text-wrap: pretty; }
 /* Motion */
 
 .motion #headline .w { display: inline-block; animation: word 1s var(--ease) backwards; animation-delay: calc(var(--i) * 70ms + 120ms); }
+.motion .film-copy .hero-sub { animation: settle 0.9s var(--ease) 0.56s backwards; }
 .motion .film-copy .lede { animation: settle 0.9s var(--ease) 0.66s backwards; }
 .motion .film-copy .actions { animation: settle 0.9s var(--ease) 0.78s backwards; }
 .motion .film .screen { animation: appear 1.2s ease-out 0.3s backwards; }
