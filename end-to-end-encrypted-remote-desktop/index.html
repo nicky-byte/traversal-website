@@ -215,12 +215,12 @@
   </div>
   <p class="verified">Verified 2026-12-07.</p>
 
-  <h2>How Traversal: Remote Desktop encrypts sessions (and an honest crypto note)</h2>
+  <h2>How Traversal: Remote Desktop encrypts sessions</h2>
   <ul>
     <li><strong>Direct pairing with no account:</strong> You pair your iPhone or iPad to your Mac once using a short-lived PIN shown physically on your Mac. Traversal keeps no user accounts, no cloud device list and no analytics.</li>
     <li><strong>Always-on encryption:</strong> Every session uses <strong>Curve25519</strong> key exchange, <strong>HKDF</strong> key derivation and <strong>AES-GCM</strong> authenticated encryption implemented through Apple CryptoKit. There is no unencrypted fallback mode.</li>
     <li><strong>Away from home via Tailscale:</strong> Traversal has no relay server. Outside home Wi-Fi, you install Tailscale on both your Mac and your iPhone/iPad. Per Tailscale's published architecture (https://tailscale.com/security), Tailscale coordinates WireGuard public keys and peer discovery (and encrypted DERP relays when direct UDP hole-punching fails), while WireGuard encrypts the tunnel end to end and Traversal's own CryptoKit layer stays encrypted inside it.</li>
-    <li><strong>Honest note on post-quantum key exchange:</strong> On 2026-12-04, Jump Desktop 10.17.21 shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) for desktop Fluid connections (https://docs.jumpdesktop.com/whats-new/changelog/jump-desktop/). Traversal currently uses classical Curve25519, HKDF and AES-GCM. Classical Curve25519 is standard today, not broken, but we state plainly where we stand rather than pretending we ship post-quantum exchange.</li>
+    <li><strong>Note on post-quantum key exchange:</strong> On 2026-12-04, Jump Desktop 10.17.21 shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) for desktop Fluid connections (https://docs.jumpdesktop.com/whats-new/changelog/jump-desktop/). Traversal currently uses classical Curve25519, HKDF and AES-GCM. Classical Curve25519 is standard today, not broken, but we state plainly where we stand rather than pretending we ship post-quantum exchange.</li>
   </ul>
 
   <h2>Five-question buyer checklist before trusting any remote desktop</h2>
@@ -232,7 +232,7 @@
     <li><strong>What is the business model?</strong> Running global video relays costs real money. Traversal charges $7.99/month or $39.99 once (with no free tier) and operates no relay servers, so there is no ad or data-monetisation incentive. Free open-source tools like HopToDesk, Sill, OpenScreens and Ferry Remote Desktop (0 analytics SDKs) are also transparent about funding.</li>
   </ol>
 
-  <h2>Honest limits of Traversal's architecture</h2>
+  <h2>Limits of Traversal's architecture</h2>
   <div class="limits-box">
     <p class="box-title">Where Traversal's security model is a trade-off</p>
     <p>Because Traversal has no relay server, it will not punch through a corporate firewall that blocks Tailscale. Because it has no account, there is no web admin console, no SSO, no audit logs and no ad-hoc remote support for strangers. And Traversal only supports Mac hosts (macOS 14+) from iPhone and iPad. If you need free cross-platform E2EE with file transfer, look at HopToDesk or self-hosted RustDesk.</p>

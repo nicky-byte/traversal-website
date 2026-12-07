@@ -13,7 +13,7 @@
 - Features: up to 120 frames a second and Sharp Text (full 4:4:4 colour) on the home network, standard 4:2:0 at up to 60 frames a second and at most 10 Mbps over Tailscale, Mac system sound, two-way shared clipboard for text and images, your Mac's Dock and app search on Home, full Mac keys (esc, F1 to F12, Command, Option, Control, Shift, arrows), Trackpad Mode (tap to click, two-finger tap to right click, two-finger scroll, pinch to zoom), hardware keyboard, mouse and trackpad support, several Macs, extra macOS desktops (Spaces), and a dedicated iPhone Duo layout.
 - Coming soon: Touch Mode (native macOS 27 touch input; not in the public Mac helper yet).
 
-## Honest limits (what Traversal does NOT do)
+## Limits (what Traversal does NOT do)
 
 - Mac hosts only (macOS 14 or later): does not control Windows or Linux PCs.
 - iPhone and iPad clients only: no Android app, no ChromeOS app, no Apple Watch app and no web browser viewer.
@@ -30,7 +30,7 @@
 - [Control a Mac from an iPhone](https://usetraversal.app/control-mac-from-iphone/): complete iPhone setup, three routes, Tailscale, Mac keys, Trackpad Mode and limits
 - [Control a Mac from an iPad](https://usetraversal.app/control-mac-from-ipad/): Sidecar vs Universal Control vs remote desktop, Magic Keyboard and comparison
 - [Remote desktop for Mac hub](https://usetraversal.app/remote-desktop-for-mac/): requirements, iMac and MacBook specifics, 120 fps and 4:4:4
-- [FAQ](https://usetraversal.app/faq/): setup, Mac helper, pricing, security, capabilities and honest refusals
+- [FAQ](https://usetraversal.app/faq/): setup, Mac helper, pricing, security, capabilities and limits
 - [Alternatives hub](https://usetraversal.app/alternatives/): every head-to-head and alternative page
 - [Troubleshooting hub](https://usetraversal.app/problems/): Mac sleep, Screen Sharing, blurry text, permissions and Wi-Fi lag
 - [Use cases hub](https://usetraversal.app/use-cases/): parents, developers, iPad coding, renders, creative review and presenting

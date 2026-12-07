@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mac remote desktop for designers: 4:4:4 colour test</title>
-<meta name="description" content="Measured Apple M4 Max HEVC 4:4:4 vs 4:2:0 colour test for Mac designers: PSNR numbers, 8x zooms, home vs Tailscale limits and honest rival table.">
+<meta name="description" content="Measured Apple M4 Max HEVC 4:4:4 vs 4:2:0 colour test for Mac designers: PSNR numbers, 8x zooms, home vs Tailscale limits and rival table.">
 <link rel="canonical" href="https://usetraversal.app/remote-desktop-for-designers-mac/">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
 <meta property="og:title" content="Mac remote desktop for designers: 4:4:4 colour test">
-<meta property="og:description" content="Measured Apple M4 Max HEVC 4:4:4 vs 4:2:0 colour test for Mac designers: PSNR numbers, 8x zooms, home vs Tailscale limits and honest rival table.">
+<meta property="og:description" content="Measured Apple M4 Max HEVC 4:4:4 vs 4:2:0 colour test for Mac designers: PSNR numbers, 8x zooms, home vs Tailscale limits and rival table.">
 <meta property="og:url" content="https://usetraversal.app/remote-desktop-for-designers-mac/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/chroma-444-vs-420-red-on-blue-8x.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -75,7 +75,7 @@
     {
       "@type": "Article",
       "headline": "Mac remote desktop for designers: 4:4:4 vs 4:2:0 colour test",
-      "description": "Measured Apple M4 Max HEVC 4:4:4 vs 4:2:0 colour test for Mac designers: PSNR numbers, 8x zooms, home vs Tailscale limits and honest rival table.",
+      "description": "Measured Apple M4 Max HEVC 4:4:4 vs 4:2:0 colour test for Mac designers: PSNR numbers, 8x zooms, home vs Tailscale limits and rival table.",
       "image": "https://usetraversal.app/assets/media/chroma-444-vs-420-red-on-blue-8x.png",
       "datePublished": "2026-12-07",
       "dateModified": "2026-12-07",
@@ -153,7 +153,7 @@
 <main>
   <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / Mac remote desktop for designers</p>
   <h1>Mac remote desktop for designers: 4:4:4 vs 4:2:0 colour test</h1>
-  <p class="meta-line">Published 2026-12-07. Checked 2026-12-07. Measured HEVC encoder test on Apple M4 Max, honest product boundaries and sourced rival table.</p>
+  <p class="meta-line">Published 2026-12-07. Checked 2026-12-07.</p>
 
   <p class="lede">UI designers, product designers and design-system engineers run into a specific remote desktop problem: thin 1 px rules, red error states, coloured Figma annotations and small inspector labels turn fuzzy or washed out long before photographs do. That blur comes from 4:2:0 chroma subsampling. Below is a measured Apple M4 Max hardware HEVC encoder test comparing the 4:4:4 profile <strong>Traversal: Remote Desktop</strong> uses for Sharp Text against standard 4:2:0, alongside the exact limits designers should know before buying.</p>
 
@@ -227,21 +227,21 @@
     <figcaption>8x zoom of the red-on-blue panel from the 1720 x 1210 test card. Top: original. Middle: HEVC Main 4:4:4 (Sharp Text profile). Bottom: standard HEVC 4:2:0, where sharing colour across 4 pixels visibly smears the red strokes into the blue background.</figcaption>
   </figure>
 
-  <p>The same effect appears on coloured Menlo code on a dark editor background. Look closely at the horizontal bars of the <code>=</code> signs and the thin vertical strokes of the blue, green and orange characters:</p>
+  <p>The same effect appears on 11 px coloured Menlo code on a dark editor background (5x nearest-neighbour zoom of the same four lines across original, 4:4:4 and 4:2:0). Look closely at the red and blue lines and the horizontal bars of the <code>=</code> signs:</p>
 
   <figure>
-    <img src="/assets/media/chroma-test-code-original.png" width="1600" height="336" loading="lazy" alt="Zoomed original reference crop showing blue, green and orange Menlo code text on a dark editor background with crisp, evenly saturated pixel edges.">
-    <figcaption>Original reference crop: coloured Menlo code on the dark editor background before encoding.</figcaption>
+    <img src="/assets/media/chroma-test-code-original.png" width="1550" height="360" loading="lazy" alt="5x nearest-neighbour zoom of the original reference crop showing four whole lines of 11 px Menlo code in red, blue, green and orange on a dark editor background with crisp, evenly saturated pixels.">
+    <figcaption>Original reference crop (5x zoom): four whole lines of 11 px Menlo code in red, blue, green and orange on the dark editor background before encoding.</figcaption>
   </figure>
 
   <figure>
-    <img src="/assets/media/chroma-test-code-444.png" width="1600" height="336" loading="lazy" alt="Zoomed crop of the same blue, green and orange Menlo code text after HEVC Main 4:4:4 encode and decode, preserving crisp edges and saturated colour on every character.">
-    <figcaption>HEVC Main 4:4:4 decode: per-pixel colour stays intact on thin glyphs and the coloured equals signs.</figcaption>
+    <img src="/assets/media/chroma-test-code-444.png" width="1550" height="360" loading="lazy" alt="5x nearest-neighbour zoom of the same four lines of 11 px Menlo code in red, blue, green and orange after HEVC Main 4:4:4 encode and decode, preserving crisp edges and saturated colour on every character.">
+    <figcaption>HEVC Main 4:4:4 decode (5x zoom): per-pixel colour stays intact on thin red, blue, green and orange glyphs.</figcaption>
   </figure>
 
   <figure>
-    <img src="/assets/media/chroma-test-code-420.png" width="1600" height="336" loading="lazy" alt="Zoomed crop of the same blue, green and orange Menlo code text after standard HEVC 4:2:0 encode and decode, showing grey desaturated bars on equals signs and colour bleed along character edges.">
-    <figcaption>Standard HEVC 4:2:0 decode: thin coloured strokes and equals signs lose saturation and bleed grey against the dark background.</figcaption>
+    <img src="/assets/media/chroma-test-code-420.png" width="1550" height="360" loading="lazy" alt="5x nearest-neighbour zoom of the same four lines of 11 px Menlo code after standard HEVC 4:2:0 encode and decode, showing washed-out grey strokes on the red and blue text and colour bleed along character edges.">
+    <figcaption>Standard HEVC 4:2:0 decode (5x zoom): red and blue strokes wash out toward grey and lose edge crispness against the dark background.</figcaption>
   </figure>
 
   <p>Want to test whatever remote desktop app you already use on your own Mac? Open our <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a> and look at it from your phone or iPad.</p>
@@ -250,7 +250,7 @@
   <p>Traversal works well on your home Wi-Fi for checking Figma layouts, inspecting spacing tokens, nudging components in Sketch or Affinity, reviewing design builds in Xcode or a browser, and copying UI screenshots back to your phone with the two-way image clipboard. Before paying for it, know the exact boundaries:</p>
 
   <div class="limits-box">
-    <p class="box-title">Honest product facts for Mac designers</p>
+    <p class="box-title">Product facts and limits for Mac designers</p>
     <ul>
       <li><strong>Sharp Text (4:4:4) and up to 120 fps are on the home network only:</strong> On local Wi-Fi, Traversal uses full 4:4:4 colour (giving a 4:4:4 stream 1.5 times the bitrate of 4:2:0) and up to 120 frames a second on ProMotion devices.</li>
       <li><strong>Away from home over Tailscale is 4:2:0 at up to 60 fps and at most 10 Mbps:</strong> Outside your home network, Traversal drops to standard 4:2:0 colour, capped at 60 frames a second and 10 Mbps so sessions stay responsive over cellular and remote Wi-Fi. If you need 4:4:4 away from home, Traversal does not do that today.</li>

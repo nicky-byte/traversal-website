@@ -145,7 +145,7 @@
 <main>
   <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / Headless Mac</p>
   <h1>Run a headless Mac and reach it with remote desktop</h1>
-  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Honest guide covering display detection, HDMI dummy plugs and FileVault.</p>
+  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Display detection, HDMI dummy plugs and FileVault.</p>
 
   <p class="lede">Running a Mac headless (a Mac mini or Mac Studio with no physical monitor, keyboard or mouse attached) exposes four macOS traps that desktop users never see: <strong>no display framebuffer</strong>, <strong>FileVault pre-boot lockouts</strong>, <strong>Screen Recording dialogs nobody can click</strong>, and <strong>automatic sleep</strong>. Here is how to solve each one cleanly without relying on unconfirmed virtual-display promises.</p>
 
@@ -166,7 +166,7 @@
   </ol>
 
   <h2>Trap 3: FileVault and auto-login after a reboot</h2>
-  <p>If <strong>FileVault</strong> full-disk encryption is ON and your headless Mac restarts after a power outage or macOS update, macOS stops at the pre-boot decryption screen. Neither Traversal Host nor Tailscale runs until someone decrypts the volume. Think honestly about your physical security model:</p>
+  <p>If <strong>FileVault</strong> full-disk encryption is ON and your headless Mac restarts after a power outage or macOS update, macOS stops at the pre-boot decryption screen. Neither Traversal Host nor Tailscale runs until someone decrypts the volume. Weigh your physical security model carefully:</p>
   <ul>
     <li>If the Mac sits in a physically secure home and unattended reboot recovery matters most, turning FileVault off and enabling Automatic Login (with Traversal Host set to Open at Login) lets the Mac boot straight back into your desktop after a power cut.</li>
     <li>If you require FileVault on for theft protection, keep a keyboard/monitor accessible for post-reboot unlocks, or use <code>sudo fdesetup authrestart</code> for planned software restarts that bypass the pre-boot password once.</li>
