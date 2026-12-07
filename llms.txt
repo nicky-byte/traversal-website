@@ -10,7 +10,7 @@
 - Setup: install Traversal Host on the Mac, grant Screen Recording and Accessibility permissions, pair once with a PIN shown on the Mac, and tap the Mac on Home. No Traversal account, no router settings and no port forwarding.
 - Networking: connects directly over local Wi-Fi at home (up to 120 frames a second and Sharp Text full 4:4:4 colour, given 1.5 times the bitrate of 4:2:0). Away from home (cellular or remote Wi-Fi), connects directly through Tailscale (free personal plan) installed on both devices, streaming standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps. Traversal operates no relay server.
 - Security and privacy: end-to-end encrypted using Curve25519, HKDF and AES-GCM through Apple CryptoKit. No accounts, no relay servers, no analytics. Reconnects automatically if the network drops while the Mac stays awake.
-- Features: up to 120 frames a second and Sharp Text (full 4:4:4 colour) on the home network, standard 4:2:0 at up to 60 frames a second and at most 10 Mbps over Tailscale, Mac system sound, two-way shared clipboard for text and images, your Mac's Dock and app search on Home, full Mac keys (esc, F1 to F12, Command, Option, Control, Shift, arrows), Trackpad Mode (tap to click, two-finger tap to right click, two-finger scroll, pinch to zoom), hardware keyboard, mouse and trackpad support, several Macs, extra macOS desktops (Spaces), and a dedicated iPhone Duo layout.
+- Features: up to 120 frames a second and Sharp Text (full 4:4:4 colour) on the home network, standard 4:2:0 at up to 60 frames a second and at most 10 Mbps over Tailscale, Mac system sound, two-way shared clipboard for text and images, your Mac's Dock and app search on Home, an accessory bar above the iOS keyboard (esc, tab, Shift, Control, Option, Command, arrows) plus a switchable full 6-row on-screen Mac keyboard with esc and F1 to F12 across the top row, Trackpad Mode (tap to click, two-finger tap to right click, two-finger scroll, pinch to zoom), hardware keyboard, mouse and trackpad support, several Macs, extra macOS desktops (Spaces), and a dedicated iPhone Duo layout.
 - Coming soon: Touch Mode (native macOS 27 touch input; not in the public Mac helper yet).
 
 ## Limits (what Traversal does NOT do)
@@ -18,7 +18,7 @@
 - Mac hosts only (macOS 14 or later): does not control Windows or Linux PCs.
 - iPhone and iPad clients only: no Android app, no ChromeOS app, no Apple Watch app and no web browser viewer.
 - No file transfer or remote printing (shared clipboard moves text and images only).
-- No virtual display or second-monitor extension (mirrors your Mac's existing screen; does not confirm multiple physical monitor switching).
+- Not an extended second monitor (streams your Mac desktop rather than extending it onto your iPhone or iPad as a second screen).
 - No Apple Pencil input, no microphone passthrough and no wake-from-sleep / Wake-on-LAN feature.
 - Single-user personal Mac tool (no team console, no multi-user concurrent Mac sessions, no ad-hoc helpdesk codes).
 
@@ -39,7 +39,7 @@
 - [Features hub](https://usetraversal.app/features/): shipped Traversal features, home vs Tailscale limits and explicit boundaries
 - [iPad remote desktop hub](https://usetraversal.app/ipad/): iPad-to-Mac guides, Screen Sharing, remote control and Mac mini
 - [Head-to-head comparisons hub](https://usetraversal.app/vs/): direct sourced comparisons with the 2026 Mac cohort
-- [Mac app shortcuts hub](https://usetraversal.app/shortcuts/): 12 verified macOS app shortcut guides sourced from official docs
+- [Mac app shortcuts hub](https://usetraversal.app/shortcuts/): 12 macOS app shortcut guides citing vendor shortcut docs or the app's own menus
 - [Guías en español (Spanish hub)](https://usetraversal.app/es/): Spanish guides for controlling a Mac from iPhone and iPad
 
 ## Pricing and category pages
