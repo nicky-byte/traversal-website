@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mac remote desktop latency: what Traversal measured</title>
+<meta name="description" content="Measured loopback pipeline latency on Traversal: 24 to 27 ms key-to-screen at home (4:4:4) and 31 to 39 ms away (4:2:0), before network and screen time.">
+<link rel="canonical" href="https://usetraversal.app/mac-remote-desktop-latency/">
+<meta name="theme-color" content="#0A84FF">
+<meta name="color-scheme" content="only light">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Mac remote desktop latency: what Traversal measured">
+<meta property="og:description" content="Measured loopback pipeline latency on Traversal: 24 to 27 ms key-to-screen at home (4:4:4) and 31 to 39 ms away (4:2:0), before network and screen time.">
+<meta property="og:url" content="https://usetraversal.app/mac-remote-desktop-latency/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://usetraversal.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Remote desktop on cellular",
+          "item": "https://usetraversal.app/remote-desktop-on-cellular/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Mac remote desktop latency",
+          "item": "https://usetraversal.app/mac-remote-desktop-latency/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Mac remote desktop latency: what Traversal measured",
+      "description": "Measured loopback pipeline latency on Traversal: 24 to 27 ms key-to-screen at home (4:4:4) and 31 to 39 ms away (4:2:0), before network and screen time.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "mainEntityOfPage": "https://usetraversal.app/mac-remote-desktop-latency/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are these latency figures a real Wi-Fi or 5G glass-to-glass camera test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Both Traversal Host and the iPhone 17 Pro simulator ran on the same Apple silicon MacBook Pro over loopback. These figures measure Traversal's software, hardware encode/decode and playout pipeline before real Wi-Fi, Tailscale or cellular network time and before a physical device's touch sensor and screen scanout time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is Traversal's latency lower while typing than while passively watching?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When you sit back and watch without typing or touching the screen, Traversal holds a smoothing buffer of about 40 to 65 ms so playback stays steady across wireless jitter. The moment you type, tap or drag, that playout cushion drops to a few milliseconds so input feels responsive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the away-from-home 4:2:0 setting encode slightly slower than home 4:4:4?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For away-from-home sessions over mobile data and Tailscale, Traversal turns on strict hardware bitrate control so the stream stays under its 10 Mbps ceiling. On Apple silicon, that strict rate-control mode takes about 8.3 to 8.4 ms per frame to encode, compared with about 5.4 to 5.5 ms in home Sharp Text 4:4:4 mode."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top-nav" id="header">
+  <div class="top-nav-pill">
+    <a class="brand" href="/">
+      <img class="brand-mark" src="/assets/icon.png" width="28" height="28" alt="">
+      <span class="brand-name">Traversal</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+
+    <a class="nav-download" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main id="main">
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / <a href="/remote-desktop-on-cellular/">Remote desktop on cellular</a> / Mac remote desktop latency</p>
+  <h1>Mac remote desktop latency: what Traversal measured</h1>
+  <p class="meta-line">Published 2026-12-08. Measured 2026-12-08. Same-Mac loopback pipeline measurements on Traversal: Remote Desktop.</p>
+
+  <p class="lede"><strong>Short answer:</strong> on one Mac with the iPhone simulator (no network and no phone screen), a key press reached the screen in about <strong>24 to 27 ms</strong> (median) at home with Sharp Text and about <strong>31 to 39 ms</strong> with the away-from-home settings. A real setup adds your network time and your device's touch and screen time.</p>
+
+  <h2>Headline results by profile and workload</h2>
+  <p>Each row below reflects 120 synthetic key presses and roughly 3,200 steady-state frames at 1206 x 2622 pixels and 60 Hz on one Mac over loopback, with zero dropped frames and zero packet resends. Figures are rounded to one decimal place.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Profile and workload</th>
+          <th>Key press to screen p50 / p95</th>
+          <th>Capture to screen while interacting p50 / p95</th>
+          <th>Capture to decode p50</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>At home Sharp Text (4:4:4), still screen</strong></td>
+          <td>24.4 ms / 31.8 ms</td>
+          <td>15.2 ms / 15.5 ms</td>
+          <td>9.7 ms</td>
+        </tr>
+        <tr>
+          <td><strong>At home Sharp Text (4:4:4), scrolling screen</strong></td>
+          <td>26.7 ms / 34.2 ms</td>
+          <td>17.5 ms / 17.8 ms</td>
+          <td>9.4 ms</td>
+        </tr>
+        <tr>
+          <td><strong>Away from home (4:2:0, max 10 Mbps), still screen</strong></td>
+          <td>39.0 ms / 46.3 ms</td>
+          <td>30.5 ms / 30.8 ms</td>
+          <td>11.3 ms</td>
+        </tr>
+        <tr>
+          <td><strong>Away from home (4:2:0, max 10 Mbps), scrolling screen</strong></td>
+          <td>31.0 ms / 38.4 ms</td>
+          <td>22.2 ms / 22.5 ms</td>
+          <td>11.5 ms</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="verified">Measured 2026-12-08 on one Apple silicon MacBook Pro (macOS 27.3) with the iPhone 17 Pro simulator at 1206 x 2622 and 60 Hz over loopback. Network transit, touch-sensor delay and physical display scanout are not included.</p>
+
+  <h2>Where the milliseconds go (per-stage medians)</h2>
+  <p>This breakdown compares the interactive per-stage medians (p50) for one home run and one away-from-home run (scrolling screen). Queuing each reassembled frame for decode added 0.1 ms in both runs. Because medians are computed stage by stage, individual rows do not add up identically to the total median.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Pipeline stage (median)</th>
+          <th>At home Sharp Text (4:4:4)</th>
+          <th>Away from home (4:2:0)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Encode (hardware HEVC)</strong></td>
+          <td>5.4 ms</td>
+          <td>8.4 ms</td>
+        </tr>
+        <tr>
+          <td><strong>Send from Mac host</strong></td>
+          <td>0.3 ms</td>
+          <td>0.0 ms</td>
+        </tr>
+        <tr>
+          <td><strong>Network on the same Mac (loopback)</strong></td>
+          <td>0.1 ms</td>
+          <td>0.1 ms</td>
+        </tr>
+        <tr>
+          <td><strong>Decode (hardware HEVC)</strong></td>
+          <td>3.4 ms</td>
+          <td>2.9 ms</td>
+        </tr>
+        <tr>
+          <td><strong>Wait for the screen</strong></td>
+          <td>8.2 ms</td>
+          <td>10.8 ms</td>
+        </tr>
+        <tr>
+          <td><strong>Total capture to screen (interacting)</strong></td>
+          <td><strong>17.5 ms</strong></td>
+          <td><strong>22.2 ms</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="verified">Measured 2026-12-08 (1,752 interactive frames per run). Key-press totals also include waiting for the next 60 Hz host frame capture (about 8.3 to 8.8 ms median).</p>
+
+  <h2>Why watching, typing and away-from-home settings behave differently</h2>
+  <ul>
+    <li><strong>The playout smoothing cushion:</strong> While you sit back and watch without touching or typing, Traversal holds a larger smoothing buffer (about 40 to 65 ms capture-to-screen in these runs) so video stays steady across wireless jitter. The moment you type, tap or drag, that playout cushion drops to a few milliseconds so the next decoded frame lands right on the upcoming screen refresh.</li>
+    <li><strong>Why away-from-home settings encode slower:</strong> On away-from-home sessions over Tailscale, Traversal enables strict hardware bitrate control so the 4:2:0 stream respects its 10 Mbps mobile-data ceiling. On Apple silicon, strict rate control takes about 8.3 to 8.4 ms per frame to encode, compared with about 5.4 to 5.5 ms for home Sharp Text (4:4:4). Decoding 4:2:0 is slightly faster (about 2.7 to 2.9 ms vs 3.4 to 3.6 ms), and independent 60 Hz capture-to-display phase alignment explains why the still and scrolling away runs differed by about 8.3 ms in screen wait.</li>
+  </ul>
+
+  <h2>How we measured this (and what this test does not cover)</h2>
+  <p>We ran an Apple silicon MacBook Pro on macOS 27.3 with the iPhone 17 Pro simulator at <strong>1206 x 2622 pixels and 60 Hz</strong>. Each run measured <strong>120 synthetic key presses</strong> and about <strong>3,200 frames</strong> on a single shared kernel clock using a debug-build instrumentation probe that is excluded from App Store release builds. To avoid disturbing physical monitors, the test host generated desktop text frames in memory right before hardware HEVC encoding.</p>
+
+  <div class="limits-box">
+    <p class="box-title">Caveats to read before drawing conclusions</p>
+    <ul>
+      <li><strong>Same Mac over loopback (no network time):</strong> Both the Mac host and the simulator ran on one Mac. Real Wi-Fi, Tailscale and cellular links add your actual network round-trip time on top of these numbers.</li>
+      <li><strong>No physical touch sensor or display scanout:</strong> We have not run a high-speed camera glass-to-glass test on a physical iPhone or iPad yet. Presentation time is recorded at the client's display refresh target after hardware decode, before physical touch sampling and panel scanout.</li>
+      <li><strong>Simulator 60 Hz vs real 120 Hz screens:</strong> The simulator is capped at 60 Hz, so waiting for the next host frame and the next screen refresh happens in 16.7 ms steps. On a real 120 Hz iPhone or iPad at home, the display refreshes twice as often, so the wait-for-screen portion is shorter.</li>
+    </ul>
+  </div>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Are these latency figures a real Wi-Fi or 5G glass-to-glass camera test?</h3>
+    <p>No. Both Traversal Host and the iPhone 17 Pro simulator ran on the same Apple silicon MacBook Pro over loopback. These figures measure Traversal's software, hardware encode/decode and playout pipeline before real Wi-Fi, Tailscale or cellular network time and before a physical device's touch sensor and screen scanout time.</p>
+    <h3>Why is Traversal's latency lower while typing than while passively watching?</h3>
+    <p>When you sit back and watch without typing or touching the screen, Traversal holds a smoothing buffer of about 40 to 65 ms so playback stays steady across wireless jitter. The moment you type, tap or drag, that playout cushion drops to a few milliseconds so input feels responsive.</p>
+    <h3>Why does the away-from-home 4:2:0 setting encode slightly slower than home 4:4:4?</h3>
+    <p>For away-from-home sessions over mobile data and Tailscale, Traversal turns on strict hardware bitrate control so the stream stays under its 10 Mbps ceiling. On Apple silicon, that strict rate-control mode takes about 8.3 to 8.4 ms per frame to encode, compared with about 5.4 to 5.5 ms in home Sharp Text 4:4:4 mode.</p>
+  </section>
+
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/remote-desktop-data-usage/">Remote desktop data usage (measured MB per hour)</a></li>
+      <li><a href="/remote-desktop-on-cellular/">Remote desktop on cellular data</a></li>
+      <li><a href="/remote-desktop-lag-on-wifi/">Remote desktop lag on Wi-Fi: how to fix it</a></li>
+      <li><a href="/guides/">All Mac remote desktop guides</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once (no free tier). Free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <a class="brand footer-brand" href="/">
+        <img class="brand-mark" src="/assets/icon.png" width="48" height="48" alt="">
+        <span class="brand-name">Traversal</span>
+      </a>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <ul class="footer-col">
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/compare/">Compare</a></li>
+          <li><a href="/control-mac-from-iphone/">iPhone guide</a></li>
+          <li><a href="/control-mac-from-ipad/">iPad guide</a></li>
+          <li><a href="/remote-desktop-one-time-purchase/">Pricing</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+        <ul class="footer-col">
+          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
+          <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
+          <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>
+          <li><a href="mailto:hello@usetraversal.app">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+</body>
+</html>
