@@ -185,7 +185,7 @@
           "name": "Which app works best on a headless Mac mini?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Screens 5 (5.10+), Sill, OpenScreens, taco and Jump Desktop all document virtual display features for headless Mac minis. For Traversal on a Mac mini, enable Screen Recording and Accessibility during initial setup, disable automatic sleep in Energy Saver, and check FileVault reboot behaviour."
+            "text": "Traversal Host creates its own virtual display shaped to your iPhone or iPad (plus extra desktops you can add and switch between in the stream), so a headless Mac mini needs no dummy HDMI plug. Screens 5 (5.10+), Sill, OpenScreens, taco and Jump Desktop also document virtual display features. For Traversal on a Mac mini, enable Screen Recording and Accessibility during initial setup, disable automatic sleep in Energy Saver, and check FileVault reboot behaviour."
           }
         },
         {
@@ -334,7 +334,7 @@
 
   <div class="limits-box">
     <p class="box-title">Traversal limits to keep in mind</p>
-    <p>Traversal controls Macs on macOS 14 or later from iPhone and iPad only (no Windows or Linux hosts, no Android or browser clients). It has no free tier and no free trial. It has no virtual display or second-monitor mode, has no Apple Pencil support, cannot wake a sleeping Mac, requires Traversal Host installed on the Mac, and requires installing Tailscale on both devices for access away from home. (File access works through the iPhone and iPad Files app rather than drag-and-drop inside the live stream.)</p>
+    <p>Traversal controls Macs on macOS 14 or later from iPhone and iPad only (no Windows or Linux hosts, no Android or browser clients). It has no free tier and no free trial. It does not turn your iPhone or iPad into a Sidecar-style extra monitor beside the Mac's own screen, has no Apple Pencil support, cannot wake a sleeping Mac, requires Traversal Host installed on the Mac, and requires installing Tailscale on both devices for access away from home. (File access works through the iPhone and iPad Files app rather than drag-and-drop inside the live stream.)</p>
   </div>
   <p class="verified">Checked 2026-12-04. Every feature and price cell above comes from the vendor URLs printed in full below.</p>
 
@@ -596,7 +596,7 @@
         </tr>
         <tr>
           <td>Virtual displays</td>
-          <td>No (extra Spaces only)</td>
+          <td><strong>Yes, shaped to your device (plus extra desktops)</strong></td>
           <td>Yes</td>
           <td>Paid (Pro)</td>
           <td>Yes</td>
@@ -641,7 +641,7 @@
       </tbody>
     </table>
   </div>
-  <p class="verified">Checked 2026-12-04. Notice that several rows (virtual display, wake, Apple Pencil, free tier) show competitors winning outright.</p>
+  <p class="verified">Checked 2026-12-04. Notice that several rows (wake, Apple Pencil, free tier) show competitors winning outright.</p>
 
   <h2>Where Traversal actually stands</h2>
   <p>No single feature on Traversal's spec sheet belongs to one app alone. Every individual item exists in at least one competitor, and several exist for free. What actually survives for Traversal is a specific combination:</p>
@@ -699,7 +699,7 @@
     <h3>Is a remote desktop relay server safe?</h3>
     <p>Modern relays from vendors such as Remio, taco, Jump Desktop and Scry encrypt the video and input stream end to end so the relay cannot view your pixels or keystrokes. However, a relay still handles connection setup and metadata, and creates a third-party service dependency. Direct peer-to-peer apps over Tailscale (Traversal, Sill, Ferry, OpenScreens) avoid vendor relays altogether.</p>
     <h3>Which app works best on a headless Mac mini?</h3>
-    <p>Screens 5 (5.10+), Sill, OpenScreens, taco and Jump Desktop all document virtual display features for headless Mac minis. For Traversal on a Mac mini, enable Screen Recording and Accessibility during initial setup, disable automatic sleep in Energy Saver, and check FileVault reboot behaviour.</p>
+    <p>Traversal Host creates its own virtual display shaped to your iPhone or iPad (plus extra desktops you can add and switch between in the stream), so a headless Mac mini needs no dummy HDMI plug. Screens 5 (5.10+), Sill, OpenScreens, taco and Jump Desktop also document virtual display features. For Traversal on a Mac mini, enable Screen Recording and Accessibility during initial setup, disable automatic sleep in Energy Saver, and check FileVault reboot behaviour.</p>
     <h3>Can any of these apps control a Windows PC as well as a Mac?</h3>
     <p>Yes. Jump Desktop, Screens 5, Remio, Scry, Ferry Remote Desktop and OpenScreens all connect to Windows PCs in addition to Macs. Traversal, taco and official Sill are Mac-host only.</p>
   </section>

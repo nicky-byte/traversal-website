@@ -8,6 +8,10 @@ Confirmed by the owner from the app code (branch `design-1207`); these two featu
 
 1. **Your Mac in the Files app:** Traversal adds the paired Mac to the iPhone and iPad Files app (an iOS File Provider). The Mac's Home folder, Macintosh HD and connected drives show up there; you can open a file, save one, or move it, without starting a stream. Use the homepage's existing "Your Mac in Files" wording as the reference and do not claim more (no sync engine, no speeds, no size limits, no cloud, no background transfers unless the homepage states it).
 2. **Your device as the Mac's microphone:** Mac apps can use the iPhone or iPad as a microphone through the "Traversal Microphone" audio driver, which the user installs from Traversal Host on the Mac (their own step). The device only records while a Mac app is actually listening to it.
+3. **Virtual display and extra desktops (from `Host/VirtualDisplay.swift` and Client "Add Desktop"):**
+   - Traversal Host creates its own virtual display shaped to the iPhone or iPad, so the whole Mac desktop (menu bar, Dock, windows) fits the device's screen, and a headless Mac or Mac mini needs no dummy HDMI plug. While streaming, the Mac's own screen mirrors that display.
+   - Users can add extra desktops ("Add Desktop") and switch between them inside the stream.
+   - **NOT YET shipped (do not claim, do not promise, and do not write "coming soon"):** using the iPhone or iPad as a Sidecar-style extra monitor that extends the Mac while you keep working on the Mac's own screen, and any USB cable connection. The owner has asked for this feature and it is being built; keep it completely out of site claims until it ships.
 
 > **Resolved on 2026-12-07:** Owner approved publishing Traversal's pricing ($7.99 USD/month and $39.99 USD once, no free tier, no free trial, no built-in demo in the release build; free Traversal Host for macOS 14+). The price-approval open item has been removed.
 
@@ -32,7 +36,7 @@ Confirmed by the owner from the app code (branch `design-1207`); these two featu
 
 The research folder flagged these items as unconfirmed in `GOAL.md`, so the site deliberately refuses or omits them until the owner confirms:
 
-1. **What `extra desktops` means vs multiple physical monitors:** `GOAL.md` lists `extra desktops` (implemented as macOS Spaces). Confirm whether Traversal supports switching between multiple physical monitors plugged into one Mac, and whether it has any software virtual display support. Until confirmed, all pages state "no virtual display" and "multiple physical monitor switching not confirmed".
+1. **Multiple physical monitors and future Sidecar-style extra monitor / USB cable:** Virtual display creation (shaped to your device, mirroring on the Mac's own screen, plus `"Add Desktop"` extra desktops) is now confirmed and documented sitewide. Two items remain unshipped/unconfirmed and must NOT be claimed or promised (no `"coming soon"`): using the iPhone/iPad as a Sidecar-style extra monitor beside the Mac's own screen, USB cable connections, and switching across multiple physical monitors plugged into one Mac.
 2. **Lifetime major-version policy:** `/remote-desktop-lifetime-license/` states that the $39.99 purchase does not renew and covers the current release without making unverified promises about separate future sequels. Owner can tighten wording once policy is final.
 3. **Unattended access past reboot / FileVault / lock screen:** Pages do not promise lock-screen password entry or post-reboot unattended survival until tested on hardware.
 4. **Silent-switch audio behaviour & clipboard images over Tailscale:** Flagged as unconfirmed in `long-tail-map.md`; no unsupported promise was made.
