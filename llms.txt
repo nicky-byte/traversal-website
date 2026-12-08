@@ -40,6 +40,7 @@
 - [Head-to-head comparisons hub](https://usetraversal.app/vs/): direct sourced comparisons with the 2026 Mac cohort
 - [Mac app shortcuts hub](https://usetraversal.app/shortcuts/): 12 macOS app shortcut guides citing vendor shortcut docs or the app's own menus
 - [Guías en español (Spanish hub)](https://usetraversal.app/es/): Spanish guides for controlling a Mac from iPhone and iPad
+- [Anleitungen auf Deutsch (German hub)](https://usetraversal.app/de/): German guides for Mac remote desktop from iPhone and iPad without an account or relay server
 
 ## Pricing and category pages
 
@@ -177,6 +178,13 @@
 - [Controlar un Mac desde iPad (y Mac mini)](https://usetraversal.app/es/controlar-mac-desde-ipad/)
 - [Escritorio remoto para Mac (2026)](https://usetraversal.app/es/escritorio-remoto-mac/)
 - [Escritorio remoto para Mac sin cuenta](https://usetraversal.app/es/escritorio-remoto-sin-cuenta/)
+
+## Anleitungen auf Deutsch (German)
+
+- [Traversal auf Deutsch (Übersicht)](https://usetraversal.app/de/): German hub for controlling a Mac (macOS 14+) from iPhone and iPad
+- [Remote Desktop ohne Anmeldung für Mac](https://usetraversal.app/de/remote-desktop-ohne-anmeldung/): direct no-account, no-relay Mac remote desktop comparison in German
+- [Mac mit iPhone fernsteuern](https://usetraversal.app/de/mac-mit-iphone-fernsteuern/): three routes, macOS Bildschirmfreigabe, free alternatives, three-step Traversal setup and Tailscale in German
+- [Mac mit iPad steuern (Remote Desktop Mac from iPad)](https://usetraversal.app/de/mac-mit-ipad-steuern/): Sidecar vs Universelle Steuerung vs remote desktop, Magic Keyboard and headless Mac mini in German
 
 ## Support and downloads
 
