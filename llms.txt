@@ -106,7 +106,7 @@
 - [Remote desktop without port forwarding](https://usetraversal.app/remote-desktop-without-port-forwarding/)
 - [Remote desktop without an account](https://usetraversal.app/remote-desktop-without-account/)
 - [Remote desktop on cellular data](https://usetraversal.app/remote-desktop-on-cellular/)
-- [Remote desktop data usage](https://usetraversal.app/remote-desktop-data-usage/): measured on Traversal (2026-12-08, host-side bytes at 1146 x 1776 HEVC) at about 4 to 10 MB/hour idle or reading, 45 MB/hour typing code, 1.8 GB/hour nonstop scrolling and 2.4 GB/hour full-screen video away from home (excluding cellular/Tailscale overhead)
+- [Remote desktop data usage](https://usetraversal.app/remote-desktop-data-usage/): measured on Traversal (2026-12-08, host-side bytes at 1146 x 1776 HEVC) at about 4 to 10 MB/hour idle or reading, 44 MB/hour typing code, 1.8 GB/hour nonstop scrolling and 2.4 GB/hour full-screen video away from home (excluding cellular/Tailscale overhead)
 - [Remote desktop while travelling](https://usetraversal.app/remote-desktop-while-travelling/)
 - [Use your Mac from a hotel room](https://usetraversal.app/remote-desktop-from-a-hotel/)
 - [Control your Mac from another room](https://usetraversal.app/control-mac-from-another-room/)
