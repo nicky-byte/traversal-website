@@ -47,12 +47,11 @@ The research folder flagged these items as unconfirmed in `GOAL.md`, so the site
 
 ## 4. Conditional pages NOT built yet (blocked on real measurements)
 
-Per `seo-build-brief.md` item 4, no numbers were invented. These two conditional pages remain `BLOCKED ON A MEASUREMENT` in `PLAN-LEDGER.md` until real on-device network measurements exist:
+Per `seo-build-brief.md` item 4, no numbers were invented. `/remote-desktop-data-usage/` was unblocked and built on 2026-12-08 using real host-side byte measurements (`DATA-USAGE-MEASUREMENTS.md`); one conditional page remains `BLOCKED ON A MEASUREMENT` in `PLAN-LEDGER.md` until real on-device network measurements exist:
 
 | Conditional page | What measurement / evidence is required before building |
 |---|---|
 | `/mac-remote-desktop-latency/` | A reproducible glass-to-glass / keypress-to-character input latency measurement (named Mac model, named iPhone/iPad model, camera/timestamp method, median and worst across 6 network rows: Ethernet-to-5GHz Wi-Fi, Wi-Fi-to-Wi-Fi, 5G Tailscale, 4G LTE Tailscale, throttled hotspot, cross-region) |
-| `/remote-desktop-data-usage/` | Real measured megabytes per hour over 5G/LTE at a named resolution, frame rate and workload (static reading/coding vs active scrolling vs video playback) |
 
 ---
 
@@ -60,7 +59,7 @@ Per `seo-build-brief.md` item 4, no numbers were invented. These two conditional
 
 1. **60 to 90 second YouTube demo video: 4:4:4 vs 4:2:0 side by side** (`ACTION-PLAN.md` section 2c): highest-leverage off-site asset in the research (modelled on Sill's 83-second video that reached 790K views). Record real Mac small text/code at 4:4:4 vs 4:2:0 and embed/link on `/features/sharp-text/`, `/problems/blurry-text-remote-desktop/` and `/compare/`.
 2. **Live over-the-network Xcode/Terminal 4:4:4 vs 4:2:0 captures:** Encoder-level Apple M4 Max HEVC 4:4:4 vs 4:2:0 renders are published on `/remote-desktop-for-designers-mac/`; capturing full-app over-Wi-Fi screenshots on real devices will further strengthen `/problems/blurry-text-remote-desktop/`, `/compare/` and `/remote-desktop-for-developers-mac/`.
-3. **Cellular MB/hour & carrier latency log** (5G, LTE, throttled hotspot) to enrich `/remote-desktop-on-cellular/` and unlock `/remote-desktop-data-usage/`.
+3. **Live carrier latency & cellular overhead log** (5G, LTE, throttled hotspot): host-side MB/hour measurements were completed and published on `/remote-desktop-data-usage/` (2026-12-08) and linked from `/remote-desktop-on-cellular/`; live over-the-air cellular round-trip latency and real-network overhead measurements remain open to further enrich `/remote-desktop-on-cellular/` and `/remote-desktop-data-usage/`.
 4. **50-keypress typing latency & 20-click 44pt Trackpad Mode precision log** to enrich `/use-iphone-as-keyboard-for-mac/` and `/use-iphone-as-mouse-for-mac/`.
 5. **Measure home page LCP after deploy** (Audit Finding 8): verify live Chrome DevTools / PageSpeed Insights field & lab metrics on the v5d home page.
 6. **Add UTM parameters or App Store campaign tokens** (Audit Finding 12): optional owner decision if you want to attribute App Store installs per guide.
@@ -72,7 +71,7 @@ Per `seo-build-brief.md` item 4, no numbers were invented. These two conditional
 Per hard rules, nothing was pushed, merged, submitted or pinged:
 
 1. **Review and merge `seo-1207` into `main`**, then push to GitHub Pages.
-2. **Ping IndexNow** after publishing (`https://api.indexnow.org/indexnow?url=...&key=983879886a6ae34cfef79fc762b96b63`) and submit `https://usetraversal.app/sitemap.xml` (120 canonical URLs) in Google Search Console and Bing Webmaster Tools.
+2. **Ping IndexNow** after publishing (`https://api.indexnow.org/indexnow?url=...&key=983879886a6ae34cfef79fc762b96b63`) and submit `https://usetraversal.app/sitemap.xml` (121 canonical URLs) in Google Search Console and Bing Webmaster Tools.
 3. **Directory & earned mentions (`links/opportunities.md`):** submit Traversal to AlternativeTo, pitch 9to5Mac Indie App Spotlight, Tailscale ecosystem/community showcases and Poket PC roundup, and participate organically in r/macapps, r/MacOS, r/iPadPro and r/iPhoneDuo (never astroturfed).
 4. **Spanish `/es/` tree review (`ACTION-PLAN.md` 5b):** The 5-page `/es/` cluster is now built with reciprocal `hreflang` links; optional native-speaker proofread and Google.es ranking check once live. German (`/de/*`) remains deferred per `ACTION-PLAN.md` L521-523 until Google.de SERPs are verified.
 5. **Monthly re-checks (`WATCH.md`):** re-check `https://apps.apple.com/us/app/chrome-remote-desktop/id944025852` (update `/chrome-remote-desktop-on-iphone/` if Google ever restores it), re-verify competitor prices (`taco`, `Screens 5`, `Scry`, `Remio`, `Remolo`, `Jump Desktop`, `Astropad Workbench`), and watch `macky.dev`, `astropad.com`, `taco.click` and `getsill.app` under the 24-hour rule.

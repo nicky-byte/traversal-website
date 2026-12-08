@@ -1,5 +1,9 @@
 # SEO-DONE: Implemented SEO Research Map
 
+## Summary of changes on 2026-12-08
+
+- **Built `/remote-desktop-data-usage/`:** Added the measured data usage guide backed by host-side wire byte counts on Traversal (2026-12-08, 1146 x 1776 HEVC, 5 minutes per workload) with two tables: Away from home (4:2:0, up to 60 fps, at most 10 Mbps: Idle desktop 4.0 MB/h, Reading 4.9 MB/h, Typing code 43.8 MB/h, Scrolling nonstop 1,765 MB/h / 1.765 GB/h, Full-screen video 2,419 MB/h / 2.419 GB/h) and At home Sharp Text (4:4:4, 60 fps in simulator: Idle desktop 3.7 MB/h, Reading 10.1 MB/h, Typing code 43.1 MB/h, Scrolling nonstop 2,529 MB/h / 2.529 GB/h, Full-screen video 6,236 MB/h / 6.236 GB/h), explicit method caveats (simulator loopback excludes cellular/Tailscale overhead; 120 Hz devices at home can use more on high-motion workloads), practical tips, JSON-LD (`BreadcrumbList`, `SoftwareApplication`, `Article`, `FAQPage`), internal links to and from `/remote-desktop-on-cellular/` and `/guides/`, and updates to `sitemap.xml` (121 canonical URLs), `llms.txt`, `SEO-OPEN.md` and `PLAN-LEDGER.md`.
+
 ## Summary of changes on 2026-12-07
 
 - **Built `/remote-desktop-for-designers-mac/` (Job A):** Added the designers remote desktop page backed by the measured Apple M4 Max hardware HEVC encoder test (1720 x 1210 test card, 1 s at 120 fps, 40 Mbps target: 4:4:4 PSNR R 56.26 / G 60.18 / B 55.35 dB, Cb 0.046 / Cr 0.036, 2,153,163 bytes vs 4:2:0 PSNR R 30.34 / G 40.30 / B 29.75 dB, Cb 0.747 / Cr 0.824, 1,190,931 bytes), four lossless measured PNG renders in `assets/media/` (with whole-line 5x Menlo code crops and clean padding), designer limits (home-only 4:4:4 and 120 fps, Tailscale 4:2:0 / 60 fps / 10 Mbps, 1.5x 4:4:4 bitrate, no Apple Pencil/HDR/wide gamut/file transfer) and a sourced rival comparison naming Jump Desktop, Remio, Sill, Mirage, taco, Scry and DeskIn.
