@@ -95,7 +95,7 @@
           "name": "Does Traversal support file transfer or drag and drop?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Traversal syncs two-way clipboard text and images, not files or folders. If you need file transfer, consider Remio, OpenScreens, Ferry Remote Desktop, RustDesk or Scry."
+            "text": "Yes, through the Files app. Traversal adds your paired Mac to the iPhone and iPad Files app (an iOS File Provider), showing your Home folder, Macintosh HD and connected drives so you can open, save or move files without starting a stream. If you specifically want drag-and-drop inside the live stream window or SFTP, look at Remio, OpenScreens, Ferry Remote Desktop, RustDesk or Scry."
           }
         },
         {
@@ -193,11 +193,15 @@
   <div class="card-grid">
     <a class="card" href="/copy-paste-between-mac-and-iphone/">
       <h3>Two-way text and image clipboard</h3>
-      <p>Copy text or screenshots between Mac and iPhone (note: clipboard only, not file transfer).</p>
+      <p>Copy text or screenshots between Mac and iPhone (for files and folders, use Your Mac in the Files app).</p>
     </a>
     <a class="card" href="/hear-mac-sound-on-iphone/">
-      <h3>Mac system audio on iPhone and iPad</h3>
-      <p>Hear macOS audio live through your phone speakers or AirPods.</p>
+      <h3>Mac system audio and device microphone</h3>
+      <p>Hear macOS audio on your iPhone or iPad, and use your device as a Mac microphone via the Traversal Microphone driver.</p>
+    </a>
+    <a class="card" href="/remote-desktop-file-transfer-mac/">
+      <h3>Your Mac in the Files app</h3>
+      <p>Browse your Mac's Home folder, Macintosh HD and connected drives in iOS Files to open, save or move files without starting a stream.</p>
     </a>
     <a class="card" href="/mac-spaces-from-iphone/">
       <h3>macOS Spaces (extra desktops)</h3>
@@ -211,7 +215,7 @@
 
   <div class="limits-box">
     <h3>Features Traversal does NOT include</h3>
-    <p>Traversal does not support Windows or Linux hosts, has no Android or web browser client, does not transfer files, does not extend your Mac onto an iPhone or iPad as a second monitor, does not support Apple Pencil, and cannot wake a sleeping Mac. See <a href="/remote-desktop-file-transfer-mac/">file transfer limits</a> and <a href="/compare/">the full 22-row comparison</a>.</p>
+    <p>Traversal does not support Windows or Linux hosts, has no Android or web browser client, does not extend your Mac onto an iPhone or iPad as a second monitor, does not support Apple Pencil, and cannot wake a sleeping Mac. See <a href="/remote-desktop-file-transfer-mac/">Files app access and file transfer options</a> and <a href="/compare/">the full 22-row comparison</a>.</p>
   </div>
 
   <h2>Frequently asked questions</h2>
@@ -219,7 +223,7 @@
     <h3>Are 120 fps and 4:4:4 Sharp Text available away from home?</h3>
     <p>No. Up to 120 fps and 4:4:4 Sharp Text (which uses 1.5x the bitrate of 4:2:0) apply on your home network. Away from home over Tailscale, Traversal streams standard 4:2:0 colour at up to 60 fps and at most 10 Mbps.</p>
     <h3>Does Traversal support file transfer or drag and drop?</h3>
-    <p>No. Traversal syncs two-way clipboard text and images, not files or folders. If you need file transfer, consider Remio, OpenScreens, Ferry Remote Desktop, RustDesk or Scry.</p>
+    <p>Yes, through the Files app. Traversal adds your paired Mac to the iPhone and iPad Files app (an iOS File Provider), showing your Home folder, Macintosh HD and connected drives so you can open, save or move files without starting a stream. If you specifically want drag-and-drop inside the live stream window or SFTP, look at Remio, OpenScreens, Ferry Remote Desktop, RustDesk or Scry.</p>
     <h3>Can Traversal turn my iPhone or iPad into a second monitor?</h3>
     <p>No. Traversal mirrors your Mac screen; it does not add a virtual display. For an extended second display, look at Apple Sidecar (iPad), OpenDisplay or Duet Display.</p>
   </section>
