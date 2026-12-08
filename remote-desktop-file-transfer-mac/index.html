@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Remote desktop file transfer: Mac to iPhone options</title>
-<meta name="description" content="Traversal does not transfer files. Compare real Mac-to-iPhone file transfer methods: apps with transfer, iCloud, AirDrop and RDP.">
+<meta name="description" content="Traversal adds your paired Mac to the iPhone and iPad Files app. Open, save or move files without starting a stream, or compare other options.">
 <link rel="canonical" href="https://usetraversal.app/remote-desktop-file-transfer-mac/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
 <meta property="og:title" content="Remote desktop file transfer: Mac to iPhone options">
-<meta property="og:description" content="Traversal does not transfer files. Compare real Mac-to-iPhone file transfer methods: apps with transfer, iCloud, AirDrop and RDP.">
+<meta property="og:description" content="Traversal adds your paired Mac to the iPhone and iPad Files app. Open, save or move files without starting a stream, or compare other options.">
 <meta property="og:url" content="https://usetraversal.app/remote-desktop-file-transfer-mac/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -75,10 +75,10 @@
     {
       "@type": "Article",
       "headline": "Remote desktop file transfer: Mac to iPhone options",
-      "description": "Traversal does not transfer files. Compare real Mac-to-iPhone file transfer methods: apps with transfer, iCloud, AirDrop and RDP.",
+      "description": "Traversal adds your paired Mac to the iPhone and iPad Files app. Open, save or move files without starting a stream, or compare other options.",
       "image": "https://usetraversal.app/assets/media/og.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-08",
       "mainEntityOfPage": "https://usetraversal.app/remote-desktop-file-transfer-mac/",
       "author": {
         "@type": "Organization",
@@ -100,26 +100,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Can I transfer files from my Mac to my iPhone with Traversal?",
+          "name": "Can I access and move files between my Mac and my iPhone with Traversal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Traversal has no built-in file transfer. It shares text and images via the clipboard in both directions. To move documents, folders or videos while using Traversal, drop them into iCloud Drive on your Mac or send them with Tailscale Taildrop."
+            "text": "Yes. Traversal adds your paired Mac to the iPhone and iPad Files app as an iOS File Provider. Your Mac's Home folder, Macintosh HD and connected drives show up there, so you can open a file, save one, or move it without starting a stream. Traversal does not claim a background sync engine, cloud storage, or drag-and-drop inside the live stream window."
           }
         },
         {
           "@type": "Question",
-          "name": "Why is clipboard sharing not the same as file transfer?",
+          "name": "How is Files app access different from Traversal's shared clipboard?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Clipboard sharing copies plain text and image bitmaps into memory for immediate pasting. It does not move arbitrary files such as PDFs, ZIP archives, code repositories or videos into the iPhone Files app."
+            "text": "Traversal's shared clipboard copies text and images both ways for quick pasting while you are in a session. The Files app integration exposes your Mac's Home folder, Macintosh HD and connected drives inside iOS Files so you can open, save or move documents and other files directly."
           }
         },
         {
           "@type": "Question",
-          "name": "Which Mac-to-iPhone remote desktop apps include built-in file transfer?",
+          "name": "Which Mac-to-iPhone remote desktop apps include in-stream or SFTP file transfer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ferry Remote Desktop (free), OpenScreens (free, SFTP), Remio (free send, Pro receive), Screens 5, Scry, Porthole, Remolo Pro, Splashtop and AnyDesk all document file transfer."
+            "text": "Ferry Remote Desktop (free, drag-and-drop), OpenScreens (free, SFTP and drag-and-drop), Remio (free send, Pro receive), Screens 5, Scry, Porthole, Remolo Pro, Splashtop and AnyDesk all document file transfer, while Traversal provides access to your Mac's folders and drives through the iPhone and iPad Files app."
           }
         }
       ]
@@ -152,12 +152,12 @@
 <main id="main">
   <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / Remote desktop file transfer</p>
   <h1>Remote desktop file transfer: Mac to iPhone options</h1>
-  <p class="meta-line">Published 2026-12-07. Competitor data checked 2026-12-04. Limits first, decision table second.</p>
+  <p class="meta-line">Published 2026-12-07. Updated 2026-12-08. Competitor data checked 2026-12-04.</p>
 
-  <p class="lede"><strong>Read this first: Traversal: Remote Desktop does not transfer files.</strong> Traversal's shared clipboard carries text and images in both directions, and that is not file transfer. If you need to pull a 200 MB video, a PDF or a project folder off your Mac onto your iPhone, Traversal cannot do it by itself. The rest of this page compares the methods that actually move files cleanly.</p>
+  <p class="lede"><strong>What Traversal does with files:</strong> Traversal adds your paired Mac to the iPhone and iPad <strong>Files app</strong> (an iOS File Provider). Your Mac's Home folder, Macintosh HD and connected drives show up there, so you can open a file, save one, or move it without starting a stream. It does not claim a background sync engine, cloud storage, published transfer speeds or drag-and-drop inside the live stream window.</p>
 
-  <h2>Four ways to move files between a Mac and an iPhone or another computer</h2>
-  <p>Search results for "remote desktop file transfer Mac" usually assume you are connecting from a Mac to a Windows PC over RDP or running Apple Remote Desktop ($79.99, Mac to Mac). Neither covers a Mac at home with an iPhone in your hand. Here are all four real scenarios side by side:</p>
+  <h2>Five ways to access or move files between a Mac and an iPhone</h2>
+  <p>Search results for "remote desktop file transfer Mac" usually assume you are connecting from a Mac to a Windows PC over RDP or running Apple Remote Desktop ($79.99, Mac to Mac). Neither covers a Mac at home with an iPhone or iPad in your hand. Here are the main approaches side by side:</p>
 
   <div class="table-wrap">
     <table>
@@ -166,23 +166,30 @@
           <th>Method</th>
           <th>Works between</th>
           <th>Account needed</th>
-          <th>Size &amp; file types</th>
+          <th>How files are accessed</th>
           <th>Encryption / relay note</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>Remote desktop app with built-in file transfer</strong> (Screens 5, Remio, Scry, OpenScreens SFTP, Ferry, Splashtop, AnyDesk)</td>
+          <td><strong>iOS Files app integration</strong> (Traversal: Remote Desktop)</td>
+          <td>Paired Mac (macOS 14+) and iPhone/iPad</td>
+          <td>No Traversal account (Tailscale away from home)</td>
+          <td>Mac's Home folder, Macintosh HD and connected drives inside the iPhone and iPad Files app; open, save or move files without starting a stream</td>
+          <td>No Traversal relay server; stays on your home Wi-Fi or your own Tailscale tailnet</td>
+        </tr>
+        <tr>
+          <td><strong>Remote desktop app with in-stream or SFTP transfer</strong> (Screens 5, Remio, Scry, OpenScreens SFTP, Ferry, Splashtop, AnyDesk)</td>
           <td>Mac host to iPhone/iPad (and Windows/Linux depending on app)</td>
-          <td>No (Ferry, OpenScreens, Remio) or Yes (Scry, Jump, Splashtop)</td>
-          <td>Full files &amp; folders (e.g. Scry allows up to 5 files, 2 GB over relay; SFTP has no vendor cap)</td>
+          <td>No (Ferry, OpenScreens, Remio) or Yes (Scry, Splashtop)</td>
+          <td>Drag-and-drop, in-app file manager or SFTP (e.g. Scry allows up to 5 files, 2 GB over relay; SFTP has no vendor cap)</td>
           <td>Direct/SFTP stays on your LAN or Tailscale; relayed transfers pass encrypted through vendor servers</td>
         </tr>
         <tr>
           <td><strong>Cloud drive or Tailscale Taildrop</strong> (iCloud Drive, Dropbox, Tailscale Taildrop)</td>
           <td>Mac to iPhone/iPad from anywhere</td>
           <td>Apple Account / cloud account / Tailscale account</td>
-          <td>Any file type up to your storage quota (Taildrop sends direct over tailnet)</td>
+          <td>Synced cloud folders or direct file drop (Taildrop sends direct over tailnet)</td>
           <td>Taildrop transfers peer-to-peer over WireGuard; cloud drives sync via cloud storage</td>
         </tr>
         <tr>
@@ -204,26 +211,35 @@
   </div>
   <p class="verified">Checked 2026-12-04. Sources: Apple Remote Desktop Copy Files (https://support.apple.com/guide/remote-desktop/copy-files-apd18b6770c/mac), Splashtop file transfer (https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/6621516784411-How-to-transfer-files-between-remote-RDP-computer-and-Mac-Windows-Client), Scry FAQ (https://bravely.dev/scry), OpenScreens README (https://github.com/burakgon/OpenScreens), Ferry (https://ferryremote.com/en/) and Screens 5 (https://edovia.com/en/screens).</p>
 
-  <h2>Why a shared clipboard is NOT file transfer</h2>
-  <p>Many remote desktop articles blur copy-and-paste with file transfer. Traversal shares your clipboard both ways for <strong>text and images</strong>: you can copy a paragraph of code, a URL, a verification code or a screenshot on your Mac and paste it into an iPhone app (or vice versa). You cannot copy a Finder folder, a ZIP archive, a Keynote presentation or a 500 MB video file through the clipboard. Read <a href="/copy-paste-between-mac-and-iphone/">copy and paste between Mac and iPhone</a> for what clipboard sync actually handles.</p>
+  <h2>Files app access vs shared clipboard in Traversal</h2>
+  <p>Traversal gives you two separate tools depending on what you are moving:</p>
+  <ul>
+    <li><strong>Your Mac in the Files app:</strong> Because Traversal registers as an iOS File Provider, your paired Mac's Home folder, Macintosh HD and connected drives appear in the iPhone and iPad Files app. You can open a file in another iOS app, save a file straight to your Mac, or move files between locations without opening a live screen stream.</li>
+    <li><strong>Two-way shared clipboard:</strong> For quick text snippets, URLs, verification codes or screenshots while you are working inside a stream, Traversal's shared clipboard copies <strong>text and images</strong> both ways. Read <a href="/copy-paste-between-mac-and-iphone/">copy and paste between Mac and iPhone</a> for details.</li>
+  </ul>
 
-  <h2>File size and relay privacy</h2>
-  <p>Small snippets and screenshots belong in the clipboard. For real files from a Mac to an iPhone when you are away from home, pay attention to the path: if your remote desktop app uses a vendor relay, a 1 GB file transfer passes through third-party relay bandwidth (which is why apps like Scry cap relayed transfers at 2 GB). If you already use <strong>Tailscale</strong> alongside Traversal, Tailscale's built-in <strong>Taildrop</strong> feature sends files directly peer-to-peer between your Mac and your iPhone Files app over the same encrypted tailnet, or you can simply drop the file into iCloud Drive while viewing your Mac in Traversal.</p>
+  <h2>What Traversal does not claim for files</h2>
+  <p>Keep the boundaries clear before choosing:</p>
+  <ul>
+    <li><strong>No background sync engine or cloud storage:</strong> Files stay on your Mac and connected drives; Traversal does not mirror your folders to a cloud server or keep offline copies synced automatically like iCloud Drive or Dropbox.</li>
+    <li><strong>No published transfer speeds or size limits:</strong> Transfer performance depends on your home Wi-Fi or Tailscale link rather than a vendor promise.</li>
+    <li><strong>No Windows or Linux file access:</strong> Traversal connects to paired Macs running macOS 14 or later only.</li>
+  </ul>
 
-  <h2>When Traversal is the wrong choice</h2>
+  <h2>When another tool fits better</h2>
   <div class="limits-box">
-    <p class="box-title">Pick one of these instead if in-session file transfer is a daily requirement</p>
-    <p>Choose <strong>Ferry Remote Desktop</strong> (free, drag-and-drop), <strong>OpenScreens</strong> (free, SFTP and drag-and-drop, requires Xcode build), <strong>Remio</strong> (free file send, Pro two-way), <strong>Screens 5</strong> ($29.99/yr or $249.99 once), <strong>Scry</strong> ($9.99/mo or $249.99 once), <strong>Splashtop</strong> or <strong>AnyDesk</strong> (note that Jump Desktop does not document general file transfer for Fluid and its clipboard does not copy images or files). Do not buy Traversal expecting built-in file transfer.</p>
+    <p class="box-title">Pick one of these instead if you want in-stream drag-and-drop, SFTP or Windows/Linux transfers</p>
+    <p>Choose <strong>Ferry Remote Desktop</strong> (free, drag-and-drop), <strong>OpenScreens</strong> (free, SFTP and drag-and-drop, client built with Xcode), <strong>Remio</strong> (free file send, Pro two-way), <strong>Screens 5</strong> ($29.99/yr or $249.99 once), <strong>Scry</strong> ($9.99/mo or $249.99 once), <strong>Splashtop</strong> or <strong>AnyDesk</strong> if you prefer drag-and-drop inside the live stream window, SFTP, or cross-platform Windows and Linux access (note that Jump Desktop does not document general file transfer for Fluid and its clipboard does not copy images or files). If you want automatic offline folder sync across devices, pair your workflow with iCloud Drive or Tailscale Taildrop.</p>
   </div>
 
   <h2>Frequently asked questions</h2>
   <section class="qa">
-    <h3>Can I transfer files from my Mac to my iPhone with Traversal?</h3>
-    <p>No. Traversal has no built-in file transfer. It shares text and images via the clipboard in both directions. To move documents, folders or videos while using Traversal, drop them into iCloud Drive on your Mac or send them with Tailscale Taildrop.</p>
-    <h3>Why is clipboard sharing not the same as file transfer?</h3>
-    <p>Clipboard sharing copies plain text and image bitmaps into memory for immediate pasting. It does not move arbitrary files such as PDFs, ZIP archives, code repositories or videos into the iPhone Files app.</p>
-    <h3>Which Mac-to-iPhone remote desktop apps include built-in file transfer?</h3>
-    <p>Ferry Remote Desktop (free), OpenScreens (free, SFTP), Remio (free send, Pro receive), Screens 5, Scry, Porthole, Remolo Pro, Splashtop and AnyDesk all document file transfer.</p>
+    <h3>Can I access and move files between my Mac and my iPhone with Traversal?</h3>
+    <p>Yes. Traversal adds your paired Mac to the iPhone and iPad Files app as an iOS File Provider. Your Mac's Home folder, Macintosh HD and connected drives show up there, so you can open a file, save one, or move it without starting a stream. Traversal does not claim a background sync engine, cloud storage, or drag-and-drop inside the live stream window.</p>
+    <h3>How is Files app access different from Traversal's shared clipboard?</h3>
+    <p>Traversal's shared clipboard copies text and images both ways for quick pasting while you are in a session. The Files app integration exposes your Mac's Home folder, Macintosh HD and connected drives inside iOS Files so you can open, save or move documents and other files directly.</p>
+    <h3>Which Mac-to-iPhone remote desktop apps include in-stream or SFTP file transfer?</h3>
+    <p>Ferry Remote Desktop (free, drag-and-drop), OpenScreens (free, SFTP and drag-and-drop), Remio (free send, Pro receive), Screens 5, Scry, Porthole, Remolo Pro, Splashtop and AnyDesk all document file transfer, while Traversal provides access to your Mac's folders and drives through the iPhone and iPad Files app.</p>
   </section>
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>

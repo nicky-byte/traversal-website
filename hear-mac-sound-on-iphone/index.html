@@ -78,7 +78,7 @@
       "description": "Stream your Mac's system audio to your iPhone or iPad with Traversal Remote Desktop, plus Bluetooth and volume troubleshooting.",
       "image": "https://usetraversal.app/assets/media/og.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-08",
       "mainEntityOfPage": "https://usetraversal.app/hear-mac-sound-on-iphone/",
       "author": {
         "@type": "Organization",
@@ -111,7 +111,7 @@
           "name": "Can I use my iPhone microphone as a microphone for my Mac in Traversal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Traversal streams audio from your Mac to your iPhone or iPad, and does not include microphone passthrough into macOS."
+            "text": "Yes. Mac apps can use your iPhone or iPad as a microphone through the Traversal Microphone audio driver, which you install yourself from Traversal Host on the Mac. Your device records only while a Mac app is actually listening to it."
           }
         }
       ]
@@ -163,14 +163,15 @@
     <li><strong>Check the Mac's own app volume:</strong> Confirm the Mac app playing audio (Safari tab, QuickTime, Logic, Final Cut) is not muted individually.</li>
   </ol>
 
-  <p><strong>One-way audio limit:</strong> Traversal streams audio <em>from</em> your Mac <em>to</em> your iPhone or iPad. It does <strong>not</strong> pass your iPhone's microphone back into your Mac for voice calls or dictation.</p>
+  <h2>Using your iPhone or iPad as your Mac's microphone</h2>
+  <p>Mac apps can also use your iPhone or iPad as a microphone through the <strong>Traversal Microphone</strong> audio driver, which you install yourself from Traversal Host on your Mac. Once selected as the input device on macOS, your iPhone or iPad records only while a Mac app is actually listening to it.</p>
 
   <h2>Frequently asked questions</h2>
   <section class="qa">
     <h3>Does Traversal stream Mac audio when I am away from home on 5G?</h3>
     <p>Yes. Mac system audio travels inside the same encrypted Traversal session over both home Wi-Fi and Tailscale away from home.</p>
     <h3>Can I use my iPhone microphone as a microphone for my Mac in Traversal?</h3>
-    <p>No. Traversal streams audio from your Mac to your iPhone or iPad, and does not include microphone passthrough into macOS.</p>
+    <p>Yes. Mac apps can use your iPhone or iPad as a microphone through the Traversal Microphone audio driver, which you install yourself from Traversal Host on the Mac. Your device records only while a Mac app is actually listening to it.</p>
   </section>
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>

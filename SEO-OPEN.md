@@ -1,6 +1,13 @@
 # SEO-OPEN: Owner Decisions, Measurements Needed & Post-Publish Items
 
-Branch: `seo-1207` (local only; nothing pushed, merged or pinged). Updated 2026-12-07.
+Branch: `seo-1207` (local only; nothing pushed, merged or pinged). Updated 2026-12-08.
+
+## Facts update 2026-12-08
+
+Confirmed by the owner from the app code (branch `design-1207`); these two features ARE real and in the app, overriding the earlier "Traversal does NOT transfer files" and "no microphone" statements in `seo-research-pending/GOAL.md` and `seo-build-brief.md`:
+
+1. **Your Mac in the Files app:** Traversal adds the paired Mac to the iPhone and iPad Files app (an iOS File Provider). The Mac's Home folder, Macintosh HD and connected drives show up there; you can open a file, save one, or move it, without starting a stream. Use the homepage's existing "Your Mac in Files" wording as the reference and do not claim more (no sync engine, no speeds, no size limits, no cloud, no background transfers unless the homepage states it).
+2. **Your device as the Mac's microphone:** Mac apps can use the iPhone or iPad as a microphone through the "Traversal Microphone" audio driver, which the user installs from Traversal Host on the Mac (their own step). The device only records while a Mac app is actually listening to it.
 
 > **Resolved on 2026-12-07:** Owner approved publishing Traversal's pricing ($7.99 USD/month and $39.99 USD once, no free tier, no free trial, no built-in demo in the release build; free Traversal Host for macOS 14+). The price-approval open item has been removed.
 
