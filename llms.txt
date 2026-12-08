@@ -108,6 +108,7 @@
 - [Remote desktop without an account](https://usetraversal.app/remote-desktop-without-account/)
 - [Remote desktop on cellular data](https://usetraversal.app/remote-desktop-on-cellular/)
 - [Remote desktop data usage](https://usetraversal.app/remote-desktop-data-usage/): measured on Traversal (2026-12-08, host-side bytes at 1146 x 1776 HEVC) at about 4 to 10 MB/hour idle or reading, 44 MB/hour typing code, 1.8 GB/hour nonstop scrolling and 2.4 GB/hour full-screen video away from home (excluding cellular/Tailscale overhead)
+- [Mac remote desktop latency](https://usetraversal.app/mac-remote-desktop-latency/): measured on one Mac with the iPhone 17 Pro simulator over loopback (2026-12-08, 1206 x 2622 at 60 Hz) at about 24 to 27 ms key-to-screen median at home (Sharp Text 4:4:4) and 31 to 39 ms away (4:2:0), before real network transit and physical device touch/screen time
 - [Remote desktop while travelling](https://usetraversal.app/remote-desktop-while-travelling/)
 - [Use your Mac from a hotel room](https://usetraversal.app/remote-desktop-from-a-hotel/)
 - [Control your Mac from another room](https://usetraversal.app/control-mac-from-another-room/)
