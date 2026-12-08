@@ -81,7 +81,7 @@
         {"@type": "Question", "name": "Can I control my Mac from my iPhone without an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On a local network Traversal, Sill, OpenScreens and Ferry all work with no vendor account. If you connect away from home through Tailscale, you sign in to Tailscale for the private network tunnel, while Traversal itself still needs no account."}},
         {"@type": "Question", "name": "What happens if the connection drops?", "acceptedAnswer": {"@type": "Answer", "text": "Traversal reconnects on its own once the Wi-Fi or cellular signal returns, without requiring you to re-enter the pairing PIN, provided your Mac stayed awake."}},
         {"@type": "Question", "name": "Can I right click on my Mac from my iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In Traversal Trackpad Mode, tap with two fingers anywhere on the screen to send a standard Mac right click, or hold Control from the Mac keys bar and tap."}},
-        {"@type": "Question", "name": "Can I use my iPhone as a second monitor for my Mac with Traversal?", "acceptedAnswer": {"@type": "Answer", "text": "No. Traversal shows the Mac's existing display on the iPhone and cannot add a second screen or extend the desktop. For a real extended second display, use OpenDisplay (free and open source, opendisplay.app, checked 2026-12-07) or Duet Display (paid, duetdisplay.com), and note that Apple Sidecar is iPad only."}}
+        {"@type": "Question", "name": "Can I use my iPhone as a second monitor for my Mac with Traversal?", "acceptedAnswer": {"@type": "Answer", "text": "Traversal shapes your Mac's desktop to your iPhone or iPad using its own virtual display (while the Mac's own screen mirrors it) and lets you add extra desktops you switch between in the stream. If you want your iPhone as an extra screen beside your Mac while you work on the Mac itself, OpenDisplay (free, opendisplay.app, checked 2026-12-04) and Duet Display (paid, duetdisplay.com) do that today, and note that Apple Sidecar is iPad only."}}
       ]
     }
   ]
@@ -233,7 +233,7 @@
     <li><strong>Sound:</strong> Whatever your Mac plays, you hear on your iPhone or iPad. See <a href="/hear-mac-sound-on-iphone/">Mac sound on iPhone</a>.</li>
     <li><strong>Shared clipboard:</strong> Copy text or images on your iPhone and paste on your Mac, or vice versa. See <a href="/copy-paste-between-mac-and-iphone/">copy and paste between Mac and iPhone</a>.</li>
     <li><strong>Sharp Text (4:4:4) and 120 fps (home network):</strong> On your home network, Traversal supports up to 120 frames a second and full 4:4:4 colour (1.5x the bitrate of 4:2:0) so thin fonts do not blur. Away from home over Tailscale, streams use standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps. If text looks fuzzy in your current app, try our <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a>.</li>
-    <li><strong>Several Macs and extra desktops:</strong> Pair multiple Macs and swipe between them on Home, or open the Controls menu to switch macOS Spaces.</li>
+    <li><strong>Several Macs, device-shaped display and extra desktops:</strong> Traversal Host creates a virtual display shaped to your iPhone or iPad (no dummy HDMI plug needed on a headless Mac), and lets you add extra desktops ("Add Desktop") and switch between them inside the stream or pair multiple Macs on Home.</li>
   </ul>
 
   <h2>Where other apps are better than Traversal</h2>
@@ -247,7 +247,7 @@
       <li><strong>No Windows or Linux hosts, and no Android or web client.</strong> Traversal controls Macs on macOS 14 or later from iPhone and iPad only.</li>
       <li><strong>No wake feature.</strong> Traversal cannot wake a sleeping or powered-off Mac; the Mac must stay awake.</li>
       <li><strong>Files through the iOS Files app, not in-stream drag-and-drop.</strong> Traversal adds your paired Mac (Home folder, Macintosh HD and connected drives) to the iPhone and iPad Files app so you can open, save or move files without starting a stream; the shared clipboard moves text and images both ways. See <a href="/remote-desktop-file-transfer-mac/">Mac file access and transfer options</a>.</li>
-      <li><strong>No virtual display or second-monitor mode.</strong> Traversal mirrors your Mac's existing display; it is not Sidecar and cannot add an extra screen.</li>
+      <li><strong>Not a Sidecar-style extra monitor beside your Mac.</strong> Traversal shapes your Mac's desktop to your iPhone or iPad with its own virtual display (while the Mac's own screen mirrors it) and supports extra desktops inside the stream, rather than extending the Mac while you work on the Mac itself.</li>
       <li><strong>No free tier or free trial.</strong> Traversal is $7.99/month or $39.99 once (the Mac helper is free).</li>
     </ul>
   </div>
@@ -273,7 +273,7 @@
     <p>Yes. In Traversal Trackpad Mode, tap with two fingers anywhere on the screen to send a standard Mac right click, or hold Control from the Mac keys bar and tap.</p>
 
     <h3>Can I use my iPhone as a second monitor for my Mac with Traversal?</h3>
-    <p>No. Traversal shows the Mac's existing display on the iPhone and cannot add a second screen or extend the desktop. For a real extended second display, use <a href="https://opendisplay.app/" rel="noopener">OpenDisplay</a> (free and open source, checked 2026-12-07) or <a href="https://www.duetdisplay.com/" rel="noopener">Duet Display</a> (paid, checked 2026-12-04), and note that Apple Sidecar is iPad only.</p>
+    <p>Traversal shapes your Mac's desktop to your iPhone or iPad using its own virtual display (while the Mac's own screen mirrors it) and lets you add extra desktops you switch between in the stream. If you want your iPhone as an extra screen beside your Mac while you work on the Mac itself, <a href="https://opendisplay.app/" rel="noopener">OpenDisplay</a> (free, checked 2026-12-04) and <a href="https://www.duetdisplay.com/" rel="noopener">Duet Display</a> (paid, checked 2026-12-04) do that today, and note that Apple Sidecar is iPad only.</p>
   </section>
 
   <section class="related">

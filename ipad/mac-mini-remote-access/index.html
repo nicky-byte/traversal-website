@@ -194,7 +194,7 @@
   <h2>Why a headless Mac mini behaves differently from a MacBook</h2>
   <p>A Mac mini has no built-in screen and no battery. That helps in one way (it stays plugged into wall power and Gigabit/10Gb Ethernet) and creates two gotchas you must fix during initial setup:</p>
   <ol>
-    <li><strong>Display setup on headless Macs:</strong> Standard VNC and other apps that only mirror a physical display can fall back to a low-resolution screen without a monitor or HDMI dummy plug. Check your Mac mini display settings before unplugging your monitor.</li>
+    <li><strong>Display setup on headless Macs:</strong> Traversal Host creates its own virtual display shaped to your iPad (plus extra desktops in the stream), so a headless Mac mini needs no dummy HDMI plug. Standard VNC and other apps that only mirror a physical display can fall back to a low-resolution screen without a monitor or HDMI dummy plug.</li>
     <li><strong>First-run macOS permissions need an interactive screen.</strong> Grant Traversal Host both <strong>Screen Recording</strong> and <strong>Accessibility</strong> while a monitor (or local Screen Sharing session) is active, before unplugging the monitor.</li>
   </ol>
 
@@ -222,7 +222,7 @@
         <tr>
           <td><strong>Traversal: Remote Desktop</strong></td>
           <td>$7.99/mo or $39.99 once (no free tier)</td>
-          <td>Set permissions &amp; Energy Saver first</td>
+          <td>Virtual display shaped to iPad + extra desktops (no dummy plug needed)</td>
           <td>Tailscale (no relay)</td>
           <td>Home 120 fps + 4:4:4 Sharp Text, Mac Dock/App Search, image clipboard, macOS 14+</td>
         </tr>
