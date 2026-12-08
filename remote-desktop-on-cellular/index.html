@@ -78,7 +78,7 @@
       "description": "Use your Mac from an iPhone or iPad on 4G or 5G: Tailscale over CGNAT, hotspot throttling, Wi-Fi handoff and Mac sleep rules.",
       "image": "https://usetraversal.app/assets/media/og.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-08",
       "mainEntityOfPage": "https://usetraversal.app/remote-desktop-on-cellular/",
       "author": {
         "@type": "Organization",
@@ -195,7 +195,7 @@
   <p>Traversal has no relay server and charges no monthly relay tier. Your mobile data stays your own and Traversal never proxies your stream. To connect on 5G or LTE, install free <a href="/remote-desktop-over-tailscale/">Tailscale</a> on your Mac and on your iPhone or iPad under the same account. Before leaving the house, turn off Wi-Fi on your iPhone and test one connection over cellular so you know it works before you need it.</p>
 
   <h2>Data usage and latency on 5G, LTE and throttled hotspots</h2>
-  <p><strong>Measurement note:</strong> we do not invent megabytes-per-hour or millisecond latency numbers. A live hardware test measuring Traversal's exact MB/hour at fixed resolutions/frame rates and round-trip latency across 5G, LTE and a throttled hotspot is still pending and tracked in our open measurement list. What holds true across every hardware-encoded remote desktop stream on cellular:</p>
+  <p><strong>Measured data usage (2026-12-08):</strong> in host-side measurements of Traversal's away-from-home profile (4:2:0, up to 60 fps, at most 10 Mbps at 1146 x 1776 pixels), still screens and reading used about 4 to 10 MB per hour, typing code used about 45 MB per hour, nonstop scrolling used about 1.8 GB per hour, and full-screen video used about 2.4 GB per hour (real mobile data totals will be somewhat higher once cellular and Tailscale overhead is included). Read the full tables and method caveats on <a href="/remote-desktop-data-usage/">remote desktop data usage measured on Traversal</a>. Live carrier round-trip millisecond latency measurements across 5G, LTE and a throttled hotspot remain pending, so we do not invent latency numbers. What holds true across cellular sessions:</p>
   <ul>
     <li><strong>Static text uses far less data than scrolling or video:</strong> Reading an email, checking a terminal log or clicking a button sends very few changing pixels. Scrolling long web pages or watching Mac video over 5G multiplies bitrate quickly.</li>
     <li><strong>Picture away from home:</strong> over Tailscale, Traversal caps the stream at 60 frames a second and 10 Mbps and uses standard 4:2:0 colour, because full 4:4:4 needs about 1.5 times the data. Sharp Text (4:4:4) and 120 frames a second are for your home network. On a 1-bar rural LTE tower or a throttled hotspot the frame rate drops first to keep control responsive.</li>
@@ -223,6 +223,7 @@
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>
     <ul>
+      <li><a href="/remote-desktop-data-usage/">Remote desktop data usage (measured MB per hour)</a></li>
       <li><a href="/remote-desktop-over-tailscale/">Remote desktop over Tailscale</a></li>
       <li><a href="/remote-desktop-while-travelling/">Remote desktop while travelling</a></li>
       <li><a href="/remote-desktop-from-a-hotel/">Use your Mac from a hotel room</a></li>
