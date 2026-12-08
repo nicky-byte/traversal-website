@@ -45,13 +45,13 @@ The research folder flagged these items as unconfirmed in `GOAL.md`, so the site
 
 ---
 
-## 4. Conditional pages NOT built yet (blocked on real measurements)
+## 4. Conditional pages & follow-up hardware measurements
 
-Per `seo-build-brief.md` item 4, no numbers were invented. `/remote-desktop-data-usage/` was unblocked and built on 2026-12-08 using real host-side byte measurements (`DATA-USAGE-MEASUREMENTS.md`); one conditional page remains `BLOCKED ON A MEASUREMENT` in `PLAN-LEDGER.md` until real on-device network measurements exist:
+Per `seo-build-brief.md` item 4, no numbers were invented. Both previously blocked pages have now been built on 2026-12-08 from real same-Mac loopback measurements with explicit caveats: `/remote-desktop-data-usage/` (`DATA-USAGE-MEASUREMENTS.md`) and `/mac-remote-desktop-latency/` (`LATENCY-MEASUREMENTS.md`). One follow-up real-device measurement remains open to extend `/mac-remote-desktop-latency/`:
 
-| Conditional page | What measurement / evidence is required before building |
+| Page | Open follow-up hardware measurement |
 |---|---|
-| `/mac-remote-desktop-latency/` | A reproducible glass-to-glass / keypress-to-character input latency measurement (named Mac model, named iPhone/iPad model, camera/timestamp method, median and worst across 6 network rows: Ethernet-to-5GHz Wi-Fi, Wi-Fi-to-Wi-Fi, 5G Tailscale, 4G LTE Tailscale, throttled hotspot, cross-region) |
+| `/mac-remote-desktop-latency/` (built from loopback measurement on 2026-12-08) | A high-speed camera glass-to-glass input latency test on a real physical iPhone/iPad and Mac across 6 real network rows (Ethernet-to-5GHz Wi-Fi, Wi-Fi-to-Wi-Fi, 5G Tailscale, 4G LTE Tailscale, throttled hotspot, cross-region) to add real network transit and physical touch/display scanout timings |
 
 ---
 
@@ -71,7 +71,7 @@ Per `seo-build-brief.md` item 4, no numbers were invented. `/remote-desktop-data
 Per hard rules, nothing was pushed, merged, submitted or pinged:
 
 1. **Review and merge `seo-1207` into `main`**, then push to GitHub Pages.
-2. **Ping IndexNow** after publishing (`https://api.indexnow.org/indexnow?url=...&key=983879886a6ae34cfef79fc762b96b63`) and submit `https://usetraversal.app/sitemap.xml` (125 canonical URLs) in Google Search Console and Bing Webmaster Tools.
+2. **Ping IndexNow** after publishing (`https://api.indexnow.org/indexnow?url=...&key=983879886a6ae34cfef79fc762b96b63`) and submit `https://usetraversal.app/sitemap.xml` (126 canonical URLs) in Google Search Console and Bing Webmaster Tools.
 3. **Directory & earned mentions (`links/opportunities.md`):** submit Traversal to AlternativeTo, pitch 9to5Mac Indie App Spotlight, Tailscale ecosystem/community showcases and Poket PC roundup, and participate organically in r/macapps, r/MacOS, r/iPadPro and r/iPhoneDuo (never astroturfed).
 4. **Spanish `/es/` and German `/de/` cluster reviews (`ACTION-PLAN.md` 5b):** The 5-page `/es/` cluster and 4-page `/de/` cluster (`/de/`, `/de/remote-desktop-ohne-anmeldung/`, `/de/mac-mit-iphone-fernsteuern/`, `/de/mac-mit-ipad-steuern/`) are now built with reciprocal EN/ES/DE `hreflang` links; a live Google.de SERP/autocomplete pass (plus TeamViewer/AnyDesk German check) and native-speaker proofread are still recommended once live.
 5. **Monthly re-checks (`WATCH.md`):** re-check `https://apps.apple.com/us/app/chrome-remote-desktop/id944025852` (update `/chrome-remote-desktop-on-iphone/` if Google ever restores it), re-verify competitor prices (`taco`, `Screens 5`, `Scry`, `Remio`, `Remolo`, `Jump Desktop`, `Astropad Workbench`), and watch `macky.dev`, `astropad.com`, `taco.click` and `getsill.app` under the 24-hour rule.

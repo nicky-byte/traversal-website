@@ -7,7 +7,7 @@ Reconciled and completed on **2026-12-07** on branch `seo-1207` against every do
 - **Baseline before reconciliation (`e1d298e`):** 78 canonical production pages.
 - **Built in Step 2:** **+42 new canonical production pages** (10 core/setup/comparison/hub pages, 4 Round-8 `/ipad/*` guides, 4 `/vs/*` pages, 6 `/alternatives/*` pages, 13 `/shortcuts/*` guides verified against official app docs, 5 `/es/*` Spanish pages with bidirectional `hreflang`) + **21 canonical redirect stubs** (`rel="canonical"` + `<meta http-equiv="refresh">` + `noindex, follow`).
 - **Final total on branch `seo-1207`:** **120 canonical production pages** (all in `sitemap.xml` and `llms.txt`) + **21 canonical redirect stubs** = **141 live routes**, with **0 `MISSING` items remaining**.
-- **Blocked on real measurements (1 page, numbers never invented):** `/mac-remote-desktop-latency/`. (`/remote-desktop-data-usage/` was unblocked and built on 2026-12-08 from measured host-side byte data.)
+- **Previously blocked on measurements (now built with explicit caveats):** `/remote-desktop-data-usage/` and `/mac-remote-desktop-latency/` were both built on 2026-12-08 from measured same-Mac loopback telemetry; a real-device camera glass-to-glass latency follow-up remains tracked in `SEO-OPEN.md`.
 - **Deferred (1 language, no URLs briefed):** German (`/de/*`, per `ACTION-PLAN.md` L521-523).
 
 ## Status key
@@ -172,7 +172,7 @@ Reconciled and completed on **2026-12-07** on branch `seo-1207` against every do
 | `/remote-desktop-for-designers-mac/` | `ACTION-PLAN.md` 2j L362 (unlocked by Apple M4 Max HEVC 4:4:4 vs 4:2:0 encoder test) | BUILT | `remote-desktop-for-designers-mac/index.html` -> `https://usetraversal.app/remote-desktop-for-designers-mac/` |
 | `/remote-desktop-for-developers-mac/` | `ACTION-PLAN.md` L385 | BUILT | `remote-desktop-for-developers-mac/index.html` -> `https://usetraversal.app/remote-desktop-for-developers-mac/` |
 | `/remote-desktop-for-students-mac/` | `ACTION-PLAN.md` L385 | BUILT | `remote-desktop-for-students-mac/index.html` -> `https://usetraversal.app/remote-desktop-for-students-mac/` |
-| `/mac-remote-desktop-latency/` | `ACTION-PLAN.md` L385, `STATE.md` L290 | BLOCKED ON A MEASUREMENT | Requires a real, reproducible glass-to-glass / keypress-to-character input latency measurement on named Mac + iPhone/iPad hardware across 6 network rows. Do not invent numbers. |
+| `/mac-remote-desktop-latency/` | `ACTION-PLAN.md` L385, `STATE.md` L290 | BUILT (`mac-remote-desktop-latency/index.html`, 2026-12-08) | Built from same-Mac loopback pipeline measurements (1206 x 2622 at 60 Hz, 120 key presses, ~3,200 frames/run) with explicit loopback, no-camera and 60 Hz caveats; real-device camera glass-to-glass test remains open in `SEO-OPEN.md`. |
 | `/remote-desktop-data-usage/` | `long-tail-map.md` #19 L287, `ACTION-PLAN.md` 2f #3 | BUILT (`remote-desktop-data-usage/index.html`, 2026-12-08) | Built from host-side wire byte measurements (1146 x 1776 HEVC, 5 min/workload) with explicit loopback and 60 fps simulator caveats; linked from `/remote-desktop-on-cellular/` and `/guides/`. |
 | `/features/multiple-monitors/` | `long-tail-map.md` L182-190, L255 | REFUSED BY THE PLAN | Quote (`long-tail-map.md` L255): "`keywords/MASTER.md` sends 10 keywords to `/features/multiple-monitors/`. That page cannot honestly exist." |
 | `/features/wake/` | `long-tail-map.md` L212 | REFUSED BY THE PLAN | Quote (`long-tail-map.md` L212): "Do not build `/features/wake/`." |
