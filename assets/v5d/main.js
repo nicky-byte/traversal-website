@@ -700,7 +700,10 @@
       if (copy && stage) {
         // Layout positions, not the screen rect: the headline is faded and lifted while the film plays.
         var sh = stage.offsetHeight || 1;
-        topF = Math.max(0.12, Math.min(0.5, (copy.offsetTop + copy.offsetHeight + 18) / sh));
+        // Capped at 0.9 (was 0.5): on short upright screens (a phone browser with its toolbars) the
+        // headline and both buttons take more than half the height, and the phone used to start on top
+        // of the buttons. Now it always starts under them and rises over them only once you scroll.
+        topF = Math.max(0.12, Math.min(0.9, (copy.offsetTop + copy.offsetHeight + 18) / sh));
       }
       var k = (upright && w / Math.max(1, h) <= FILM_PORT_MAX) ? 'port' : 'wide';
       drawnKey = '';
