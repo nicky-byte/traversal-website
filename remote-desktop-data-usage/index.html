@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remote desktop data usage: measured on Traversal</title>
+<meta name="description" content="Measured remote desktop data usage on Traversal: 4 to 10 MB/hour idle or reading, ~44 MB/hour typing, 1.8 GB/hour scrolling, 2.4 GB/hour video.">
+<link rel="canonical" href="https://usetraversal.app/remote-desktop-data-usage/">
+<meta name="theme-color" content="#0A84FF">
+<meta name="color-scheme" content="only light">
+<meta name="apple-itunes-app" content="app-id=6841458541">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Remote desktop data usage: measured on Traversal">
+<meta property="og:description" content="Measured remote desktop data usage on Traversal: 4 to 10 MB/hour idle or reading, ~44 MB/hour typing, 1.8 GB/hour scrolling, 2.4 GB/hour video.">
+<meta property="og:url" content="https://usetraversal.app/remote-desktop-data-usage/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal: Remote Desktop",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://usetraversal.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Remote desktop on cellular",
+          "item": "https://usetraversal.app/remote-desktop-on-cellular/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Remote desktop data usage",
+          "item": "https://usetraversal.app/remote-desktop-data-usage/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usetraversal.app/#app",
+      "name": "Traversal: Remote Desktop",
+      "alternateName": "Traversal Remote Desktop",
+      "disambiguatingDescription": "Traversal: Remote Desktop is an iPhone and iPad remote desktop app for controlling a personal Mac running macOS 14 or later, unrelated to enterprise AI SRE software at traversal.com.",
+      "url": "https://usetraversal.app/",
+      "sameAs": "https://apps.apple.com/app/id6841458541",
+      "downloadUrl": "https://apps.apple.com/app/id6841458541",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "How much data does remote desktop use? Measured data usage on Traversal",
+      "description": "Measured remote desktop data usage on Traversal: 4 to 10 MB/hour idle or reading, ~44 MB/hour typing, 1.8 GB/hour scrolling, 2.4 GB/hour video.",
+      "image": "https://usetraversal.app/assets/media/og.jpg",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "mainEntityOfPage": "https://usetraversal.app/remote-desktop-data-usage/",
+      "author": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much data does remote desktop use per hour on mobile data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In host-side measurements of Traversal's away-from-home profile (4:2:0, up to 60 fps, at most 10 Mbps at 1146 x 1776 pixels), an idle desktop used 4.0 MB/hour, static reading used 4.9 MB/hour, steady typing used 43.8 MB/hour, nonstop scrolling used 1,765 MB/hour (about 1.8 GB/hour), and full-screen video used 2,419 MB/hour (about 2.4 GB/hour). Real mobile data totals will be somewhat higher once cellular and Tailscale overhead is included."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do still screens and reading use so little remote desktop data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Traversal's hardware HEVC encoder sends video frames when pixels on the screen change. While you read a static document or leave your Mac desktop open, the host sends small keepalive and control packets instead of re-sending unchanged frames."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does remote desktop data go through Traversal's servers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Traversal operates no relay server. Away from home, your stream travels directly over your own internet connection and your own Tailscale tailnet, using your normal mobile data plan with no extra Traversal relay fee."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top-nav" id="header">
+  <div class="top-nav-pill">
+    <a class="brand" href="/">
+      <img class="brand-mark" src="/assets/icon.png" width="28" height="28" alt="">
+      <span class="brand-name">Traversal</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+
+    <a class="nav-download" href="https://apps.apple.com/app/id6841458541">Download</a>
+  </div>
+</header>
+
+<main id="main">
+  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / <a href="/remote-desktop-on-cellular/">Remote desktop on cellular</a> / Remote desktop data usage</p>
+  <h1>How much data does remote desktop use? Measured data usage on Traversal</h1>
+  <p class="meta-line">Published 2026-12-08. Measured 2026-12-08. Host-side byte measurements on Traversal: Remote Desktop.</p>
+
+  <p class="lede"><strong>Short answer:</strong> on Traversal: Remote Desktop, still screens and reading use about <strong>4 to 10 MB an hour</strong>, typing code uses about <strong>45 MB an hour</strong>, continuous scrolling uses about <strong>1.8 GB an hour</strong> away from home, and full-screen video uses about <strong>2.4 GB an hour</strong> away from home. Both measured profiles, exact tables and test caveats are below.</p>
+
+  <h2>Away from home: 4:2:0, up to 60 fps, at most 10 Mbps</h2>
+  <p>When you connect away from home over Tailscale, Traversal switches to standard 4:2:0 colour, caps the stream at 60 frames a second and sets a 10 Mbps ceiling to keep mobile data and weak links under control.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>What you are doing</th>
+          <th>MB per hour</th>
+          <th>GB per hour</th>
+          <th>Average Mbps</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Idle desktop</strong></td>
+          <td>4.0 MB</td>
+          <td>0.004 GB</td>
+          <td>0.01 Mbps</td>
+        </tr>
+        <tr>
+          <td><strong>Reading</strong></td>
+          <td>4.9 MB</td>
+          <td>0.005 GB</td>
+          <td>0.01 Mbps</td>
+        </tr>
+        <tr>
+          <td><strong>Typing code</strong></td>
+          <td>43.8 MB</td>
+          <td>0.044 GB</td>
+          <td>0.10 Mbps</td>
+        </tr>
+        <tr>
+          <td><strong>Scrolling nonstop</strong></td>
+          <td>1,765 MB</td>
+          <td>1.765 GB</td>
+          <td>3.92 Mbps</td>
+        </tr>
+        <tr>
+          <td><strong>Full-screen video</strong></td>
+          <td>2,419 MB</td>
+          <td>2.419 GB</td>
+          <td>5.37 Mbps</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="verified">Measured 2026-12-08 on Traversal Host (1146 x 1776 HEVC 4:2:0, 60 fps, 10 Mbps ceiling). Decimal MB and GB (1 GB = 1,000 MB). Real cellular usage will be somewhat higher due to mobile network and Tailscale overhead.</p>
+
+  <h2>At home: Sharp Text (4:4:4)</h2>
+  <p>On your home Wi-Fi, Sharp Text encodes full 4:4:4 colour so small code and interface labels stay sharp. Still screens and typing stay nearly the same size as 4:2:0, while nonstop scrolling and full-screen video use substantially more bandwidth.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>What you are doing</th>
+          <th>MB per hour</th>
+          <th>GB per hour</th>
+          <th>Average Mbps</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Idle desktop</strong></td>
+          <td>3.7 MB</td>
+          <td>0.004 GB</td>
+          <td>0.01 Mbps</td>
+        </tr>
+        <tr>
+          <td><strong>Reading</strong></td>
+          <td>10.1 MB</td>
+          <td>0.010 GB</td>
+          <td>0.02 Mbps</td>
+        </tr>
+        <tr>
+          <td><strong>Typing code</strong></td>
+          <td>43.1 MB</td>
+          <td>0.043 GB</td>
+          <td>0.10 Mbps</td>
+        </tr>
+        <tr>
+          <td><strong>Scrolling nonstop</strong></td>
+          <td>2,529 MB</td>
+          <td>2.529 GB</td>
+          <td>5.62 Mbps</td>
+        </tr>
+        <tr>
+          <td><strong>Full-screen video</strong></td>
+          <td>6,236 MB</td>
+          <td>6.236 GB</td>
+          <td>13.86 Mbps</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="verified">Measured 2026-12-08 on Traversal Host (1146 x 1776 HEVC 4:4:4, 60 fps in simulator, 22.5 Mbps ceiling). On a physical 120 Hz iPhone or iPad at home, scrolling and video can stream up to 120 fps and use more data.</p>
+
+  <h2>How we measured this (and two important caveats)</h2>
+  <p>We ran a Traversal build of 2026-12-08 on an Apple silicon MacBook Pro capturing a <strong>1146 x 1776 pixel</strong> stream (an iPhone 17 Pro screen at Retina) encoded with hardware HEVC. Each workload ran continuously for <strong>5 minutes</strong> (306 seconds after a 12-second warmup), and Traversal Host counted every encrypted media datagram and control packet as the bytes left the Mac, then scaled the 5-minute total to one hour.</p>
+  <div class="limits-box">
+    <p class="box-title">Caveats to keep in mind</p>
+    <ul>
+      <li><strong>No cellular or Tailscale overhead in these numbers:</strong> The client was the iPhone simulator running on the same Mac over local loopback, not a physical phone on 5G or LTE. Real usage on mobile data will be somewhat higher once Tailscale/WireGuard headers, IP/UDP framing and cellular radio retransmissions are included.</li>
+      <li><strong>At-home Sharp Text ran at 60 fps:</strong> The iOS Simulator reports a 60 Hz display, so the 4:4:4 run negotiated 60 fps. On a physical 120 Hz iPhone or iPad at home, Traversal can stream up to 120 fps, so continuous scrolling and full-screen video can use more data than the 60 fps table shows, while still screens and typing stay close to the same numbers.</li>
+    </ul>
+  </div>
+
+  <h2>How to keep remote desktop data usage low on mobile data</h2>
+  <ul>
+    <li><strong>Why still screens cost almost nothing:</strong> Traversal encodes and sends video frames when pixels on your Mac actually change. When you pause to read code, documentation or an email, the stream drops to tiny keepalive traffic (around 4 to 10 MB per hour).</li>
+    <li><strong>Avoid leaving video playing:</strong> Full-screen video is the heaviest workload in the table (about 2.4 GB per hour away from home). Pause YouTube tabs, previews or screen recordings before switching away on a capped mobile plan.</li>
+    <li><strong>Close or hide busy windows:</strong> Live stock charts, animated dashboards, busy log tails and looping GIFs force constant pixel updates across the screen, pushing usage closer to nonstop scrolling than static reading.</li>
+    <li><strong>Your data stays on your own connection:</strong> Away from home, traffic travels over your own mobile data connection and your own free <a href="/remote-desktop-over-tailscale/">Tailscale</a> tailnet. Traversal runs no relay server and never proxies your stream.</li>
+  </ul>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>How much data does remote desktop use per hour on mobile data?</h3>
+    <p>In host-side measurements of Traversal's away-from-home profile (4:2:0, up to 60 fps, at most 10 Mbps at 1146 x 1776 pixels), an idle desktop used 4.0 MB/hour, static reading used 4.9 MB/hour, steady typing used 43.8 MB/hour, nonstop scrolling used 1,765 MB/hour (about 1.8 GB/hour), and full-screen video used 2,419 MB/hour (about 2.4 GB/hour). Real mobile data totals will be somewhat higher once cellular and Tailscale overhead is included.</p>
+    <h3>Why do still screens and reading use so little remote desktop data?</h3>
+    <p>Traversal's hardware HEVC encoder sends video frames when pixels on the screen change. While you read a static document or leave your Mac desktop open, the host sends small keepalive and control packets instead of re-sending unchanged frames.</p>
+    <h3>Does remote desktop data go through Traversal's servers?</h3>
+    <p>No. Traversal operates no relay server. Away from home, your stream travels directly over your own internet connection and your own Tailscale tailnet, using your normal mobile data plan with no extra Traversal relay fee.</p>
+  </section>
+
+  <section class="related">
+    <h2>Related Mac remote desktop guides</h2>
+    <ul>
+      <li><a href="/remote-desktop-on-cellular/">Remote desktop on cellular data</a></li>
+      <li><a href="/remote-desktop-over-tailscale/">Remote desktop over Tailscale</a></li>
+      <li><a href="/remote-desktop-while-travelling/">Remote desktop while travelling</a></li>
+      <li><a href="/guides/">All Mac remote desktop guides</a></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Leave your Mac at home. Use it anyway.</h2>
+    <p>$7.99/month or $39.99 once (no free tier). Free Traversal Host for macOS 14 or later.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/compare/">Compare Mac remote desktop apps</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <a class="brand footer-brand" href="/">
+        <img class="brand-mark" src="/assets/icon.png" width="48" height="48" alt="">
+        <span class="brand-name">Traversal</span>
+      </a>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <ul class="footer-col">
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/compare/">Compare</a></li>
+          <li><a href="/control-mac-from-iphone/">iPhone guide</a></li>
+          <li><a href="/control-mac-from-ipad/">iPad guide</a></li>
+          <li><a href="/remote-desktop-one-time-purchase/">Pricing</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+        <ul class="footer-col">
+          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
+          <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
+          <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>
+          <li><a href="mailto:hello@usetraversal.app">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+</body>
+</html>
