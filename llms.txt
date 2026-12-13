@@ -41,6 +41,7 @@
 - [Mac app shortcuts hub](https://usetraversal.app/shortcuts/): 12 macOS app shortcut guides citing vendor shortcut docs or the app's own menus
 - [Guías en español (Spanish hub)](https://usetraversal.app/es/): Spanish guides for controlling a Mac from iPhone and iPad
 - [Anleitungen auf Deutsch (German hub)](https://usetraversal.app/de/): German guides for Mac remote desktop from iPhone and iPad without an account or relay server
+- [Ghiduri în limba română (Romanian hub)](https://usetraversal.app/ro/): Romanian guides for Mac remote desktop from iPhone and iPad without an account or relay server
 
 ## Pricing and category pages
 
