@@ -85,7 +85,7 @@
       "description": "Put your Mac's real screen on an iPad with hardware keyboard, trackpad and sound. Works over Wi-Fi at home and Tailscale away.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-15",
       "mainEntityOfPage": "https://usetraversal.app/control-mac-from-ipad/",
       "author": {
         "@type": "Organization",
@@ -159,6 +159,22 @@
             "@type": "Answer",
             "text": "For checking Xcode builds, running desktop browsers, reviewing documents and driving Mac-only apps over reliable Wi-Fi or 5G, yes. It does not work offline on a flight without Wi-Fi, and it requires your Mac at home to stay awake."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there an Apple Remote Desktop app for iPad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Apple Remote Desktop ($79.99 on the Mac App Store) is a Mac-only tool for managing fleets of Macs and has no iPhone or iPad client. To control your Mac from an iPad, use a remote desktop app such as Traversal, Screens 5, Jump Desktop, Sill or Ferry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Mac Screen Sharing from an iPad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not with an Apple app, because Apple makes no Screen Sharing client for iPad. Third-party apps such as Screens 5, Ferry and OpenScreens connect to the Mac's built-in Screen Sharing with nothing installed on the Mac. Traversal uses its own free Mac helper instead."
+          }
         }
       ]
     }
@@ -190,7 +206,7 @@
 <main id="main">
   <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / Control a Mac from an iPad</p>
   <h1>How to control your Mac from your iPad with remote desktop</h1>
-  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Covers iPad, iPad Air and iPad Pro with macOS 14+.</p>
+  <p class="meta-line">Published 2026-12-07. Last verified 2026-12-07. Updated 2026-12-15. Covers iPad, iPad Air and iPad Pro with macOS 14+.</p>
 
   <p class="lede">People searching how to control a Mac from an iPad usually mean one of <strong>three completely different Apple workflows</strong>: (1) adding the iPad as a second screen next to your Mac (<strong>Apple Sidecar</strong>), (2) moving one Mac cursor and keyboard across a nearby iPad (<strong>Universal Control</strong>), or (3) leaving your Mac at home and seeing its entire desktop live on your iPad from anywhere (<strong>remote desktop</strong>). This guide is about the third one.</p>
 
@@ -248,6 +264,10 @@
     <li><strong>Pair once with a PIN:</strong> Open Traversal on your iPad on the same Wi-Fi network, tap your Mac and enter the PIN displayed on your Mac. No vendor account required.</li>
     <li><strong>Use at home or anywhere with Tailscale:</strong> At home Traversal connects straight over Wi-Fi at up to 120 fps with full 4:4:4 Sharp Text and Mac sound. Away from home, install free <a href="/remote-desktop-over-tailscale/">Tailscale</a> on both your Mac and iPad; there the stream runs at up to 60 fps and at most 10 Mbps in standard 4:2:0 colour to fit the connection.</li>
   </ol>
+
+  <h2>Apple Remote Desktop and Mac Screen Sharing on iPad</h2>
+  <p>Apple Remote Desktop is not the tool for this. It is Apple's $79.99 Mac App Store app for IT teams managing fleets of Macs, and it has no iPhone or iPad version. Screen Sharing is free and built into every Mac, but Apple makes no official Screen Sharing client for iPad either.</p>
+  <p>To reach your Mac's own Screen Sharing from an iPad with nothing installed on the Mac, use a third-party client such as Screens 5 (Apple silicon Macs on macOS 14 or later), Ferry or OpenScreens (built with Xcode). Traversal takes the other route: its free Mac helper, Traversal Host, adds Mac sound, the on-screen Mac keyboard, and up to 120 fps with 4:4:4 Sharp Text on your home network. See <a href="/alternatives/apple-screen-sharing/">Apple Screen Sharing alternatives</a> and <a href="/mac-remote-desktop-app/">Mac remote desktop apps sorted by job</a>.</p>
 
   <h2>iPad-to-Mac remote desktop apps compared</h2>
   <div class="table-wrap">
@@ -324,6 +344,10 @@
     <p>Yes. Typing, trackpad pointing and most Mac shortcuts pass through cleanly in Traversal, and the on-screen Mac keyboard covers keys like esc, F1 to F12 and system combos that iPadOS intercepts.</p>
     <h3>Can an iPad replace a MacBook when connected via remote desktop?</h3>
     <p>For checking Xcode builds, running desktop browsers, reviewing documents and driving Mac-only apps over reliable Wi-Fi or 5G, yes. It does not work offline on a flight without Wi-Fi, and it requires your Mac at home to stay awake.</p>
+    <h3>Is there an Apple Remote Desktop app for iPad?</h3>
+    <p>No. Apple Remote Desktop ($79.99 on the Mac App Store) is a Mac-only tool for managing fleets of Macs and has no iPhone or iPad client. To control your Mac from an iPad, use a remote desktop app such as Traversal, Screens 5, Jump Desktop, Sill or Ferry.</p>
+    <h3>Can I use Mac Screen Sharing from an iPad?</h3>
+    <p>Not with an Apple app, because Apple makes no Screen Sharing client for iPad. Third-party apps such as Screens 5, Ferry and OpenScreens connect to the Mac's built-in Screen Sharing with nothing installed on the Mac. Traversal uses its own free Mac helper instead.</p>
   </section>
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>
