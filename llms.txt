@@ -133,6 +133,7 @@
 - [Switch Mac desktops (Spaces) from iPhone](https://usetraversal.app/mac-spaces-from-iphone/)
 - [Copy and paste between Mac and iPhone](https://usetraversal.app/copy-paste-between-mac-and-iphone/)
 - [Hear your Mac's sound on your iPhone](https://usetraversal.app/hear-mac-sound-on-iphone/)
+- [Remote desktop microphone on Mac (blog, 2026-12-16)](https://usetraversal.app/blog/remote-desktop-microphone-mac/): which apps let an iPhone or iPad be the microphone of a remote Mac; Jump Desktop (Mac to Mac only), Screens 5, Splashtop, Parsec (Windows hosts) and Traversal checked against vendor pages
 - [Sharp Text (4:4:4) and 120Hz remote desktop](https://usetraversal.app/features/sharp-text/)
 - [End-to-end encrypted remote desktop](https://usetraversal.app/end-to-end-encrypted-remote-desktop/)
 - [Mac remote desktop file transfer options](https://usetraversal.app/remote-desktop-file-transfer-mac/)
