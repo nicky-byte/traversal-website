@@ -35,6 +35,7 @@
   @media (min-width: 640px) { .calc-grid { grid-template-columns: 1fr 1fr; } }
   .calc-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .calc-field.full { grid-column: 1 / -1; }
+  .calc-field[hidden] { display: none; }
   .calc-field > label, .calc-field > .calc-label {
     font-size: 0.9375rem; font-weight: 700; color: var(--ink); line-height: 1.3;
   }
@@ -516,12 +517,15 @@
   function fmt(n, d) {
     return n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
   }
+  function trim(n, d) {
+    return n.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: d });
+  }
   function smart(n) {
     if (n === 0) return "0";
-    if (n < 0.01) return fmt(n, 4);
-    if (n < 1) return fmt(n, 3);
-    if (n < 100) return fmt(n, 2);
-    return fmt(n, 0);
+    if (n < 0.01) return trim(n, 4);
+    if (n < 1) return trim(n, 3);
+    if (n < 100) return trim(n, 2);
+    return trim(n, 0);
   }
   function li(html) { var x = document.createElement("li"); x.innerHTML = html; return x; }
 
