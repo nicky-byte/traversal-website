@@ -28,6 +28,7 @@
 - [Compare Mac remote desktop apps](https://usetraversal.app/compare/): sourced 8-app summary table, Traversal limits and 22-row feature comparison
 - [Control a Mac from an iPhone](https://usetraversal.app/control-mac-from-iphone/): complete iPhone setup, three routes, Tailscale, Mac keys, Trackpad Mode and limits
 - [Control a Mac from an iPad](https://usetraversal.app/control-mac-from-ipad/): Sidecar vs Universal Control vs remote desktop, Magic Keyboard and comparison
+- [Discontinued Mac remote desktop apps](https://usetraversal.app/discontinued-mac-remote-desktop-apps/): sourced reference (checked 2026-12-16) on Back to My Mac (off July 1, 2019), Parallels Access (ended April 30, 2024), Remotix / Acronis Cyber Protect Connect (end of life January 1, 2027, infrastructure shutdown July 1, 2027), the deprecated Chrome Remote Desktop iPhone and iPad app, Microsoft Remote Desktop renamed Windows App, Screens 4 replaced by Screens 5, LogMeIn Free (ended 2014) and Remoter VNC, with official sources and current options
 - [Remote desktop for Mac hub](https://usetraversal.app/remote-desktop-for-mac/): requirements, iMac and MacBook specifics, 120 fps and 4:4:4
 - [FAQ](https://usetraversal.app/faq/): setup, Mac helper, pricing, security, capabilities and limits
 - [Alternatives hub](https://usetraversal.app/alternatives/): every head-to-head and alternative page
