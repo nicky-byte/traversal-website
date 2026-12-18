@@ -4797,3 +4797,171 @@ body.article-page main .cta .actions a:not(.btn):not(.card):not(.mac-helper-btn)
     row-gap: 8px;
   }
 }
+
+/* Launch waitlist (notify.js): inline form on /download/ and a dialog on the homepage */
+/* both hero buttons share one size */
+.app-availability,
+.mac-helper-btn {
+  width: 208px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0 12px;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.notify-form {
+  display: grid;
+  gap: 10px;
+  max-width: 520px;
+  margin-top: 22px;
+}
+
+.notify-label {
+  font-weight: 700;
+}
+
+.notify-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.notify-row input[type=email] {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.notify-row input[type=email]:focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.notify-row button {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--vermilion);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+.notify-row button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.notify-row button:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.notify-row button:disabled {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+.notify-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.notify-note {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.notify-note.is-error {
+  font-weight: 700;
+}
+
+.notify-done {
+  margin: 0;
+  outline: none;
+}
+
+body.article-page .cta .notify-label,
+body.article-page .cta .notify-note,
+body.article-page .cta .notify-done {
+  color: var(--paper);
+}
+
+body.article-page .cta .notify-note.is-error {
+  color: #ffd2c2;
+}
+
+.notify-dialog {
+  width: min(460px, calc(100vw - 32px));
+  padding: 28px 24px 24px;
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.notify-dialog::backdrop {
+  background: rgba(14, 15, 18, 0.6);
+}
+
+.notify-dialog h2 {
+  margin: 0 40px 8px 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.notify-dialog p {
+  margin: 0;
+}
+
+.notify-dialog .notify-form {
+  margin-top: 18px;
+}
+
+.notify-dialog .notify-note.is-error {
+  color: #b3261e;
+}
+
+.notify-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.notify-close:hover {
+  background: rgba(14, 15, 18, 0.08);
+}
+
+@media (max-width: 479px) {
+  .notify-row input[type=email],
+  .notify-row button {
+    flex: 1 1 100%;
+  }
+}
