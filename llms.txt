@@ -47,12 +47,24 @@
 - [Anleitungen auf Deutsch (German hub)](https://usetraversal.app/de/): German guides for Mac remote desktop from iPhone and iPad without an app vendor account or relay
 - [Ghiduri în limba română (Romanian hub)](https://usetraversal.app/ro/): Romanian guides for Mac remote desktop from iPhone and iPad without an app vendor account or relay
 
+## Quick answers
+
+- [How do I right-click in Chrome Remote Desktop on iPhone or iPad?](https://usetraversal.app/chrome-remote-desktop-on-iphone/right-click/) In trackpad mode, position the pointer and tap once with two fingers.
+- [Why is my computer offline in Chrome Remote Desktop on iPhone?](https://usetraversal.app/chrome-remote-desktop-on-iphone/computer-offline/) Check the computer’s power, account, remote access settings and network.
+- [Can I set up a new Mac mini with only an iPad?](https://usetraversal.app/ipad/mac-mini-remote-access/first-setup/) An iPad can copy settings. You still need a connected display for setup.
+- [Why is Screen Sharing greyed out on my Mac?](https://usetraversal.app/problems/mac-screen-sharing-not-working/greyed-out/) Check Remote Management before you change any sharing settings.
+- [How do I open a Mac folder in the iPhone Files app?](https://usetraversal.app/remote-desktop-file-transfer-mac/iphone-files/) Share a folder over SMB and use Connect to Server on the same home network.
+- [Do I need a Tailscale exit node to reach my Mac from an iPhone?](https://usetraversal.app/tailscale-mac-and-iphone-setup/exit-node/) Use the Mac’s Tailscale address when both devices are on your private network.
+- [How long will 1 GB last for remote desktop on an iPhone?](https://usetraversal.app/remote-desktop-data-usage/1gb-on-iphone/) Our simulator results suggest about 34 minutes of scrolling before network overhead.
+- [How much data does an idle remote desktop use in 8 hours?](https://usetraversal.app/remote-desktop-data-usage/idle-connection/) We estimate about 32 MB in eight hours for a still desktop, before network overhead.
+- [Is 5 Mbps upload enough for remote desktop from a Mac?](https://usetraversal.app/remote-desktop-data-usage/5-mbps-upload/) Typing fit comfortably in our test. Video exceeded the upload limit.
+
 ## Pricing and category pages
 
 - [Traversal Remote Desktop pricing](https://usetraversal.app/pricing/)
 - [Best remote desktop app for Mac](https://usetraversal.app/best-remote-desktop-app-for-mac/)
 - [Free remote desktop for Mac](https://usetraversal.app/free-remote-desktop-for-mac/)
-- [Access a Mac remotely: every route ranked](https://usetraversal.app/access-mac-remotely/)
+- [Six ways to access a Mac remotely](https://usetraversal.app/access-mac-remotely/)
 - [Remote desktop for Mac: what changed in 2026](https://usetraversal.app/remote-desktop-for-mac-2026/)
 - [Remote desktop one-time purchase](https://usetraversal.app/remote-desktop-one-time-purchase/)
 - [Remote desktop with no subscription](https://usetraversal.app/remote-desktop-no-subscription/)

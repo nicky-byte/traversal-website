@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mac remote desktop guides for iPhone and iPad</title>
+<title>Mac remote desktop guides across 17 topics | December 2026</title>
 <meta name="author" content="Calotă Cristiana">
 <meta name="description" content="Every Mac remote desktop guide on Traversal: setup, comparisons, one-time pricing, Tailscale, troubleshooting, Apple tools and daily workflows.">
 <link rel="canonical" href="https://usetraversal.app/guides/">
@@ -16,7 +16,7 @@
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Mac remote desktop guides for iPhone and iPad">
+<meta property="og:title" content="Mac remote desktop guides across 17 topics | December 2026">
 <meta property="og:description" content="Every Mac remote desktop guide on Traversal: setup, comparisons, one-time pricing, Tailscale, troubleshooting, Apple tools and daily workflows.">
 <meta property="og:url" content="https://usetraversal.app/guides/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
@@ -26,6 +26,26 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/v5d/site.css?v=6">
+<style>
+  #main [hidden] { display: none; }
+  .guide-search { margin: 24px 0 0; }
+  .guide-search label { display: block; font-weight: 600; }
+  .guide-search input {
+    display: block;
+    width: 100%;
+    margin: 6px 0;
+    padding: 12px 14px;
+    border: 1px solid #838c98;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 1.0625rem;
+    background: white;
+    color: var(--ink);
+  }
+  .guide-search input::placeholder { color: #606976; }
+  .guide-search input:focus { outline: 2px solid var(--reading-link); outline-offset: 2px; }
+  .guide-search output { color: var(--ink-soft); font-size: .9375rem; }
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,7 +106,7 @@
     </a>
 
     <nav class="header-nav" aria-label="Primary">
-      <a href="/guides/">Guides</a>
+      <a href="/guides/" aria-current="page">Guides</a>
       <a href="/compare/">Compare</a>
       <a href="/pricing/">Pricing</a>
       <a href="/faq/">FAQ</a>
@@ -102,11 +122,17 @@
   <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
 
   <p class="lede">Start with the <a href="/control-mac-from-iphone/">iPhone</a> or <a href="/control-mac-from-ipad/">iPad</a> guide. If you already have a connection, jump to <a href="#troubleshooting">troubleshooting</a> or <a href="#controls">controls and features</a>.</p>
+  <div class="guide-search" role="search" hidden>
+    <label for="filter">Search guides</label>
+    <input id="filter" type="search" placeholder="Try Mac mini or Tailscale" autocomplete="off" spellcheck="false">
+    <output for="filter" aria-live="polite"></output>
+  </div>
   <details class="contents" open>
     <summary>Browse by topic</summary>
     <nav aria-label="Browse by topic">
       <ul>
         <li><a href="#start">Start here</a></li>
+        <li><a href="#answers">Quick answers</a></li>
         <li><a href="#prices">Pricing</a></li>
         <li><a href="#comparisons">App comparisons</a></li>
         <li><a href="#devices">Mac models</a></li>
@@ -130,27 +156,71 @@
   <div class="card-grid">
     <a class="card" href="/control-mac-from-iphone/">
       <h3>Control a Mac from an iPhone</h3>
-      <p>The complete walkthrough: three routes compared, three-step setup, Tailscale away from home, Mac keys, Trackpad Mode and limits.</p>
+      <p>Choose a connection, test it on home Wi-Fi and use Mac keys and trackpad gestures from your iPhone.</p>
     </a>
     <a class="card" href="/control-mac-from-ipad/">
       <h3>Control a Mac from an iPad</h3>
-      <p>Sidecar vs Universal Control vs remote desktop, Magic Keyboard shortcuts, hardware mice and where iPad remote desktop beats a laptop.</p>
+      <p>Choose between Sidecar, Universal Control and remote desktop, then set up a keyboard and mouse.</p>
     </a>
     <a class="card" href="/remote-desktop-for-mac/">
       <h3>Remote desktop for Mac</h3>
-      <p>Requirements, iMac and MacBook specifics, 120 fps and 4:4:4 colour explained plainly, and what Traversal does not do.</p>
+      <p>Check Mac requirements and see how frame rate and colour settings affect what you see.</p>
     </a>
     <a class="card" href="/compare/">
       <h3>Compare Mac remote desktop apps</h3>
-      <p>Compare the features and prices of Traversal, taco, Remio, Sill, OpenScreens, Ferry, Jump Desktop and Screens 5.</p>
+      <p>Choose two of eight apps and compare their features and prices side by side.</p>
     </a>
     <a class="card" href="/alternatives/">
       <h3>Mac remote desktop alternatives</h3>
-      <p>Head-to-head pages against Jump Desktop, Screens 5, Scry, taco, Macky, Splashtop, TeamViewer, Apple Screen Sharing, Sidecar and MightyMouse.</p>
+      <p>Find an alternative to your current app, including Jump Desktop, Screens 5 and TeamViewer.</p>
     </a>
     <a class="card" href="/problems/">
       <h3>Mac remote desktop troubleshooting</h3>
-      <p>Fixes for Mac sleep drops, Screen Sharing not working, blurry 4:2:0 text, Screen Recording and Accessibility permissions, and connection errors.</p>
+      <p>Start here if the connection drops, the screen is blurry or your Mac ignores clicks.</p>
+    </a>
+  </div>
+
+  <h2 id="answers">Quick answers</h2>
+  <div class="card-grid">
+    <a class="card" href="/chrome-remote-desktop-on-iphone/right-click/">
+      <h3>How do I right-click in Chrome Remote Desktop on iPhone or iPad?</h3>
+      <p>In trackpad mode, position the pointer and tap once with two fingers.</p>
+    </a>
+    <a class="card" href="/chrome-remote-desktop-on-iphone/computer-offline/">
+      <h3>Why is my computer offline in Chrome Remote Desktop on iPhone?</h3>
+      <p>Check the computer’s power, account, remote access settings and network.</p>
+    </a>
+    <a class="card" href="/ipad/mac-mini-remote-access/first-setup/">
+      <h3>Can I set up a new Mac mini with only an iPad?</h3>
+      <p>An iPad can copy settings. You still need a connected display for setup.</p>
+    </a>
+    <a class="card" href="/problems/mac-screen-sharing-not-working/greyed-out/">
+      <h3>Why is Screen Sharing greyed out on my Mac?</h3>
+      <p>Check Remote Management before you change any sharing settings.</p>
+    </a>
+    <a class="card" href="/remote-desktop-file-transfer-mac/iphone-files/">
+      <h3>How do I open a Mac folder in the iPhone Files app?</h3>
+      <p>Share a folder over SMB and use Connect to Server on the same home network.</p>
+    </a>
+    <a class="card" href="/tailscale-mac-and-iphone-setup/exit-node/">
+      <h3>Do I need a Tailscale exit node to reach my Mac from an iPhone?</h3>
+      <p>Use the Mac’s Tailscale address when both devices are on your private network.</p>
+    </a>
+    <a class="card" href="/remote-desktop-data-usage/1gb-on-iphone/">
+      <h3>How long will 1 GB last for remote desktop on an iPhone?</h3>
+      <p>Our simulator results suggest about 34 minutes of scrolling before network overhead.</p>
+    </a>
+    <a class="card" href="/remote-desktop-data-usage/idle-connection/">
+      <h3>How much data does an idle remote desktop use in 8 hours?</h3>
+      <p>We estimate about 32 MB in eight hours for a still desktop, before network overhead.</p>
+    </a>
+    <a class="card" href="/remote-desktop-data-usage/5-mbps-upload/">
+      <h3>Is 5 Mbps upload enough for remote desktop from a Mac?</h3>
+      <p>Typing fit comfortably in our test. Video exceeded the upload limit.</p>
+    </a>
+    <a class="card" href="/blog/remote-desktop-microphone-mac/">
+      <h3>Can you use your iPhone as a microphone for a remote Mac?</h3>
+      <p>Compare microphone support in five apps and check which input your Mac is using.</p>
     </a>
   </div>
 
@@ -158,7 +228,7 @@
   <div class="card-grid">
     <a class="card" href="/pricing/">
       <h3>Traversal Remote Desktop pricing</h3>
-      <p>$7.99/month or $39.99 once, no free tier or trial, free Mac helper, and what is excluded.</p>
+      <p>Planned US pricing is $7.99 a month or $39.99 once. The Mac helper is free.</p>
     </a>
     <a class="card" href="/remote-desktop-one-time-purchase/">
       <h3>Remote desktop one-time purchase</h3>
@@ -170,7 +240,7 @@
     </a>
     <a class="card" href="/remote-desktop-lifetime-license/">
       <h3>Remote desktop lifetime licence</h3>
-      <p>App Store lifetime licence terms vs Windows Server RDS CALs, what $39.99 covers and 36-month cost math.</p>
+      <p>What happens to a lifetime purchase if you switch devices or the app stops receiving updates.</p>
     </a>
     <a class="card" href="/iphone-remote-desktop-app/">
       <h3>Best remote desktop app for iPhone</h3>
@@ -187,7 +257,6 @@
   </div>
 
   <h2 id="comparisons">Comparisons and alternatives</h2>
-  <p>If the app you used has been shut down, start with <a href="/discontinued-mac-remote-desktop-apps/">discontinued Mac remote desktop apps and what replaced them</a>.</p>
   <div class="card-grid">
     <a class="card" href="/discontinued-mac-remote-desktop-apps/">
       <h3>Discontinued Mac remote desktop apps</h3>
@@ -199,7 +268,7 @@
     </a>
     <a class="card" href="/screens-5-alternative/">
       <h3>Screens 5 alternative for Mac</h3>
-      <p>Compare multi-year costs against Traversal ($39.99 once), plus Screens 5.10.1 High Performance and 5.10.8 Duo updates.</p>
+      <p>Compare three US price plans, check Mac audio support and explore alternatives.</p>
     </a>
     <a class="card" href="/scry-alternative/">
       <h3>Scry alternative for Mac</h3>
@@ -235,7 +304,7 @@
     </a>
     <a class="card" href="/chrome-remote-desktop-on-iphone/">
       <h3>Chrome Remote Desktop on iPhone</h3>
-      <p>Google removed the native iOS app (HTTP 404). What still works in Safari, Mac host limits and replacements.</p>
+      <p>Connect in Safari, save a shortcut to your Home Screen and control your computer by touch.</p>
     </a>
   </div>
 
@@ -243,7 +312,7 @@
   <div class="card-grid">
     <a class="card" href="/control-macbook-from-iphone/">
       <h3>Control a MacBook from your iPhone</h3>
-      <p>MacBook Air and Pro specifics: lid closed reality, System Settings &gt; Battery &gt; Options and battery vs power.</p>
+      <p>Check sleep settings, the lid and the power source before leaving a MacBook Air or Pro at home.</p>
     </a>
     <a class="card" href="/macbook-lid-closed-remote-desktop/">
       <h3>Use a MacBook with the lid closed</h3>
@@ -303,15 +372,15 @@
     </a>
     <a class="card" href="/remote-desktop-data-usage/">
       <h3>Remote desktop data usage</h3>
-      <p>Measured MB and GB per hour on Traversal for idle, reading, typing code, nonstop scrolling and video.</p>
+      <p>Estimate an hour of typing, scrolling, reading or video from ten measured simulator runs.</p>
     </a>
     <a class="card" href="/tools/remote-desktop-data-calculator/">
       <h3>Remote desktop data usage calculator</h3>
-      <p>Free tool: Mbps, GB per hour and GB per session by screen size, frame rate, content and 4:2:0 or 4:4:4, built on measured rows.</p>
+      <p>Estimate the connection speed and mobile data you need by activity, screen size and frame rate.</p>
     </a>
     <a class="card" href="/mac-remote-desktop-latency/">
       <h3>Mac remote desktop latency</h3>
-      <p>Measured loopback pipeline latency on Traversal: 24 to 27 ms key-to-screen at home and 31 to 39 ms away, with stage medians and caveats.</p>
+      <p>Four local tests on one Mac show how long Traversal takes to display a keystroke, before network delay.</p>
     </a>
     <a class="card" href="/remote-desktop-while-travelling/">
       <h3>Remote desktop while travelling</h3>
@@ -351,7 +420,7 @@
   <div class="card-grid">
     <a class="card" href="/use-iphone-as-keyboard-for-mac/">
       <h3>Use your iPhone as a keyboard for Mac</h3>
-      <p>Accessory modifier bar, full 6-row on-screen Mac keyboard (esc and F1 to F12), Bluetooth HID myth and headless typing.</p>
+      <p>Send text and shortcuts from your iPhone and find out when you still need a physical keyboard.</p>
     </a>
     <a class="card" href="/use-iphone-as-mouse-for-mac/">
       <h3>Use your iPhone as a mouse and trackpad</h3>
@@ -399,7 +468,7 @@
     </a>
     <a class="card" href="/remote-desktop-file-transfer-mac/">
       <h3>Mac remote desktop file transfer options</h3>
-      <p>Access your Mac's folders and drives in the iPhone and iPad Files app, plus five Mac-to-iPhone file options compared.</p>
+      <p>Compare six ways to move a file or open a Mac folder on iPhone or iPad.</p>
     </a>
   </div>
 
@@ -431,7 +500,7 @@
     </a>
     <a class="card" href="/remote-desktop-lag-on-wifi/">
       <h3>Remote desktop lag on Wi-Fi</h3>
-      <p>2.4 GHz vs 5/6 GHz bands, channel congestion, VNC overhead and hardware encoding fixes.</p>
+      <p>Four checks for a laggy connection, even with fast internet.</p>
     </a>
     <a class="card" href="/problems/remote-desktop-without-commercial-use-detection/">
       <h3>Remote desktop without commercial use detection</h3>
@@ -495,19 +564,19 @@
     </a>
     <a class="card" href="/free-remote-desktop-for-mac/">
       <h3>Free remote desktop for Mac</h3>
-      <p>Every genuinely free Mac remote desktop tool in 2026 and where each free tier stops.</p>
+      <p>Nine free options for Mac and the limits of each plan.</p>
     </a>
     <a class="card" href="/access-mac-remotely/">
       <h3>Access a Mac remotely: every route</h3>
-      <p>All six practical ways to reach a Mac remotely, ranked by setup time and network needs.</p>
+      <p>Compare six ways to reach your Mac by setup time and network needs.</p>
     </a>
     <a class="card" href="/features/">
       <h3>Traversal features</h3>
-      <p>Complete map of shipped Traversal features, home vs Tailscale limits and explicit boundaries.</p>
+      <p>See what Traversal supports at home and over Tailscale, plus the limits of each connection.</p>
     </a>
     <a class="card" href="/remote-desktop-for-mac-2026/">
       <h3>Mac remote desktop: what changed in 2026</h3>
-      <p>Chrome Remote Desktop iOS removal, Apple High Performance, Tailscale, iPhone Duo and new rivals.</p>
+      <p>Six changes for Mac users, including Chrome Remote Desktop on iPhone and new connection options.</p>
     </a>
   </div>
 
@@ -531,7 +600,7 @@
     </a>
     <a class="card" href="/ipad/mac-mini-remote-access/">
       <h3>Mac mini remote access from iPad</h3>
-      <p>Headless Mac mini with Energy Saver, Ethernet, Tailscale and Magic Keyboard.</p>
+      <p>Prepare a Mac mini for access without a display and compare five iPad apps.</p>
     </a>
   </div>
 
@@ -720,5 +789,54 @@
     <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
   </div>
 </footer>
+<script>
+  const search = document.querySelector('.guide-search');
+  const field = search.querySelector('input');
+  const count = search.querySelector('output');
+  const contents = document.querySelector('.contents');
+
+  // Keep the entire linked directory usable without JavaScript.
+  const normalize = text => text.toLowerCase().normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const groups = Array.from(document.querySelectorAll('.card-grid'), grid => {
+    const heading = grid.previousElementSibling;
+    const entries = Array.from(grid.querySelectorAll('.card'), card => {
+      const words = normalize(card.textContent + ' ' + heading.textContent);
+      return { card, words, joined: words.replace(/ /g, '') };
+    });
+    return { grid, heading, entries };
+  });
+
+  function filterGuides() {
+    const terms = normalize(field.value).split(' ').filter(Boolean);
+    let total = 0;
+    for (const { grid, heading, entries } of groups) {
+      let matches = 0;
+      for (const { card, words, joined } of entries) {
+        card.hidden = !terms.every(term => words.includes(term) ||
+          (term.length >= 3 && joined.includes(term)));
+        if (!card.hidden) matches++;
+      }
+      grid.hidden = heading.hidden = matches === 0;
+      total += matches;
+    }
+    contents.hidden = terms.length > 0;
+    count.textContent = total === 0 ? 'No guides found. Try fewer words or clear the search.'
+      : total === 1 ? '1 guide' : total + ' guides';
+  }
+
+  field.addEventListener('input', filterGuides);
+  window.addEventListener('pageshow', filterGuides);
+  window.addEventListener('hashchange', () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && target.hidden) {
+      field.value = '';
+      filterGuides();
+      target.scrollIntoView();
+    }
+  });
+  filterGuides();
+  search.hidden = false;
+</script>
 </body>
 </html>

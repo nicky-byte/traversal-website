@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Remote desktop bandwidth and data usage calculator</title>
+<title>Remote desktop data calculator based on 10 tests | December 2026</title>
 <meta name="description" content="Free calculator: Mbps, GB per hour and GB per session for remote desktop by screen size, frame rate, content and 4:2:0 or 4:4:4, built on measured bytes.">
 <link rel="canonical" href="https://usetraversal.app/tools/remote-desktop-data-calculator/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Remote desktop bandwidth and data usage calculator">
+<meta property="og:title" content="Remote desktop data calculator based on 10 tests | December 2026">
 <meta property="og:description" content="Free calculator: Mbps, GB per hour and GB per session for remote desktop by screen size, frame rate, content and 4:2:0 or 4:4:4, built on measured bytes.">
 <meta property="og:url" content="https://usetraversal.app/tools/remote-desktop-data-calculator/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
@@ -369,13 +369,13 @@
   <h2>Frequently asked questions</h2>
   <section class="qa">
     <h3>How much data does remote desktop use per hour?</h3>
-    <p>It depends almost entirely on how much of the screen changes. In host-side measurements of Traversal at 1146 x 1776 pixels and 60 fps with 4:2:0 colour, an idle desktop used 0.004 GB an hour, reading used 0.005 GB, typing code used 0.044 GB, nonstop scrolling used 1.76 GB and full-screen video used 2.42 GB an hour, before cellular and VPN overhead.</p>
+    <p>At the measured away rates, an hour works out to 4 MB on an <a href="/remote-desktop-data-usage/idle-connection/">idle desktop</a>, 4.9 MB reading a still document, 44 MB typing code, 1.76 GB scrolling or 2.42 GB playing full-screen video. These figures exclude cellular and VPN overhead.</p>
     <h3>Is a 15 GB mobile plan enough for remote desktop?</h3>
-    <p>For typing and reading, yes: at the measured 0.044 GB an hour for typing code, 15 GB covers about 342 hours. For nonstop scrolling (1.76 GB an hour) it covers about 8.5 hours, and for full-screen video (2.42 GB an hour) about 6.2 hours. Real sessions mix these, so the calculator lets you pick the closest content type and session length.</p>
+    <p>Before network overhead, 15 GB covers about 343 hours of typing code, 8.5 hours of scrolling or 6.2 hours of full-screen video at the measured rates. For a session that combines reading, typing and scrolling, see the <a href="/remote-desktop-data-usage/1gb-on-iphone/">worked example for a 1 GB budget</a>.</p>
     <h3>Does 4:4:4 colour use more remote desktop data than 4:2:0?</h3>
-    <p>Only when a lot of the screen is changing. In the same measurements, typing code used 0.043 GB an hour in 4:4:4 and 0.044 GB in 4:2:0, while full-screen video used 6.24 GB an hour in 4:4:4 against 2.42 GB in 4:2:0, and nonstop scrolling used 2.53 GB against 1.76 GB.</p>
+    <p>The biggest increase was for video, from 2.42 to 6.24 GB an hour. Typing used about 43 to 44 MB an hour with either setting. The two profiles also have different bitrate ceilings. See the <a href="/remote-desktop-data-usage/#table-2">Sharp Text results and limits</a>.</p>
     <h3>How much bandwidth do I need for remote desktop on a phone?</h3>
-    <p>Measured averages away from home were 0.10 Mbps while typing, 3.92 Mbps while scrolling nonstop and 5.37 Mbps during full-screen video at 1146 x 1776 pixels. Traversal caps its away-from-home stream at 10 Mbps, so a connection that sustains about 10 Mbps down covers its worst case at that size. Other apps publish different figures: Parsec recommends 30 Mbps for 1080p at 60 fps.</p>
+    <p>Measured averages away from home were 0.10 Mbps for typing, 3.92 Mbps for scrolling and 5.37 Mbps for full-screen video at 1146 × 1776 pixels. Allow for headers and bursts on both the Mac’s upload and the phone’s download. The <a href="/remote-desktop-data-usage/5-mbps-upload/">5 Mbps upload example</a> shows how a backup can take up the spare capacity.</p>
     <h3>Which numbers in the calculator are measured and which are estimates?</h3>
     <p>The ten rows measured on 2026-12-08 (five kinds of content, 4:2:0 and 4:4:4, 1146 x 1776 pixels, 60 fps) are measured. Other screen sizes are scaled by pixel count, 30 and 120 fps are scaled by frame rate for scrolling and video, and the optional network overhead adds 100 bytes of headers per 1,400-byte packet. Each of those results is labelled as an estimate and shows its arithmetic.</p>
   </section>

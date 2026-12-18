@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Control a MacBook from your iPhone: remote desktop</title>
+<title>3 power checks for MacBook access from iPhone | December 2026</title>
 <meta name="author" content="Calotă Cristiana">
 <meta name="description" content="Control a MacBook Air or MacBook Pro from iPhone: lid-closed rules, System Settings > Battery > Options, and battery vs power.">
 <link rel="canonical" href="https://usetraversal.app/control-macbook-from-iphone/">
@@ -11,12 +11,12 @@
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Control a MacBook from your iPhone: remote desktop">
+<meta property="og:title" content="3 power checks for MacBook access from iPhone | December 2026">
 <meta property="og:description" content="Control a MacBook Air or MacBook Pro from iPhone: lid-closed rules, System Settings > Battery > Options, and battery vs power.">
 <meta property="og:url" content="https://usetraversal.app/control-macbook-from-iphone/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-18">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -53,11 +53,11 @@
     },
     {
       "@type": "Article",
-      "headline": "How to control a MacBook from your iPhone with remote desktop",
+      "headline": "How do I keep my MacBook awake for remote access from my iPhone?",
       "description": "Control a MacBook Air or MacBook Pro from iPhone: lid-closed rules, System Settings > Battery > Options, and battery vs power.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-18",
       "mainEntityOfPage": "https://usetraversal.app/control-macbook-from-iphone/",
       "author": {
         "@type": "Person",
@@ -104,32 +104,29 @@
 
 <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Control a MacBook from iPhone</span></nav>
-  <h1>How to control a MacBook from your iPhone with remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <h1>How do I keep my MacBook awake for remote access from my iPhone?</h1>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
 
-  <p class="lede">A MacBook behaves differently from a desktop Mac the moment you walk away from it: <strong>closing the lid sleeps the machine</strong>, <strong>the sleep toggle moved out of Energy Saver</strong>, and <strong>battery rules override power rules</strong>. Get those three MacBook details right and controlling your MacBook from your iPhone works reliably at home or over 5G.</p>
+  <p class="lede">For a MacBook on a desk, plug it into power, leave the lid open and prevent automatic sleep while the display is off. <a href="/control-mac-from-iphone/">Connect from your iPhone</a> once before you leave and check that you can open a Finder window after the display goes dark.</p>
 
-  <h2>1. Where the MacBook sleep setting actually lives on macOS 14+</h2>
-  <p>Almost every older remote desktop tutorial tells you to open "Energy Saver" in System Preferences. <strong>Energy Saver does not exist on MacBooks running macOS 14 Sonoma or later.</strong> On a MacBook Air or MacBook Pro, open:</p>
-  <p><strong>System Settings &gt; Battery &gt; Options</strong> (button in the bottom-right corner) &gt; turn ON <strong>Prevent automatic sleeping on power adapter when the display is off</strong>.</p>
-  <p>Leave the MacBook plugged into its charger before you head out. Your MacBook screen can still dim and turn off to protect the display and save power while macOS, Wi-Fi, Tailscale and Traversal Host stay awake.</p>
+  <h2>1. Set the MacBook to stay awake on power</h2>
+  <p>On macOS 14 or later, open <strong>System Settings → Battery → Options</strong>. Turn on <strong>Prevent automatic sleeping on power adapter when the display is off</strong>. This lets you keep the Mac running while the screen goes dark.</p>
 
-  <h2>2. What happens when you close the MacBook lid</h2>
-  <p>Turning off automatic sleep on power adapter does <strong>not</strong> keep a standalone MacBook awake when you shut the lid. By Apple's design, closing a MacBook lid puts it to sleep immediately unless it is in clamshell mode (connected to both power and an external display). Because <strong>Traversal cannot wake a sleeping MacBook</strong>, leave the lid cracked open on your desk (or docked to a monitor) whenever you plan to connect from your iPhone. Read <a href="/macbook-lid-closed-remote-desktop/">using a MacBook with the lid closed</a> for the full clamshell breakdown.</p>
+  <h2>2. Check the lid</h2>
+  <p>Closing the lid of an undocked MacBook normally puts it to sleep. The power setting above doesn’t change that. If you’re using an external display on a desk, check the <a href="/macbook-lid-closed-remote-desktop/">closed-display requirements</a> before relying on remote access.</p>
 
-  <h2>3. Battery power vs plugged-in power</h2>
-  <p>If your MacBook is unplugged on battery, macOS aggressively enters sleep after your Lock Screen timer expires to preserve battery charge, dropping any remote desktop session. Always plug in your USB-C or MagSafe charger before relying on remote access. If you only need the MacBook awake on power for a couple of hours while a build or upload finishes, running <code>caffeinate -s</code> in Terminal is a safe temporary safeguard.</p>
+  <h2>3. Test the power connection</h2>
+  <p>Check that the battery menu shows the power adapter as the current power source. If you disconnect a dock that supplies power and video, the MacBook can start running on battery. The setting you changed for the power adapter no longer applies.</p>
 
-  <h2>Why the MacBook screen sometimes looks smaller on your iPhone</h2>
-  <p>A MacBook Pro or MacBook Air switches resolution dynamically when connected to an external monitor vs using its built-in Liquid Retina display. If you unplug a 4K external monitor before leaving, macOS falls back to the MacBook's native display scaling. Traversal Host creates its own virtual display shaped to your iPhone or iPad so the whole MacBook desktop (menu bar, Dock and windows) fits your device's screen, with Sharp Text 4:4:4 and up to 120 fps on your home network (4:2:0, up to 60 fps and at most 10 Mbps over Tailscale); while you stream, the MacBook's own screen mirrors that display.</p>
+  <h2>Why does the screen look smaller after I unplug a monitor?</h2>
+  <p>Disconnecting an external display can change which screen your app mirrors. Open System Settings → Displays and check the scaling on the screen you’ll use. A lower resolution can make menus and text easier to read on the phone.</p>
+  <p>Traversal Host creates a virtual display shaped to the iPhone. The MacBook display mirrors it during the session. You can change macOS Spaces inside the stream, but you can’t switch between monitors attached to a dock.</p>
 
-  <h2>MacBook Pro remote desktop notes</h2>
-  <p>MacBook Pro models with ProMotion (120 Hz) pair cleanly with Traversal's up to 120 frames a second streaming and full 4:4:4 Sharp Text, making Xcode, terminal windows and Final Cut timelines readable on an iPhone or iPad. If you dock your MacBook Pro to an Ethernet adapter or Thunderbolt dock at your desk, plug in Ethernet so remote sessions avoid a double Wi-Fi hop. Note that Traversal mirrors your main display and switches macOS Spaces, and does not switch between multiple external displays attached to a docked MacBook Pro.</p>
-
-  <h2>MacBook Air remote desktop notes</h2>
-  <p>MacBook Air runs fanless and idles at very low power with the screen off, which makes it practical to leave plugged in and awake on a desk while you run errands with only your iPhone. Because MacBook Air has no built-in Ethernet port, place it on your router's 5 GHz or 6 GHz Wi-Fi band rather than 2.4 GHz, and set <strong>System Settings &gt; Battery &gt; Options</strong> before leaving home. Any MacBook Air capable of macOS 14 Sonoma or later works with Traversal Host.</p>
+  <h2>What if my MacBook is awake and the connection still lags?</h2>
+  <p>If your dock has Ethernet, connect it to the router and repeat the same task from the iPhone. Compare that with a session over Wi-Fi while standing near the router. See <a href="/remote-desktop-lag-on-wifi/">four checks for a slow session</a> if neither test helps.</p>
 
   <h2>Setup steps with Traversal</h2>
+  <p>The <a href="/download/#ios">iPhone app is coming soon</a>. You can install the Mac helper now and complete pairing when the app launches.</p>
   <ol>
     <li>Download and open free <a href="/download/#mac">Traversal Host</a> on your MacBook and allow Screen Recording and Accessibility.</li>
     <li>Open Traversal: Remote Desktop on your iPhone, tap your MacBook and pair once with the PIN.</li>

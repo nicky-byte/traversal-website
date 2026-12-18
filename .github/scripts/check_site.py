@@ -3,13 +3,14 @@
 import csv
 import hashlib
 import json
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import parse_qsl, unquote, urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
 from bs4 import BeautifulSoup
@@ -26,23 +27,26 @@ def check(ok, path, message):
         errors.append(f"{path}: {message}")
 
 
-def load_pages():
+def site_files():
+    """Stay out of the owner-managed draft tree, including during validation."""
+    for folder, dirs, names in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if not d.startswith(".") and d != "node_modules"
+                   and Path(folder, d) != ROOT / "v"]
+        for name in names:
+            yield Path(folder, name)
+
+
+def load_pages(files):
     pages = {}
     redirects = {}
-    for file in sorted(ROOT.rglob("*.html")):
+    for file in sorted(f for f in files if f.suffix == ".html"):
         relative = file.relative_to(ROOT)
-        if any(part.startswith(".") or part == "node_modules" for part in relative.parts):
-            continue
         path = re.sub(r"/index\.html$", "/", "/" + relative.as_posix())
         doc = BeautifulSoup(file.read_bytes(), "html.parser", from_encoding="utf-8")
         hidden = any("noindex" in tag.get("content", "").lower()
                      for tag in doc.select('meta[name="robots"], meta[name="googlebot"]'))
-        draft = path.startswith("/v/")
         refresh = doc.select('meta[http-equiv="refresh" i]')
-        # /v/ drafts are owner-managed and left exactly as they are.
-        check(draft or hidden == bool(refresh or path == "/404.html"), path, "unexpected robots indexing policy")
-        if draft:
-            continue
+        check(hidden == bool(refresh or path == "/404.html"), path, "unexpected robots indexing policy")
         if refresh:
             match = re.fullmatch(r"0;\s*url=(.+)", refresh[0].get("content", ""), re.I)
             check(match and len(refresh) == 1, path, "expected one immediate redirect")
@@ -186,7 +190,7 @@ def references(doc):
     for tag in doc.select("[href], [src], [poster]"):
         for attr in ("href", "src", "poster"):
             if tag.has_attr(attr):
-                yield tag[attr], tag.name == "a"
+                yield tag[attr], tag.name == "a" and "nofollow" not in tag.get("rel", [])
     for tag in doc.select("[srcset]"):
         for source in tag["srcset"].split(","):
             if source.strip():
@@ -195,8 +199,35 @@ def references(doc):
         yield tag.get("content", ""), False
 
 
+def calculator_state(fragment, doc):
+    """Validate shared results against the calculator's actual form fields."""
+    pairs = parse_qsl(fragment, keep_blank_values=True)
+    state = dict(pairs)
+    custom = state.get("s") == "custom"
+    selects = {"s": "screen", "c": "conn", "f": "fps", "t": "content", "k": "codec"}
+    numbers = {"h": "hours", "n": "sessions", "p": "plan"}
+    if custom:
+        numbers.update(w="cw", y="ch")
+    flags = {"o", "i"} if custom else {"o"}
+    if len(pairs) != len(state) or set(state) != set(selects) | set(numbers) | flags:
+        return False
+    for key, name in selects.items():
+        if state[key] not in {opt["value"] for opt in doc.select(f"#{name} option")}:
+            return False
+    for key, name in numbers.items():
+        field = doc.select_one(f"#{name}")
+        if not re.fullmatch(r"[0-9]{1,4}(?:\.[0-9]{1,2})?", state[key]):
+            return False
+        value = Decimal(state[key])
+        low = Decimal(field["min"])
+        if not low <= value <= Decimal(field["max"]) or (value - low) % Decimal(field["step"]):
+            return False
+    return all(state[key] in ("0", "1") for key in flags)
+
+
 def main():
-    pages, redirects = load_pages()
+    files = list(site_files())
+    pages, redirects = load_pages(files)
     public = set(pages) - set(redirects) - {"/404.html"}
     check({"/", PROFILE, "/download/"} <= public and "/404.html" in pages, "site", "missing core page")
     check((ROOT / "CNAME").read_text().strip() == urlsplit(SITE).hostname, "CNAME", "wrong domain")
@@ -215,7 +246,13 @@ def main():
     for url in set(urls).symmetric_difference(SITE + p for p in public):
         check(False, "sitemap.xml", f"{url} {'unexpected' if url in urls else 'missing'}")
 
-    assets = {"/" + f.relative_to(ROOT).as_posix() for f in ROOT.rglob("*") if f.is_file()}
+    assets = {"/" + f.relative_to(ROOT).as_posix() for f in files}
+    directory = (ROOT / "llms.txt").read_text()
+    listed = set(re.findall(rf"\({re.escape(SITE)}(/[^)\s]*)\)", directory))
+    for path in public - listed:
+        check(False, "llms.txt", f"missing {path}")
+    for path in listed - public - assets:
+        check(False, "llms.txt", f"broken link to {path}")
     ids = {p: {t["id"] for t in doc.select("[id]")} for p, doc in pages.items()}
     links = defaultdict(set)
     metadata = {}
@@ -232,7 +269,10 @@ def main():
                            (target in assets and not target.endswith(".html") and not target.startswith("/v/"))),
                   path, f"broken, draft or redirect link {ref!r}")
             if url.fragment and target in pages:
-                check(unquote(url.fragment) in ids[target], path, f"missing fragment in {ref}")
+                valid = unquote(url.fragment) in ids[target]
+                if not valid and target == "/tools/remote-desktop-data-calculator/":
+                    valid = calculator_state(url.fragment, pages[target])
+                check(valid, path, f"missing or invalid fragment in {ref}")
             if anchor:
                 links[path].add(target)
                 if target.endswith(".dmg"):
@@ -250,6 +290,7 @@ def main():
                   path, "redirect needs a direct, linked canonical destination")
             continue
         check(rules.can_fetch("Googlebot", path), path, "Googlebot blocked by robots.txt")
+        check(rules.can_fetch("OAI-SearchBot", path), path, "OAI-SearchBot blocked by robots.txt")
         for selector, og in (("title", "title"), ("h1", None), ('meta[name="description"]', "description")):
             tags = doc.select(selector)
             value = (tags[0].get("content") or tags[0].get_text(" ", strip=True)) if tags else ""
@@ -286,6 +327,15 @@ def main():
         pending.update((links[path] & public) - seen)
     for path in public - seen:
         check(False, path, "unreachable by links from home")
+    for path in public - links["/guides/"] - {"/guides/"}:
+        check(False, path, "missing from guide directory")
+    check("/guides/" in links["/"], "/", "guide directory must be linked from home")
+    topics = pages["/guides/"].select(".contents a")
+    grids = pages["/guides/"].select("main .card-grid")
+    check(len(topics) == len(grids) and all(
+        grid.find_previous_sibling().get("id") == topic["href"].removeprefix("#")
+        for topic, grid in zip(topics, grids)
+    ), "/guides/", "topic navigation and guide groups differ")
 
     check_measurements(pages)
     check(len(downloads) == 1, "/download/", "expected a single active Mac installer")
