@@ -1,11 +1,13 @@
 """Offline GitHub Pages checks. Run python3 .github/scripts/check_site.py (needs beautifulsoup4)."""
 
+import csv
 import hashlib
 import json
 import re
 import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
@@ -53,6 +55,25 @@ def is_author(person):
             and person.get("name") == AUTHOR and person.get("url") == SITE + PROFILE)
 
 
+def check_breadcrumbs(path, doc, nodes):
+    if path == "/":
+        return
+    trails = doc.select("main nav.crumbs[aria-label]")
+    lists = [n for n in nodes if n["@type"] == "BreadcrumbList"]
+    if len(trails) != 1 or len(lists) != 1:
+        check(False, path, "expected one breadcrumb trail and BreadcrumbList")
+        return
+    current = trails[0].select('[aria-current="page"]')
+    check(len(current) == 1, path, "missing or duplicated current breadcrumb")
+    items = trails[0].select("a[href], [aria-current=page]")
+    expected = [(i, t.get_text(" ", strip=True), urljoin(SITE + path, t.get("href", "")))
+                for i, t in enumerate(items, start=1)]
+    graph = [(t.get("position"), t.get("name"), t.get("item"))
+             for t in lists[0].get("itemListElement", [])]
+    check(graph == expected and graph and graph[-1][2] == SITE + path,
+          path, "structured breadcrumbs differ from the visible trail")
+
+
 def check_schema(path, doc, lastmod):
     nodes = []
     for script in doc.select('script[type="application/ld+json"]'):
@@ -70,6 +91,7 @@ def check_schema(path, doc, lastmod):
             continue
         nodes.extend(graph)
     check(nodes, path, "missing structured data")
+    check_breadcrumbs(path, doc, nodes)
     if path == PROFILE:
         check(any(n["@type"] == "ProfilePage" and is_author(n.get("mainEntity")) for n in nodes),
               path, "missing author profile schema")
@@ -83,10 +105,14 @@ def check_schema(path, doc, lastmod):
         check(is_author(article.get("author")), path, "incorrect article author")
         check(article.get("mainEntityOfPage") == SITE + path, path, "wrong article URL")
         check(doc.h1 and article.get("headline") == doc.h1.get_text(strip=True), path, "wrong headline")
+        snippet = doc.select_one('meta[name="description"]')
+        check(snippet and article.get("description") == snippet.get("content"),
+              path, "article description differs from snippet")
         published = article.get("datePublished")
         modified = article.get("dateModified")
         dates = [t.get("datetime") for t in doc.select("main .meta-line time")]
-        check(published and published in dates and modified in dates and published <= modified == lastmod,
+        check(published and modified and dates[:1] == [published] and modified in dates
+              and published <= modified == lastmod,
               path, "check article, byline and sitemap dates")
         for attr, key, value in (("name", "author", AUTHOR), ("property", "article:author", SITE + PROFILE),
                                  ("property", "article:published_time", published),
@@ -100,6 +126,59 @@ def check_schema(path, doc, lastmod):
                 for content in (entry.get("name"), entry.get("acceptedAnswer", {}).get("text")):
                     check(content and " ".join(content.split()) in visible, path, "FAQ differs from page")
     return nodes
+
+
+def check_measurements(pages):
+    """Keep the downloadable data, article tables and calculator in agreement."""
+    data = ROOT / "assets/data/traversal-data-usage.csv"
+    with data.open(newline="") as stream:
+        runs = list(csv.DictReader(stream))
+    calc = pages["/tools/remote-desktop-data-calculator/"]
+    script = "\n".join(tag.string or "" for tag in calc.find_all("script"))
+    keys = {"idle desktop": "idle", "static reading": "reading", "coding/typing": "typing",
+            "active scrolling": "scroll", "video playback": "video"}
+    profiles = {"away": "420", "home": "444"}
+    counts = {(r["profile"], r["workload"]): r for r in runs}
+    check(len(runs) == len(counts) == len(profiles) * len(keys), data.name, "wrong set of runs")
+    article = pages["/remote-desktop-data-usage/"]
+    tables = article.select("table")
+    check(len(tables) == len(profiles), data.name, "expected both profile tables")
+    for profile, table in zip(profiles, tables):
+        body = table.select("tbody tr")
+        check(len(body) == len(keys), data.name, f"missing {profile} workloads")
+        for task, row in zip(keys, body):
+            run = counts.get((profile, task))
+            if not run:
+                check(False, data.name, f"missing {profile} {task}")
+                continue
+            media, control, total, seconds = (int(run[k]) for k in
+                                             ("media_bytes", "control_bytes", "total_bytes", "duration_seconds"))
+            check(total == media + control, data.name, f"unexpected total for {profile} {task}")
+            chroma = profiles[profile]
+            check(run["hevc_chroma"] == chroma and
+                  re.search(rf'"{chroma}":\s*\{{[^}}]*\b{keys[task]}:\s*{media}\b', script)
+                  and f"var CONTROL = {control};" in script and f"var DURATION = {seconds};" in script,
+                  data.name, f"calculator and CSV disagree for {profile} {task}")
+            hourly = total * 3600 / seconds / 1e6
+            label = f"{hourly:,.0f}" if hourly >= 1000 else f"{hourly:.1f}"
+            check(label + " MB" in row.get_text(" ", strip=True), data.name,
+                  f"article and CSV disagree for {profile} {task}")
+
+    latency = ROOT / "assets/data/traversal-latency.csv"
+    with latency.open(newline="") as stream:
+        runs = list(csv.DictReader(stream))
+    table = pages["/mac-remote-desktop-latency/"].find("table")
+    body = table.select("tbody tr") if table else []
+    check(len(runs) == len(body) == 4, latency.name, "expected four timing runs")
+    for run, row in zip(runs, body):
+        cells = row.find_all(["td", "th"])
+        displayed = [s for c in cells[1:] for s in re.findall(r"(\d+\.\d+) ms", c.get_text())]
+        fields = ("input_to_present_p50_ms", "input_to_present_p95_ms",
+                  "interactive_capture_to_present_p50_ms", "interactive_capture_to_present_p95_ms",
+                  "capture_to_decode_p50_ms")
+        expected = [str(Decimal(run[k]).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)) for k in fields]
+        check(displayed == expected, latency.name,
+              f"article and CSV disagree for {run['profile']} {run['workload']}")
 
 
 def references(doc):
@@ -125,6 +204,9 @@ def main():
     rules.parse(robots.splitlines())
     check(f"Sitemap: {SITE}/sitemap.xml" in robots and "Disallow: /v/" in robots.splitlines(),
           "robots.txt", "missing sitemap or draft exclusion")
+    for agent in re.findall(r"^User-agent: (.+)$", robots, re.M):
+        check(not rules.can_fetch(agent, "/v/") and rules.can_fetch(agent, "/guides/"),
+              "robots.txt", f"incorrect draft or guide rule for {agent}")
     sitemap = ET.parse(ROOT / "sitemap.xml")
     urls = [loc.text for loc in sitemap.findall("{*}url/{*}loc")]
     lastmod = {url.findtext("{*}loc"): url.findtext("{*}lastmod") for url in sitemap.findall("{*}url")}
@@ -204,6 +286,7 @@ def main():
     for path in public - seen:
         check(False, path, "unreachable by links from home")
 
+    check_measurements(pages)
     check(len(downloads) == 1, "/download/", "expected a single active Mac installer")
     for download in downloads & assets:
         digest = hashlib.sha256((ROOT / download[1:]).read_bytes()).hexdigest()
