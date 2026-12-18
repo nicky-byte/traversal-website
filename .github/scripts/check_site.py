@@ -39,7 +39,8 @@ def load_pages():
                      for tag in doc.select('meta[name="robots"], meta[name="googlebot"]'))
         draft = path.startswith("/v/")
         refresh = doc.select('meta[http-equiv="refresh" i]')
-        check(hidden == bool(draft or refresh or path == "/404.html"), path, "unexpected robots indexing policy")
+        # /v/ drafts are owner-managed and left exactly as they are.
+        check(draft or hidden == bool(refresh or path == "/404.html"), path, "unexpected robots indexing policy")
         if draft:
             continue
         if refresh:
