@@ -29,7 +29,7 @@
         if (!data || !data.success) throw new Error("rejected");
         form.classList.add("is-done");
         form.innerHTML = '<p class="notify-done" role="status" tabindex="-1"><strong>You’re on the list.</strong> We’ll email ' +
-          email.value.replace(/[<>&"]/g, "") + " when Traversal is on the App Store.</p>";
+          email.value.replace(/[<>&"]/g, "") + " when Traversal is on the App Store, and now and then with news and offers.</p>";
         var done = form.querySelector(".notify-done");
         if (done) done.focus();
       })

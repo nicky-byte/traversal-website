@@ -4965,3 +4965,9 @@ body.article-page .cta .notify-note.is-error {
     flex: 1 1 100%;
   }
 }
+
+.notify-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
