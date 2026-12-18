@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Traversal blog: Mac remote desktop from iPhone and iPad</title>
-<meta name="description" content="Posts on controlling a Mac from iPhone and iPad: dated feature checks linked to vendor pages, real measurements and steps tested on the current macOS.">
+<title>Traversal blog | Mac remote desktop on iPhone and iPad</title>
+<meta name="author" content="Calotă Cristiana">
+<meta name="description" content="Read Traversal’s field notes on controlling a Mac from an iPhone or iPad, including which apps send microphone audio to a remote Mac.">
 <link rel="canonical" href="https://usetraversal.app/blog/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
-<meta name="apple-itunes-app" content="app-id=6841458541">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Traversal blog: Mac remote desktop from iPhone and iPad">
-<meta property="og:description" content="Posts on controlling a Mac from iPhone and iPad: dated feature checks linked to vendor pages, real measurements and steps tested on the current macOS.">
+<meta property="og:title" content="Traversal blog | Mac remote desktop on iPhone and iPad">
+<meta property="og:description" content="Read Traversal’s field notes on controlling a Mac from an iPhone or iPad, including which apps send microphone audio to a remote Mac.">
 <meta property="og:url" content="https://usetraversal.app/blog/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,8 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=2">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/blog.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,11 +46,12 @@
     {
       "@type": "Blog",
       "name": "Traversal blog",
-      "description": "Posts on controlling a Mac from iPhone and iPad: dated feature checks linked to vendor pages, real measurements and steps tested on the current macOS.",
+      "description": "Read Traversal’s field notes on controlling a Mac from an iPhone or iPad, including which apps send microphone audio to a remote Mac.",
       "url": "https://usetraversal.app/blog/",
-      "dateModified": "2026-12-16",
+      "dateModified": "2026-12-18",
       "publisher": {
         "@type": "Organization",
+        "@id": "https://usetraversal.app/#org",
         "name": "Traversal: Remote Desktop",
         "url": "https://usetraversal.app/",
         "logo": {
@@ -60,17 +62,32 @@
       "blogPost": [
         {
           "@type": "BlogPosting",
-          "headline": "Remote desktop microphone on Mac: which apps send your voice",
+          "headline": "Can you use your iPhone as a microphone for a remote Mac?",
           "url": "https://usetraversal.app/blog/remote-desktop-microphone-mac/",
-          "datePublished": "2026-12-16"
+          "datePublished": "2026-12-16",
+          "author": {
+            "@type": "Person",
+            "@id": "https://usetraversal.app/author/calota-cristiana/#person",
+            "name": "Calotă Cristiana",
+            "url": "https://usetraversal.app/author/calota-cristiana/"
+          },
+          "dateModified": "2026-12-18",
+          "mainEntityOfPage": "https://usetraversal.app/blog/remote-desktop-microphone-mac/"
         }
-      ]
+      ],
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "@id": "https://usetraversal.app/author/calota-cristiana/#person",
+        "name": "Calotă Cristiana",
+        "url": "https://usetraversal.app/author/calota-cristiana/"
+      }
     }
   ]
 }
 </script>
 </head>
-<body class="article-page">
+<body class="journal">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -83,38 +100,37 @@
     <nav class="header-nav" aria-label="Primary">
       <a href="/guides/">Guides</a>
       <a href="/compare/">Compare</a>
-      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
-      <a href="/faq/">FAQ</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/blog/" aria-current="page">Blog</a>
     </nav>
 
-    <a class="nav-download" href="https://apps.apple.com/app/id6841458541">Download</a>
+    <a class="nav-download" href="/download/">Download</a>
   </div>
 </header>
 
-<main id="main" class="wide">
-  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / Blog</p>
-  <h1>Traversal blog: Mac remote desktop from iPhone and iPad</h1>
-  <p class="meta-line">Updated 2026-12-16. Newest posts first.</p>
+<main id="main" class="journal-index">
+  <h1>Traversal blog</h1>
+  <p class="lede">A closer look at using your Mac from an iPhone or iPad.</p>
 
-  <p class="lede">One post a week at most, and only when there is something worth adding: a dated feature check with links to each vendor's own pages, a real measurement with the method stated, or steps tested on the current macOS. For evergreen how-tos, see the <a href="/guides/">Mac remote desktop guides</a>.</p>
-
-  <h2>Latest posts</h2>
-  <div class="card-grid">
-    <a class="card" href="/blog/remote-desktop-microphone-mac/">
-      <h3>Remote desktop microphone on Mac: which apps send your voice</h3>
-      <p>2026-12-16. Jump Desktop, Screens 5, Splashtop, Parsec and Traversal checked: which ones let an iPhone or iPad be the microphone of a Mac you control remotely.</p>
+  <article class="story">
+    <a class="story-cover" href="/blog/remote-desktop-microphone-mac/">
+      <img src="/assets/media/remote-microphone.svg" width="600" height="360" alt="">
+      <div>
+        <p class="story-date">Calotă Cristiana · <time datetime="2026-12-16">16 December 2026</time> · 3 min read</p>
+        <h2>Can you use your iPhone as a microphone for a remote Mac?</h2>
+        <p>Five apps compared, plus a way to send your voice to a nearby Mac with Apple’s built-in tools.</p>
+        <span class="read-post">Read article <span aria-hidden="true">→</span></span>
+      </div>
     </a>
-  </div>
+  </article>
 
-  <section class="cta">
-    <h2>Leave your Mac at home. Use it anyway.</h2>
-    <p>$7.99/month or $39.99 once (no free tier). Free Traversal Host for macOS 14 or later.</p>
-    <div class="actions">
-      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
-      <a href="/compare/">Compare Mac remote desktop apps</a>
-    </div>
-  </section>
+  <nav class="reading-list" aria-labelledby="guides">
+    <h2 id="guides">Practical guides</h2>
+    <a href="/hear-mac-sound-on-iphone/">Hear your Mac’s audio on your iPhone</a>
+    <a href="/mac-remote-desktop-latency/">How we measured remote desktop latency</a>
+    <a href="/remote-desktop-data-usage/">How much data does a remote session use?</a>
+    <a href="/guides/">Browse all guides</a>
+  </nav>
 </main>
 
 <footer class="site-footer">
@@ -132,7 +148,7 @@
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/control-mac-from-iphone/">iPhone guide</a></li>
           <li><a href="/control-mac-from-ipad/">iPad guide</a></li>
-          <li><a href="/remote-desktop-one-time-purchase/">Pricing</a></li>
+          <li><a href="/pricing/">Pricing</a></li>
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
@@ -140,12 +156,13 @@
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>
+          <li><a href="/author/calota-cristiana/">Author and sources</a></li>
           <li><a href="mailto:hello@usetraversal.app">Contact</a></li>
         </ul>
       </nav>
     </div>
 
-    <p class="footer-legal">Also from us: <a href="https://usenodal.app/">Nodal, private offline AI chat for iPhone</a>.</p>
+    <p class="footer-legal">We also make <a href="https://usenodal.app/">Nodal</a>, a private offline chat app for iPhone.</p>
     <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
   </div>
 </footer>

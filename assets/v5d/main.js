@@ -2,7 +2,6 @@
   'use strict';
 
   var root = document.documentElement;
-  var video = document.getElementById('hero-video');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function isDuoBox(w, h) {
@@ -41,19 +40,6 @@
       return;
     }
     root.setAttribute('data-device-mode', vw < 960 ? 'iphone' : 'all');
-  }
-
-  function syncVideoMotion() {
-    if (!video) return;
-    if (reduceMotion && reduceMotion.matches) {
-      video.pause();
-      video.removeAttribute('autoplay');
-      return;
-    }
-    var p = video.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(function () {});
-    }
   }
 
   function initActiveNav() {
@@ -96,303 +82,121 @@
   }
 
   window.addEventListener('resize', syncDeviceMode, { passive: true });
-  if (reduceMotion && typeof reduceMotion.addEventListener === 'function') {
-    reduceMotion.addEventListener('change', syncVideoMotion);
-  }
 
-  /* Dock card: pick iPhone or iPhone Duo; the pinned scroll scrubs through the render forwards and
-     backwards, eased so it glides. The render is a sequence of still frames drawn to a canvas (the
-     way Apple's product pages do it): any frame can be shown instantly in every browser, with no
-     video seeking. Frames load coarse to fine, so the scrub works right away and sharpens. */
-  var DOCK_FRAMES = 180;
-  var DOCK_FRAMES_V = 1;
-  var DOCK_SHARE = 0.3;   // the Dock owns the first half of the pinned scroll; keys and menu split the rest
-  var dockCanvases = {
-    iphone: document.getElementById('dock-canvas-iphone'),
-    duo: document.getElementById('dock-canvas-duo')
-  };
-  var dockSeq = {};
-  var dockTabs = Array.prototype.slice.call(document.querySelectorAll('[data-dock-pick]'));
-  var dockHw = 'iphone';
-  var scrubCur = 0;
-  var scrubTarget = 0;
-  var scrubRaf = 0;
+  // Only keep the frames around the playhead. Changing direction replaces the
+  // pending queue, so a quick scroll doesn't wait for the rest of the film.
+  function frameSequence(folder, count, version, repaint) {
+    var imgs = new Array(count);
+    var queue = [], active = 0, here = -1, direction = 1;
+
+    function nearest(index) {
+      for (var d = 0; d < count; d++) {
+        if (imgs[index - d] && imgs[index - d].complete && imgs[index - d].naturalWidth) return index - d;
+        if (imgs[index + d] && imgs[index + d].complete && imgs[index + d].naturalWidth) return index + d;
+      }
+      return -1;
+    }
+
+    function fetchFrame(i) {
+      var img = imgs[i] = new Image();
+      active++;
+      img.decoding = 'async';
+      img.fetchPriority = i === here ? 'auto' : 'low';
+      img.onload = img.onerror = function () {
+        active--;
+        if (img.naturalWidth && imgs[i] === img) repaint();
+        pump();
+      };
+      img.src = '/assets/v5d/' + folder + '/f' + String(i + 1).padStart(3, '0') + '.webp?v=' + version;
+    }
+
+    function pump() {
+      while (active < 4 && queue.length) fetchFrame(queue.shift());
+    }
+
+    function seek(index) {
+      if (index === here) return;
+      direction = index > here ? 1 : -1;
+      here = index;
+      // Retain the nearest painted frame until its replacement arrives.
+      var keep = nearest(here);
+      imgs.forEach(function (img, i) {
+        if (i !== keep && Math.abs(i - here) > 10) delete imgs[i];
+      });
+      queue = [];
+      var offsets = index === 0 || index === count - 1 ? [0] : [0, 1, 4, -1, 2, 6, 3, 5];
+      offsets.forEach(function (offset) {
+        var i = here + offset * direction;
+        if (i >= 0 && i < count && !imgs[i]) queue.push(i);
+      });
+      pump();
+    }
+
+    return { imgs: imgs, nearest: nearest, seek: seek };
+  }
 
   function clamp01(x) { return Math.max(0, Math.min(1, x)); }
 
-  function scrubProgress() {
-    var pin = document.getElementById('deck-pin');
-    if (!pin) return 0;
-    var r = pin.getBoundingClientRect();
-    var vh = window.innerHeight || 800;
-    var runway = r.height - vh;
-    if (runway <= 0) return 0;
-    return clamp01(-r.top / runway);
+  // The tabs remain usable without any scroll-driven movement.
+  function staticView() {
+    return (reduceMotion && reduceMotion.matches) ||
+      (navigator.connection && navigator.connection.saveData) ||
+      window.innerHeight < 500;
   }
 
-  function frameURL(hw, i) {
-    var n = String(i + 1);
-    while (n.length < 3) n = '0' + n;
-    return '/assets/v5d/dock-frames/' + hw + '/f' + n + '.webp?v=' + DOCK_FRAMES_V;
-  }
-
-  function makeSeq(hw) {
-    var c = dockCanvases[hw];
-    if (!c) return null;
-    return { hw: hw, canvas: c, ctx: c.getContext('2d'), imgs: new Array(DOCK_FRAMES), drawn: -1, started: false };
-  }
-
-  // Closest frame to i that has finished loading, searching outwards.
-  function nearestLoaded(seq, i) {
-    for (var d = 0; d < DOCK_FRAMES; d++) {
-      var a = seq.imgs[i - d], b = seq.imgs[i + d];
-      if (a && a.__ok) return i - d;
-      if (b && b.__ok) return i + d;
+  function scenePlayer(canvas, folder, count, version) {
+    var ctx = canvas.getContext('2d');
+    var seq = frameSequence(folder, count, version, paint);
+    var want = 0, drawn = -1;
+    function paint() {
+      var i = seq.nearest(want);
+      if (i < 0 || i === drawn) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(seq.imgs[i], 0, 0, canvas.width, canvas.height);
+      canvas.style.backgroundImage = 'none';
+      drawn = i;
     }
-    return -1;
+    return function (progress) {
+      want = Math.round(progress * (count - 1));
+      seq.seek(want);
+      paint();
+    };
   }
 
-  function drawSeq(seq, p) {
-    if (!seq) return;
-    var want = Math.round(clamp01(p) * (DOCK_FRAMES - 1));
-    var idx = nearestLoaded(seq, want);
-    if (idx < 0 || idx === seq.drawn) return;
-    var c = seq.canvas;
-    seq.ctx.clearRect(0, 0, c.width, c.height);
-    seq.ctx.drawImage(seq.imgs[idx], 0, 0, c.width, c.height);
-    if (seq.drawn < 0) c.style.backgroundImage = 'none';
-    seq.drawn = idx;
-  }
-
-  function render(p) {
-    drawSeq(dockSeq[dockHw], clamp01(p / DOCK_SHARE));
-  }
-
-  // Coarse to fine: every 16th frame, then every 8th, 4th, 2nd, then the rest.
-  function loadOrder() {
-    var seen = {}, out = [];
-    [16, 8, 4, 2, 1].forEach(function (step) {
-      for (var i = 0; i < DOCK_FRAMES; i += step) {
-        if (!seen[i]) { seen[i] = 1; out.push(i); }
-      }
-    });
-    if (!seen[DOCK_FRAMES - 1]) out.splice(1, 0, DOCK_FRAMES - 1);
-    return out;
-  }
-
-  function loadSeq(seq, done) {
-    if (!seq || seq.started) { if (done) done(); return; }
-    seq.started = true;
-    var order = loadOrder();
-    var next = 0, active = 0, finished = 0, PARALLEL = 6;
-    function pump() {
-      while (active < PARALLEL && next < order.length) {
-        (function (i) {
-          active++;
-          var img = new Image();
-          img.decoding = 'async';
-          var settle = function (ok) {
-            img.__ok = ok;
-            active--; finished++;
-            if (ok && seq.hw === dockHw) render(scrubCur);
-            if (finished === order.length) { if (done) done(); } else pump();
-          };
-          img.onload = function () {
-            if (img.decode) img.decode().then(function () { settle(true); }, function () { settle(true); });
-            else settle(true);
-          };
-          img.onerror = function () { settle(false); };
-          seq.imgs[i] = img;
-          img.src = frameURL(seq.hw, i);
-        })(order[next++]);
-      }
-    }
-    pump();
-  }
-
-  function scrubTick() {
-    scrubRaf = 0;
-    var diff = scrubTarget - scrubCur;
-    scrubCur += diff * 0.12;
-    if (Math.abs(diff) < 0.0006) scrubCur = scrubTarget;
-    render(scrubCur);
-    if (scrubCur !== scrubTarget) scrubRaf = window.requestAnimationFrame(scrubTick);
-  }
-
-  function syncDockPlayback() {
-    if (reduceMotion && reduceMotion.matches) {
-      scrubTarget = scrubCur = 0.5;
-      render(scrubCur);
-      return;
-    }
-    scrubTarget = scrubProgress();
-    if (!scrubRaf) scrubRaf = window.requestAnimationFrame(scrubTick);
-  }
-
-  function setDock(hw) {
-    if (!dockCanvases[hw]) return;
-    dockTabs.forEach(function (btn) {
-      var on = btn.getAttribute('data-dock-pick') === hw;
-      btn.classList.toggle('is-active', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    dockHw = hw;
-    Object.keys(dockCanvases).forEach(function (k) {
-      var c = dockCanvases[k];
-      if (!c) return;
-      c.classList.remove('is-second');
-      c.classList.toggle('is-shown', k === hw);
-      c.classList.toggle('is-hidden', k !== hw);
-    });
-    loadSeq(dockSeq[hw]);
-    render(scrubCur);
-  }
-
-  function initDock() {
-    if (!dockCanvases.iphone) return;
-    Object.keys(dockCanvases).forEach(function (k) { dockSeq[k] = makeSeq(k); });
-    dockTabs.forEach(function (btn) {
-      btn.addEventListener('click', function () { setDock(btn.getAttribute('data-dock-pick')); });
-    });
-    var mode = root.getAttribute('data-device-mode');
-    var first = mode === 'duo' ? 'duo' : 'iphone';
-    var other = first === 'duo' ? 'iphone' : 'duo';
-    scrubCur = scrubTarget = scrubProgress();
-    // The shown device loads first; the other one follows once it has finished.
-    loadSeq(dockSeq[first], function () { loadSeq(dockSeq[other]); });
-    setDock(first);
-    window.addEventListener('scroll', syncDockPlayback, { passive: true });
-    window.addEventListener('resize', syncDockPlayback, { passive: true });
-    if (reduceMotion && typeof reduceMotion.addEventListener === 'function') {
-      reduceMotion.addEventListener('change', syncDockPlayback);
-    }
-    syncDockPlayback();
-  }
-
-
-  /* Held-app menu card: the Duo recording as still frames on a canvas, drawn by scroll position
-     (the Dock card's technique). Frames load coarse to fine once the deck is near. */
-  var MENU_FRAMES = 120;
-  var MENU_V = 2;
-  var menuCanvas = document.getElementById('menu-canvas');
-  var menuCtx = menuCanvas ? menuCanvas.getContext('2d') : null;
-  var menuImgs = new Array(MENU_FRAMES);
-  var menuDrawn = -1;
-  var menuStarted = false;
-
-  function menuNearest(i) {
-    for (var d = 0; d < MENU_FRAMES; d++) {
-      var a = menuImgs[i - d], b = menuImgs[i + d];
-      if (a && a.__ok) return i - d;
-      if (b && b.__ok) return i + d;
-    }
-    return -1;
-  }
-
-  var menuLast = 0;
-  function drawMenu(p) {
-    if (!menuCtx) return;
-    menuLast = p;
-    var idx = menuNearest(Math.round(clamp01(p) * (MENU_FRAMES - 1)));
-    if (idx < 0 || idx === menuDrawn) return;
-    menuCtx.drawImage(menuImgs[idx], 0, 0, menuCanvas.width, menuCanvas.height);
-    if (menuDrawn < 0) menuCanvas.style.backgroundImage = 'none';
-    menuDrawn = idx;
-  }
-
-  function loadMenuFrames() {
-    if (!menuCanvas || menuStarted) return;
-    menuStarted = true;
-    var seen = {}, order = [];
-    [16, 8, 4, 2, 1].forEach(function (step) {
-      for (var i = 0; i < MENU_FRAMES; i += step) if (!seen[i]) { seen[i] = 1; order.push(i); }
-    });
-    if (!seen[MENU_FRAMES - 1]) order.splice(1, 0, MENU_FRAMES - 1);
-    var next = 0, active = 0;
-    (function pump() {
-      while (active < 6 && next < order.length) {
-        (function (i) {
-          active++;
-          var img = new Image();
-          img.decoding = 'async';
-          var settle = function (ok) { img.__ok = ok; active--; if (ok) { menuDrawn = -1; drawMenu(menuLast); } pump(); };
-          img.onload = function () { if (img.decode) img.decode().then(function () { settle(true); }, function () { settle(true); }); else settle(true); };
-          img.onerror = function () { settle(false); };
-          menuImgs[i] = img;
-          var n = String(i + 1); while (n.length < 3) n = '0' + n;
-          img.src = '/assets/v5d/menu-frames/f' + n + '.webp?v=' + MENU_V;
-        })(order[next++]);
-      }
-    })();
-  }
-
-
-  /* Your Mac in Files card: the Files recording as still frames on a canvas, drawn by scroll position. */
-  var FILES_FRAMES = 120;
-  var FILES_V = 5;
-  var filesCanvas = document.getElementById('files-canvas');
-  var filesCtx = filesCanvas ? filesCanvas.getContext('2d') : null;
-  var filesImgs = new Array(FILES_FRAMES);
-  var filesDrawn = -1, filesStarted = false, filesLast = 0;
-
-  function filesNearest(i) {
-    for (var d = 0; d < FILES_FRAMES; d++) {
-      var a = filesImgs[i - d], b = filesImgs[i + d];
-      if (a && a.__ok) return i - d;
-      if (b && b.__ok) return i + d;
-    }
-    return -1;
-  }
-
-  function drawFiles(p) {
-    if (!filesCtx) return;
-    filesLast = p;
-    var idx = filesNearest(Math.round(clamp01(p) * (FILES_FRAMES - 1)));
-    if (idx < 0 || idx === filesDrawn) return;
-    filesCtx.clearRect(0, 0, filesCanvas.width, filesCanvas.height);
-    filesCtx.drawImage(filesImgs[idx], 0, 0, filesCanvas.width, filesCanvas.height);
-    if (filesDrawn < 0) filesCanvas.style.backgroundImage = 'none';
-    filesDrawn = idx;
-  }
-
-  function loadFilesFrames() {
-    if (!filesCanvas || filesStarted) return;
-    filesStarted = true;
-    var seen = {}, order = [];
-    [16, 8, 4, 2, 1].forEach(function (step) {
-      for (var i = 0; i < FILES_FRAMES; i += step) if (!seen[i]) { seen[i] = 1; order.push(i); }
-    });
-    if (!seen[FILES_FRAMES - 1]) order.splice(1, 0, FILES_FRAMES - 1);
-    var next = 0, active = 0;
-    (function pump() {
-      while (active < 6 && next < order.length) {
-        (function (i) {
-          active++;
-          var img = new Image();
-          img.decoding = 'async';
-          var settle = function (ok) { img.__ok = ok; active--; if (ok) { filesDrawn = -1; drawFiles(filesLast); } pump(); };
-          img.onload = function () { if (img.decode) img.decode().then(function () { settle(true); }, function () { settle(true); }); else settle(true); };
-          img.onerror = function () { settle(false); };
-          filesImgs[i] = img;
-          var n = String(i + 1); while (n.length < 3) n = '0' + n;
-          img.src = '/assets/v5d/files-frames/f' + n + '.webp?v=' + FILES_V;
-        })(order[next++]);
-      }
-    })();
-  }
-
-  /* Control deck as one scroll journey: while the deck is pinned, scrolling walks through the
-     three features (Dock 0-30%, held-app menu 30-64%, Files 64-100%); the labels follow, and clicking a label
-     scrolls to its part of the journey. */
+  // Control deck: Dock 0–30%, held-app menu 30–64%, Files 64–100%.
   var DECK_STOPS = { dock: [0, 0.3], menu: [0.3, 0.64], keys: [0.64, 1] };
 
   function initDeck() {
     var deck = document.getElementById('deck');
     var pin = document.getElementById('deck-pin');
     if (!deck || !pin) return;
-    var items = Array.prototype.slice.call(deck.querySelectorAll('.deck-item'));
-    var scenes = Array.prototype.slice.call(deck.querySelectorAll('.deck-scene'));
+    var items = Array.from(deck.querySelectorAll('.deck-item'));
+    var scenes = Array.from(deck.querySelectorAll('.deck-scene'));
     var caption = document.getElementById('deck-caption');
+    var dockTabs = Array.from(deck.querySelectorAll('[data-dock-pick]'));
+    var hw = root.getAttribute('data-device-mode') === 'duo' ? 'duo' : 'iphone';
+    var menu = deck.querySelector('.scene-shot-duo');
+    var stage = deck.querySelector('.deck-stage');
+    var players = {
+      iphone: scenePlayer(document.getElementById('dock-canvas-iphone'), 'dock-frames/iphone', 180, 1),
+      duo: scenePlayer(document.getElementById('dock-canvas-duo'), 'dock-frames/duo', 180, 1),
+      menu: scenePlayer(document.getElementById('menu-canvas'), 'menu-frames', 120, 2),
+      keys: scenePlayer(document.getElementById('files-canvas'), 'files-frames', 120, 5)
+    };
+    var cur = 0, target = 0, raf = 0;
+
+    function setDock(device) {
+      hw = device;
+      dockTabs.forEach(function (btn) {
+        var key = btn.getAttribute('data-dock-pick');
+        var active = key === hw;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+        var canvas = document.getElementById('dock-canvas-' + key);
+        canvas.hidden = !active;
+      });
+      sync();
+    }
 
     function show(key) {
       if (deck.getAttribute('data-active') === key) return;
@@ -400,81 +204,94 @@
       items.forEach(function (b) {
         var on = b.getAttribute('data-deck') === key;
         b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-        b.setAttribute('tabindex', on ? '0' : '-1');
-        if (on && caption) caption.textContent = b.getAttribute('data-caption') || '';
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        if (on && caption) caption.textContent = b.getAttribute('data-caption');
       });
       scenes.forEach(function (sc) {
         var on = sc.getAttribute('data-scene') === key;
         sc.classList.toggle('is-active', on);
-        if (on) sc.removeAttribute('hidden'); else sc.setAttribute('hidden', '');
+        sc.hidden = !on;
       });
     }
 
-    function keyFor(p) {
-      if (p < DECK_STOPS.menu[0]) return 'dock';
-      if (p < DECK_STOPS.keys[0]) return 'menu';
-      return 'keys';
+    function tick() {
+      raf = 0;
+      var diff = target - cur;
+      cur = Math.abs(diff) < 0.0006 ? target : cur + diff * 0.12;
+      players[hw](cur);
+      if (cur !== target) raf = requestAnimationFrame(tick);
     }
 
-    // Keys and menu shots drift gently while their part of the journey scrolls by.
-    function drift(p) {
-      ['keys', 'menu'].forEach(function (k) {
-        var sc = deck.querySelector('.deck-scene[data-scene="' + k + '"] .scene-shot') || deck.querySelector('.deck-scene[data-scene="' + k + '"] .files-video');
-        if (!sc) return;
-        var r = DECK_STOPS[k];
-        var local = clamp01((p - r[0]) / (r[1] - r[0]));
-        if (k === 'menu') {
-          // The Duo grows over the first part of its scroll, zooming in on the held app's menu, then the
-          // scroll walks the finger across every item of the menu (forwards and backwards).
-          var z = clamp01(local / 0.3);
-          var e = z * z * (3 - 2 * z);
-          var stage = sc.closest('.deck-stage');
-          var fit = 1;
-          if (stage && sc.offsetWidth && sc.offsetHeight) {
-            fit = Math.min((stage.clientWidth - 24) / sc.offsetWidth, (stage.clientHeight - 24) / sc.offsetHeight);
-          }
-          var from = Math.min(1, fit) * 0.78;
-          sc.style.transform = 'scale(' + (from + (fit - from) * e).toFixed(4) + ')';
-          drawMenu(local);
-        } else {
-          drawFiles(local);
-        }
-      });
-    }
-
-    function onScroll() {
-      if (!menuStarted && pin.getBoundingClientRect().top < (window.innerHeight || 800) * 2) { loadMenuFrames(); loadFilesFrames(); }
-      var p = scrubProgress();
-      show(keyFor(p));
-      if (!(reduceMotion && reduceMotion.matches)) drift(p);
-    }
-
-    function scrollToKey(key) {
+    function sync() {
+      if (staticView()) {
+        menu.style.transform = '';
+        return;
+      }
       var r = pin.getBoundingClientRect();
-      var runway = pin.offsetHeight - (window.innerHeight || 800);
+      if (r.top > window.innerHeight || r.bottom < 0) return;
+      var p = clamp01(-r.top / Math.max(1, r.height - window.innerHeight));
+      var key = p < DECK_STOPS.menu[0] ? 'dock' : p < DECK_STOPS.keys[0] ? 'menu' : 'keys';
       var stop = DECK_STOPS[key];
-      var target = window.scrollY + r.top + runway * (key === 'dock' ? 0.02 : stop[0] + 0.04);
-      window.scrollTo({ top: target, behavior: (reduceMotion && reduceMotion.matches) ? 'auto' : 'smooth' });
+      var local = clamp01((p - stop[0]) / (stop[1] - stop[0]));
+      show(key);
+      if (key === 'dock') {
+        if (Math.abs(cur - local) > 0.3) cur = local;
+        target = local;
+        if (!raf) raf = requestAnimationFrame(tick);
+      } else {
+        cur = target = 1;
+        if (key === 'menu') {
+          var z = clamp01(local / 0.3);
+          var fit = Math.min((stage.clientWidth - 24) / menu.offsetWidth, (stage.clientHeight - 24) / menu.offsetHeight);
+          var from = Math.min(1, fit) * 0.78;
+          menu.style.transform = 'scale(' + (from + (fit - from) * z * z * (3 - 2 * z)).toFixed(4) + ')';
+        }
+        players[key](local);
+      }
+    }
+
+    function select(key) {
+      if (staticView()) {
+        show(key);
+        return;
+      }
+      var top = window.scrollY + pin.getBoundingClientRect().top;
+      var runway = pin.offsetHeight - window.innerHeight;
+      // A direct tab selection should not play or download intervening scenes.
+      var stop = DECK_STOPS[key];
+      var position = stop[0] + (stop[1] - stop[0]) * (key === 'dock' ? 0.5 : 0.9);
+      window.scrollTo({ top: top + runway * position, behavior: 'instant' });
+      sync();
     }
 
     items.forEach(function (b, idx) {
-      b.addEventListener('click', function () { scrollToKey(b.getAttribute('data-deck')); });
+      b.addEventListener('click', function () { select(b.getAttribute('data-deck')); });
       b.addEventListener('keydown', function (e) {
-        var d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
-        if (!d) return;
+        var next = { ArrowRight: idx + 1, ArrowLeft: idx - 1, Home: 0, End: items.length - 1 }[e.key];
+        if (next === undefined) return;
         e.preventDefault();
-        var next = items[(idx + d + items.length) % items.length];
-        scrollToKey(next.getAttribute('data-deck'));
-        next.focus();
+        var tab = items[(next + items.length) % items.length];
+        tab.focus({ preventScroll: true });
+        select(tab.getAttribute('data-deck'));
       });
     });
+    dockTabs.forEach(function (btn) {
+      btn.addEventListener('click', function () { setDock(btn.getAttribute('data-dock-pick')); });
+    });
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    onScroll();
+    function relayout() {
+      pin.classList.toggle('is-pinned', !staticView());
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      sync();
+    }
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', relayout, { passive: true });
+    if (reduceMotion && reduceMotion.addEventListener) reduceMotion.addEventListener('change', relayout);
+    relayout();
+    setDock(hw);
   }
-
 
   /* Opening film: full screen and pinned while you scroll; scrolling plays it forwards, scrolling
      back plays it backwards. Same technique as the Dock card: still frames drawn to a canvas, so
@@ -513,9 +330,6 @@
       shownAt = window.performance ? performance.now() : 0;
       canvas.classList.add('is-ready');
     }
-    setTimeout(reveal, 2500);   // never stay hidden on a very slow connection
-
-    function still() { return !!(reduceMotion && reduceMotion.matches); }
 
     var stage = section.querySelector('.film-stage');
     var HOLD = 0.1;   // the last tenth of the scroll holds the final frame before the page moves on
@@ -527,21 +341,6 @@
       var runway = section.offsetHeight - (stage ? stage.offsetHeight : (window.innerHeight || 800));
       if (runway <= 0) return 0;
       return clamp01(clamp01(-r.top / runway) / (1 - HOLD));
-    }
-
-    function url(k, i) {
-      var n = String(i + 1);
-      while (n.length < 3) n = '0' + n;
-      return '/assets/v5d/hero-frames/' + k + '/f' + n + '.webp?v=' + FILM_V;
-    }
-
-    function nearest(set, i) {
-      for (var d = 0; d < FILM_FRAMES; d++) {
-        var a = set.imgs[i - d], b = set.imgs[i + d];
-        if (a && a.__ok) return i - d;
-        if (b && b.__ok) return i + d;
-      }
-      return -1;
     }
 
     function size() {
@@ -593,9 +392,8 @@
         var iw = (img && img.naturalWidth) || (kind === 'port' ? FILM_CAM.ow[i] : 1920);
         return { x: (ox - cam.x) * cam.s, y: -cam.y * cam.s, w: iw * cam.s, h: 1080 * cam.s };
       }
-      var img = set && set.imgs[0];
       var cw = canvas.width, ch = canvas.height, k = cw / Math.max(1, canvas.clientWidth);
-      var aspect = (img && img.naturalWidth) ? img.naturalWidth / img.naturalHeight : 16 / 9;
+      var aspect = 16 / 9;
       var h = Math.min(ch, MAX_H * k), w = h * aspect;
       // Short, wide screens (an iPhone on its side): the film moves right, out from under the headline.
       if (canvas.clientHeight < 560 && w < cw) return { x: cw - w, y: (ch - h) / 2, w: w, h: h };
@@ -642,10 +440,11 @@
       if (!set) return;
       var f = clamp01(p) * (FILM_FRAMES - 1);
       var i0 = Math.floor(f), frac = f - i0;
+      set.seek(i0);
       var a = set.imgs[i0], b = set.imgs[Math.min(i0 + 1, FILM_FRAMES - 1)];
       var key;
-      if (a && a.__ok) {
-        var blend = (frac > 0.02 && b && b.__ok && b !== a) ? Math.round(frac * 24) / 24 : 0;
+      if (a && a.complete && a.naturalWidth) {
+        var blend = (frac > 0.02 && b && b.complete && b.naturalWidth && b !== a) ? Math.round(frac * 24) / 24 : 0;
         key = kind + i0 + ':' + blend;
         if (key === drawnKey) return;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -654,10 +453,8 @@
         paint(a, 1, i0, fq);
         if (blend) paint(b, blend, Math.min(i0 + 1, FILM_FRAMES - 1), fq);
         softenEdges(box(i0, fq));
-        reveal();
       } else {
-        if (!shown) return;   // the right frame is still loading: draw nothing rather than a wrong one
-        var idx = nearest(set, Math.round(f));
+        var idx = set.nearest(Math.round(f));
         if (idx < 0) return;
         key = kind + idx + ':n';
         if (key === drawnKey) return;
@@ -666,51 +463,8 @@
         paint(set.imgs[idx], 1, idx, idx);
         softenEdges(box(idx, idx));
       }
-      if (!drawnKey) canvas.style.backgroundImage = 'none';
+      reveal();
       drawnKey = key;
-    }
-
-    // Coarse to fine: the first and last frame, then every 16th, 8th, 4th, 2nd, then the rest.
-    function load(k) {
-      if (sets[k]) return;
-      var set = sets[k] = { imgs: new Array(FILM_FRAMES) };
-      var here = Math.max(0, Math.min(FILM_FRAMES - 1, Math.floor(clamp01(progress()) * (FILM_FRAMES - 1))));
-      var seen = {}, order = [here];
-      seen[here] = 1;
-      [0, FILM_FRAMES - 1].forEach(function (i) { if (!seen[i]) { seen[i] = 1; order.push(i); } });
-      [16, 8, 4, 2, 1].forEach(function (step) {
-        for (var i = 0; i < FILM_FRAMES; i += step) if (!seen[i]) { seen[i] = 1; order.push(i); }
-      });
-      var next = 0, active = 0;
-      (function pump() {
-        while (active < 6 && next < order.length) {
-          (function (i) {
-            active++;
-            var img = new Image();
-            img.decoding = 'async';
-            var settle = function (ok) {
-              img.__ok = ok; active--;
-              if (ok && k === kind && !set.warm && set.imgs[0] && set.imgs[0].__ok && set.imgs[FILM_FRAMES - 1] && set.imgs[FILM_FRAMES - 1].__ok) {
-                // Blend once right away, so the first scroll does not pay for setting that up.
-                set.warm = true;
-                paint(set.imgs[FILM_FRAMES - 1], 1, FILM_FRAMES - 1, FILM_FRAMES - 1);
-                paint(set.imgs[0], 0.5, 0, 0);
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                drawnKey = '';
-              }
-              if (ok && k === kind) { drawnKey = ''; draw(cur); }
-              pump();
-            };
-            img.onload = function () {
-              if (img.decode) img.decode().then(function () { settle(true); }, function () { settle(true); });
-              else settle(true);
-            };
-            img.onerror = function () { settle(false); };
-            set.imgs[i] = img;
-            img.src = url(k, i);
-          })(order[next++]);
-        }
-      })();
     }
 
     function pickKind() {
@@ -732,7 +486,16 @@
       }
       var k = (upright && w / Math.max(1, h) <= FILM_PORT_MAX) ? 'port' : 'wide';
       drawnKey = '';
-      if (k !== kind) { kind = k; load(k); }
+      if (k !== kind) {
+        kind = k;
+        sets = {};
+        sets[k] = frameSequence('hero-frames/' + k, FILM_FRAMES, FILM_V, function () {
+          if (k !== kind || staticView()) return;
+          var previous = drawnKey;
+          draw(cur);
+          if (previous !== drawnKey) fadeCopy(cur);
+        });
+      }
     }
 
     // A light, frame-rate independent glide (same feel at 60 and 120 Hz). Short enough that the
@@ -758,12 +521,16 @@
       // 0 while the phone is under the words, 1 once its top edge has passed the top of the headline.
       var top = copyEl.offsetTop, hgt = Math.max(1, copyEl.offsetHeight);
       var over = (top + hgt - phoneTop) / hgt;
-      var o = still() ? 1 : Math.min(1 - smooth01((over - 0.35) / 0.65), 1 - smooth01((p - 0.3) / 0.08));
+      // A wide screen can place the phone beside the text at rest. Only
+      // start fading the text after the visitor starts scrolling.
+      var overlapFade = smooth01((over - 0.35) / 0.65) * smooth01(p / 0.1);
+      var o = staticView() ? 1 : 1 - Math.max(overlapFade, smooth01((p - 0.3) / 0.08));
       // Upright screens open with the phone below the words, so it rises over all of them. Wide screens
       // open with the phone beside them, so the buttons stay on top there (never cut at rest), and on
       // short wide screens the headline does too.
       var shortWide = !upright && canvas.clientHeight < 560;
-      var z = [still() || shortWide ? 3 : 1, still() || shortWide ? 3 : 1, still() || !upright ? 3 : 1];
+      var foreground = staticView() || shortWide || (!upright && p < 0.02);
+      var z = [foreground ? 3 : 1, foreground ? 3 : 1, !upright || foreground ? 3 : 1];
       for (var k = 0; k < copyParts.length; k++) {
         var el = copyParts[k];
         if (!el) continue;
@@ -775,18 +542,34 @@
     }
 
     function sync() {
-      if (still()) { cur = target = 1; draw(1); return; }
+      if (staticView()) return;
       target = progress();
       // Before the film is on screen (a refresh restoring the scroll) go straight there, no glide.
       // The browser can also restore the scroll just after the first frame is up: snap that too.
       var fresh = shown && window.performance && performance.now() - shownAt < 700 && Math.abs(target - cur) > 0.05;
-      if (!shown || fresh) { cur = target; drawnKey = ''; draw(cur); fadeCopy(cur); }
+      if (target === cur) return;
+      if (!shown || fresh || Math.abs(target - cur) > 0.3) {
+        cur = target;
+        draw(cur);
+        fadeCopy(cur);
+        return;
+      }
       if (!raf) raf = window.requestAnimationFrame(tick);
     }
 
-    function relayout() { size(); pickKind(); draw(cur); fadeCopy(cur); sync(); }
+    function relayout() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = last = 0;
+      root.classList.toggle('motion', !staticView());
+      cur = target = staticView() ? 0 : progress();
+      if (!staticView()) {
+        size();
+        pickKind();
+        draw(cur);
+      }
+      fadeCopy(cur);
+    }
 
-    cur = target = still() ? 1 : progress();
     relayout();
     window.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', relayout, { passive: true });
@@ -804,7 +587,9 @@
     var canvases = Array.prototype.slice.call(document.querySelectorAll('.fps-canvas'));
     if (!canvases.length) return;
     var note = document.getElementById('fps-note');
-    var visible = false, raf = 0, last = 0, simT = 0;
+    var toggle = document.querySelector('.fps-playback');
+    var paused = reduceMotion && reduceMotion.matches;
+    var visible = false, raf = 0, last = 0, simT = 0.35;
     // On a 120 Hz screen this runs at real speed. On a 60 Hz screen it plays at half speed, so every
     // one of the 120 frames still gets its own refresh: 30 updates a second against 60.
     var rate = 0.5, frames = 0, measureStart = 0, measured = false, locked = true;
@@ -822,7 +607,7 @@
     function frame(now) {
       raf = 0;
       if (!visible) { last = 0; return; }
-      if (!measured) {
+      if (!measured && !paused) {
         if (!measureStart) measureStart = now;
         frames++;
         if (now - measureStart > 700) {
@@ -835,8 +620,8 @@
           if (note) note.hidden = rate === 1;
         }
       }
-      if (locked) simT += 1 / 120;
-      else if (last) simT += Math.min(now - last, 50) / 1000 * rate;
+      if (locked && !paused) simT += 1 / 120;
+      else if (last && !paused) simT += Math.min(now - last, 50) / 1000 * rate;
       last = now;
       var d = Math.min(window.devicePixelRatio || 1, 2);
       canvases.forEach(function (c) {
@@ -850,12 +635,18 @@
         ctx.clearRect(0, 0, w, h);
         pointer(ctx, x, h / 2 - 12 * d, d * 1.3);
       });
-      raf = requestAnimationFrame(frame);
+      if (!paused) raf = requestAnimationFrame(frame);
     }
 
-    if (reduceMotion && reduceMotion.matches) {
-      simT = 0.35; visible = true; frame(performance.now()); visible = false;
-      return;
+    function setPaused(value) {
+      paused = value;
+      toggle.textContent = paused ? 'Play comparison' : 'Pause comparison';
+      if (visible && !raf) raf = requestAnimationFrame(frame);
+    }
+    setPaused(paused);
+    toggle.addEventListener('click', function () { setPaused(!paused); });
+    if (reduceMotion && reduceMotion.addEventListener) {
+      reduceMotion.addEventListener('change', function () { setPaused(reduceMotion.matches); });
     }
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
@@ -969,22 +760,27 @@
     var mid = panel.querySelector('.sync-mid'), state = panel.querySelector('.sync-state');
     var CONTENT = [
       { html: '12 Rua Augusta, Lisbon', label: 'an address' },
-      { html: '<span class="sync-photo"></span>', label: 'a photo' },
+      { html: '<span class="sync-photo" role="img" aria-label="Photo"></span>', label: 'a photo' },
       { html: 'usetraversal<wbr>.app', label: 'a link' },
       { html: '<code>git push origin main</code>', label: 'some code' }
     ];
-    var still = reduceMotion && reduceMotion.matches;
-    var lastUser = 0, cycle = [0, 2, 1, 3], step = 0, timer = 0, visible = false;
+    var timer = 0;
 
     function show(i, from) {
-      items.forEach(function (b) { b.classList.toggle('is-on', Number(b.getAttribute('data-item')) === i); });
+      clearTimeout(timer);
+      var still = reduceMotion && reduceMotion.matches;
+      items.forEach(function (b) {
+        var on = Number(b.getAttribute('data-item')) === i;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
       boards.forEach(function (bd) {
         var src = bd.getAttribute('data-side') === from;
         var put = function () {
           bd.innerHTML = CONTENT[i].html;
           if (!still) { bd.classList.remove('is-new'); void bd.offsetWidth; bd.classList.add('is-new'); }
         };
-        if (src || still) put(); else setTimeout(put, 220);
+        if (src || still) put(); else timer = setTimeout(put, 220);
       });
       if (!still && mid) { mid.classList.remove('is-pulse'); void mid.offsetWidth; mid.classList.add('is-pulse'); }
       if (state) state.textContent = 'In sync';
@@ -992,34 +788,23 @@
 
     items.forEach(function (b) {
       b.addEventListener('click', function () {
-        lastUser = Date.now();
         var i = Number(b.getAttribute('data-item'));
         show(i, i < 2 ? 'phone' : 'mac');
       });
     });
 
     show(0, 'phone');
-    if (still) return;
-    function tick() {
-      timer = 0;
-      if (!visible) return;
-      if (Date.now() - lastUser > 7000) { step = (step + 1) % cycle.length; var i = cycle[step]; show(i, i < 2 ? 'phone' : 'mac'); }
-      timer = setTimeout(tick, 2600);
-    }
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        visible = es[0].isIntersecting;
-        if (visible && !timer) timer = setTimeout(tick, 2600);
-      }).observe(panel);
-    }
   }
 
 
   syncDeviceMode();
-  syncVideoMotion();
   initActiveNav();
+  if (!document.createElement('canvas').getContext('2d')) {
+    root.classList.remove('motion');
+    return;
+  }
+  root.classList.add('has-demos');
   initFilm();
-  initDock();
   initDeck();
   initFpsDemo();
   initChromaDemo();

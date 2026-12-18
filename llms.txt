@@ -4,12 +4,12 @@
 
 ## Key facts
 
-- App Store name: Traversal: Remote Desktop (https://apps.apple.com/app/id6841458541).
-- Platforms: iPhone, iPad and iPhone Duo clients. Controls Macs running macOS 14 Sonoma or later (Apple silicon and Intel Macs supported by macOS 14+) via the free Mac helper, Traversal Host (https://nicky-byte.github.io/traversal-support/download.html).
-- Pricing: $7.99 USD a month or $39.99 USD once (lifetime). No free tier and no free trial (no built-in demo in the release build). Traversal Host for macOS 14+ is free; App Store billing and refund policies are Apple's.
+- Availability: Traversal: Remote Desktop is coming soon to the App Store. The free Traversal Host for Mac is available now. See https://usetraversal.app/download/.
+- Platforms: iPhone and iPad clients require iOS 17 or iPadOS 17 or later. Controls Macs running macOS 14 Sonoma or later (Apple silicon and Intel Macs supported by macOS 14+) via the free Mac helper, Traversal Host (https://nicky-byte.github.io/traversal-support/download.html).
+- Planned US pricing: $7.99 USD a month or $39.99 USD once (lifetime). No free tier and no free trial (no built-in demo in the release build). Traversal Host for macOS 14+ is free; App Store billing and refund policies are Apple's.
 - Setup: install Traversal Host on the Mac, grant Screen Recording and Accessibility permissions, pair once with a PIN shown on the Mac, and tap the Mac on Home. No Traversal account, no router settings and no port forwarding.
-- Networking: connects directly over local Wi-Fi at home (up to 120 frames a second and Sharp Text full 4:4:4 colour, given 1.5 times the bitrate of 4:2:0). Away from home (cellular or remote Wi-Fi), connects directly through Tailscale (free personal plan) installed on both devices, streaming standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps. Traversal operates no relay server.
-- Security and privacy: end-to-end encrypted using Curve25519, HKDF and AES-GCM through Apple CryptoKit. No accounts, no relay servers, no analytics. Reconnects automatically if the network drops while the Mac stays awake.
+- Networking: connects directly over local Wi-Fi at home (up to 120 frames a second and Sharp Text full 4:4:4 colour, given 1.5 times the bitrate of 4:2:0). Away from home (cellular or remote Wi-Fi), sign in to Tailscale on both devices and use Connect by Address with the Mac’s Tailscale address shown in Traversal Host. Tailscale can relay encrypted packets when a direct connection is unavailable. Traversal streams standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps. Traversal operates no relay server.
+- Security and privacy: end-to-end encrypted using Curve25519, HKDF and AES-GCM through Apple CryptoKit. No Traversal account, no Traversal relay and no analytics. Enable Keep Mac awake for remote access in Traversal Host.
 - Features: up to 120 frames a second and Sharp Text (full 4:4:4 colour) on the home network, standard 4:2:0 at up to 60 frames a second and at most 10 Mbps over Tailscale, a virtual display created by Traversal Host shaped to your iPhone or iPad (so the whole Mac desktop fits your device's screen and a headless Mac or Mac mini needs no dummy HDMI plug; while streaming, the Mac's own screen mirrors that display), adding and switching extra desktops ("Add Desktop") inside the stream, Mac system sound, using the iPhone or iPad as a microphone for Mac apps through the Traversal Microphone audio driver (installed by the user from Traversal Host on the Mac; records only while a Mac app is listening), Your Mac in the iPhone and iPad Files app (an iOS File Provider exposing the Mac's Home folder, Macintosh HD and connected drives so you can open, save or move files without starting a stream), two-way shared clipboard for text and images, your Mac's Dock and app search on Home, an accessory bar above the iOS keyboard (esc, tab, Shift, Control, Option, Command, arrows) plus a switchable full 6-row on-screen Mac keyboard with esc and F1 to F12 across the top row, Trackpad Mode (tap to click, two-finger tap to right click, two-finger scroll, pinch to zoom), hardware keyboard, mouse and trackpad support, several Macs, and a dedicated iPhone Duo layout.
 
 ## Limits (what Traversal does NOT do)
@@ -21,14 +21,17 @@
 - No Apple Pencil input and no wake-from-sleep / Wake-on-LAN feature.
 - Single-user personal Mac tool (no team console, no multi-user concurrent Mac sessions, no ad-hoc helpdesk codes).
 
-## Core pages and hubs
+## Main pages
+
+- [Calotă Cristiana](https://usetraversal.app/author/calota-cristiana/): author of the guides, comparisons and blog posts
+- [Blog](https://usetraversal.app/blog/): feature comparisons and practical guides
 
 - [Home](https://usetraversal.app/): product overview and three-step setup
 - [Guides index](https://usetraversal.app/guides/): every Mac remote desktop guide grouped by job
 - [Compare Mac remote desktop apps](https://usetraversal.app/compare/): sourced 8-app summary table, Traversal limits and 22-row feature comparison
 - [Control a Mac from an iPhone](https://usetraversal.app/control-mac-from-iphone/): complete iPhone setup, three routes, Tailscale, Mac keys, Trackpad Mode and limits
 - [Control a Mac from an iPad](https://usetraversal.app/control-mac-from-ipad/): Sidecar vs Universal Control vs remote desktop, Magic Keyboard and comparison
-- [Discontinued Mac remote desktop apps](https://usetraversal.app/discontinued-mac-remote-desktop-apps/): sourced reference (checked 2026-12-16) on Back to My Mac (off July 1, 2019), Parallels Access (ended April 30, 2024), Remotix / Acronis Cyber Protect Connect (end of life January 1, 2027, infrastructure shutdown July 1, 2027), the deprecated Chrome Remote Desktop iPhone and iPad app, Microsoft Remote Desktop renamed Windows App, Screens 4 replaced by Screens 5, LogMeIn Free (ended 2014) and Remoter VNC, with official sources and current options
+- [Discontinued Mac remote desktop apps](https://usetraversal.app/discontinued-mac-remote-desktop-apps/): sourced reference (checked 2026-12-16) on Back to My Mac (off July 1, 2019), Parallels Access (ended April 30, 2024), Remotix / Acronis Cyber Protect Connect (end of life January 1, 2027, infrastructure shutdown July 1, 2027), the deprecated Chrome Remote Desktop iPhone and iPad app, Microsoft Remote Desktop renamed Windows App, Screens 4 replaced by Screens 5, LogMeIn Free (ended 2014) and Remoter VNC (US listing available on December 18, 2026), with sources and current options
 - [Remote desktop for Mac hub](https://usetraversal.app/remote-desktop-for-mac/): requirements, iMac and MacBook specifics, 120 fps and 4:4:4
 - [FAQ](https://usetraversal.app/faq/): setup, Mac helper, pricing, security, capabilities and limits
 - [Alternatives hub](https://usetraversal.app/alternatives/): every head-to-head and alternative page
@@ -36,13 +39,13 @@
 - [Use cases hub](https://usetraversal.app/use-cases/): parents, developers, iPad coding, renders, creative review and presenting
 - [Getting started hub](https://usetraversal.app/getting-started/): Mac helper installation, permissions, PIN pairing and Tailscale
 - [Traversal setup walkthrough](https://usetraversal.app/traversal-setup/): step-by-step first-run Mac and iPhone setup
-- [Features hub](https://usetraversal.app/features/): shipped Traversal features, home vs Tailscale limits and explicit boundaries
+- [Features hub](https://usetraversal.app/features/): Traversal features, home vs Tailscale limits and explicit boundaries
 - [iPad remote desktop hub](https://usetraversal.app/ipad/): iPad-to-Mac guides, Screen Sharing, remote control and Mac mini
 - [Head-to-head comparisons hub](https://usetraversal.app/vs/): direct sourced comparisons with the 2026 Mac cohort
 - [Mac app shortcuts hub](https://usetraversal.app/shortcuts/): 12 macOS app shortcut guides citing vendor shortcut docs or the app's own menus
 - [Guías en español (Spanish hub)](https://usetraversal.app/es/): Spanish guides for controlling a Mac from iPhone and iPad
-- [Anleitungen auf Deutsch (German hub)](https://usetraversal.app/de/): German guides for Mac remote desktop from iPhone and iPad without an account or relay server
-- [Ghiduri în limba română (Romanian hub)](https://usetraversal.app/ro/): Romanian guides for Mac remote desktop from iPhone and iPad without an account or relay server
+- [Anleitungen auf Deutsch (German hub)](https://usetraversal.app/de/): German guides for Mac remote desktop from iPhone and iPad without an app vendor account or relay
+- [Ghiduri în limba română (Romanian hub)](https://usetraversal.app/ro/): Romanian guides for Mac remote desktop from iPhone and iPad without an app vendor account or relay
 
 ## Pricing and category pages
 
@@ -83,7 +86,7 @@
 - [Sidecar alternative for iPad](https://usetraversal.app/alternatives/sidecar/)
 - [Chrome Remote Desktop on iPhone](https://usetraversal.app/chrome-remote-desktop-on-iphone/)
 
-## iPad remote desktop cluster
+## iPad remote desktop
 
 - [iPad remote desktop to Mac](https://usetraversal.app/ipad/remote-desktop-to-mac/)
 - [Screen sharing Mac with iPad](https://usetraversal.app/ipad/screen-sharing-with-mac/)
@@ -187,13 +190,19 @@
 ## Anleitungen auf Deutsch (German)
 
 - [Traversal auf Deutsch (Übersicht)](https://usetraversal.app/de/): German hub for controlling a Mac (macOS 14+) from iPhone and iPad
-- [Remote Desktop ohne Anmeldung für Mac](https://usetraversal.app/de/remote-desktop-ohne-anmeldung/): direct no-account, no-relay Mac remote desktop comparison in German
+- [Remote Desktop ohne Anmeldung für Mac](https://usetraversal.app/de/remote-desktop-ohne-anmeldung/): Mac remote desktop apps without a vendor account or vendor relay in German
 - [Mac mit iPhone fernsteuern](https://usetraversal.app/de/mac-mit-iphone-fernsteuern/): three routes, macOS Bildschirmfreigabe, free alternatives, three-step Traversal setup and Tailscale in German
 - [Mac mit iPad steuern (Remote Desktop Mac from iPad)](https://usetraversal.app/de/mac-mit-ipad-steuern/): Sidecar vs Universelle Steuerung vs remote desktop, Magic Keyboard and headless Mac mini in German
 
+## Ghiduri în limba română (Romanian)
+
+- [Controlează Mac-ul de pe iPhone](https://usetraversal.app/ro/controleaza-mac-de-pe-iphone/)
+- [Controlează Mac-ul de pe iPad](https://usetraversal.app/ro/controleaza-mac-de-pe-ipad/)
+- [Desktop la distanță fără cont](https://usetraversal.app/ro/desktop-la-distanta-fara-cont/)
+
 ## Support and downloads
 
-- [Download on the App Store](https://apps.apple.com/app/id6841458541)
+- [Mobile app availability and Mac download](https://usetraversal.app/download/)
 - [Mac helper download (Traversal Host)](https://nicky-byte.github.io/traversal-support/download.html)
 - [Help](https://nicky-byte.github.io/traversal-support/)
 - [Privacy](https://nicky-byte.github.io/traversal-support/privacy.html)

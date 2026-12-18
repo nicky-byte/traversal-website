@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Traversal: Mac Remote Desktop und Fernzugriff (Deutsch)</title>
-<meta name="description" content="Deutschsprachige Anleitungen für Mac Remote Desktop mit iPhone und iPad: Fernzugriff ohne Anmeldung, ohne Relay-Server, im WLAN und über Tailscale.">
+<meta name="author" content="Calotă Cristiana">
+<meta name="description" content="Deutschsprachige Anleitungen für Mac Remote Desktop mit iPhone und iPad: im WLAN ohne Traversal-Konto und unterwegs mit Tailscale.">
 <link rel="canonical" href="https://usetraversal.app/de/">
 <link rel="alternate" hreflang="de" href="https://usetraversal.app/de/">
 <link rel="alternate" hreflang="en" href="https://usetraversal.app/guides/">
@@ -13,11 +14,10 @@
 <link rel="alternate" hreflang="x-default" href="https://usetraversal.app/guides/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
-<meta name="apple-itunes-app" content="app-id=6841458541">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
 <meta property="og:title" content="Traversal: Mac Remote Desktop und Fernzugriff (Deutsch)">
-<meta property="og:description" content="Deutschsprachige Anleitungen für Mac Remote Desktop mit iPhone und iPad: Fernzugriff ohne Anmeldung, ohne Relay-Server, im WLAN und über Tailscale.">
+<meta property="og:description" content="Deutschsprachige Anleitungen für Mac Remote Desktop mit iPhone und iPad: im WLAN ohne Traversal-Konto und unterwegs mit Tailscale.">
 <meta property="og:url" content="https://usetraversal.app/de/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=2">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,68 +48,28 @@
       ]
     },
     {
-      "@type": "SoftwareApplication",
-      "@id": "https://usetraversal.app/#app",
-      "name": "Traversal: Remote Desktop",
-      "alternateName": "Traversal Remote Desktop",
-      "inLanguage": "de",
-      "disambiguatingDescription": "Traversal: Remote Desktop ist eine Fernzugriffs-App für iPhone und iPad zur Steuerung eines persönlichen Mac ab macOS 14 und steht in keinem Zusammenhang mit der Unternehmenssoftware auf traversal.com.",
-      "url": "https://usetraversal.app/",
-      "sameAs": "https://apps.apple.com/app/id6841458541",
-      "downloadUrl": "https://apps.apple.com/app/id6841458541",
-      "operatingSystem": "iOS, iPadOS",
-      "applicationCategory": "UtilitiesApplication",
-      "offers": [
-        {
-          "@type": "Offer",
-          "name": "Monatlich",
-          "price": "7.99",
-          "priceCurrency": "USD"
-        },
-        {
-          "@type": "Offer",
-          "name": "Einmalig",
-          "price": "39.99",
-          "priceCurrency": "USD"
-        }
-      ]
-    },
-    {
       "@type": "CollectionPage",
       "name": "Traversal: Mac Remote Desktop und Fernzugriff auf Deutsch",
-      "description": "Deutschsprachige Anleitungen für Mac Remote Desktop mit iPhone und iPad: Fernzugriff ohne Anmeldung, ohne Relay-Server, im WLAN und über Tailscale.",
+      "description": "Deutschsprachige Anleitungen für Mac Remote Desktop mit iPhone und iPad: im WLAN ohne Traversal-Konto und unterwegs mit Tailscale.",
       "url": "https://usetraversal.app/de/",
-      "inLanguage": "de"
-    },
-    {
-      "@type": "FAQPage",
       "inLanguage": "de",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Hat Traversal einen kostenlosen Tarif oder eine Testversion?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Nein. Traversal kostet im App Store 7,99 $ pro Monat oder 39,99 $ einmalig, ohne kostenlosen Tarif und ohne Testversion. Die Mac-Begleit-App Traversal Host für macOS 14 oder neuer ist kostenlos, und für Erstattungen gelten die Richtlinien von Apple. Wenn Sie zuerst eine kostenlose Lösung ausprobieren möchten, prüfen Sie Sill, Ferry Remote Desktop oder Remio Free."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Kann ich mit Traversal einen Windows- oder Linux-PC steuern?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Nein. Traversal steuert ausschließlich Macs mit macOS 14 Sonoma oder neuer (Apple Silicon und Intel) von einem iPhone oder iPad aus. Für Windows oder Linux eignen sich beispielsweise Microsoft Windows App, RustDesk, Jump Desktop oder Remio."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Muss ich für den Fernzugriff von unterwegs Ports am Router freigeben?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Nein. Außerhalb Ihres heimischen WLAN nutzt Traversal Tailscale (kostenlos für den privaten Gebrauch) auf Ihrem Mac und Ihrem iPhone oder iPad. Es sind keine Portweiterleitungen und keine Traversal-Relay-Server erforderlich."
-          }
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://usetraversal.app/#org",
+        "name": "Traversal: Remote Desktop",
+        "url": "https://usetraversal.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://usetraversal.app/assets/logo-512.png"
         }
-      ]
+      },
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "@id": "https://usetraversal.app/author/calota-cristiana/#person",
+        "name": "Calotă Cristiana",
+        "url": "https://usetraversal.app/author/calota-cristiana/"
+      }
     }
   ]
 }
@@ -128,31 +88,30 @@
     <nav class="header-nav" aria-label="Hauptnavigation">
       <a href="/de/">Deutsch</a>
       <a href="/compare/">Vergleich</a>
-      <a href="/remote-desktop-one-time-purchase/">Preise</a>
+      <a href="/pricing/">Preise</a>
       <a href="/guides/">English</a>
     </nav>
 
-    <a class="nav-download" href="https://apps.apple.com/app/id6841458541">Laden</a>
+    <a class="nav-download" href="/download/">Laden</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/">Traversal: Remote Desktop</a> / <span>Deutsch</span></nav>
-  <p class="eyebrow">Anleitungen auf Deutsch</p>
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/">Traversal</a> / <span>Deutsch</span></nav>
   <h1>Traversal: Mac Remote Desktop und Fernzugriff auf Deutsch</h1>
-  <p class="byline">Veröffentlicht 2026-12-08. Geprüft 2026-12-08.</p>
+  <p class="meta-line"><span>Von <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Aktualisiert <time datetime="2026-12-18">18. Dez. 2026</time></span></p>
 
-  <p class="lead">Hier finden Sie deutschsprachige Anleitungen für den Fernzugriff auf Ihren Mac (macOS 14 oder neuer) vom iPhone und iPad aus: direkt im heimischen WLAN oder unterwegs über Tailscale, ohne Benutzerkonto und ohne zwischengeschalteten Relay-Server.</p>
+  <p class="lede">Hier finden Sie deutschsprachige Anleitungen für den Fernzugriff auf Ihren Mac (macOS 14 oder neuer) vom iPhone und iPad aus: direkt im heimischen WLAN oder unterwegs über Tailscale. Ein Traversal-Konto ist nicht erforderlich.</p>
 
   <div class="box">
-    <p><strong>Kurzüberblick:</strong> Traversal: Remote Desktop verbindet iPhone, iPad oder iPhone Duo mit Ihrem Mac (Apple Silicon oder Intel, macOS 14 Sonoma oder neuer). Die App kostet <strong>7,99 $ pro Monat oder 39,99 $ einmalig</strong> (kein kostenloser Tarif, keine Testversion; Traversal Host für den Mac ist kostenlos; Erstattungsrichtlinien im App Store liegen bei Apple). Im heimischen WLAN überträgt Traversal bis zu 120 fps und Sharp Text mit vollem 4:4:4-Farbsampling; unterwegs über Tailscale nutzt der Stream Standard-4:2:0-Farben bei bis zu 60 fps und maximal 10 Mbit/s.</p>
+    <p><strong>Kurzüberblick:</strong> Traversal: Remote Desktop verbindet iPhone, iPad oder iPhone Duo mit Ihrem Mac (Apple Silicon oder Intel, macOS 14 Sonoma oder neuer). In den USA sind für die App <strong>7,99 $ pro Monat oder 39,99 $ einmalig</strong> geplant (kein kostenloser Tarif, keine Testversion; Traversal Host für den Mac ist kostenlos; Erstattungsrichtlinien im App Store liegen bei Apple). Im heimischen WLAN überträgt Traversal bis zu 120 fps und Sharp Text mit vollem 4:4:4-Farbsampling; unterwegs über Tailscale nutzt der Stream Standard-4:2:0-Farben bei bis zu 60 fps und maximal 10 Mbit/s.</p>
   </div>
 
   <h2>Anleitungen für Mac Remote Desktop auf Deutsch</h2>
   <div class="card-grid">
     <a class="card" href="/de/remote-desktop-ohne-anmeldung/">
       <h3>Remote Desktop ohne Anmeldung für Mac</h3>
-      <p>Welche Mac-Apps ohne Herstellerkonto und ohne Relay-Server auskommen, wie die Verschlüsselung arbeitet und welche Abstriche damit verbunden sind.</p>
+      <p>Welche Mac-Apps ohne Konto und Relay-Server des Herstellers auskommen, wie die Verschlüsselung arbeitet und welche Abstriche damit verbunden sind.</p>
     </a>
     <a class="card" href="/de/mac-mit-iphone-fernsteuern/">
       <h3>Mac mit iPhone fernsteuern</h3>
@@ -175,11 +134,11 @@
   <h2>Häufig gestellte Fragen</h2>
   <section class="qa">
     <h3>Hat Traversal einen kostenlosen Tarif oder eine Testversion?</h3>
-    <p>Nein. Traversal kostet im App Store 7,99 $ pro Monat oder 39,99 $ einmalig, ohne kostenlosen Tarif und ohne Testversion. Die Mac-Begleit-App Traversal Host für macOS 14 oder neuer ist kostenlos, und für Erstattungen gelten die Richtlinien von Apple. Wenn Sie zuerst eine kostenlose Lösung ausprobieren möchten, prüfen Sie Sill, Ferry Remote Desktop oder Remio Free.</p>
+    <p>Nein. Für Traversal sind in den USA 7,99 $ pro Monat oder 39,99 $ einmalig geplant, ohne kostenlosen Tarif und ohne Testversion. Die Mac-Begleit-App Traversal Host für macOS 14 oder neuer ist kostenlos, und für Erstattungen gelten die Richtlinien von Apple. Wenn Sie zuerst eine kostenlose Lösung ausprobieren möchten, prüfen Sie Sill, Ferry Remote Desktop oder Remio Free.</p>
     <h3>Kann ich mit Traversal einen Windows- oder Linux-PC steuern?</h3>
     <p>Nein. Traversal steuert ausschließlich Macs mit macOS 14 Sonoma oder neuer (Apple Silicon und Intel) von einem iPhone oder iPad aus. Für Windows oder Linux eignen sich beispielsweise Microsoft Windows App, RustDesk, Jump Desktop oder Remio.</p>
     <h3>Muss ich für den Fernzugriff von unterwegs Ports am Router freigeben?</h3>
-    <p>Nein. Außerhalb Ihres heimischen WLAN nutzt Traversal Tailscale (kostenlos für den privaten Gebrauch) auf Ihrem Mac und Ihrem iPhone oder iPad. Es sind keine Portweiterleitungen und keine Traversal-Relay-Server erforderlich.</p>
+    <p>Nein. Außerhalb Ihres heimischen WLAN nutzt Traversal Tailscale (kostenlos für den privaten Gebrauch) auf Ihrem Mac und Ihrem iPhone oder iPad. Melden Sie sich auf beiden Geräten bei Tailscale an. Ist keine direkte Verbindung möglich, kann Tailscale verschlüsselte Daten über einen Relay-Server weiterleiten. Eine Portweiterleitung ist nicht erforderlich.</p>
   </section>
 
   <section class="related">
@@ -194,9 +153,9 @@
 
   <section class="cta">
     <h2>Lassen Sie Ihren Mac zu Hause. Nutzen Sie ihn überall.</h2>
-    <p>7,99 $ pro Monat oder 39,99 $ einmalig (kein kostenloser Tarif). Kostenloses Traversal Host für macOS 14 oder neuer.</p>
+    <p>Bald im App Store. Geplant sind 7,99 US-Dollar pro Monat oder einmalig 39,99 US-Dollar. Traversal Host ist ab macOS 14 kostenlos.</p>
     <div class="actions">
-      <a class="btn" href="https://apps.apple.com/app/id6841458541">Im App Store laden</a>
+      <a class="btn" href="/download/">App-Verfügbarkeit</a>
       <a href="https://nicky-byte.github.io/traversal-support/download.html">Traversal Host laden</a>
       <a href="/compare/">Mac-Apps vergleichen</a>
     </div>

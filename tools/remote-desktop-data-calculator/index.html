@@ -8,7 +8,6 @@
 <link rel="canonical" href="https://usetraversal.app/tools/remote-desktop-data-calculator/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
-<meta name="apple-itunes-app" content="app-id=6841458541">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
 <meta property="og:title" content="Remote desktop bandwidth and data usage calculator">
@@ -20,7 +19,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=2">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
 <style>
   body.article-page .calc {
     margin: 26px 0 28px;
@@ -79,7 +78,10 @@
     border: 2px solid var(--ink); border-radius: 999px; padding: 8px 16px; cursor: pointer; box-shadow: 2px 2px 0 var(--ink);
   }
   .calc-actions button:active { transform: translate(2px, 2px); box-shadow: none; }
-  .calc-actions span { font-size: 0.875rem; font-weight: 600; color: var(--ink-soft); }
+  .calc input[aria-invalid="true"] { border-color: #9c2314; }
+  .calc-field .calc-error { color: #9c2314; }
+  .calc-pair label { min-width: 0; font-size: 0.875rem; font-weight: 600; }
+  .calc-actions span { overflow-wrap: anywhere; min-width: 0; font-size: 0.875rem; font-weight: 600; color: var(--ink-soft); }
   .embed-url { display: block; overflow-wrap: anywhere; }
 </style>
 <script type="application/ld+json">
@@ -120,14 +122,14 @@
       "@id": "https://usetraversal.app/tools/remote-desktop-data-calculator/#calculator",
       "name": "Remote desktop bandwidth and data usage calculator",
       "url": "https://usetraversal.app/tools/remote-desktop-data-calculator/",
-      "description": "Free calculator for remote desktop bandwidth (Mbps) and data usage (GB per hour, per session and per month) by screen size, frame rate, content type, 4:2:0 or 4:4:4 colour and session length, built on host-side byte measurements of Traversal: Remote Desktop taken on 2026-12-08.",
+      "description": "Free calculator: Mbps, GB per hour and GB per session for remote desktop by screen size, frame rate, content and 4:2:0 or 4:4:4, built on measured bytes.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any (runs in a web browser)",
       "browserRequirements": "Requires JavaScript.",
       "isAccessibleForFree": true,
       "inLanguage": "en",
       "datePublished": "2026-12-16",
-      "dateModified": "2026-12-16",
+      "dateModified": "2026-12-18",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -135,6 +137,7 @@
       },
       "publisher": {
         "@type": "Organization",
+        "@id": "https://usetraversal.app/#org",
         "name": "Traversal: Remote Desktop",
         "url": "https://usetraversal.app/",
         "logo": {
@@ -142,51 +145,6 @@
           "url": "https://usetraversal.app/assets/logo-512.png"
         }
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How much data does remote desktop use per hour?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It depends almost entirely on how much of the screen changes. In host-side measurements of Traversal at 1146 x 1776 pixels and 60 fps with 4:2:0 colour, an idle desktop used 0.004 GB an hour, reading used 0.005 GB, typing code used 0.044 GB, nonstop scrolling used 1.76 GB and full-screen video used 2.42 GB an hour, before cellular and VPN overhead."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is a 15 GB mobile plan enough for remote desktop?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "For typing and reading, yes: at the measured 0.044 GB an hour for typing code, 15 GB covers about 342 hours. For nonstop scrolling (1.76 GB an hour) it covers about 8.5 hours, and for full-screen video (2.42 GB an hour) about 6.2 hours. Real sessions mix these, so the calculator lets you pick the closest content type and session length."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does 4:4:4 colour use more remote desktop data than 4:2:0?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Only when a lot of the screen is changing. In the same measurements, typing code used 0.043 GB an hour in 4:4:4 and 0.044 GB in 4:2:0, while full-screen video used 6.24 GB an hour in 4:4:4 against 2.42 GB in 4:2:0, and nonstop scrolling used 2.53 GB against 1.76 GB."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How much bandwidth do I need for remote desktop on a phone?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Measured averages away from home were 0.10 Mbps while typing, 3.92 Mbps while scrolling nonstop and 5.37 Mbps during full-screen video at 1146 x 1776 pixels. Traversal caps its away-from-home stream at 10 Mbps, so a connection that sustains about 10 Mbps down covers its worst case at that size. Other apps publish different figures: Parsec recommends 30 Mbps for 1080p at 60 fps."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which numbers in the calculator are measured and which are estimates?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The ten rows measured on 2026-12-08 (five kinds of content, 4:2:0 and 4:4:4, 1146 x 1776 pixels, 60 fps) are measured. Other screen sizes are scaled by pixel count, 30 and 120 fps are scaled by frame rate for scrolling and video, and the optional network overhead adds 100 bytes of headers per 1,400-byte packet. Each of those results is labelled as an estimate and shows its arithmetic."
-          }
-        }
-      ]
     }
   ]
 }
@@ -205,50 +163,53 @@
     <nav class="header-nav" aria-label="Primary">
       <a href="/guides/">Guides</a>
       <a href="/compare/">Compare</a>
-      <a href="/remote-desktop-one-time-purchase/">Pricing</a>
+      <a href="/pricing/">Pricing</a>
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="https://apps.apple.com/app/id6841458541">Download</a>
+    <a class="nav-download" href="/download/">Download</a>
   </div>
 </header>
 
 <main id="main">
-  <p class="crumbs"><a href="/">Traversal: Remote Desktop</a> / <a href="/guides/">Guides</a> / <a href="/remote-desktop-data-usage/">Remote desktop data usage</a> / Calculator</p>
+  <p class="crumbs"><a href="/">Traversal</a> / <a href="/guides/">Guides</a> / <a href="/remote-desktop-data-usage/">Remote desktop data usage</a> / Calculator</p>
   <h1>Remote desktop bandwidth and data usage calculator</h1>
-  <p class="meta-line">Published 2026-12-16. Built on host-side byte measurements taken 2026-12-08. Free, no sign-up, runs in your browser.</p>
+  <p class="meta-line"><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Measured <time datetime="2026-12-08">8 Dec 2026</time></span></p>
 
   <p class="lede"><strong>Short answer:</strong> remote desktop data depends on how much of the screen changes, not on how long you are connected. Measured at 1146 x 1776 pixels and 60 fps in 4:2:0, a still screen used <strong>0.004 GB an hour</strong>, typing code <strong>0.044 GB</strong>, nonstop scrolling <strong>1.76 GB</strong> and full-screen video <strong>2.42 GB an hour</strong>. Pick your screen, frame rate, content and session below to get Mbps, GB per hour, GB per session and whether it fits your mobile plan, with the arithmetic shown.</p>
 
-  <form class="calc" id="calc" aria-labelledby="calc-title" onsubmit="return false">
+  <noscript><p>Enable JavaScript for the interactive calculator. The measured rates and calculation steps are available below.</p></noscript>
+  <form class="calc" id="calc" hidden aria-labelledby="calc-title" onsubmit="return false">
     <h2 id="calc-title" style="margin-top:0">Calculate your remote desktop data usage</h2>
     <div class="calc-grid">
       <div class="calc-field full">
         <label for="screen">Screen size (stream resolution)</label>
-        <select id="screen" name="screen">
-          <option value="test">Measured test stream: 1146 x 1776 (2.04 MP)</option>
-          <option value="iphone17pro">iPhone 17 Pro full screen: 1206 x 2622 (3.16 MP)</option>
-          <option value="iphone17promax">iPhone 17 Pro Max full screen: 1320 x 2868 (3.79 MP)</option>
-          <option value="ipadmini">iPad mini (A17 Pro): 2266 x 1488 (3.37 MP)</option>
-          <option value="ipadpro11">iPad Pro 11-inch (M4): 2420 x 1668 (4.04 MP)</option>
-          <option value="ipadpro13">iPad Pro 13-inch (M4): 2752 x 2064 (5.68 MP)</option>
+        <select id="screen" name="screen" aria-describedby="resolution">
+          <option value="test">Measured test stream</option>
+          <option value="iphone17pro">iPhone 17 Pro</option>
+          <option value="iphone17promax">iPhone 17 Pro Max</option>
+          <option value="ipadmini">iPad mini (A17 Pro)</option>
+          <option value="ipadpro11">iPad Pro 11-inch (M4)</option>
+          <option value="ipadpro13">iPad Pro 13-inch (M4)</option>
           <option value="custom">Custom width x height</option>
         </select>
+        <small id="resolution"></small>
       </div>
       <div class="calc-field full" id="custom-wrap" hidden>
-        <span class="calc-label">Custom resolution in pixels</span>
+        <span class="calc-label">Custom resolution (320 to 8,000 pixels per side)</span>
         <div class="calc-pair">
-          <input type="number" id="cw" name="cw" min="320" max="8000" step="1" value="1920" aria-label="Width in pixels">
-          <input type="number" id="ch" name="ch" min="320" max="8000" step="1" value="1080" aria-label="Height in pixels">
+          <label>Width<input type="number" required id="cw" name="cw" min="320" max="8000" step="1" value="1920" aria-label="Width in pixels"></label>
+          <label>Height<input type="number" required id="ch" name="ch" min="320" max="8000" step="1" value="1080" aria-label="Height in pixels"></label>
         </div>
         <label class="calc-check"><input type="checkbox" id="cpad" name="cpad"> Use the iPad bitrate ceiling (higher) instead of the iPhone one</label>
       </div>
       <div class="calc-field">
         <label for="conn">Where you connect from</label>
-        <select id="conn" name="conn">
-          <option value="away">Away from home (cellular, hotel Wi-Fi, Tailscale)</option>
+        <select id="conn" name="conn" aria-describedby="conn-note">
+          <option value="away">Away from home</option>
           <option value="home">Home Wi-Fi</option>
         </select>
+        <small id="conn-note">Away from home, Traversal uses 4:2:0 and up to 60 fps over Tailscale.</small>
       </div>
       <div class="calc-field">
         <label for="fps">Frame rate</label>
@@ -260,9 +221,9 @@
       </div>
       <div class="calc-field">
         <label for="content">What is on screen</label>
-        <select id="content" name="content">
-          <option value="idle">Idle desktop, nothing moving</option>
-          <option value="reading">Static text: reading a document</option>
+        <select id="content" name="content" aria-describedby="content-note">
+          <option value="idle">Idle desktop</option>
+          <option value="reading">Reading a document</option>
           <option value="typing" selected>Office work and typing</option>
           <option value="scroll">Scrolling nonstop</option>
           <option value="video">Full-screen video</option>
@@ -272,22 +233,23 @@
       <div class="calc-field">
         <label for="codec">Codec colour mode</label>
         <select id="codec" name="codec">
-          <option value="420">4:2:0 (standard colour)</option>
-          <option value="444">4:4:4 (Sharp Text, full colour)</option>
+          <option value="420">4:2:0 (standard)</option>
+          <option value="444">4:4:4 (Sharp Text)</option>
         </select>
       </div>
       <div class="calc-field">
         <label for="hours">Session length (hours)</label>
-        <input type="number" id="hours" name="hours" min="0.25" max="24" step="0.25" value="1" inputmode="decimal">
+        <input type="number" required id="hours" name="hours" aria-describedby="hours-note" min="0.25" max="24" step="0.25" value="1" inputmode="decimal">
+        <small id="hours-note">Use quarter hours from 0.25 to 24.</small>
       </div>
       <div class="calc-field">
         <label for="sessions">Sessions per month</label>
-        <input type="number" id="sessions" name="sessions" min="1" max="200" step="1" value="20" inputmode="numeric">
+        <input type="number" required id="sessions" name="sessions" min="1" max="200" step="1" value="20" inputmode="numeric">
       </div>
       <div class="calc-field">
         <label for="plan">Mobile data allowance per month (GB)</label>
-        <input type="number" id="plan" name="plan" min="1" max="1000" step="1" value="15" inputmode="numeric">
-        <small>Enter your own plan. For an "unlimited" plan, enter its high-speed or hotspot limit.</small>
+        <input type="number" required id="plan" name="plan" aria-describedby="plan-note" min="1" max="1000" step="1" value="15" inputmode="numeric">
+        <small id="plan-note">Enter your own plan. For an "unlimited" plan, enter its high-speed or hotspot limit.</small>
       </div>
       <div class="calc-field">
         <span class="calc-label">Network overhead</span>
@@ -295,15 +257,15 @@
       </div>
     </div>
 
-    <div class="calc-results" aria-live="polite">
+    <div class="calc-results" id="calc-results" hidden>
       <span class="calc-badge" id="badge">Measured</span>
-      <div class="calc-stats">
+      <div class="calc-stats" aria-live="polite" aria-atomic="true">
         <div class="calc-stat"><span class="v" id="o-mbps">0</span><span class="k">Average Mbps</span></div>
         <div class="calc-stat"><span class="v" id="o-gbh">0</span><span class="k">GB per hour</span></div>
         <div class="calc-stat"><span class="v" id="o-gbs">0</span><span class="k">GB per session</span></div>
         <div class="calc-stat"><span class="v" id="o-gbm">0</span><span class="k">GB per month</span></div>
       </div>
-      <p class="calc-fit" id="fit"></p>
+      <p class="calc-fit" id="fit" role="status"></p>
       <p class="box-title" style="margin:0 0 8px">The arithmetic</p>
       <ol class="calc-steps" id="steps"></ol>
       <div class="calc-notes" id="notes"></div>
@@ -314,9 +276,9 @@
     </div>
   </form>
 
-  <h2>The measured rows behind the calculator</h2>
+  <h2 id="table-1">The measured rows behind the calculator</h2>
   <p>Every result starts from one of these ten rows. Each was measured for 306 seconds of continuous activity on 2026-12-08 at 1146 x 1776 pixels and 60 fps, with hardware HEVC, then scaled to one hour. Full tables and caveats are on <a href="/remote-desktop-data-usage/">remote desktop data usage measured on Traversal</a>.</p>
-  <div class="table-wrap">
+  <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
       <thead>
         <tr>
@@ -361,9 +323,9 @@
   </ol>
   <p>The plan check is plain division: GB per session times sessions per month, divided by your allowance. Network speed figures are averages over a session; a moment of fast motion can briefly use more, up to the ceiling.</p>
 
-  <h2>Published figures from other remote desktop apps</h2>
+  <h2 id="table-2">Published figures from other remote desktop apps</h2>
   <p>Other vendors publish requirements or limits rather than measured usage per hour, and at different screen sizes, so these rows are not a like-for-like comparison. To turn a constant rate into GB an hour, multiply Mbps by 0.45 (3,600 seconds / 8 bits / 1,000).</p>
-  <div class="table-wrap">
+  <div class="table-wrap" role="region" aria-labelledby="table-2" tabindex="0">
     <table>
       <thead>
         <tr>
@@ -430,9 +392,9 @@
 
   <section class="cta">
     <h2>Leave your Mac at home. Use it anyway.</h2>
-    <p>$7.99/month or $39.99 once (no free tier). Free Traversal Host for macOS 14 or later. Away from home, Traversal connects through Tailscale.</p>
+    <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
-      <a class="btn" href="https://apps.apple.com/app/id6841458541">Download on the App Store</a>
+      <a class="btn" href="/download/">App availability</a>
       <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
@@ -450,10 +412,11 @@
       <nav class="footer-nav" aria-label="Footer">
         <ul class="footer-col">
           <li><a href="/guides/">Guides</a></li>
+          <li><a href="/blog/">Blog</a></li>
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/control-mac-from-iphone/">iPhone guide</a></li>
           <li><a href="/control-mac-from-ipad/">iPad guide</a></li>
-          <li><a href="/remote-desktop-one-time-purchase/">Pricing</a></li>
+          <li><a href="/pricing/">Pricing</a></li>
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
@@ -461,12 +424,13 @@
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>
+          <li><a href="/author/calota-cristiana/">Author and sources</a></li>
           <li><a href="mailto:hello@usetraversal.app">Contact</a></li>
         </ul>
       </nav>
     </div>
 
-    <p class="footer-legal">Also from us: <a href="https://usenodal.app/">Nodal, private offline AI chat for iPhone</a>.</p>
+    <p class="footer-legal">We also make <a href="https://usenodal.app/">Nodal</a>, a private offline chat app for iPhone.</p>
     <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
   </div>
 </footer>
@@ -509,11 +473,32 @@
     sessions: $("sessions"), plan: $("plan"), ovh: $("ovh")
   };
 
-  function num(v, fallback, min, max) {
-    var n = parseFloat(v);
-    if (!isFinite(n)) n = fallback;
-    return Math.min(max, Math.max(min, n));
+  var form = $("calc");
+  var shareUrl;
+  var fields = Array.from(form.querySelectorAll('input[type="number"]'));
+  fields.forEach(function (field) {
+    var message = document.createElement("small");
+    message.id = field.id + "-error";
+    message.className = "calc-error";
+    message.setAttribute("role", "status");
+    field.parentElement.appendChild(message);
+    field.setAttribute("aria-describedby", ((field.getAttribute("aria-describedby") || "") + " " + message.id).trim());
+  });
+
+  function validate() {
+    var valid = true;
+    fields.forEach(function (field) {
+      var message = $(field.id + "-error");
+      var text = field.validationMessage;
+      if (message.textContent !== text) message.textContent = text;
+      message.hidden = !text;
+      field.setAttribute("aria-invalid", String(!!text));
+      if (text) valid = false;
+    });
+    $("calc-results").hidden = !valid;
+    return valid;
   }
+
   function fmt(n, d) {
     return n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
   }
@@ -527,15 +512,24 @@
     if (n < 100) return trim(n, 2);
     return trim(n, 0);
   }
-  function li(html) { var x = document.createElement("li"); x.innerHTML = html; return x; }
+  function li(text) { var x = document.createElement("li"); x.textContent = text; return x; }
 
-  function calc() {
+  function calc(updateUrl) {
     var key = el.screen.value;
     el.customWrap.hidden = key !== "custom";
+    el.cw.disabled = el.ch.disabled = el.customWrap.hidden;
+    var screen = SCREENS[key];
+    $("resolution").textContent = screen ? screen[0] + " × " + screen[1] + " pixels (" +
+      fmt(screen[0] * screen[1] / 1e6, 2) + " MP)" : "";
+    $("content-note").textContent = CONTENT_NOTE[el.content.value];
+    $("conn-note").hidden = el.conn.value !== "away";
+    $("copied").textContent = "";
+    if (!validate()) return;
+
     var w, h, isPad, label;
     if (key === "custom") {
-      w = Math.round(num(el.cw.value, 1920, 320, 8000));
-      h = Math.round(num(el.ch.value, 1080, 320, 8000));
+      w = el.cw.valueAsNumber;
+      h = el.ch.valueAsNumber;
       isPad = el.cpad.checked;
       label = "Custom";
     } else {
@@ -545,9 +539,9 @@
     var fpsWanted = parseInt(el.fps.value, 10);
     var codecWanted = el.codec.value;
     var content = el.content.value;
-    var hours = num(el.hours.value, 1, 0.25, 24);
-    var sessions = Math.round(num(el.sessions.value, 20, 1, 200));
-    var plan = num(el.plan.value, 15, 1, 1000);
+    var hours = el.hours.valueAsNumber;
+    var sessions = el.sessions.valueAsNumber;
+    var plan = el.plan.valueAsNumber;
     var notes = [];
 
     var fps = fpsWanted, codec = codecWanted;
@@ -555,14 +549,14 @@
     if (!away && codec === "420") notes.push("4:2:0 at home uses the 4:2:0 row measured with the away-from-home profile; every 4:2:0 row was below the 10 Mbps away ceiling.");
     if (away && codec === "444") { codec = "420"; notes.push("Away from home Traversal always sends 4:2:0, so the 4:2:0 row is used. 4:4:4 Sharp Text is for the home network."); }
 
-    var estimate = false;
+    // A different profile is still an estimate when a scaling factor happens to be one.
+    var estimate = w !== 1146 || h !== 1776 || isPad || fpsWanted !== 60 ||
+      codec !== codecWanted || (!away && codec === "420") || el.ovh.checked;
     var pixels = w * h;
     var pixelFactor = content === "idle" ? 1 : pixels / BASE_PIXELS;
-    if (Math.abs(pixelFactor - 1) > 1e-9) estimate = true;
     var fpsFactor = 1;
     if (content === "scroll") fpsFactor = fps / 60;
     if (content === "video") fpsFactor = Math.min(fps, 60) / 60;
-    if (fpsFactor !== 1) estimate = true;
 
     var media = MEDIA[codec][content];
     var mediaMbps = media * 8 / DURATION / 1e6;
@@ -579,6 +573,7 @@
     var gbs = gbh * hours;
     var gbm = gbs * sessions;
     var pct = gbm / plan * 100;
+    var percent = pct < 0.01 ? "<0.01" : smart(pct);
     var hoursFit = plan / gbh;
 
     $("o-mbps").textContent = smart(mbps);
@@ -588,16 +583,16 @@
 
     var badge = $("badge");
     if (estimate) {
-      badge.textContent = el.ovh.checked ? "Estimate, plus estimated headers" : "Estimate";
+      badge.textContent = el.ovh.checked ? "Estimate with network headers" : "Estimate";
       badge.className = "calc-badge estimate";
     } else {
-      badge.textContent = el.ovh.checked ? "Measured row, plus estimated headers" : "Measured";
+      badge.textContent = "Measured";
       badge.className = "calc-badge measured";
     }
 
     var fit = $("fit");
-    var fitText = fmt(sessions, 0) + " sessions of " + smart(hours) + " h use " + smart(gbm) + " GB, " +
-      fmt(pct, pct < 10 ? 1 : 0) + "% of a " + smart(plan) + " GB plan. ";
+    var fitText = fmt(sessions, 0) + (sessions === 1 ? " session of " : " sessions of ") + smart(hours) +
+      (sessions === 1 ? " h uses " : " h use ") + smart(gbm) + " GB, " + percent + "% of a " + smart(plan) + " GB plan. ";
     if (pct <= 50) { fit.className = "calc-fit ok"; fitText += "Fits, with room to spare."; }
     else if (pct <= 100) { fit.className = "calc-fit warn"; fitText += "Fits, but uses a large share of the plan."; }
     else { fit.className = "calc-fit over"; fitText += "Does not fit: it is " + smart(gbm - plan) + " GB over."; }
@@ -606,7 +601,7 @@
     fit.textContent = fitText;
 
     var steps = $("steps");
-    steps.innerHTML = "";
+    steps.textContent = "";
     var codecName = codec === "444" ? "4:4:4" : "4:2:0";
     steps.appendChild(li("Measured row: " + CONTENT_LABEL[content] + ", " + codecName + ": " +
       fmt(media + CONTROL, 0) + " bytes in 306 s = " + fmt(measuredMbps, 4) + " Mbps (" +
@@ -616,11 +611,11 @@
     } else {
       steps.appendChild(li("Screen size: " + label + " " + w + " x " + h + " = " + fmt(pixels, 0) +
         " pixels; " + fmt(pixels, 0) + " / 2,035,296 = x" + fmt(pixelFactor, 3) + " on media bytes" +
-        (pixelFactor === 1 ? " (measured size)." : " (estimate).")));
+        (w === 1146 && h === 1776 ? " (measured size)." : " (estimate).")));
     }
     if (content === "scroll" || content === "video") {
       steps.appendChild(li("Frame rate: " + (content === "video" ? "min(" + fps + ", 60)" : fps) + " / 60 = x" +
-        fmt(fpsFactor, 2) + (fpsFactor === 1 ? " (measured rate)." : " (estimate).")));
+        fmt(fpsFactor, 2) + (fps === 60 ? " (measured rate)." : " (estimate).")));
     } else {
       steps.appendChild(li("Frame rate: " + fps + " fps; not scaled for " + CONTENT_LABEL[content] + " (frames are sent only when pixels change)."));
     }
@@ -633,20 +628,23 @@
       steps.appendChild(li("Headers: " + fmt(capped, 3) + " x 1.0714 (100 bytes per 1,400-byte packet) = " + fmt(mbps, 3) + " Mbps (estimate)."));
     }
     steps.appendChild(li("GB per hour: " + fmt(mbps, 3) + " x 3,600 / 8 / 1,000 = " + fmt(gbh, 4) + " GB."));
-    steps.appendChild(li("GB per session: " + fmt(gbh, 4) + " x " + smart(hours) + " h = " + fmt(gbs, 3) + " GB."));
-    steps.appendChild(li("GB per month: " + fmt(gbs, 3) + " x " + sessions + " sessions = " + fmt(gbm, 3) +
-      " GB; " + fmt(gbm, 3) + " / " + smart(plan) + " GB = " + fmt(pct, 1) + "%."));
+    steps.appendChild(li("GB per session: " + fmt(gbh, 4) + " x " + smart(hours) + " h = " + smart(gbs) + " GB."));
+    steps.appendChild(li("GB per month: " + smart(gbs) + " x " + sessions + " sessions = " + smart(gbm) +
+      " GB; " + smart(gbm) + " / " + smart(plan) + " GB = " + percent + "%."));
 
-    $("content-note").textContent = CONTENT_NOTE[content];
     var notesBox = $("notes");
-    notesBox.innerHTML = "";
+    notesBox.textContent = "";
     notes.forEach(function (t) { var p = document.createElement("p"); p.textContent = t; notesBox.appendChild(p); });
 
     var state = ["s=" + key, "c=" + el.conn.value, "f=" + fpsWanted, "t=" + content, "k=" + codecWanted,
       "h=" + hours, "n=" + sessions, "p=" + plan, "o=" + (el.ovh.checked ? 1 : 0)];
     if (key === "custom") state.push("w=" + w, "y=" + h, "i=" + (isPad ? 1 : 0));
-    if (window.history && history.replaceState) {
-      history.replaceState(null, "", location.pathname + "#" + state.join("&"));
+    var hash = "#" + state.join("&");
+    // A copied result never includes unrelated query parameters.
+    shareUrl = location.origin + location.pathname + hash;
+    if (updateUrl && location.hash !== hash) {
+      try { history.replaceState(history.state, "", hash); }
+      catch (err) { /* Sharing still works if browser history updates are blocked. */ }
     }
   }
 
@@ -654,42 +652,54 @@
     for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === v) { sel.value = v; return; } }
   }
   function load() {
-    var hash = location.hash.replace(/^#/, "");
-    if (!hash) return;
-    var q = {};
-    hash.split("&").forEach(function (part) {
-      var kv = part.split("=");
-      if (kv.length === 2) q[kv[0]] = decodeURIComponent(kv[1]);
-    });
-    if (q.s) setSelect(el.screen, q.s);
-    if (q.c) setSelect(el.conn, q.c);
-    if (q.f) setSelect(el.fps, q.f);
-    if (q.t) setSelect(el.content, q.t);
-    if (q.k) setSelect(el.codec, q.k);
-    if (q.h) el.hours.value = num(q.h, 1, 0.25, 24);
-    if (q.n) el.sessions.value = Math.round(num(q.n, 20, 1, 200));
-    if (q.p) el.plan.value = num(q.p, 15, 1, 1000);
-    if (q.o) el.ovh.checked = q.o === "1";
-    if (q.w) el.cw.value = Math.round(num(q.w, 1920, 320, 8000));
-    if (q.y) el.ch.value = Math.round(num(q.y, 1080, 320, 8000));
-    if (q.i) el.cpad.checked = q.i === "1";
+    var hash = location.hash.slice(1);
+    // Keep ordinary fragment links such as #main intact. URLSearchParams
+    // also tolerates malformed percent escapes in older shared links.
+    var q = new URLSearchParams(hash);
+    if (hash && !["s","c","f","t","k","h","n","p","o","w","y","i"].some(function (key) { return q.has(key); })) return;
+    form.reset();
+    el.cw.disabled = el.ch.disabled = false;
+    setSelect(el.screen, q.get("s"));
+    setSelect(el.conn, q.get("c"));
+    setSelect(el.fps, q.get("f"));
+    setSelect(el.content, q.get("t"));
+    setSelect(el.codec, q.get("k"));
+    function restoreNumber(field, key) {
+      var value = q.get(key);
+      if (!value) return;
+      field.value = value;
+      if (!field.value || !field.validity.valid) field.value = field.defaultValue;
+    }
+    restoreNumber(el.hours, "h");
+    restoreNumber(el.sessions, "n");
+    restoreNumber(el.plan, "p");
+    restoreNumber(el.cw, "w");
+    restoreNumber(el.ch, "y");
+    el.ovh.checked = q.has("o") ? q.get("o") === "1" : el.conn.value === "away";
+    el.cpad.checked = q.get("i") === "1";
   }
 
-  load();
-  el.conn.addEventListener("change", function () { el.ovh.checked = el.conn.value === "away"; });
-  var form = $("calc");
-  form.addEventListener("input", calc);
-  form.addEventListener("change", calc);
+  function update(event) {
+    if (event.target === el.conn) el.ovh.checked = el.conn.value === "away";
+    calc(true);
+  }
+  form.addEventListener("input", update);
+  form.addEventListener("change", update);
+  window.addEventListener("hashchange", function () { load(); calc(false); });
   $("copy").addEventListener("click", function () {
-    var url = location.href;
-    var done = function () { $("copied").textContent = "Link copied."; };
+    var url = shareUrl;
+    function status(text) {
+      if (url === shareUrl) $("copied").textContent = text;
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(done, function () { $("copied").textContent = url; });
+      navigator.clipboard.writeText(url).then(function () { status("Link copied."); }, function () { status(url); });
     } else {
-      $("copied").textContent = url;
+      status(url);
     }
   });
-  calc();
+  load();
+  calc(false);
+  form.hidden = false;
 })();
 </script>
 </body>

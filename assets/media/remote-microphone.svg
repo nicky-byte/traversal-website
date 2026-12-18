@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#1488f8"/><stop offset="1" stop-color="#0354ce"/>
+    </linearGradient>
+    <path id="wave" d="M-5 170v20m12-16v12m12-29v46m12-67v88m12-111v134m12-117v100m12-80v60m12-44v28m12-20v12m12-26v40m12-53v66m12-101v136m12-153v170m12-194v218m12-188v158m12-124v90m12-69v48m12-36v24m12-20v16m12-26v36m12-51v66" stroke="white" stroke-width="5" stroke-linecap="round"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v360H0z"/>
+  <g stroke="white" opacity=".19">
+    <circle cx="300" cy="180" r="118"/><circle cx="300" cy="180" r="156"/><circle cx="300" cy="180" r="207"/><circle cx="300" cy="180" r="274"/>
+  </g>
+  <g opacity=".85"><use href="#wave"/><use href="#wave" transform="translate(600) scale(-1 1)"/></g>
+  <circle cx="300" cy="180" r="78" fill="white"/>
+  <rect x="283" y="133" width="34" height="66" rx="17" fill="#0564dd"/>
+  <path d="M270 180a30 30 0 0 0 60 0m-30 30v14m-14 0h28" stroke="#0564dd" stroke-width="7" stroke-linecap="round"/>
+</svg>
