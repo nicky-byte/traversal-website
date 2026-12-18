@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Remote desktop data usage: measured on Traversal</title>
+<title>Remote desktop data usage per hour, measured on Traversal</title>
 <meta name="author" content="Calotă Cristiana">
-<meta name="description" content="Measured remote desktop data usage on Traversal: 4 to 10 MB/hour idle or reading, ~44 MB/hour typing, 1.8 GB/hour scrolling, 2.4 GB/hour video.">
+<meta name="description" content="Compare ten simulator runs for reading, typing, scrolling and video. Download the measured byte counts or estimate mobile data for your session.">
 <link rel="canonical" href="https://usetraversal.app/remote-desktop-data-usage/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Remote desktop data usage: measured on Traversal">
-<meta property="og:description" content="Measured remote desktop data usage on Traversal: 4 to 10 MB/hour idle or reading, ~44 MB/hour typing, 1.8 GB/hour scrolling, 2.4 GB/hour video.">
+<meta property="og:title" content="Remote desktop data usage per hour, measured on Traversal">
+<meta property="og:description" content="Compare ten simulator runs for reading, typing, scrolling and video. Download the measured byte counts or estimate mobile data for your session.">
 <meta property="og:url" content="https://usetraversal.app/remote-desktop-data-usage/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-08">
-<meta property="article:modified_time" content="2026-12-08">
+<meta property="article:modified_time" content="2026-12-18">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -59,11 +59,11 @@
     },
     {
       "@type": "Article",
-      "headline": "How much data does remote desktop use? Measured data usage on Traversal",
-      "description": "Measured remote desktop data usage on Traversal: 4 to 10 MB/hour idle or reading, ~44 MB/hour typing, 1.8 GB/hour scrolling, 2.4 GB/hour video.",
+      "headline": "How much data does remote desktop use per hour?",
+      "description": "Compare ten simulator runs for reading, typing, scrolling and video. Download the measured byte counts or estimate mobile data for your session.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-08",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-18",
       "mainEntityOfPage": "https://usetraversal.app/remote-desktop-data-usage/",
       "author": {
         "@type": "Person",
@@ -109,11 +109,11 @@
 </header>
 
 <main id="main">
-  <p class="crumbs"><a href="/">Traversal</a> / <a href="/guides/">Guides</a> / <a href="/remote-desktop-on-cellular/">Remote desktop on cellular</a> / Remote desktop data usage</p>
-  <h1>How much data does remote desktop use? Measured data usage on Traversal</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-08">8 Dec 2026</time></span><span>Measured <time datetime="2026-12-08">8 Dec 2026</time></span></p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/remote-desktop-on-cellular/">Remote desktop on cellular</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop data usage</span></nav>
+  <h1>How much data does remote desktop use per hour?</h1>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-08">8 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Measured <time datetime="2026-12-08">8 Dec 2026</time></span></p>
 
-  <p class="lede"><strong>Short answer:</strong> on Traversal: Remote Desktop, still screens and reading use about <strong>4 to 10 MB an hour</strong>, typing code uses about <strong>44 MB an hour</strong>, continuous scrolling uses about <strong>1.8 GB an hour</strong> away from home, and full-screen video uses about <strong>2.4 GB an hour</strong> away from home. Both measured profiles, exact tables and test caveats are below.</p>
+  <p class="lede">In our simulator test, typing used about <strong>44 MB per hour</strong> with Traversal’s away settings. Scrolling used <strong>1.8 GB per hour</strong> and video used <strong>2.4 GB per hour</strong>. These are hourly projections from the Mac’s byte counters. We didn’t run the test on a mobile network.</p>
 
   <p>Want a figure for your own screen size, frame rate and session length? The free <a href="/tools/remote-desktop-data-calculator/">remote desktop data usage calculator</a> starts from these measured rows, shows its arithmetic and checks the result against your mobile data plan.</p>
 
@@ -150,7 +150,7 @@
           <td>0.10 Mbps</td>
         </tr>
         <tr>
-          <td><strong>Scrolling nonstop</strong></td>
+          <td><strong>Active scrolling</strong></td>
           <td>1,765 MB</td>
           <td>1.765 GB</td>
           <td>3.92 Mbps</td>
@@ -199,7 +199,7 @@
           <td>0.10 Mbps</td>
         </tr>
         <tr>
-          <td><strong>Scrolling nonstop</strong></td>
+          <td><strong>Active scrolling</strong></td>
           <td>2,529 MB</td>
           <td>2.529 GB</td>
           <td>5.62 Mbps</td>
@@ -215,8 +215,10 @@
   </div>
   <p class="verified">Measured 2026-12-08 on Traversal Host (1146 x 1776 HEVC 4:4:4, 60 fps in simulator, 22.5 Mbps ceiling). On a physical 120 Hz iPhone or iPad at home, scrolling and video can stream up to 120 fps and use more data.</p>
 
-  <h2>How we measured this (and two important caveats)</h2>
-  <p>We ran a Traversal build of 2026-12-08 on an Apple silicon MacBook Pro capturing a <strong>1146 x 1776 pixel</strong> stream (an iPhone 17 Pro screen at Retina) encoded with hardware HEVC. Each workload ran continuously for <strong>5 minutes</strong> (306 seconds after a 12-second warmup), and Traversal Host counted every encrypted media datagram and control packet as the bytes left the Mac, then scaled the 5-minute total to one hour.</p>
+  <h2 id="measurements">How to check the numbers</h2>
+  <p><a href="/assets/data/traversal-data-usage.csv" download>Download the 10 measured runs (CSV)</a>. Each row includes the media and control bytes that Traversal Host sent during 306 seconds. The home and away labels refer to encoding settings. The iPhone 17 Pro simulator and the host both ran on one Apple silicon MacBook Pro, using a 1146 × 1776 stream at 60 fps.</p>
+  <p>To reproduce the hourly figure, divide total bytes by 306, multiply by 3,600 and divide by 1,000,000 for decimal MB. For example, the away typing run logged 3,722,330 bytes. That works out to 43.79 MB per hour, or about 11 MB for a 15-minute typing session. Video and scrolling increase the average quickly.</p>
+  <p>We allowed 12 seconds of warm-up before counting. For typing, the editor added about 65 words a minute with a blinking cursor. The scrolling test moved through an illustrated document with short pauses. The video test looped a muted clip.</p>
   <div class="limits-box">
     <p class="box-title">Caveats to keep in mind</p>
     <ul>
@@ -259,7 +261,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -284,7 +286,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

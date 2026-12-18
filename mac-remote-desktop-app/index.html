@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -103,7 +103,7 @@
 </header>
 
 <main id="main" class="wide">
-  <p class="crumbs"><a href="/">Traversal</a> / <a href="/guides/">Guides</a> / Mac remote desktop apps</p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac remote desktop apps</span></nav>
   <h1>Mac remote desktop apps: which one you actually need</h1>
   <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span></p>
 
@@ -122,7 +122,7 @@
   <h2>Reach your Mac from an iPhone or iPad</h2>
   <p>Decide whether you can install a helper on the Mac or need to use the built-in Screen Sharing service.</p>
   <ul>
-    <li><strong>Free and open source:</strong> <strong>OpenScreens</strong> (MIT, Mac High Performance + Windows RDP + Linux VNC + Tailscale, currently requires building with Xcode on macOS 26), <strong>Sill</strong> (Apache-2.0, free on App Store, per-window streaming at 120 fps), <strong>Ferry Remote Desktop</strong> (free on App Store, zero Mac install, zero telemetry) and <strong>Remio Free</strong> (free core remote desktop across 10 platforms with relay fallback).</li>
+    <li><strong>Free options</strong> include <strong>OpenScreens</strong> (MIT, Mac High Performance + Windows RDP + Linux VNC + Tailscale, currently requires building with Xcode on macOS 26), <strong>Sill</strong> (Apache-2.0, free on App Store, per-window streaming at 120 fps), <strong>Ferry Remote Desktop</strong> (free on App Store, zero Mac install, zero telemetry) and <strong>Remio Free</strong> (works without an account and offers an encrypted relay fallback. <a href="https://remio.net/pricing">Pro requires a Remio account</a>).</li>
     <li><strong>Paid options:</strong> <strong>Jump Desktop</strong> ($14.99 once iOS + $34.99 Mac, 14-day Mac trial, cross-platform, 480 fps Fluid), <strong>Screens 5</strong> ($4.99/mo, $29.99/yr, $249.99 lifetime, Apple-native client), <strong>Traversal: Remote Desktop</strong> ($7.99/mo or $39.99 once, no vendor account, no vendor relay, 120 fps + 4:4:4 Sharp Text, Mac-only) and <strong>Astropad Workbench</strong>.</li>
   </ul>
 
@@ -235,7 +235,7 @@
     <h3>Is Microsoft Windows App free on Mac?</h3>
     <p>Yes. Windows App is free on the Mac App Store for connecting to Windows PCs (Pro/Enterprise), Windows 365 and Azure Virtual Desktop. It cannot connect to a Mac host.</p>
     <h3>Which Mac remote desktop apps work without an account?</h3>
-    <p>Apple Screen Sharing, OpenScreens, Ferry Remote Desktop, Sill, Remio, Porthole, taco and Traversal all work without creating a vendor account.</p>
+    <p>Apple Screen Sharing, OpenScreens, Ferry Remote Desktop, Sill, Remio Free, Porthole, taco and Traversal all work without creating a vendor account.</p>
     <h3>Can I reach my Mac from my iPhone without paying?</h3>
     <p>Yes. Ferry Remote Desktop, Sill, OpenScreens (built via Xcode) and Remio Free all let you control a Mac from an iPhone at $0.</p>
   </section>
@@ -254,7 +254,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -279,7 +279,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

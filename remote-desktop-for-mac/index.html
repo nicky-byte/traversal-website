@@ -26,7 +26,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,7 +37,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -106,7 +106,7 @@
 </header>
 
 <main id="main">
-  <p class="crumbs"><a href="/">Traversal</a> / <a href="/guides/">Guides</a> / Remote desktop for Mac</p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop for Mac</span></nav>
   <h1>Remote desktop for Mac on iPhone and iPad</h1>
   <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
 
@@ -195,10 +195,10 @@
         </tr>
         <tr>
           <td><strong>Remio</strong></td>
-          <td>Free; Pro $1.99/mo or $99.99 once</td>
-          <td>No</td>
+          <td>Free or Pro at $1.99/mo or $99.99 once</td>
+          <td>No on Free. Yes on <a href="https://remio.net/pricing">Pro</a>.</td>
           <td>Yes (fallback)</td>
-          <td>120 fps, 4:4:4 claimed</td>
+          <td>Up to 120 fps and <a href="https://remio.net/features">4:4:4 on supported devices</a></td>
           <td>Windows, Linux</td>
         </tr>
         <tr>
@@ -220,7 +220,7 @@
       </tbody>
     </table>
   </div>
-  <p class="verified">Checked 2026-12-04.</p>
+  <p class="verified">Checked 2026-12-04. Remio rechecked 2026-12-18.</p>
 
   <h2>Frame rate and Sharp Text (4:4:4)</h2>
   <p>On your home network, Traversal streams at up to 120 frames a second and supports Sharp Text with full 4:4:4 colour (using 1.5 times the bitrate of 4:2:0) so small fonts, thin borders and red or blue text on dark backgrounds stay crisp instead of smearing. Away from home over Tailscale, Traversal switches to standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps. In an encoder-level test on an Apple M4 Max hardware HEVC encoder (1720 x 1210 test card at 120 fps, not a full-app network test), the HEVC Main 4:4:4 profile Traversal uses scored 56.26 dB red PSNR versus 30.34 dB under 4:2:0, with mean Cb/Cr colour error 16 to 23 times smaller (see our <a href="/remote-desktop-for-designers-mac/">measured 4:4:4 vs 4:2:0 colour test</a>). We are not the only app making high-frame-rate claims: Jump Desktop claims up to 480 fps with 4:4:4, Remio claims 120 fps (up to 240 on desktop) with 4:4:4 where hardware supports it, and Sill claims up to 120 fps on ProMotion. If you want to test whether your current remote app compresses text with 4:2:0 chroma subsampling, try our <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a> or read <a href="/features/sharp-text/">Sharp Text and 120Hz explained</a>.</p>
@@ -274,7 +274,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -299,7 +299,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

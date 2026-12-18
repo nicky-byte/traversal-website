@@ -16,14 +16,14 @@
 <meta property="og:url" content="https://usetraversal.app/access-mac-remotely/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-18">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -57,7 +57,7 @@
       "description": "Every real way to access a Mac remotely from an iPhone, iPad or another Mac, ranked by setup effort, network requirements and cost.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-18",
       "inLanguage": "en",
       "mainEntityOfPage": "https://usetraversal.app/access-mac-remotely/",
       "author": {
@@ -75,43 +75,6 @@
           "@type": "ImageObject",
           "url": "https://usetraversal.app/assets/logo-512.png"
         }
-      }
-    },
-    {
-      "@type": "HowTo",
-      "name": "How to access a Mac remotely: every remote desktop route",
-      "description": "Every real way to access a Mac remotely from an iPhone, iPad or another Mac, ranked by setup effort, network requirements and cost.",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Prepare the Mac host",
-          "text": "Check macOS version (macOS 14+ for Traversal Host), plug the Mac into power, and adjust System Settings > Battery > Options (MacBook) or Energy Saver (desktop Mac) so the Mac stays awake."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Choose your network path",
-          "text": "Use local Wi-Fi for same-home sessions, or install free Tailscale on both the Mac and your iPhone or iPad to connect away from home without port forwarding."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Install and pair your client",
-          "text": "Install Traversal Host on the Mac, grant Screen Recording and Accessibility permissions, and pair with Traversal on iPhone or iPad using the on-screen PIN."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Test away from home before leaving",
-          "text": "Turn off Wi-Fi on your iPhone and verify the connection works over 4G or 5G before you travel."
-        }
-      ],
-      "author": {
-        "@type": "Person",
-        "@id": "https://usetraversal.app/author/calota-cristiana/#person",
-        "name": "Calotă Cristiana",
-        "url": "https://usetraversal.app/author/calota-cristiana/"
       }
     }
   ]
@@ -140,12 +103,12 @@
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> / <a href="/guides/">Guides</a> / <span>Access Mac remotely</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Access Mac remotely</span></nav>
   <h1>How to access a Mac remotely: every remote desktop route</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
 
   <div class="box">
-    <p><strong>Short answer:</strong> There are six practical ways to access a Mac remotely: Apple's built-in Screen Sharing (same Wi-Fi or Mac-to-Mac), an Apple VNC client with zero Mac install (Ferry, Porthole, OpenScreens), a direct Mac-helper app over Wi-Fi + Tailscale (Traversal, Sill), a relay-backed remote desktop app (Jump Desktop, Screens 5, Remio, taco, Scry), a browser-based tool (Chrome Remote Desktop), or SSH for terminal-only work. Below is every route ranked from least setup to most setup.</p>
+    <p><strong>Short answer:</strong> There are six practical ways to access a Mac remotely: Apple's built-in Screen Sharing (same Wi-Fi or Mac-to-Mac), a third-party iPhone or iPad client for Screen Sharing (Ferry, Porthole, OpenScreens), a direct Mac-helper app over Wi-Fi + Tailscale (Traversal, Sill), a relay-backed remote desktop app (Jump Desktop, Screens 5, Remio, taco, Scry), a browser-based tool (Chrome Remote Desktop), or SSH for terminal-only work. Below is every route ranked from least setup to most setup.</p>
   </div>
 
   <p>Older guides still recommend Back to My Mac, Parallels Access or Remotix. Apple turned off Back to My Mac in 2019, Parallels Access stopped working in 2024 and Remotix reaches end of life on January 1, 2027. See <a href="/discontinued-mac-remote-desktop-apps/">discontinued Mac remote desktop apps and what replaced them</a> for the official notices.</p>
@@ -173,7 +136,7 @@
           <td>Free</td>
         </tr>
         <tr>
-          <td><strong>2. macOS Screen Sharing + VNC iOS app (Ferry, Porthole)</strong></td>
+          <td><strong>2. macOS Screen Sharing + iOS client (Ferry, Porthole)</strong></td>
           <td>3 steps</td>
           <td>None (uses Screen Sharing)</td>
           <td>Needs Tailscale or VPN</td>
@@ -238,7 +201,7 @@
   <h2>Frequently asked questions</h2>
   <section class="qa">
     <h3>Can I access my Mac remotely without installing anything on it?</h3>
-    <p>Yes, if you turn on macOS built-in Screen Sharing and connect with a VNC client such as Ferry Remote Desktop, Porthole or OpenScreens. Helper-based apps like Traversal, Sill, Remio, taco and Jump Desktop require installing a small helper app on the Mac to unlock higher frame rates, sound or custom controls.</p>
+    <p>Yes. Enable Screen Sharing on your Mac, then use an iPhone or iPad client such as <a href="https://ferryremote.com/en/">Ferry</a>, <a href="https://getporthole.app/support">Porthole</a> or OpenScreens. For sound on your home network, Ferry supports audio on Apple silicon Macs running macOS 14 or later. Porthole offers High Performance mode on those Macs when you use a Mac login instead of a VNC password.</p>
     <h3>How do I access my Mac remotely when I am not on the same Wi-Fi?</h3>
     <p>Either install a free private mesh VPN like Tailscale on both devices (used by Traversal, Sill and OpenScreens) or choose an app with a built-in cloud relay fallback (such as Jump Desktop, Screens 5, Remio, taco or Scry).</p>
     <h3>Can I access my Mac remotely if the lid is closed or it is asleep?</h3>
@@ -263,7 +226,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -288,7 +251,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

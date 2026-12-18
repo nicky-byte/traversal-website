@@ -3941,6 +3941,7 @@ html[data-device-mode="ipad"] .hero-video {
 /* The first frame doubles as the static product shot for reduced motion,
    data saving, short windows, and browsers without the animation script. */
 html.motion .film-poster,
+.film-track .film-media[hidden],
 html:not(.motion) .film-track .film-canvas {
   display: none;
 }
@@ -4007,6 +4008,11 @@ html:not(.motion) .film-track .film-media {
   html:not(.motion) .film-track .film-stage { padding-top: calc(var(--nav-h) + 8px); }
   .film-kicker { margin-bottom: 6px; }
   .film-badge { gap: 6px; }
+}
+
+/* Free the wrapped device-switch row so the full caption fits while pinned. */
+@media (max-width: 680px) {
+  .deck:not([data-active="dock"]) .deck-bar .dock-tabs { display: none; }
 }
 
 .deck-pin:not(.is-pinned) .scene-shot-duo { width: 70%; }
@@ -4378,9 +4384,8 @@ body.article-page .table-wrap {
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: 4px 4px 0 var(--ink);
+  border: 1px solid var(--reading-line);
+  border-radius: 10px;
   background-color: #ffffff;
 }
 
@@ -4394,6 +4399,13 @@ body.article-page table {
   min-width: 480px;
 }
 
+body.article-page td code {
+  border: 0;
+  padding: 0;
+  font-size: .9em;
+  background: transparent;
+}
+
 body.article-page main.wide table {
   min-width: 720px;
 }
@@ -4405,7 +4417,7 @@ body.article-page td {
   vertical-align: top;
 }
 
-body.article-page tr:last-child td {
+body.article-page tbody tr:last-child :is(th, td) {
   border-bottom: 0;
 }
 
@@ -4436,6 +4448,98 @@ body.article-page tr.group-row td {
   letter-spacing: -0.01em;
   border-top: 2px solid var(--ink);
   border-bottom: 2px solid var(--ink);
+}
+
+/* Keep a command and its shortcut, or two alternatives, together on a phone. */
+body.article-page main table:has(thead th:nth-child(2)):not(:has(thead th:nth-child(4))) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 550px) {
+  body.article-page table:not(.pair):not(:has(thead th:nth-child(4))) :is(th, td) {
+    padding: 11px 7px;
+  }
+
+  body.article-page table:not(.pair):has(thead th:nth-child(3):last-child) {
+    table-layout: fixed;
+    font-size: .875rem;
+    hyphens: auto;
+  }
+
+  body.article-page table:not(.pair):has(thead th:nth-child(3):last-child) :is(th, td) {
+    padding-inline: 5px;
+  }
+
+  body.article-page table:not(.pair):has(thead th:nth-child(3):last-child) :is(th, td):first-child {
+    width: 28%;
+  }
+
+  body.article-page table:not(.pair):has(thead th:nth-child(2):last-child) :is(th, td):first-child {
+    width: 44%;
+  }
+}
+
+/* Keep row labels visible when swiping across tables with four or more columns. */
+@media (max-width: 1099px) {
+  body.article-page .table-wrap:has(table:not(.pair) th:nth-child(4)) {
+    --label-width: clamp(118px, 36vw, 156px);
+    scroll-padding-inline-start: var(--label-width);
+    isolation: isolate;
+  }
+
+  body.article-page table:not(.pair):has(th:nth-child(4)) {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  body.article-page table:not(.pair):has(th:nth-child(4)) :is(th, td):first-child:not([colspan]) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    box-shadow: inset -1px 0 var(--reading-line);
+  }
+
+  body.article-page .group-row span {
+    display: inline-block;
+    position: sticky;
+    left: 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  body.article-page main.wide table:not(.pair):has(th:nth-child(4)) {
+    min-width: 480px;
+    --column-width: 150px;
+  }
+
+  body.article-page table:not(.pair):has(th:nth-child(4)) :is(th, td):not([colspan]) {
+    padding-inline: 9px;
+    min-width: var(--column-width, 96px);
+    max-width: calc(100vw - var(--label-width) - 44px);
+    overflow-wrap: break-word;
+  }
+
+  body.article-page table:not(.pair):has(th:nth-child(4)) :is(th, td):first-child:not([colspan]) {
+    width: var(--label-width);
+    min-width: var(--label-width);
+    max-width: var(--label-width);
+  }
+
+  body.article-page table:lang(de) :is(th, td):first-child { hyphens: auto; }
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  :is(.article-page, .journal) .meta-line a[rel="author"] {
+    display: inline-block;
+    padding-block: 4px;
+    margin-block: -4px;
+  }
+
+  body.article-page .related li > a:only-child {
+    display: inline-block;
+    padding-block: 4px;
+  }
 }
 
 /* Source citations */

@@ -19,7 +19,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <style>
   body.article-page .calc {
     margin: 26px 0 28px;
@@ -94,7 +94,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -112,7 +112,7 @@
         {
           "@type": "ListItem",
           "position": 4,
-          "name": "Remote desktop data usage calculator",
+          "name": "Calculator",
           "item": "https://usetraversal.app/tools/remote-desktop-data-calculator/"
         }
       ]
@@ -172,11 +172,11 @@
 </header>
 
 <main id="main">
-  <p class="crumbs"><a href="/">Traversal</a> / <a href="/guides/">Guides</a> / <a href="/remote-desktop-data-usage/">Remote desktop data usage</a> / Calculator</p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/remote-desktop-data-usage/">Remote desktop data usage</a> <span aria-hidden="true">/</span> <span aria-current="page">Calculator</span></nav>
   <h1>Remote desktop bandwidth and data usage calculator</h1>
   <p class="meta-line"><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Measured <time datetime="2026-12-08">8 Dec 2026</time></span></p>
 
-  <p class="lede"><strong>Short answer:</strong> remote desktop data depends on how much of the screen changes, not on how long you are connected. Measured at 1146 x 1776 pixels and 60 fps in 4:2:0, a still screen used <strong>0.004 GB an hour</strong>, typing code <strong>0.044 GB</strong>, nonstop scrolling <strong>1.76 GB</strong> and full-screen video <strong>2.42 GB an hour</strong>. Pick your screen, frame rate, content and session below to get Mbps, GB per hour, GB per session and whether it fits your mobile plan, with the arithmetic shown.</p>
+  <p class="lede">Estimate the data a remote desktop session will use. Choose what you’ll do, the screen size and how long you’ll stay connected. The calculator starts with <a href="/remote-desktop-data-usage/#measurements">ten measured Traversal runs</a> and marks estimates when you change the test conditions.</p>
 
   <noscript><p>Enable JavaScript for the interactive calculator. The measured rates and calculation steps are available below.</p></noscript>
   <form class="calc" id="calc" hidden aria-labelledby="calc-title" onsubmit="return false">
@@ -301,8 +301,9 @@
   <p class="verified">Measured 2026-12-08 on Traversal Host, Apple silicon MacBook Pro, macOS 27.3. 4:2:0 ran with the away-from-home 10 Mbps ceiling; 4:4:4 ran with the home Sharp Text 22.5 Mbps ceiling. Decimal units: 1 GB = 1,000 MB, 1 Mbps = 1,000,000 bits a second.</p>
 
   <h2>How we measured</h2>
+  <p><a href="/assets/data/traversal-data-usage.csv" download>Download the calculator’s measurements (CSV)</a> to check each workload and profile.</p>
   <p>Traversal Host, the free Mac helper, counts every byte it sends: each encrypted UDP media datagram (video, audio, error-correction parity and keepalives) and each encrypted control packet. It logged those counters every 2 seconds. For each workload we ran 12 seconds of warm-up, then 306 seconds of continuous activity, and converted the total with <code>bytes x 8 / 306 / 1,000,000</code> for Mbps and <code>bytes / 306 x 3,600 / 1,000,000,000</code> for GB an hour.</p>
-  <p>The screen content came from native Mac windows drawn on the captured display, so no real keys or clicks were posted: a static text document; a code editor appending Swift at about 65 words a minute with a blinking cursor; a 40-section illustrated document scrolling at about 240 points a second with short pauses; a looping 60 fps video in a full-window player; and the plain desktop for idle.</p>
+  <p>The screen content came from native Mac windows drawn on the captured display, so no real keys or clicks were posted: a static text document; a code editor appending Swift at about 65 words a minute with a blinking cursor; a 40-section illustrated document scrolling at about 240 points a second with short pauses; a muted video looping in a full-window player; and the plain desktop for idle.</p>
   <div class="limits-box">
     <p class="box-title">What the measurement does not include</p>
     <ul>
@@ -395,7 +396,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -420,7 +421,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

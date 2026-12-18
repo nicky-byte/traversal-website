@@ -91,15 +91,15 @@
 }
 
 .post-header { grid-column: 1; }
-.journal main .back-link {
-  display: inline-block;
+.journal main .crumbs {
   margin-bottom: 22px;
-  font-size: 1rem;
+  font-size: .9375rem;
   font-weight: 600;
-  text-decoration: none;
+  line-height: 1.5;
+  color: var(--quiet);
 }
 
-.journal main .back-link:hover { text-decoration: underline; }
+.journal main .crumbs a { color: inherit; }
 .post-header .meta-line {
   display: flex;
   flex-wrap: wrap;
@@ -179,7 +179,7 @@
 }
 
 @media print {
-  .journal :is(.top-nav, .site-footer, .back-link, .post-contents, .skip-link) { display: none; }
+  .journal :is(.top-nav, .site-footer, .crumbs, .post-contents, .skip-link) { display: none; }
   .journal-post article { display: block; max-width: none; }
   .journal main { margin: 0; width: auto; }
   .post-copy { font-size: 11pt; line-height: 1.5; }

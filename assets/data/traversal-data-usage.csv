@@ -1,0 +1,11 @@
+measured_on,connection,profile,workload,width_px,height_px,fps,hevc_chroma,duration_seconds,media_bytes,control_bytes,total_bytes
+2026-12-08,loopback,away,idle desktop,1146,1776,60,420,306,315893,27540,343433
+2026-12-08,loopback,away,static reading,1146,1776,60,420,306,387326,27540,414866
+2026-12-08,loopback,away,coding/typing,1146,1776,60,420,306,3694790,27540,3722330
+2026-12-08,loopback,away,active scrolling,1146,1776,60,420,306,149984897,27540,150012437
+2026-12-08,loopback,away,video playback,1146,1776,60,420,306,205552983,27540,205580523
+2026-12-08,loopback,home,idle desktop,1146,1776,60,444,306,287074,27540,314614
+2026-12-08,loopback,home,static reading,1146,1776,60,444,306,832958,27540,860498
+2026-12-08,loopback,home,coding/typing,1146,1776,60,444,306,3636744,27540,3664284
+2026-12-08,loopback,home,active scrolling,1146,1776,60,444,306,214979795,27540,215007335
+2026-12-08,loopback,home,video playback,1146,1776,60,444,306,530003774,27540,530031314

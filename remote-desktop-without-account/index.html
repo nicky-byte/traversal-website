@@ -28,7 +28,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,7 +39,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -108,11 +108,11 @@
 </header>
 
 <main id="main">
-  <p class="crumbs"><a href="/">Traversal</a> / <a href="/guides/">Guides</a> / Without an account</p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Without an account</span></nav>
   <h1>Remote desktop without an account or login for Mac</h1>
   <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span></p>
 
-  <p class="lede">Many mainstream remote desktop tools (Splashtop, Jump Desktop, Scry, Chrome Remote Desktop, Macky) require a vendor account on both devices, while AnyDesk makes accounts optional for basic use (requiring one for licences or address books) and TeamViewer allows attended ID-and-password sessions (requiring an account for saved devices and unattended access). For a personal Mac and iPhone, you do not need a vendor account. <strong>Traversal, Ferry Remote Desktop, Sill, OpenScreens, Remio, Porthole, taco and Apple Screen Sharing</strong> all work without creating a remote desktop vendor account.</p>
+  <p class="lede">Many mainstream remote desktop tools (Splashtop, Jump Desktop, Scry, Chrome Remote Desktop, Macky) require a vendor account on both devices, while AnyDesk makes accounts optional for basic use (requiring one for licences or address books) and TeamViewer allows attended ID-and-password sessions (requiring an account for saved devices and unattended access). For a personal Mac and iPhone, you do not need a vendor account. <strong>Traversal, Ferry Remote Desktop, Sill, OpenScreens, Remio Free, Porthole, taco and Apple Screen Sharing</strong> all work without creating a remote desktop vendor account.</p>
 
   <h2>Remote desktop without login: what an account actually costs you</h2>
   <p>A mandatory login is not just an extra password to remember. It turns your personal computer into a row in a vendor's cloud database: email address, device names, IP history, session timestamps, and a central credential that becomes an attractive target for credential-stuffing attacks. Skipping the vendor account removes that entire surface.</p>
@@ -143,7 +143,7 @@
           <td>No</td>
           <td>No</td>
           <td>Free</td>
-          <td>Uses built-in Screen Sharing (no helper); no 120 fps/4:4:4 claim</td>
+          <td><a href="https://ferryremote.com/en/">Ferry</a> uses your existing Mac login with built-in Screen Sharing</td>
         </tr>
         <tr>
           <td><strong>Sill</strong></td>
@@ -161,10 +161,10 @@
         </tr>
         <tr>
           <td><strong>Remio</strong></td>
-          <td>No</td>
+          <td>No on Free. Yes on <a href="https://remio.net/pricing">Pro</a>.</td>
           <td>Yes (encrypted fallback)</td>
           <td>Free; Pro $99.99 once</td>
-          <td>Full free feature set across 10 platforms; uses relay fallback</td>
+          <td>Pair on Free with a QR code or a device ID and PIN</td>
         </tr>
         <tr>
           <td><strong>taco</strong></td>
@@ -178,7 +178,7 @@
           <td>No</td>
           <td>No (VPN/SSH)</td>
           <td>$14.99 once (7-day trial)</td>
-          <td>No Mac helper; VNC only with no audio or 4:4:4 claim</td>
+          <td>Use your Mac login for <a href="https://getporthole.app/support">High Performance mode</a> on Apple silicon with macOS 14+</td>
         </tr>
         <tr>
           <td><strong>Apple Screen Sharing</strong></td>
@@ -190,19 +190,19 @@
       </tbody>
     </table>
   </div>
-  <p class="verified">Checked 2026-12-04. Note: for cross-platform Windows/Linux passwordless tools without vendor accounts, look at HopToDesk or self-hosted RustDesk.</p>
+  <p class="verified">Checked 2026-12-04. Ferry, Porthole and Remio rechecked 2026-12-18. Note: for cross-platform Windows/Linux passwordless tools without vendor accounts, look at HopToDesk or self-hosted RustDesk.</p>
 
   <h2>What you genuinely give up when you skip an account</h2>
   <ul>
     <li><strong>No web dashboard or team management:</strong> You cannot manage 20 employee Macs, assign role permissions or export audit logs from a browser console.</li>
-    <li><strong>No instant ad-hoc support codes for strangers:</strong> Account-based support tools let you type a 9-digit session ID to help a customer's PC; PIN pairing is built for devices you physically own.</li>
+    <li><strong>Helping another person.</strong> Traversal pairs with your own Mac. <a href="https://remio.net/features">Remio Free</a> also supports invitations by code or link, with approval on the computer.</li>
     <li><strong>Slightly more setup away from home:</strong> Avoiding a vendor relay means installing free Tailscale once on your Mac and iPhone.</li>
   </ul>
 
   <h2>Frequently asked questions</h2>
   <section class="qa">
     <h3>Can I control my Mac from my iPhone with no login or sign-up?</h3>
-    <p>Yes. On your home Wi-Fi, Traversal, Ferry, Sill, OpenScreens and Porthole all pair directly without creating any account. Away from home you need a Tailscale sign-in, but no Traversal account.</p>
+    <p>Yes. Traversal, Ferry, Sill, OpenScreens and Porthole work on your home Wi-Fi without creating a vendor account. Ferry and Porthole can use your existing Mac login. To use Traversal away from home, you’ll need a Tailscale sign-in.</p>
     <h3>How does Traversal pair without an account?</h3>
     <p>Traversal Host displays a short-lived PIN on your Mac screen. Typing that PIN on your iPhone exchanges Curve25519 keys directly between the two devices.</p>
     <h3>Do Jump Desktop or Scry work without an account?</h3>
@@ -223,7 +223,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -248,7 +248,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

@@ -104,7 +104,7 @@
       img.fetchPriority = i === here ? 'auto' : 'low';
       img.onload = img.onerror = function () {
         active--;
-        if (img.naturalWidth && imgs[i] === img) repaint();
+        if (imgs[i] === img) repaint();
         pump();
       };
       img.src = '/assets/v5d/' + folder + '/f' + String(i + 1).padStart(3, '0') + '.webp?v=' + version;
@@ -150,7 +150,14 @@
     var want = 0, drawn = -1;
     function paint() {
       var i = seq.nearest(want);
-      if (i < 0 || i === drawn) return;
+      if (i < 0) {
+        // Keep the separate Dock poster available if the sequence failed.
+        if (seq.imgs[want] && seq.imgs[want].complete && canvas.classList.contains('dock-video')) {
+          canvas.style.backgroundImage = 'var(--poster)';
+        }
+        return;
+      }
+      if (i === drawn) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(seq.imgs[i], 0, 0, canvas.width, canvas.height);
       canvas.style.backgroundImage = 'none';
@@ -317,6 +324,21 @@
     var canvas = document.getElementById('film-canvas');
     if (!section || !canvas) return;
     var ctx = canvas.getContext('2d');
+    var poster = section.querySelector('.film-poster img');
+    var media = section.querySelector('.film-media');
+
+    // If even the first image failed, keep the page readable and drop the
+    // extra scroll distance. A change of orientation can load a new source.
+    function staticFilm() {
+      return media.hidden || staticView();
+    }
+    function checkPoster() {
+      var failed = poster.complete && !poster.naturalWidth;
+      if (failed === media.hidden) return;
+      media.hidden = failed;
+      relayout();
+    }
+
     var sets = {};
     var kind = '';
     var upright = false, topF = 0.34, visF = 1, visW = -1;
@@ -469,7 +491,9 @@
 
     function pickKind() {
       var w = canvas.clientWidth, h = canvas.clientHeight;
-      upright = h > w;
+      // In narrow landscape windows the centred sheet would cover the
+      // headline. Use the same below-the-buttons framing as in portrait.
+      upright = h > w || w < 960;
       // The headline's bottom, as a share of the screen, so the iPhone starts just under it.
       var copy = document.getElementById('film-copy-block');
       if (copy && stage) {
@@ -490,7 +514,7 @@
         kind = k;
         sets = {};
         sets[k] = frameSequence('hero-frames/' + k, FILM_FRAMES, FILM_V, function () {
-          if (k !== kind || staticView()) return;
+          if (k !== kind || staticFilm()) return;
           var previous = drawnKey;
           draw(cur);
           if (previous !== drawnKey) fadeCopy(cur);
@@ -524,12 +548,12 @@
       // A wide screen can place the phone beside the text at rest. Only
       // start fading the text after the visitor starts scrolling.
       var overlapFade = smooth01((over - 0.35) / 0.65) * smooth01(p / 0.1);
-      var o = staticView() ? 1 : 1 - Math.max(overlapFade, smooth01((p - 0.3) / 0.08));
+      var o = staticFilm() || !shown ? 1 : 1 - Math.max(overlapFade, smooth01((p - 0.3) / 0.08));
       // Upright screens open with the phone below the words, so it rises over all of them. Wide screens
       // open with the phone beside them, so the buttons stay on top there (never cut at rest), and on
       // short wide screens the headline does too.
       var shortWide = !upright && canvas.clientHeight < 560;
-      var foreground = staticView() || shortWide || (!upright && p < 0.02);
+      var foreground = staticFilm() || shortWide || (!upright && p < 0.02);
       var z = [foreground ? 3 : 1, foreground ? 3 : 1, !upright || foreground ? 3 : 1];
       for (var k = 0; k < copyParts.length; k++) {
         var el = copyParts[k];
@@ -542,7 +566,7 @@
     }
 
     function sync() {
-      if (staticView()) return;
+      if (staticFilm()) return;
       target = progress();
       // Before the film is on screen (a refresh restoring the scroll) go straight there, no glide.
       // The browser can also restore the scroll just after the first frame is up: snap that too.
@@ -560,9 +584,9 @@
     function relayout() {
       if (raf) cancelAnimationFrame(raf);
       raf = last = 0;
-      root.classList.toggle('motion', !staticView());
-      cur = target = staticView() ? 0 : progress();
-      if (!staticView()) {
+      root.classList.toggle('motion', !staticFilm());
+      cur = target = staticFilm() ? 0 : progress();
+      if (!staticFilm()) {
         size();
         pickKind();
         draw(cur);
@@ -570,6 +594,9 @@
       fadeCopy(cur);
     }
 
+    media.hidden = poster.complete && !poster.naturalWidth;
+    poster.addEventListener('error', checkPoster);
+    poster.addEventListener('load', checkPoster);
     relayout();
     window.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', relayout, { passive: true });

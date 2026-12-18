@@ -28,7 +28,7 @@
 
 - [Home](https://usetraversal.app/): product overview and three-step setup
 - [Guides index](https://usetraversal.app/guides/): every Mac remote desktop guide grouped by job
-- [Compare Mac remote desktop apps](https://usetraversal.app/compare/): sourced 8-app summary table, Traversal limits and 22-row feature comparison
+- [Compare Mac remote desktop apps](https://usetraversal.app/compare/): 8-app summary, sources, Traversal limits and 22 features with a two-app comparison view
 - [Control a Mac from an iPhone](https://usetraversal.app/control-mac-from-iphone/): complete iPhone setup, three routes, Tailscale, Mac keys, Trackpad Mode and limits
 - [Control a Mac from an iPad](https://usetraversal.app/control-mac-from-ipad/): Sidecar vs Universal Control vs remote desktop, Magic Keyboard and comparison
 - [Discontinued Mac remote desktop apps](https://usetraversal.app/discontinued-mac-remote-desktop-apps/): sourced reference (checked 2026-12-16) on Back to My Mac (off July 1, 2019), Parallels Access (ended April 30, 2024), Remotix / Acronis Cyber Protect Connect (end of life January 1, 2027, infrastructure shutdown July 1, 2027), the deprecated Chrome Remote Desktop iPhone and iPad app, Microsoft Remote Desktop renamed Windows App, Screens 4 replaced by Screens 5, LogMeIn Free (ended 2014) and Remoter VNC (US listing available on December 18, 2026), with sources and current options
@@ -112,9 +112,11 @@
 - [Remote desktop without port forwarding](https://usetraversal.app/remote-desktop-without-port-forwarding/)
 - [Remote desktop without an account](https://usetraversal.app/remote-desktop-without-account/)
 - [Remote desktop on cellular data](https://usetraversal.app/remote-desktop-on-cellular/)
-- [Remote desktop data usage](https://usetraversal.app/remote-desktop-data-usage/): measured on Traversal (2026-12-08, host-side bytes at 1146 x 1776 HEVC) at about 4 to 10 MB/hour idle or reading, 44 MB/hour typing code, 1.8 GB/hour nonstop scrolling and 2.4 GB/hour full-screen video away from home (excluding cellular/Tailscale overhead)
+- [Remote desktop data usage](https://usetraversal.app/remote-desktop-data-usage/): measured on Traversal (2026-12-08, host-side bytes at 1146 x 1776 HEVC) at about 4 to 10 MB/hour idle or reading, 44 MB/hour typing code, 1.8 GB/hour scrolling and 2.4 GB/hour full-screen video away from home (excluding cellular/Tailscale overhead)
 - [Remote desktop bandwidth and data usage calculator](https://usetraversal.app/tools/remote-desktop-data-calculator/): free browser tool giving Mbps, GB per hour, GB per session and mobile plan fit by screen size, frame rate (30/60/120), content (idle, reading, typing, scrolling, video) and 4:2:0 or 4:4:4; measured rows at 1146 x 1776 and 60 fps, other settings labelled as estimates with the arithmetic shown
 - [Mac remote desktop latency](https://usetraversal.app/mac-remote-desktop-latency/): measured on one Mac with the iPhone 17 Pro simulator over loopback (2026-12-08, 1206 x 2622 at 60 Hz) at about 24 to 27 ms key-to-screen median at home (Sharp Text 4:4:4) and 31 to 39 ms away (4:2:0), before real network transit and physical device touch/screen time
+- [Measured data usage, CSV](https://usetraversal.app/assets/data/traversal-data-usage.csv) lists media and control byte counts for ten 306-second simulator runs.
+- [Measured latency, CSV](https://usetraversal.app/assets/data/traversal-latency.csv) lists timing percentiles from four simulator runs on one Mac.
 - [Remote desktop while travelling](https://usetraversal.app/remote-desktop-while-travelling/)
 - [Use your Mac from a hotel room](https://usetraversal.app/remote-desktop-from-a-hotel/)
 - [Control your Mac from another room](https://usetraversal.app/control-mac-from-another-room/)

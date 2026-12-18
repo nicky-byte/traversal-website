@@ -16,14 +16,14 @@
 <meta property="og:url" content="https://usetraversal.app/hear-mac-sound-on-iphone/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-08">
+<meta property="article:modified_time" content="2026-12-18">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -57,7 +57,7 @@
       "description": "Stream your Mac's system audio to your iPhone or iPad with Traversal Remote Desktop, plus Bluetooth and volume troubleshooting.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-18",
       "mainEntityOfPage": "https://usetraversal.app/hear-mac-sound-on-iphone/",
       "author": {
         "@type": "Person",
@@ -103,22 +103,22 @@
 </header>
 
 <main id="main">
-  <p class="crumbs"><a href="/">Traversal</a> / <a href="/guides/">Guides</a> / Mac sound on iPhone</p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac sound on iPhone</span></nav>
   <h1>Hear your Mac's sound on your iPhone over remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-08">8 Dec 2026</time></span></p>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
 
   <p class="lede">Standard VNC clients and lightweight screen viewers drop sound completely, leaving you staring at a silent video timeline, webinar or notification alert. <strong>Traversal: Remote Desktop streams your Mac's system audio directly to your iPhone or iPad</strong> both on home Wi-Fi (alongside up to 120 frames a second video and 4:4:4 Sharp Text) and away from home over Tailscale (alongside up to 60 frames a second, at most 10 Mbps, in standard 4:2:0 colour).</p>
 
   <h2>Why sound is often missing in other Mac remote apps</h2>
   <ul>
-    <li><strong>Plain VNC has no audio channel:</strong> Standard macOS Screen Sharing over VNC sends video only (clients such as Porthole and Poket PC v1.0 do not claim audio streaming).</li>
-    <li><strong>Local-only or Apple-silicon-only limits:</strong> Apple's High Performance Screen Sharing audio requires Apple silicon and macOS 14+, and Ferry Remote Desktop states sound for local network connections rather than away from home.</li>
+    <li><strong>Check the connection mode.</strong> Standard VNC carries the picture without sound. <a href="https://getporthole.app/support">Porthole</a> offers a High Performance mode, but defaults to Standard on cellular, on a Personal Hotspot and in Low Data Mode. Its help page does not specify whether you’ll hear Mac audio on your iPhone.</li>
+    <li><strong>Check the network and Mac model.</strong> <a href="https://ferryremote.com/en/">Ferry</a> documents local network audio on an Apple silicon Mac running macOS 14 or later. Test on your home Wi-Fi first, then check the same clip over cellular before relying on it away from home.</li>
     <li><strong>Audio on Traversal:</strong> Because Traversal Host runs directly on macOS 14+ (Apple silicon and Intel), system audio streams inside the same end-to-end encrypted session as video.</li>
   </ul>
 
   <h2>What to check if you do not hear Mac sound on your iPhone</h2>
   <ol>
-    <li><strong>Check Screen Recording (macOS 14) or Screen &amp; System Audio Recording (macOS 15 or later) permission:</strong> On macOS 14+, system audio capture shares the Screen Recording (macOS 14) or Screen &amp; System Audio Recording (macOS 15 or later) privacy toggle. Verify Traversal Host is enabled there (<a href="/problems/screen-recording-permission-mac/">permission guide</a>).</li>
+    <li><strong>Check capture permissions.</strong> In System Settings &gt; Privacy &amp; Security &gt; Screen &amp; System Audio Recording, allow Traversal Host to capture both the screen and audio. See the <a href="/problems/screen-recording-permission-mac/">permission guide</a> if it is missing.</li>
     <li><strong>Check iPhone media volume and Bluetooth output:</strong> Raise the iPhone side volume buttons and check Control Center's AirPlay/audio picker in case your iPhone is sending audio to AirPods or a speaker in another room.</li>
     <li><strong>Check your iPhone mute / Ring switch:</strong> Some iOS audio sessions respect the physical Silent/Ring switch; if audio is muted, flip Silent off to test (we do not claim silent-switch override behaviour without a dedicated hardware check).</li>
     <li><strong>Check the Mac's own app volume:</strong> Confirm the Mac app playing audio (Safari tab, QuickTime, Logic, Final Cut) is not muted individually.</li>
@@ -148,7 +148,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -173,7 +173,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

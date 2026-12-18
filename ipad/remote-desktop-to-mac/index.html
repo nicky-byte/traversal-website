@@ -16,14 +16,14 @@
 <meta property="og:url" content="https://usetraversal.app/ipad/remote-desktop-to-mac/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-18">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -57,7 +57,7 @@
       "description": "Set up iPad remote desktop to a Mac on Wi-Fi or away from home over Tailscale, with Mac host permissions, hardware keyboards and app comparison.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-18",
       "inLanguage": "en",
       "mainEntityOfPage": "https://usetraversal.app/ipad/remote-desktop-to-mac/",
       "author": {
@@ -75,43 +75,6 @@
           "@type": "ImageObject",
           "url": "https://usetraversal.app/assets/logo-512.png"
         }
-      }
-    },
-    {
-      "@type": "HowTo",
-      "name": "iPad remote desktop to Mac: complete setup and app guide",
-      "description": "Set up iPad remote desktop to a Mac on Wi-Fi or away from home over Tailscale, with Mac host permissions, hardware keyboards and app comparison.",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Prepare the Mac host",
-          "text": "Check that your Mac runs macOS 14 or later, install free Traversal Host, and keep the Mac awake while plugged into power."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Enable Screen Recording and Accessibility",
-          "text": "In macOS System Settings > Privacy & Security, enable Traversal Host under Screen Recording (macOS 14) or Screen & System Audio Recording (macOS 15 or later) and Accessibility."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Pair your iPad over local Wi-Fi",
-          "text": "Install Traversal: Remote Desktop on your iPad on the same Wi-Fi network, select your Mac and enter the on-screen PIN."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Connect away from home with Tailscale",
-          "text": "Install free Tailscale on both the Mac and iPad under the same login and test over cellular or another Wi-Fi network before travelling."
-        }
-      ],
-      "author": {
-        "@type": "Person",
-        "@id": "https://usetraversal.app/author/calota-cristiana/#person",
-        "name": "Calotă Cristiana",
-        "url": "https://usetraversal.app/author/calota-cristiana/"
       }
     }
   ]
@@ -140,28 +103,26 @@
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> / <a href="/ipad/">iPad remote desktop</a> / <span>iPad remote desktop to Mac</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ipad/">iPad remote desktop</a> <span aria-hidden="true">/</span> <span aria-current="page">iPad remote desktop to Mac</span></nav>
   <h1>iPad remote desktop to Mac: complete setup and app guide</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
 
-  <div class="box">
-    <p><strong>Short answer:</strong> To run remote desktop from an iPad to a Mac, you need a Mac host (running either macOS built-in Screen Sharing or a helper app like Traversal Host) and an iPad client app. Apple Sidecar and Universal Control only work within Bluetooth/Wi-Fi proximity; a remote desktop app lets you see and operate your Mac's real screen from another room or another city, with a hardware keyboard, mouse or touch.</p>
-  </div>
+  <p class="lede">For remote access, leave the Mac awake, connect from the iPad on home Wi-Fi, then repeat the test on another network. Start with the Mac in front of you so you can approve permissions and see what happens if the connection fails.</p>
 
-  <h2>How iPad remote desktop differs from Sidecar and Universal Control</h2>
-  <p>Many older tutorials mix Apple's three features together. Pick the right one before installing anything:</p>
+  <h2>Choose how to connect</h2>
+  <p>If you can’t install a helper on the Mac, <a href="/ipad/as-remote-control-for-mac/#desktop">use the Screen Sharing service built into macOS</a>. A helper such as Traversal Host has its own permission and pairing steps. The Traversal mobile app is <a href="/download/#ios">coming soon</a>.</p>
   <ul>
     <li><strong>Sidecar:</strong> Turns a nearby iPad into an extended second monitor for your Mac. Works only near the Mac and cannot be used from a hotel or coffee shop.</li>
     <li><strong>Universal Control:</strong> Shares one Mac keyboard and trackpad across a nearby iPad sitting next to it on the desk.</li>
     <li><strong>Remote desktop:</strong> Streams your Mac's real desktop onto your iPad over home Wi-Fi or over the internet, letting you run full macOS apps (Xcode, Final Cut Pro, desktop browsers, Terminal) on the iPad screen.</li>
   </ul>
 
-  <h2>Step-by-step Mac host setup (what most iPad guides skip)</h2>
-  <p>Generic iPad tutorials often skip the Mac side, where most first-run setup failures happen. On your Mac:</p>
+  <h2>Set up Traversal Host on your Mac</h2>
+  <p>Keep the Mac unlocked while you do the following.</p>
   <ol>
     <li><strong>Check macOS version:</strong> Traversal Host requires <strong>macOS 14 Sonoma or later</strong> (Apple Silicon or Intel). Apps like taco require macOS 26.</li>
-    <li><strong>Install Traversal Host (free):</strong> Download from <a href="https://nicky-byte.github.io/traversal-support/download.html">the official download page</a>, drag to Applications and open it.</li>
-    <li><strong>Grant two macOS permissions:</strong> Under <code>System Settings &gt; Privacy &amp; Security</code>, enable Traversal Host in both <strong>Screen Recording (macOS 14) or Screen &amp; System Audio Recording (macOS 15 or later)</strong> and <strong>Accessibility</strong>. Without Screen Recording you will only see your wallpaper; without Accessibility taps and clicks will not register.</li>
+    <li><strong>Install Traversal Host (free):</strong> Download from <a href="/download/#mac">the official download page</a>, drag to Applications and open it.</li>
+    <li><strong>Grant two macOS permissions:</strong> Under <code>System Settings &gt; Privacy &amp; Security</code>, enable Traversal Host in both <strong>Screen &amp; System Audio Recording</strong> and <strong>Accessibility</strong>. Without Screen Recording you will only see your wallpaper; without Accessibility taps and clicks will not register.</li>
     <li><strong>Keep the Mac awake:</strong> Traversal cannot wake a sleeping Mac over the internet. On a MacBook, open <code>System Settings &gt; Battery &gt; Options</code> and prevent automatic sleeping on power adapter. On a Mac mini, Mac Studio or iMac, use <code>System Settings &gt; Energy Saver</code>.</li>
     <li><strong>Pair your iPad by PIN:</strong> Open Traversal: Remote Desktop on your iPad on the same Wi-Fi, tap your Mac and type the PIN shown on screen.</li>
   </ol>
@@ -205,18 +166,18 @@
         <tr>
           <td><strong>Remio</strong></td>
           <td>Free tier; Pro $1.99/mo or $99.99 once</td>
-          <td>No account; P2P + encrypted relay</td>
+          <td>No account on Free. <a href="https://remio.net/pricing">Pro requires an account</a>. Encrypted relay fallback.</td>
           <td>Yes</td>
-          <td>Yes (1 second display on free)</td>
-          <td>Free 6K 120 fps, HDR, 4:4:4 and cross-platform hosts</td>
+          <td>One additional display on Free</td>
+          <td>Up to 6K at 120 fps, HDR and <a href="https://remio.net/features">4:4:4 on compatible hardware</a></td>
         </tr>
         <tr>
           <td><strong>Ferry Remote Desktop</strong></td>
           <td>Free</td>
           <td>No vendor account or vendor relay</td>
           <td>Not stated</td>
-          <td>No (uses macOS Screen Sharing)</td>
-          <td>Zero install on the Mac</td>
+          <td>Yes, on Apple silicon with macOS 14+</td>
+          <td>Local network audio without installing a Mac helper</td>
         </tr>
         <tr>
           <td><strong>Jump Desktop</strong></td>
@@ -237,13 +198,13 @@
       </tbody>
     </table>
   </div>
-  <p class="verified">Checked 2026-12-04.</p>
+  <p class="verified">Checked 2026-12-04. Ferry and Remio rechecked 2026-12-18.</p>
 
   <h3>Sources checked</h3>
   <ol class="sources-list">
     <li>Sill features: <a href="https://getsill.app/support.html">getsill.app/support.html</a> (checked 2026-12-04)</li>
-    <li>Remio pricing: <a href="https://remio.net/pricing">remio.net/pricing</a> (checked 2026-12-04)</li>
-    <li>Ferry Remote Desktop home: <a href="https://ferryremote.com/">ferryremote.com</a> (checked 2026-12-04)</li>
+    <li>Remio pricing: <a href="https://remio.net/pricing">remio.net/pricing</a> (checked 2026-12-18)</li>
+    <li>Ferry Remote Desktop home: <a href="https://ferryremote.com/en/">ferryremote.com</a> (checked 2026-12-18)</li>
     <li>Jump Desktop: <a href="https://jumpdesktop.com/">jumpdesktop.com</a> (checked 2026-12-04)</li>
     <li>Screens 5 pricing and v5.10 notes: <a href="https://support.edovia.com/en/screens-5/faq/s5-pricing">support.edovia.com/en/screens-5/faq/s5-pricing</a> and <a href="https://help.edovia.com/en/screens-5/faq/release-notes">help.edovia.com/en/screens-5/faq/release-notes</a> (checked 2026-12-04)</li>
   </ol>
@@ -276,7 +237,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -301,7 +262,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

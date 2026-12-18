@@ -1,0 +1,5 @@
+measured_on,connection,profile,workload,width_px,height_px,refresh_hz,synthetic_keys,capture_to_decode_p50_ms,capture_to_decode_p95_ms,capture_to_decode_p99_ms,capture_to_decode_max_ms,interactive_capture_to_present_p50_ms,interactive_capture_to_present_p95_ms,interactive_capture_to_present_p99_ms,interactive_capture_to_present_max_ms,input_to_present_p50_ms,input_to_present_p95_ms,input_to_present_p99_ms,input_to_present_max_ms
+2026-12-08,loopback,home,still,1206,2622,60,120,9.72,10.62,11.04,11.89,15.24,15.46,15.51,32.08,24.35,31.83,32.51,32.61
+2026-12-08,loopback,home,scrolling,1206,2622,60,120,9.35,10.27,10.68,11.76,17.54,17.76,17.82,34.11,26.65,34.18,34.77,43.11
+2026-12-08,loopback,away,still,1206,2622,60,120,11.30,12.19,12.48,13.29,30.53,30.76,30.80,30.83,38.98,46.31,47.24,47.48
+2026-12-08,loopback,away,scrolling,1206,2622,60,120,11.52,12.85,13.30,14.40,22.24,22.45,22.49,22.53,31.00,38.44,39.09,39.45

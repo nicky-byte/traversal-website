@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mac remote desktop latency: what Traversal measured</title>
 <meta name="author" content="Calotă Cristiana">
-<meta name="description" content="Measured loopback pipeline latency on Traversal: 24 to 27 ms key-to-screen at home (4:4:4) and 31 to 39 ms away (4:2:0), before network and screen time.">
+<meta name="description" content="Four Traversal simulator runs measured 24 to 39 ms median latency before network and physical display delays. Download the timings and see what they cover.">
 <link rel="canonical" href="https://usetraversal.app/mac-remote-desktop-latency/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
 <meta property="og:title" content="Mac remote desktop latency: what Traversal measured">
-<meta property="og:description" content="Measured loopback pipeline latency on Traversal: 24 to 27 ms key-to-screen at home (4:4:4) and 31 to 39 ms away (4:2:0), before network and screen time.">
+<meta property="og:description" content="Four Traversal simulator runs measured 24 to 39 ms median latency before network and physical display delays. Download the timings and see what they cover.">
 <meta property="og:url" content="https://usetraversal.app/mac-remote-desktop-latency/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-08">
-<meta property="article:modified_time" content="2026-12-08">
+<meta property="article:modified_time" content="2026-12-18">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -60,10 +60,10 @@
     {
       "@type": "Article",
       "headline": "Mac remote desktop latency: what Traversal measured",
-      "description": "Measured loopback pipeline latency on Traversal: 24 to 27 ms key-to-screen at home (4:4:4) and 31 to 39 ms away (4:2:0), before network and screen time.",
+      "description": "Four Traversal simulator runs measured 24 to 39 ms median latency before network and physical display delays. Download the timings and see what they cover.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-08",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-18",
       "mainEntityOfPage": "https://usetraversal.app/mac-remote-desktop-latency/",
       "author": {
         "@type": "Person",
@@ -109,11 +109,11 @@
 </header>
 
 <main id="main">
-  <p class="crumbs"><a href="/">Traversal</a> / <a href="/guides/">Guides</a> / <a href="/remote-desktop-on-cellular/">Remote desktop on cellular</a> / Mac remote desktop latency</p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/remote-desktop-on-cellular/">Remote desktop on cellular</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac remote desktop latency</span></nav>
   <h1>Mac remote desktop latency: what Traversal measured</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-08">8 Dec 2026</time></span><span>Measured <time datetime="2026-12-08">8 Dec 2026</time></span></p>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-08">8 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Measured <time datetime="2026-12-08">8 Dec 2026</time></span></p>
 
-  <p class="lede"><strong>Short answer:</strong> on one Mac with the iPhone simulator (no network and no phone screen), a key press reached the screen in about <strong>24 to 27 ms</strong> (median) at home with Sharp Text and about <strong>31 to 39 ms</strong> with the away-from-home settings. A real setup adds your network time and your device's touch and screen time.</p>
+  <p class="lede">In a test on one Mac, the median time from sending a key to presenting the updated frame was <strong>24 to 27 ms</strong> with the home settings and <strong>31 to 39 ms</strong> with the away settings. Those figures exclude the network, your phone’s touch sensor and the time its screen takes to light up.</p>
 
   <h2 id="table-1">Headline results by profile and workload</h2>
   <p>Each row below reflects 120 synthetic key presses and roughly 3,200 steady-state frames at 1206 x 2622 pixels and 60 Hz on one Mac over loopback, with zero dropped frames and zero packet resends. Figures are rounded to one decimal place.</p>
@@ -157,6 +157,10 @@
     </table>
   </div>
   <p class="verified">Measured 2026-12-08 on one Apple silicon MacBook Pro (macOS 27.3) with the iPhone 17 Pro simulator at 1206 x 2622 and 60 Hz over loopback. Network transit, touch-sensor delay and physical display scanout are not included.</p>
+
+  <h2 id="measurements">Reading the timing data</h2>
+  <p><a href="/assets/data/traversal-latency.csv" download>Download all four runs (CSV)</a>. The file includes the median, 95th percentile, 99th percentile and maximum in milliseconds for each stage we compared. It reports summaries of each run, with 120 simulated key presses per run.</p>
+  <p>For example, the home profile with a still screen had a median input-to-presentation time of 24.35 ms. The 95th percentile was 31.83 ms, meaning about 19 in 20 presses reached presentation within that time. The longest took 32.61 ms. Compare the same column across rows. The capture-to-decode interval is already part of input-to-presentation time.</p>
 
   <h2 id="table-2">Where the milliseconds go (per-stage medians)</h2>
   <p>This breakdown compares the interactive per-stage medians (p50) for one home run and one away-from-home run (scrolling screen). Queuing each reassembled frame for decode added 0.1 ms in both runs. Because medians are computed stage by stage, individual rows do not add up identically to the total median.</p>
@@ -249,7 +253,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -274,7 +278,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

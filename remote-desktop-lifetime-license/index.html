@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -103,13 +103,13 @@
 </header>
 
 <main id="main">
-  <p class="crumbs"><a href="/">Traversal</a> / <a href="/pricing/">Pricing</a> / Lifetime licence</p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/pricing/">Pricing</a> <span aria-hidden="true">/</span> <span aria-current="page">Lifetime licence</span></nav>
   <h1>What a Mac remote desktop lifetime licence covers</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span></p>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
 
-  <p class="lede">Traversal Lifetime is a single purchase for your Apple Account. Under <a href="https://nicky-byte.github.io/traversal-support/terms.html">section 7 of the Traversal terms</a>, it unlocks Traversal <strong>for as long as the app is offered</strong>. There are no renewal charges. Separate products are outside the licence.</p>
+  <p class="lede">Traversal Lifetime is a single purchase for your Apple Account. Under <a href="https://nicky-byte.github.io/traversal-support/terms.html#s7">section 7 of the Traversal terms</a>, it unlocks Traversal <strong>for as long as the app is offered</strong>. There are no renewal charges. Separate products are outside the licence.</p>
 
-  <h2 id="table-1">What changes when you replace a device?</h2>
+  <h2 id="table-1">What to do when your device or plan changes</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
       <thead>
@@ -119,7 +119,7 @@
         <tr><th scope="row">New iPhone or iPad</th><td>Sign in to the App Store with the Apple Account used to buy Lifetime. Open Traversal and tap Restore Purchases.</td><td>You may need to pair the new device with your Mac. Have the Mac available to read its PIN.</td></tr>
         <tr><th scope="row">Second Mac</th><td>Install the free Traversal Host on that Mac. Grant permissions and pair it separately.</td><td>Look for a second preview on Home. There is no per-Mac charge.</td></tr>
         <tr><th scope="row">Same Mac, new macOS version</th><td>Check the <a href="/macos-version-and-mac-requirements/">system requirements</a> and update Traversal Host if needed.</td><td>A licence cannot guarantee compatibility with future macOS changes.</td></tr>
-        <tr><th scope="row">Switching from Monthly</th><td>Check your Apple subscriptions and cancel Monthly if it is still set to renew.</td><td>Review the renewal date and purchase history before confirming another charge.</td></tr>
+        <tr><th scope="row">Switching from Monthly</th><td>Review your <a href="https://support.apple.com/en-us/118428">Apple subscriptions</a> and cancel Monthly if it is still set to renew.</td><td>Review the renewal date and purchase history before confirming another charge.</td></tr>
       </tbody>
     </table>
   </div>
@@ -132,20 +132,15 @@
   <p>Check whether the app relies on a vendor service for sign-in or to carry every session. A service shutdown could end remote access even on hardware that still works. Traversal connects locally without a Traversal account or relay. Outside your home, access relies on your own Tailscale setup.</p>
   <p>You may still lose access if an operating system update breaks compatibility or if you need to reinstall an app that is no longer available. Keep another way to reach important files. See <a href="/discontinued-mac-remote-desktop-apps/">what happened to older Mac remote desktop apps</a>.</p>
 
-  <h2>When does a lifetime licence cost less?</h2>
-  <p>At Traversal’s <a href="/pricing/">planned US prices</a>, $39.99 once saves $7.95 over six payments of $7.99. For Screens 5 at $249.99 once or $29.99 a year, the ninth annual payment takes the total above the lifetime price. Compare <a href="/remote-desktop-one-time-purchase/">one-time prices by app</a> or <a href="/remote-desktop-no-subscription/">three years of subscription bills</a>.</p>
+  <h2>Where does a lifetime purchase live?</h2>
+  <p>The word “lifetime” tells you how often you pay. To find out what happens when you change devices, look for the account or licence key that identifies your purchase. These examples come from the vendors’ terms and pricing pages, checked December 18, 2026.</p>
+  <ul>
+    <li><strong>Apple Account.</strong> Under the <a href="https://nicky-byte.github.io/traversal-support/terms.html#s7">Traversal terms</a>, you can restore Lifetime on another iPhone or iPad signed in to the purchasing Apple Account. The Mac helper remains free.</li>
+    <li><strong>Vendor account.</strong> <a href="https://remio.net/pricing">Remio Pro</a> links Lifetime to a Remio account. On a replacement device, use the same Remio sign-in. If the purchase is missing, use Restore Purchases with the original store account.</li>
+    <li><strong>Licence key.</strong> <a href="https://miniremote.app/">MiniRemote</a> emails a key for up to three Macs. Save that email with your purchase receipt. The key goes into the settings on each Mac you control.</li>
+  </ul>
+  <p>Before replacing a device, keep the receipt, check which account made the purchase and make sure you can still reach the Mac to approve a new pairing. If you retire an old phone, <a href="/several-macs-one-app/">remove it from Paired Devices</a> on each Mac.</p>
 
-  <h2>Frequently asked questions</h2>
-  <section class="qa">
-    <h3>How much does a remote desktop lifetime licence cost for Mac?</h3>
-    <p>Among Mac-to-iPhone apps checked on 2026-12-07, one-time licences range from $14.99 (Jump Desktop iOS or Porthole) and $29 (Macky Pro) to $39.99 (Traversal), $79.99 (Remolo Pro), $99.99 (Remio Pro), $199 (Mirage) and $249.99 (Screens 5 and Scry).</p>
-    <h3>Is a remote desktop lifetime licence the same as a Windows RDS CAL?</h3>
-    <p>No. A Windows Server RDS CAL licences enterprise users or devices to connect to Microsoft Windows Server Remote Desktop Services. A Mac remote desktop app licence is a single-user App Store purchase to control your own personal Mac.</p>
-    <h3>Can a relay shutdown break a lifetime remote desktop app?</h3>
-    <p>If an app depends on vendor relay servers, shutting down those servers breaks remote access. Traversal connects directly on local Wi-Fi. Away from home it depends on Tailscale, which can use encrypted relays.</p>
-    <h3>Is there a free unlimited remote desktop for Mac?</h3>
-    <p>Yes. Sill, Ferry Remote Desktop and OpenScreens are free with no time limits, and Apple Screen Sharing is built into macOS for Mac-to-Mac use.</p>
-  </section>
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>
     <ul>
@@ -161,7 +156,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -186,7 +181,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

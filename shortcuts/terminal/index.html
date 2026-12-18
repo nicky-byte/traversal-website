@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mac Terminal shortcuts on iPhone remote desktop</title>
+<title>Terminal shortcuts for Mac – interrupts, tabs and panes</title>
 <meta name="author" content="Calotă Cristiana">
-<meta name="description" content="Official Apple Support macOS Terminal shortcuts (Control+C, Command+T, Command+D, Control+U, Control+K) for iPhone and iPad remote desktop.">
+<meta name="description" content="Learn when to send Control+C or Command+C to Mac Terminal from iPhone or iPad, edit the command line and review older output in a split pane.">
 <link rel="canonical" href="https://usetraversal.app/shortcuts/terminal/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Mac Terminal shortcuts on iPhone remote desktop">
-<meta property="og:description" content="Official Apple Support macOS Terminal shortcuts (Control+C, Command+T, Command+D, Control+U, Control+K) for iPhone and iPad remote desktop.">
+<meta property="og:title" content="Terminal shortcuts for Mac – interrupts, tabs and panes">
+<meta property="og:description" content="Learn when to send Control+C or Command+C to Mac Terminal from iPhone or iPad, edit the command line and review older output in a split pane.">
 <meta property="og:url" content="https://usetraversal.app/shortcuts/terminal/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-18">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -53,11 +53,11 @@
     },
     {
       "@type": "Article",
-      "headline": "macOS Terminal keyboard shortcuts on iPhone remote desktop",
-      "description": "Official Apple Support macOS Terminal shortcuts (Control+C, Command+T, Command+D, Control+U, Control+K) for iPhone and iPad remote desktop.",
+      "headline": "Terminal shortcuts for Mac – interrupts, tabs and panes",
+      "description": "Learn when to send Control+C or Command+C to Mac Terminal from iPhone or iPad, edit the command line and review older output in a split pane.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-18",
       "inLanguage": "en",
       "mainEntityOfPage": "https://usetraversal.app/shortcuts/terminal/",
       "author": {
@@ -103,13 +103,11 @@
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> / <a href="/shortcuts/">Mac app shortcuts</a> / <span>Terminal shortcuts</span></nav>
-  <h1>macOS Terminal keyboard shortcuts on iPhone remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Terminal shortcuts</span></nav>
+  <h1>Terminal shortcuts for Mac – interrupts, tabs and panes</h1>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
 
-  <div class="box">
-    <p><strong>How to use Terminal shortcuts from iPhone or iPad:</strong> Cancelling a hung build with Control+C, opening a split pane with Command+D, or clearing a mistyped line with Control+U requires real Control and Command modifiers that standard iPhone keyboards hide. Traversal: Remote Desktop puts esc, tab, Shift, Control, Option, Command and arrows in an accessory bar above the iOS keyboard (and F1 to F12 in the top row of the full on-screen Mac keyboard).</p>
-  </div>
+  <p class="lede"><code>Control + C</code> asks the foreground command to stop. <code>Command + C</code> copies selected text. On an iPhone, use the Control or Command key above Traversal’s keyboard to send the one you need.</p>
 
   <h2 id="table-1">Command line and process control</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
@@ -121,9 +119,10 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td>Terminate / cancel running process</td><td><code>Control + C</code></td></tr>
+        <tr><td>Send an interrupt to the foreground command</td><td><code>Control + C</code></td></tr>
+        <tr><td>Copy selected text</td><td><code>Command + C</code></td></tr>
         <tr><td>Cycle command history</td><td><code>Up Arrow / Down Arrow</code></td></tr>
-        <tr><td>Erase entire command line</td><td><code>Control + U</code></td></tr>
+        <tr><td>Clear the line or delete back to its start, depending on shell</td><td><code>Control + U</code></td></tr>
         <tr><td>Erase from cursor to end of line</td><td><code>Control + K</code></td></tr>
         <tr><td>Delete character backward</td><td><code>Delete or Control + H</code></td></tr>
         <tr><td>Reposition cursor with pointer</td><td><code>Option + click</code></td></tr>
@@ -142,7 +141,7 @@
       <tbody>
         <tr><td>New window / New tab</td><td><code>Command + N / Command + T</code></td></tr>
         <tr><td>Next / Previous tab</td><td><code>Control + Tab / Control + Shift + Tab</code></td></tr>
-        <tr><td>Split window into two panes / Close split pane</td><td><code>Command + D / Shift + Command + D</code></td></tr>
+        <tr><td>Split the same session into panes / Close split pane</td><td><code>Command + D / Shift + Command + D</code></td></tr>
         <tr><td>Close tab / Close window</td><td><code>Command + W / Shift + Command + W</code></td></tr>
         <tr><td>Make font bigger / smaller</td><td><code>Command + + / Command + -</code></td></tr>
         <tr><td>Show or hide Inspector</td><td><code>Command + I</code></td></tr>
@@ -150,27 +149,18 @@
     </table>
   </div>
 
-  <h2>How to check or customise Terminal shortcuts on your Mac</h2>
-  <p>Default shortcuts can vary slightly by keyboard layout or release. Check the <code>Terminal</code> menu bar (<code>Shell, Edit, View, Window</code>) to see current bindings next to each command, or read Apple Support's list below. To add or change menu shortcuts for Terminal, open <code>System Settings &gt; Keyboard &gt; Keyboard Shortcuts &gt; App Shortcuts</code> on your Mac.</p>
-  <p class="verified">Checked 2026-12-07 against official documentation.</p>
+  <h2>Compare an error with the latest output</h2>
+  <p>Press <code>Command + D</code> while a build is running. Scroll one pane back to the first error and leave the other at the latest output. Both panes show the same Terminal session. To run a separate command without disturbing the build, open a new tab with <code>Command + T</code>.</p>
+  <p>Close the split with <code>Shift + Command + D</code>. If the new tab starts in a different folder, run <code>pwd</code> to check its location. When recalling a command with the Up Arrow, read it through before pressing Return.</p>
 
-  <h2>Tips for running Terminal over remote desktop</h2>
-  <p>On your home Wi-Fi, enable Traversal 4:4:4 Sharp Text so small coloured ANSI logs stay legible on a phone screen. If you only need a headless shell over weak cellular data, a dedicated SSH client over Tailscale uses far less bandwidth than streaming video.</p>
+  <h2>If Control + C seems to do nothing</h2>
+  <p>Confirm the right tab has focus, then wait for the prompt. A program may handle or ignore the interrupt, and a remote screen can lag behind the shell. To check for a keyboard conflict, look in Terminal’s Shell, Edit, View and Window menus. Your shell and its editing mode control what happens to shortcuts such as <code>Control + U</code> at the prompt.</p>
+  <p>For small coloured logs, try 4:4:4 Sharp Text on home Wi-Fi or enlarge Terminal’s font with <code>Command + Plus</code>. If you only need a shell over cellular, an SSH client over Tailscale generally uses less data than streaming the desktop.</p>
 
-  <h3>Official documentation source</h3>
+  <h2>Source</h2>
   <ol class="sources-list">
-    <li>Terminal official macOS documentation: <a href="https://support.apple.com/guide/terminal/keyboard-shortcuts-trmlshtcts/mac">Apple Support · Keyboard shortcuts</a> (checked 2026-12-07)</li>
+    <li><a href="https://support.apple.com/guide/terminal/keyboard-shortcuts-trmlshtcts/mac">Apple Support · Keyboard shortcuts in Terminal</a> (checked 2026-12-07).</li>
   </ol>
-
-  <h2>Frequently asked questions</h2>
-  <section class="qa">
-    <h3>Can I send Terminal Command and Option shortcuts from an iPhone?</h3>
-    <p>Yes. Traversal: Remote Desktop provides an accessory modifier bar above the iOS keyboard and a switchable full 6-row on-screen Mac keyboard (with esc and F1 to F12 on the top row) on iPhone so Terminal shortcuts work without a physical keyboard.</p>
-    <h3>Does Terminal work over Traversal away from home?</h3>
-    <p>Yes, using free Tailscale on both your Mac and iPhone or iPad. Note that away-from-home Tailscale sessions cap at 60 fps, 10 Mbps and standard 4:2:0 colour; 120 fps and 4:4:4 Sharp Text apply on your home Wi-Fi.</p>
-    <h3>Where can I view all Terminal shortcuts inside the app?</h3>
-    <p>Check the Terminal menu bar (Shell, Edit, View, Window) on your Mac to see active shortcuts next to each command. Terminal does not have a built-in shortcut customiser; to create or override menu shortcuts, open System Settings &gt; Keyboard &gt; Keyboard Shortcuts &gt; App Shortcuts.</p>
-  </section>
 
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>
@@ -189,7 +179,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -214,7 +204,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

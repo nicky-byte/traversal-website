@@ -19,7 +19,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,7 +30,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -87,7 +87,7 @@
 </header>
 
 <main id="main">
-  <p class="crumbs"><a href="/">Traversal</a> / Pricing</p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">Pricing</span></nav>
   <h1>Traversal: Remote Desktop pricing</h1>
   <p class="meta-line"><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
 
@@ -109,7 +109,7 @@
     </table>
   </div>
   <p class="verified">These totals use planned USD prices before tax, assuming the monthly rate stays the same. Check the price in your local currency before confirming a purchase.</p>
-  <p>Count the months you expect to pay for. A one-month trip each summer for four years would cost $31.96 if you cancel after each trip. Using the app for two whole semesters of four months each would cost $63.92 on Monthly.</p>
+  <p>Count the months you expect to pay for. A trip lasting one billing period each summer for four years would cost $31.96 if you turn off automatic renewal in time each year. Two semesters of four months each would cost $63.92 on Monthly.</p>
 
   <h2>What both plans include</h2>
   <p>Pair your iPhone and iPad with <a href="/several-macs-one-app/">several Macs</a> running macOS 14 or later. Each plan includes Mac sound, a two-way clipboard for text and images, keyboard and mouse controls, app search and access to your Mac through the Files app. On supported devices, home Wi-Fi allows up to 120 fps and 4:4:4 Sharp Text. Away from home, <a href="/remote-desktop-over-tailscale/">access over Tailscale</a> uses 4:2:0 colour at up to 60 fps and 10 Mbps.</p>
@@ -119,17 +119,17 @@
   </div>
 
   <h2>How billing works</h2>
-  <p><strong>Monthly</strong> renews automatically. To stop renewal, open Settings on your iPhone or iPad, tap your name, open Subscriptions, choose Traversal and tap Cancel Subscription. The <a href="https://nicky-byte.github.io/traversal-support/terms.html">Traversal terms</a> say to cancel at least 24 hours before the next billing period. Access continues until the paid period ends.</p>
+  <p><strong>Monthly</strong> renews automatically. To stop renewal, open Settings on your iPhone or iPad, tap your name, open Subscriptions, choose Traversal and tap Cancel Subscription. The <a href="https://nicky-byte.github.io/traversal-support/terms.html#s7">Traversal terms</a> say to cancel at least 24 hours before the next billing period. Access continues until the paid period ends.</p>
   <p><strong>Lifetime</strong> has no renewal. It covers the app for as long as it is offered. Read <a href="/remote-desktop-lifetime-license/">how the licence works on a replacement device</a>. Apple handles <a href="https://support.apple.com/en-us/118428">subscription changes</a> and <a href="https://support.apple.com/en-us/118223">refund requests</a>.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2>Questions about payment</h2>
   <section class="qa">
-    <h3>Do I have to pay separately for Traversal Host on my Mac?</h3>
-    <p>No. Traversal Host for macOS 14 Sonoma or later is free to download and install on as many of your own Macs as you want to control.</p>
-    <h3>Does one purchase cover both my iPhone and my iPad?</h3>
-    <p>Yes. Traversal is a single App Store app for iPhone, iPad and iPhone Duo using the same Apple Account.</p>
-    <h3>Why is there no free tier?</h3>
-    <p>Traversal plans to fund development through purchases instead of ads. It includes no analytics. Free apps like Sill, Ferry and OpenScreens are great options if you do not want to pay.</p>
+    <h3>Will I pay again to use my iPad after buying on my iPhone?</h3>
+    <p>No. Sign in to the App Store on the iPad with the Apple Account used for the purchase and tap Restore Purchases in Traversal. You will still need to pair the iPad with the Mac.</p>
+    <h3>Can I cancel Monthly as soon as I buy one month?</h3>
+    <p>Yes. If you only need the app for one trip, you can turn off renewal after you subscribe. Check the expiry date under Subscriptions in Settings. <a href="https://support.apple.com/en-us/118428">Apple’s cancellation guide</a> explains how to confirm the subscription has ended or will expire.</p>
+    <h3>Does cancelling give me a refund?</h3>
+    <p>Cancellation stops future renewals. For a charge that has already gone through, <a href="https://support.apple.com/en-us/118223">request a refund from Apple</a>. Eligibility depends on the purchase and your region.</p>
   </section>
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>
@@ -146,7 +146,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -171,7 +171,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

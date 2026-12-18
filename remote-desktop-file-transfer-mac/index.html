@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -103,7 +103,7 @@
 </header>
 
 <main id="main">
-  <p class="crumbs"><a href="/">Traversal</a> / <a href="/guides/">Guides</a> / Remote desktop file transfer</p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop file transfer</span></nav>
   <h1>Remote desktop file transfer: Mac to iPhone options</h1>
   <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span></p>
 
@@ -134,7 +134,7 @@
         <tr>
           <td><strong>Remote desktop app with in-stream or SFTP transfer</strong> (Screens 5, Remio, Scry, OpenScreens SFTP, Ferry, Splashtop, AnyDesk)</td>
           <td>Mac host to iPhone/iPad (and Windows/Linux depending on app)</td>
-          <td>No (Ferry, OpenScreens, Remio) or Yes (Scry, Splashtop)</td>
+          <td>No for Ferry, OpenScreens and Remio Free. Yes for Remio Pro, Scry and Splashtop.</td>
           <td>Drag-and-drop, in-app file manager or SFTP (e.g. Scry allows up to 5 files, 2 GB over relay; SFTP has no vendor cap)</td>
           <td>Direct/SFTP stays on your LAN or Tailscale; relayed transfers pass encrypted through vendor servers</td>
         </tr>
@@ -192,7 +192,7 @@
     <h3>How is Files app access different from Traversal's shared clipboard?</h3>
     <p>Traversal's shared clipboard copies text and images both ways for quick pasting while you are in a session. The Files app integration exposes your Mac's Home folder, Macintosh HD and connected drives inside iOS Files so you can open, save or move documents and other files directly.</p>
     <h3>Which Mac-to-iPhone remote desktop apps include in-stream or SFTP file transfer?</h3>
-    <p>Ferry Remote Desktop (free, drag-and-drop), OpenScreens (free, SFTP and drag-and-drop), Remio (free send, Pro receive), Screens 5, Scry, Porthole, Remolo Pro, Splashtop and AnyDesk all document file transfer, while Traversal provides access to your Mac's folders and drives through the iPhone and iPad Files app.</p>
+    <p><a href="https://ferryremote.com/en/">Ferry</a> lets you drag files in both directions. <a href="https://getporthole.app/support">Porthole</a> needs Remote Login enabled on the Mac for Files. <a href="https://remio.net/pricing">Remio Free</a> sends files to your Mac over a direct connection. To receive files from the Mac or transfer them through a relay, you need Pro. Traversal puts your Mac’s folders and drives in the iPhone and iPad Files app.</p>
   </section>
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>
@@ -209,7 +209,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -234,7 +234,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

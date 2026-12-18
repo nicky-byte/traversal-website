@@ -26,7 +26,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,7 +37,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -106,7 +106,7 @@
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> / <a href="/es/">Español</a> / <span>Escritorio remoto para Mac</span></nav>
+  <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/es/">Español</a> <span aria-hidden="true">/</span> <span aria-current="page">Escritorio remoto para Mac</span></nav>
   <h1>Escritorio remoto para Mac: guía y comparativa 2026</h1>
   <p class="meta-line"><span>Por <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 dic 2026</time></span><span>Actualizado <time datetime="2026-12-18">18 dic 2026</time></span><span>Datos de terceros revisados <time datetime="2026-12-04">4 dic 2026</time></span></p>
 
@@ -155,7 +155,7 @@
         <tr>
           <td><strong>Remio Remote Desktop</strong></td>
           <td>Gratis; Pro $1.99/mes o $99.99 una vez</td>
-          <td>No (opcional en Pro)</td>
+          <td>No en el plan gratuito. <a href="https://remio.net/pricing">Pro requiere una cuenta</a>.</td>
           <td>P2P con retransmisión cifrada</td>
           <td>macOS, Windows, Linux</td>
           <td>Plan gratis muy completo: 6K 120 fps, HDR, 4:4:4 donde el hardware lo admite, envío de archivos, 10 plataformas</td>
@@ -195,7 +195,7 @@
       </tbody>
     </table>
   </div>
-  <p class="verified">Revisado 2026-12-04. Precios verificados en las webs oficiales de cada fabricante.</p>
+  <p class="verified">Revisado 2026-12-04. Remio actualizado el 2026-12-18. Precios verificados en las webs oficiales de cada fabricante.</p>
 
   <h2>Texto nítido 4:4:4 y 120 fps: red local frente a Tailscale</h2>
   <p>En la mayoría de apps de escritorio remoto, el texto pequeño y las líneas finas de color se ven borrosas debido al submuestreo de croma 4:2:0. En nuestra <a href="/remote-desktop-for-designers-mac/">prueba de codificador HEVC en un Apple M4 Max</a> (1720 x 1210 a 120 fps), el perfil 4:4:4 que usa Traversal Sharp Text alcanzó 56.26 dB de PSNR en rojo frente a 30.34 dB en 4:2:0 (error de color entre 16 y 23 veces menor). En Traversal, el modo 4:4:4 Sharp Text y hasta 120 fps funcionan en tu red local Wi-Fi; fuera de casa con Tailscale, la transmisión pasa a color 4:2:0, máximo 60 fps y hasta 10 Mbps. Tailscale requiere iniciar sesión y puede retransmitir los datos cifrados si falla la conexión directa.</p>
@@ -211,7 +211,7 @@
   <ol class="sources-list">
     <li>Sill: <a href="https://getsill.app/support.html">getsill.app/support.html</a> (revisado 2026-12-04)</li>
     <li>Ferry Remote Desktop: <a href="https://ferryremote.com/">ferryremote.com</a> (revisado 2026-12-04)</li>
-    <li>Remio precios: <a href="https://remio.net/pricing">remio.net/pricing</a> (revisado 2026-12-04)</li>
+    <li>Remio precios: <a href="https://remio.net/pricing">remio.net/pricing</a> (revisado 2026-12-18)</li>
     <li>Jump Desktop: <a href="https://jumpdesktop.com/">jumpdesktop.com</a> (revisado 2026-12-04)</li>
     <li>Screens 5 precios oficiales: <a href="https://support.edovia.com/en/screens-5/faq/s5-pricing">support.edovia.com/en/screens-5/faq/s5-pricing</a> (revisado 2026-12-04)</li>
     <li>taco seguridad y precios: <a href="https://taco.click/">taco.click</a> y <a href="https://taco.click/security">taco.click/security</a> (revisado 2026-12-04)</li>
@@ -243,7 +243,7 @@
     <p>Próximamente en el App Store. Precios previstos en EE. UU. de 7,99 USD al mes o 39,99 USD en un solo pago. Traversal Host es gratis para macOS 14 o posterior.</p>
     <div class="actions">
       <a class="btn" href="/download/">Disponibilidad de la app</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Descargar Traversal Host</a>
+      <a href="/download/#mac">Descargar Traversal Host</a>
       <a href="/compare/">Comparar apps para Mac</a>
     </div>
   </section>
@@ -269,10 +269,12 @@
           <li><a href="/ro/">Română</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Traversal Host (Mac)</a></li>
+          <li><a href="/download/#mac">Traversal Host (Mac)</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Ayuda</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacidad</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">T&eacute;rminos</a></li>
+          <li><a href="/blog/" hreflang="en">Blog en inglés</a></li>
+          <li><a href="/author/calota-cristiana/" hreflang="en">Autora y fuentes (en inglés)</a></li>
           <li><a href="mailto:hello@usetraversal.app">Contacto</a></li>
         </ul>
       </nav>

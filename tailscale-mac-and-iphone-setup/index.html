@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -103,7 +103,7 @@
 </header>
 
 <main id="main">
-  <p class="crumbs"><a href="/">Traversal</a> / <a href="/guides/">Guides</a> / Tailscale Mac and iPhone setup</p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Tailscale Mac and iPhone setup</span></nav>
   <h1>Set up Tailscale on a Mac and iPhone for remote desktop</h1>
   <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
 
@@ -127,7 +127,7 @@
   <h2>Step 3: Pair Traversal at home, then test on cellular</h2>
   <ol>
     <li>With both devices on home Wi-Fi, install free Traversal Host on your Mac (macOS 14+), allow Screen Recording and Accessibility, and pair your iPhone with the PIN.</li>
-    <li>In <a href="https://nicky-byte.github.io/traversal-support/download.html">Traversal Host</a>, turn on <strong>Keep Mac awake for remote access</strong>. Under <strong>Address</strong>, note the Mac’s Tailscale address. The local Wi-Fi address only works on that network.</li>
+    <li>In <a href="/download/#mac">Traversal Host</a>, turn on <strong>Keep Mac awake for remote access</strong>. Under <strong>Address</strong>, note the Mac’s Tailscale address. The local Wi-Fi address only works on that network.</li>
     <li>Turn off Wi-Fi on your iPhone, confirm that you have cellular data and that Tailscale is active, then open Traversal. Choose <strong>Connect by Address</strong> and enter the Mac’s Tailscale address. Check that you can see the screen and open a Finder window.</li>
     <li>Leave your Mac plugged into power with automatic sleep disabled (<a href="/problems/mac-going-to-sleep/">sleep settings guide</a>).</li>
   </ol>
@@ -161,7 +161,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -186,7 +186,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

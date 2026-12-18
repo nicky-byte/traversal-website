@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Xcode keyboard shortcuts on iPhone remote desktop</title>
+<title>Xcode shortcuts for Mac – build, run and test</title>
 <meta name="author" content="Calotă Cristiana">
-<meta name="description" content="Essential macOS Xcode keyboard shortcuts (Command+B, Command+R, Shift+Command+O) and how to trigger them from an iPhone or iPad remote desktop.">
+<meta name="description" content="Use Xcode shortcuts from an iPhone or iPad. Choose a scheme and run destination, build without launching and jump to a failing Swift file.">
 <link rel="canonical" href="https://usetraversal.app/shortcuts/xcode/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Xcode keyboard shortcuts on iPhone remote desktop">
-<meta property="og:description" content="Essential macOS Xcode keyboard shortcuts (Command+B, Command+R, Shift+Command+O) and how to trigger them from an iPhone or iPad remote desktop.">
+<meta property="og:title" content="Xcode shortcuts for Mac – build, run and test">
+<meta property="og:description" content="Use Xcode shortcuts from an iPhone or iPad. Choose a scheme and run destination, build without launching and jump to a failing Swift file.">
 <meta property="og:url" content="https://usetraversal.app/shortcuts/xcode/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-18">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -53,11 +53,11 @@
     },
     {
       "@type": "Article",
-      "headline": "Xcode keyboard shortcuts on iPhone and iPad remote desktop",
-      "description": "Essential macOS Xcode keyboard shortcuts (Command+B, Command+R, Shift+Command+O) and how to trigger them from an iPhone or iPad remote desktop.",
+      "headline": "Xcode shortcuts for Mac – build, run and test",
+      "description": "Use Xcode shortcuts from an iPhone or iPad. Choose a scheme and run destination, build without launching and jump to a failing Swift file.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-18",
       "inLanguage": "en",
       "mainEntityOfPage": "https://usetraversal.app/shortcuts/xcode/",
       "author": {
@@ -103,13 +103,11 @@
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> / <a href="/shortcuts/">Mac app shortcuts</a> / <span>Xcode shortcuts</span></nav>
-  <h1>Xcode keyboard shortcuts on iPhone and iPad remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Xcode shortcuts</span></nav>
+  <h1>Xcode shortcuts for Mac – build, run and test</h1>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
 
-  <div class="box">
-    <p><strong>How to use Xcode shortcuts from iPhone or iPad:</strong> Running an Xcode build, stopping a runaway simulator or jumping to a file while away from your desk requires real macOS modifier keys. Standard iOS keyboards omit Command, Option, Control and Escape. Traversal: Remote Desktop gives you an accessory bar (esc, tab, modifiers and arrows) above the iOS keyboard plus a switchable full 6-row on-screen Mac keyboard with esc and F1 to F12 across the top row and supports Magic Keyboard or Bluetooth keyboards on iPad.</p>
-  </div>
+  <p class="lede">Press <code>Command + B</code> in Xcode to check whether the active scheme builds. Use <code>Command + R</code> to build and launch, or <code>Command + U</code> to run the scheme’s tests.</p>
 
   <h2 id="table-1">Build, run and test</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
@@ -121,7 +119,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td>Build project</td><td><code>Command + B</code></td></tr>
+        <tr><td>Build the active scheme</td><td><code>Command + B</code></td></tr>
         <tr><td>Build and run</td><td><code>Command + R</code></td></tr>
         <tr><td>Stop active build or app</td><td><code>Command + .</code></td></tr>
         <tr><td>Run without building</td><td><code>Control + Command + R</code></td></tr>
@@ -150,27 +148,22 @@
     </table>
   </div>
 
-  <h2>How to verify or customise Xcode shortcuts on your Mac</h2>
-  <p>Default shortcuts can vary slightly by keyboard layout or release. Apple does not publish a single static web table of every Xcode shortcut; verify or edit every active binding directly inside Xcode at <code>Xcode &gt; Settings &gt; Key Bindings</code>.</p>
-  <p class="verified">Compiled from Xcode's built-in Key Bindings settings menu on macOS (checked 2026-12-07).</p>
-
-  <h2>Tips for running Xcode over remote desktop</h2>
-  <p>On your home Wi-Fi, turn on Traversal Sharp Text (HEVC 4:4:4) so 11 px and 13 px syntax-highlighted Swift or Objective-C code stays crisp without coloured-edge fringing. Away from home over Tailscale, Traversal streams standard 4:2:0 at up to 60 fps and 10 Mbps; pinch to zoom or use an iPad for long code sessions. See our <a href="/remote-desktop-for-developers-mac/">remote desktop for Mac developers</a> guide.</p>
-
-  <h3>Source</h3>
-  <ol class="sources-list">
-    <li>Xcode built-in menus and <code>Xcode &gt; Settings &gt; Key Bindings</code> on macOS (checked 2026-12-07).</li>
+  <h2>Check a failing Swift build on a small screen</h2>
+  <ol>
+    <li>Read the scheme and run destination in Xcode’s toolbar. A project may have separate schemes for the app, a sample target and its extensions. Make sure the selected device or simulator is the one you intend to use.</li>
+    <li>Send <code>Command + B</code>. If compilation fails, start with the first error. Use <code>Shift + Command + O</code> and type the filename from the diagnostic to open it quickly.</li>
+    <li>Hide the navigator with <code>Command + 0</code> and the inspectors with <code>Option + Command + 0</code> to make room for code. Use the same keys to restore either panel.</li>
   </ol>
 
-  <h2>Frequently asked questions</h2>
-  <section class="qa">
-    <h3>Can I send Xcode Command and Option shortcuts from an iPhone?</h3>
-    <p>Yes. Traversal: Remote Desktop provides an accessory modifier bar above the iOS keyboard and a switchable full 6-row on-screen Mac keyboard (with esc and F1 to F12 on the top row) on iPhone so Xcode shortcuts work without a physical keyboard.</p>
-    <h3>Does Xcode work over Traversal away from home?</h3>
-    <p>Yes, using free Tailscale on both your Mac and iPhone or iPad. Note that away-from-home Tailscale sessions cap at 60 fps, 10 Mbps and standard 4:2:0 colour; 120 fps and 4:4:4 Sharp Text apply on your home Wi-Fi.</p>
-    <h3>Where can I view all Xcode shortcuts inside the app?</h3>
-    <p>Open Xcode &gt; Settings &gt; Key Bindings on your Mac to search, verify or customise every keyboard binding for your current version of Xcode.</p>
-  </section>
+  <h2>When Simulator has focus</h2>
+  <p>Check the app name beside the Apple menu before sending another Run or Stop command. If it says Simulator, click the Xcode window first. In Xcode, <code>Command + .</code> stops the active task. To check your mapping, open Xcode &gt; Settings &gt; Key Bindings.</p>
+  <p>Use the modifier bar on iPhone or a Magic Keyboard or Bluetooth keyboard on iPad. For small coloured code, try HEVC 4:4:4 Sharp Text on home Wi-Fi. Tailscale sessions away from home use 4:2:0 at up to 60 fps and 10 Mbps. Pinch to enlarge a diagnostic or see the <a href="/remote-desktop-for-developers-mac/">Mac developer setup guide</a>.</p>
+
+  <h2>Sources</h2>
+  <ol class="sources-list">
+    <li>Xcode built-in menus and <code>Xcode &gt; Settings &gt; Key Bindings</code> on macOS (checked 2026-12-07).</li>
+    <li><a href="https://developer.apple.com/documentation/Xcode/running-your-app-on-simulated-or-physical-devices">Apple Developer · Running your app on simulated or physical devices</a>.</li>
+  </ol>
 
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>
@@ -189,7 +182,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -214,7 +207,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

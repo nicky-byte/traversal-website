@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sidecar for iPhone: remote desktop options instead</title>
+<title>Does Sidecar work on iPhone? Mac display alternatives</title>
 <meta name="author" content="Calotă Cristiana">
-<meta name="description" content="Sidecar is iPad only. Guide to controlling your Mac on an iPhone (device-shaped virtual display) vs extending a second monitor beside it.">
+<meta name="description" content="Sidecar requires an iPad. See how to use your iPhone as a second Mac display, control a Mac from your phone or mirror an iPhone on a Mac.">
 <link rel="canonical" href="https://usetraversal.app/sidecar-for-iphone/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Sidecar for iPhone: remote desktop options instead">
-<meta property="og:description" content="Sidecar is iPad only. Guide to controlling your Mac on an iPhone (device-shaped virtual display) vs extending a second monitor beside it.">
+<meta property="og:title" content="Does Sidecar work on iPhone? Mac display alternatives">
+<meta property="og:description" content="Sidecar requires an iPad. See how to use your iPhone as a second Mac display, control a Mac from your phone or mirror an iPhone on a Mac.">
 <meta property="og:url" content="https://usetraversal.app/sidecar-for-iphone/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-18">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -53,11 +53,11 @@
     },
     {
       "@type": "Article",
-      "headline": "Sidecar for iPhone: practical remote desktop alternatives",
-      "description": "Sidecar is iPad only. Guide to controlling your Mac on an iPhone (device-shaped virtual display) vs extending a second monitor beside it.",
+      "headline": "Can you use Sidecar with an iPhone?",
+      "description": "Sidecar requires an iPad. See how to use your iPhone as a second Mac display, control a Mac from your phone or mirror an iPhone on a Mac.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-18",
       "mainEntityOfPage": "https://usetraversal.app/sidecar-for-iphone/",
       "author": {
         "@type": "Person",
@@ -103,56 +103,35 @@
 </header>
 
 <main id="main">
-  <p class="crumbs"><a href="/">Traversal</a> / <a href="/guides/">Guides</a> / Sidecar for iPhone</p>
-  <h1>Sidecar for iPhone: practical remote desktop alternatives</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Sidecar for iPhone</span></nav>
+  <h1>Can you use Sidecar with an iPhone?</h1>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
 
-  <p class="lede"><strong>Sidecar is iPad only, and Traversal is remote desktop rather than Sidecar.</strong> Apple does not support Sidecar or Universal Control on iPhone. Traversal Host creates its own virtual display shaped to your iPhone (plus extra desktops you switch between in the stream, while your Mac's own screen mirrors that display) so you can use your Mac from anywhere over Wi-Fi or Tailscale. If you want your iPhone as an extra extended screen beside your Mac while you keep working on the Mac itself, use one of the second-display apps named below.</p>
+  <p class="lede">No. <a href="https://support.apple.com/en-us/102597">Apple’s Sidecar requirements</a> list compatible iPads and Macs. An iPhone won’t appear as a Sidecar display, even if you connect it by USB or use the same Apple Account.</p>
 
-  <h2 id="table-1">Two different goals people call "Sidecar for iPhone"</h2>
-  <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
-    <table>
-      <thead>
-        <tr>
-          <th>What you want</th>
-          <th>Does Apple offer it?</th>
-          <th>Right tool to use</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Use your iPhone as an extra extended second monitor</strong> (drag Mac windows onto the phone beside your Mac)</td>
-          <td>No (Sidecar is iPad only)</td>
-          <td><strong><a href="https://opendisplay.app/" rel="noopener">OpenDisplay</a></strong> (free), <strong><a href="https://www.duetdisplay.com/" rel="noopener">Duet Display</a></strong> (paid) or <strong>Mirage</strong>. <em>Not Traversal.</em></td>
-        </tr>
-        <tr>
-          <td><strong>See and control your Mac's real screen on your iPhone</strong> (from the couch, another room or anywhere on 5G)</td>
-          <td>No (iPhone Mirroring goes the opposite way, iPhone onto Mac, and is unavailable in the EU as of Dec 2026)</td>
-          <td><strong>Traversal: Remote Desktop</strong> ($39.99 once / $7.99 mo), <strong>Sill</strong> (free), <strong>Ferry</strong> (free) or <strong>Remio Free</strong></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="verified">Checked 2026-12-04.</p>
+  <h2 id="table-1">What do you want to see on the phone?</h2>
+  <ul>
+    <li><a href="#extend">An extra Mac window</a> beside your main display, such as a chat or a preview.</li>
+    <li><a href="#control">Your Mac desktop</a> so you can open a file from another room.</li>
+    <li><a href="#reverse">The reverse</a>, with iPhone apps appearing on your Mac.</li>
+  </ul>
 
-  <h2>What about Universal Control for iPhone?</h2>
-  <p>Apple's Universal Control (sharing one Mac keyboard and mouse cursor across devices) is also limited to Macs and iPads; Apple does not support Universal Control on iPhone. If you want to type on your Mac from your iPhone instead, see <a href="/use-iphone-as-keyboard-for-mac/">using your iPhone as a keyboard for Mac</a>.</p>
+  <h2 id="extend">Use the iPhone as a second Mac display</h2>
+  <p>For an extra screen, try <a href="https://opendisplay.app/">OpenDisplay</a> or <a href="https://www.duetdisplay.com/">Duet Display</a>. Both list the iPhone as a supported display. OpenDisplay is free and works over USB or Wi-Fi.</p>
+  <ol>
+    <li>Install the display software on the Mac and its companion app on the phone. For OpenDisplay, the Mac sends the picture and the iPhone receives it.</li>
+    <li>Connect the two devices and choose an extended display. If both screens show the same window, check for mirroring in <strong>System Settings → Displays</strong> on the Mac.</li>
+    <li>Arrange the iPhone display on the side where your phone sits. Drag a small window across that edge of the Mac screen. You should be able to keep a different window on each display.</li>
+  </ol>
+  <p>If you have a compatible iPad, Sidecar can extend or mirror the Mac display without a third-party app. With macOS 27 and iPadOS 27 or later you can also use touch to interact with Mac menus and windows. Earlier versions support fewer gestures.</p>
 
-  <h2>Note on Apple's iPhone Mirroring and EU availability</h2>
-  <p>Do not confuse Sidecar with Apple's iPhone Mirroring. iPhone Mirroring puts your <em>iPhone</em> onto your Mac (the reverse direction), requires nearby Bluetooth/Wi-Fi, and Apple notes that iPhone Mirroring is currently unavailable in the European Union (checked 2026-12-04). Remote desktop apps work globally, including across the EU, because they connect directly over your own network. Read <a href="/iphone-mirroring-vs-remote-desktop/">iPhone Mirroring vs remote desktop</a> for the full comparison.</p>
+  <h2 id="control">Control the Mac while you’re away from the desk</h2>
+  <p>Use a <a href="/control-mac-from-iphone/">remote desktop app on your iPhone</a>. You can see the Mac and control its pointer without watching the monitor. For local access, Ferry works with Mac Screen Sharing. For a connection over cellular, <a href="/remote-desktop-on-cellular/">test the connection with Wi-Fi off</a> before you leave home.</p>
+  <p>We make Traversal. Its virtual display fits the remote session to your phone. The physical Mac display mirrors that session, so you can’t keep a document open on the phone and use the Mac independently beside it.</p>
 
-  <h2>When Traversal is the right alternative to Sidecar</h2>
-  <p>If your real goal is leaving your Mac at your desk and using its apps, terminal, Dock, keyboard shortcuts and sound from your iPhone or iPad anywhere, Traversal puts your Mac's real screen on your phone with no vendor account or vendor relay: up to 120 fps with full 4:4:4 Sharp Text on your home network, and up to 60 fps in standard colour away from home over Tailscale.</p>
+  <h2 id="reverse">Show the iPhone on your Mac</h2>
+  <p><a href="https://support.apple.com/en-us/120421">iPhone Mirroring</a> lets you use your nearby iPhone from your Mac where the feature is available. Apple currently excludes the European Union. If you want to use one mouse and keyboard across a Mac and an iPad while each runs its own apps, <a href="https://support.apple.com/en-us/102459">Universal Control</a> does that. It doesn’t support iPhone.</p>
 
-  <h2>Frequently asked questions</h2>
-  <section class="qa">
-    <h3>Does Apple Sidecar work on iPhone?</h3>
-    <p>No. Apple restricts Sidecar to compatible iPads paired with Macs signed into the same Apple Account.</p>
-    <h3>Can Traversal turn my iPhone into a second extended monitor for my Mac?</h3>
-    <p>Traversal shapes your Mac's desktop to your iPhone or iPad using its own virtual display (while the Mac's own screen mirrors it) and lets you add extra desktops you switch between in the stream. If you want your iPhone as an extra screen beside your Mac while you work on the Mac itself, OpenDisplay, Duet Display and Mirage do that today.</p>
-    <h3>Does Universal Control work with an iPhone?</h3>
-    <p>No. Universal Control works only between Macs and iPads, not iPhones.</p>
-  </section>
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>
     <ul>
@@ -168,7 +147,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -193,7 +172,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

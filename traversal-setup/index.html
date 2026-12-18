@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -76,49 +76,6 @@
           "url": "https://usetraversal.app/assets/logo-512.png"
         }
       }
-    },
-    {
-      "@type": "HowTo",
-      "name": "Traversal remote desktop setup guide for Mac and iPhone",
-      "description": "Install Traversal Host on macOS 14+, grant Screen Recording and Accessibility, pair your iPhone or iPad with a PIN and set up Tailscale.",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Download and install Traversal Host on your Mac",
-          "text": "Download the free Traversal Host app for macOS 14 or later, open the disk image, drag Traversal Host into Applications and launch it from Applications."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Grant Screen Recording permission",
-          "text": "In System Settings > Privacy & Security > Screen Recording (macOS 14) or Screen & System Audio Recording (macOS 15 or later), toggle Traversal Host on and restart Traversal Host when macOS prompts."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Grant Accessibility permission",
-          "text": "In System Settings > Privacy & Security > Accessibility, toggle Traversal Host on so taps, trackpad gestures and Mac keyboard shortcuts work."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Pair your iPhone or iPad with the PIN",
-          "text": "Open Traversal: Remote Desktop on your iPhone or iPad on the same Wi-Fi network, select your Mac and enter the PIN shown on your Mac screen."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 5,
-          "name": "Configure sleep and optional Tailscale access",
-          "text": "Enable Keep Mac awake for remote access. Sign in to Tailscale on both devices, then choose Connect by Address and enter the Mac’s Tailscale address."
-        }
-      ],
-      "author": {
-        "@type": "Person",
-        "@id": "https://usetraversal.app/author/calota-cristiana/#person",
-        "name": "Calotă Cristiana",
-        "url": "https://usetraversal.app/author/calota-cristiana/"
-      }
     }
   ]
 }
@@ -146,7 +103,7 @@
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> / <a href="/getting-started/">Getting started</a> / <span>Traversal setup</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/getting-started/">Getting started</a> <span aria-hidden="true">/</span> <span aria-current="page">Traversal setup</span></nav>
   <h1>Traversal remote desktop setup guide for Mac and iPhone</h1>
   <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
 
@@ -169,12 +126,12 @@
   </ol>
 
   <h2>Step 2: Approve Screen Recording and Accessibility</h2>
-  <p>macOS blocks any app from capturing your screen or sending mouse and keyboard events until you grant two explicit toggles:</p>
+  <p>When Traversal Host first opens, click Allow next to each permission. You can also enable them in System Settings.</p>
   <ol>
-    <li>Open <strong>System Settings &gt; Privacy &amp; Security &gt; Screen Recording (macOS 14) or Screen &amp; System Audio Recording (macOS 15 or later)</strong> and enable <strong>Traversal Host</strong>. Click <strong>Quit &amp; Reopen</strong> when macOS asks.</li>
+    <li>Open <strong>System Settings &gt; Privacy &amp; Security &gt; Screen &amp; System Audio Recording</strong> and enable <strong>Traversal Host</strong>. Click <strong>Quit &amp; Reopen</strong> when macOS asks.</li>
     <li>Open <strong>System Settings &gt; Privacy &amp; Security &gt; Accessibility</strong> and enable <strong>Traversal Host</strong>.</li>
   </ol>
-  <p>If macOS shows only your wallpaper or ignores taps after an OS update, toggle both switches off and back on. See our dedicated troubleshooting pages for <a href="/problems/screen-recording-permission-mac/">Screen Recording permission</a> and <a href="/accessibility-permission-mac/">Accessibility permission</a>.</p>
+  <p>If you see only wallpaper, check <a href="/problems/screen-recording-permission-mac/">screen capture access</a>. If you see the desktop but cannot click or type, check <a href="/accessibility-permission-mac/">Accessibility</a>.</p>
 
   <h2>Step 3: Pair your iPhone or iPad with the PIN</h2>
   <ol>
@@ -223,7 +180,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -248,7 +205,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>

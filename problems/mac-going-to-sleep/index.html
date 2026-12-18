@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/v5d/site.css?v=5">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Traversal: Remote Desktop",
+          "name": "Traversal",
           "item": "https://usetraversal.app/"
         },
         {
@@ -76,43 +76,6 @@
         }
       },
       "inLanguage": "en"
-    },
-    {
-      "@type": "HowTo",
-      "name": "How to stop your Mac from sleeping while using remote desktop",
-      "description": "Configure macOS Battery Options on MacBook or Energy Saver on desktop Macs so remote desktop sessions stay reachable.",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Plug in power",
-          "text": "Keep a MacBook plugged into its power adapter whenever you plan to reach it remotely."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Disable automatic sleep on power",
-          "text": "On a MacBook go to System Settings > Battery > Options and enable Prevent automatic sleeping on power adapter when the display is off. On a desktop Mac (iMac, Mac mini, Mac Studio) go to System Settings > Energy Saver and enable Prevent automatic sleeping when the display is off."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Allow the display to turn off safely",
-          "text": "Under Lock Screen settings you can still let the display sleep to save power while the Mac itself stays awake."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Use caffeinate for temporary sessions",
-          "text": "For a one-off trip or long export, run caffeinate -s in Terminal to keep the system awake on AC power until you close the command."
-        }
-      ],
-      "author": {
-        "@type": "Person",
-        "@id": "https://usetraversal.app/author/calota-cristiana/#person",
-        "name": "Calotă Cristiana",
-        "url": "https://usetraversal.app/author/calota-cristiana/"
-      }
     }
   ]
 }
@@ -140,7 +103,7 @@
 </header>
 
 <main id="main">
-  <p class="crumbs"><a href="/">Traversal</a> / <a href="/problems/">Problems</a> / Mac going to sleep</p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/problems/">Problems</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac going to sleep</span></nav>
   <h1>Mac goes to sleep and remote desktop drops: the real fix</h1>
   <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
 
@@ -162,7 +125,7 @@
   <p>The <code>-s</code> flag keeps the Mac awake on AC power (even if the display dims) until you press Control-C. You can also wrap a single command or set a timer in seconds, such as <code>caffeinate -s -t 14400</code> for four hours.</p>
 
   <h2>Wake on LAN and Bonjour Sleep Proxy: what actually works</h2>
-  <p>Many people search for "Wake on LAN Mac remote desktop" hoping an iPhone tap over 5G will boot a sleeping Mac mini at home. Here is how Wake on LAN (WoL) behaves on modern Macs:</p>
+  <p>Wake for network access can help a sleeping Mac respond to a request on the local network. To wake it from a cellular connection, you also need a way to deliver that request inside the home network. Check what your app and router support before relying on it.</p>
   <ul>
     <li><strong>Same local network only (Magic Packet):</strong> Standard Wake-on-LAN sends a Layer-2 broadcast frame that does not cross internet routers or cellular networks. On the same Wi-Fi/Ethernet network, Apple's <em>Wake for network access</em> setting (under Battery Options or Energy Saver) works best when an Apple TV or HomePod acts as a <strong>Bonjour Sleep Proxy</strong> on your LAN, or when the Mac is wired over Ethernet.</li>
     <li><strong>Over the internet / Tailscale:</strong> A sleeping Mac drops its Tailscale daemon, so Tailscale cannot deliver a connection to a sleeping machine directly. To wake a Mac remotely over the internet, you need a separate always-on device on your home LAN (such as a Raspberry Pi, router with WoL UI, or another awake computer) to send the Magic Packet inside your home network.</li>
@@ -198,7 +161,7 @@
     <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
       <a class="btn" href="/download/">App availability</a>
-      <a href="https://nicky-byte.github.io/traversal-support/download.html">Get the Mac helper</a>
+      <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
@@ -223,7 +186,7 @@
           <li><a href="/faq/">FAQ</a></li>
         </ul>
         <ul class="footer-col">
-          <li><a href="https://nicky-byte.github.io/traversal-support/download.html">Mac helper</a></li>
+          <li><a href="/download/#mac">Mac helper</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
           <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>
