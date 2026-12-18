@@ -300,10 +300,8 @@
     setDock(hw);
   }
 
-  /* Opening film: full screen and pinned while you scroll; scrolling plays it forwards, scrolling
-     back plays it backwards. Same technique as the Dock card: still frames drawn to a canvas, so
-     any moment shows instantly in every browser. Every screen shows the whole frame, fitted inside
-     on the blue, never cropped. */
+  /* Opening film. The playhead follows scrolling in either direction. A compact
+     preview covers fast flicks while the original frames load in groups. */
   var FILM_FRAMES = 150;
   var FILM_V = 11;
 
@@ -317,6 +315,169 @@
   var FILM_FIT = 0.92;     // the whole iPhone fills this much of the screen's width at the start
   var FILM_ZOOM_END = 60;  // frame by which the camera has reached the close-up
   var FILM_PORT_MAX = 0.62; // upright screens up to this width/height use the phone-cut frames
+
+  // Fetch several compressed frames per round trip. Keep their WebPs for
+  // reverse scrubbing, but decode only the small window around the playhead.
+  function filmSequence(kind, repaint) {
+    var base = '/assets/v5d/hero-frames/' + kind + '/';
+    var group = 15; // .github/scripts/pack_hero.py
+    var parts = new Set(), sources = [], preview = [], cache = new Map(), pending = new Set();
+    var controller = new AbortController();
+    var here = -1, direction = 1, wanted = [], displayed;
+    var stopped = false, rapid = false, hasPreview = false;
+
+    function frameURL(i) {
+      return base + 'f' + String(i + 1).padStart(3, '0') + '.webp?v=' + FILM_V;
+    }
+    sources[0] = frameURL(0);
+
+    async function loadPart(n) {
+      var small = n === 'preview';
+      var start = small ? 0 : n * group;
+      if (start < 0 || start >= FILM_FRAMES || parts.has(n)) return;
+      parts.add(n);
+      var count = small ? FILM_FRAMES : group;
+      var name = small ? 'preview' : 'part-' + n;
+      try {
+        var url = base + name + '.bin?v=1';
+        var ready = window.traversalPreview, file;
+        if (ready && ready.url === url) {
+          window.traversalPreview = null;
+          file = await ready.file;
+        } else {
+          var res = await fetch(url, { signal: controller.signal });
+          if (res.ok) file = await res.blob();
+        }
+        if (!file) throw new Error('Film unavailable');
+        var header = new DataView(await file.slice(0, count * 8).arrayBuffer());
+        var slices = {}, images = small ? preview : sources;
+        for (var j = 0; j < count; j++) {
+          var offset = header.getUint32(j * 8, true);
+          var length = header.getUint32(j * 8 + 4, true);
+          if (!length && (small || start + j === 0)) continue;
+          if (!length || offset < count * 8 || offset + length > file.size) throw new Error('Incomplete film');
+          if (!slices[offset]) slices[offset] = file.slice(offset, offset + length, 'image/webp');
+          images[start + j] = slices[offset];
+        }
+        if (small) hasPreview = true;
+      } catch (e) {
+        if (stopped) return;
+        if (small) {
+          loadPart(0);
+          return;
+        }
+        // The original, individually cacheable images are also a fallback
+        // during a deployment or if a proxy blocks a binary download.
+        for (var i = start; i < start + count; i++) sources[i] = frameURL(i);
+      }
+      pump();
+    }
+
+    function needed(src) {
+      return wanted.some(function (i) {
+        return sources[i] === src || (preview[i] === src && (rapid || !cache.has(sources[i])));
+      });
+    }
+
+    function release(img) {
+      if (img.close) img.close();
+    }
+
+    async function readImage(src) {
+      // Some engines support WebP in <img> but not in createImageBitmap.
+      var blob = typeof src !== 'string';
+      if (blob && window.createImageBitmap) {
+        try { return await createImageBitmap(src); } catch (e) { /* use the same bytes below */ }
+      }
+      var img = new Image();
+      img.src = blob ? URL.createObjectURL(src) : src;
+      try {
+        await img.decode();
+        return img;
+      } finally {
+        if (blob) URL.revokeObjectURL(img.src);
+      }
+    }
+
+    async function decode(i, src) {
+      pending.add(src);
+      try {
+        var img = await readImage(src);
+        if (stopped || !needed(src)) {
+          release(img);
+        } else {
+          cache.set(src, img);
+          repaint();
+        }
+      } catch (e) {
+        if (src === preview[i]) {
+          preview[i] = null;
+          hasPreview = false;
+          repaint();
+        } else sources[i] = typeof src === 'string' ? null : frameURL(i);
+      } finally {
+        pending.delete(src);
+        pump();
+      }
+    }
+
+    function pump() {
+      if (stopped) return;
+      cache.forEach(function (img, src) {
+        if (src === displayed || needed(src)) return;
+        cache.delete(src);
+        release(img);
+      });
+      for (var j = 0; j < wanted.length && pending.size < 3; j++) {
+        var i = wanted[j], src = sources[i] || preview[i];
+        if (rapid && i !== 0) src = preview[i];
+        if (src && !cache.has(src) && !pending.has(src)) decode(i, src);
+      }
+    }
+
+    function seek(f, speed) {
+      var index = Math.round(f);
+      // Avoid overwhelming the decoder on a flick. Switch back to the
+      // originals at a lower speed so a trackpad doesn't toggle every tick.
+      var fast = hasPreview && speed > (rapid ? 48 : 76);
+      if (here < 0) loadPart('preview');
+      if (index !== here) direction = index > here ? 1 : -1;
+      if (!fast && f > 0) {
+        // Always have both originals for a fractional stop across a boundary.
+        var part = Math.floor(index / group);
+        loadPart(Math.floor(f / group));
+        loadPart(Math.floor(Math.ceil(f) / group));
+        if (speed > 0) {
+          loadPart(part + direction);
+          if (speed > 36 && index > 8) loadPart(part + 2 * direction);
+        }
+      }
+      if (index === here && fast === rapid) return;
+      rapid = fast;
+      here = index;
+      var offsets = rapid ? [0, 1, -1, 2, 3, 4, 5, 6, 7, 8, -2, -3, -4] : [0, 1, -1, 2, 3, 4, -2, 5];
+      wanted = offsets.map(function (offset) {
+        return index + offset * direction;
+      }).filter(function (i) { return i >= 0 && i < FILM_FRAMES; });
+      pump();
+    }
+
+    function image(i) {
+      return cache.get(sources[i]) || cache.get(preview[i]);
+    }
+
+    function stop() {
+      stopped = true;
+      controller.abort();
+      cache.forEach(release);
+      cache.clear();
+    }
+
+    return {
+      seek: seek, image: image, stop: stop,
+      keep: function (i) { displayed = cache.has(sources[i]) ? sources[i] : preview[i]; }
+    };
+  }
 
   function initFilm() {
     // The film's scroll runway is its own track inside the hero band (the moments follow it on the same blue).
@@ -339,17 +500,16 @@
       relayout();
     }
 
-    var sets = {};
-    var kind = '';
+    var sequence, kind = '';
+    var width = 0, height = 0, copyTop = 0, copyHeight = 1;
     var upright = false, topF = 0.34, visF = 1, visW = -1;
     var cur = 0, target = 0, raf = 0, last = 0, drawnKey = '';
     // Hidden until the frame for where the page actually is has been drawn in its final place, then
     // faded in. On a refresh it used to show a CSS stand-in first and then jump to the real one.
-    var shown = false, shownAt = 0;
+    var shown = false;
     function reveal() {
       if (shown) return;
       shown = true;
-      shownAt = window.performance ? performance.now() : 0;
       canvas.classList.add('is-ready');
     }
 
@@ -366,10 +526,13 @@
     }
 
     function size() {
+      // Drawing a 1080p source into a 5K backing store wastes fill rate on
+      // Retina displays. Keep extra pixels for the zoomed portrait camera.
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+      if (!upright) dpr = Math.min(dpr, 1080 / Math.min(height, MAX_H));
+      var w = Math.round(width * dpr), h = Math.round(height * dpr);
       if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w; canvas.height = h; drawnKey = '';
+        canvas.width = w; canvas.height = h;
       }
     }
 
@@ -407,18 +570,17 @@
 
     // Where frame image i is drawn, given the film's position f.
     function box(i, f) {
-      var set = sets[kind];
       if (upright) {
-        var cam = camera(f), img = set && set.imgs[i];
+        var cam = camera(f);
         var ox = kind === 'port' ? FILM_CAM.ox[i] : 0;
-        var iw = (img && img.naturalWidth) || (kind === 'port' ? FILM_CAM.ow[i] : 1920);
+        var iw = kind === 'port' ? FILM_CAM.ow[i] : 1920;
         return { x: (ox - cam.x) * cam.s, y: -cam.y * cam.s, w: iw * cam.s, h: 1080 * cam.s };
       }
-      var cw = canvas.width, ch = canvas.height, k = cw / Math.max(1, canvas.clientWidth);
+      var cw = canvas.width, ch = canvas.height, k = cw / Math.max(1, width);
       var aspect = 16 / 9;
       var h = Math.min(ch, MAX_H * k), w = h * aspect;
       // Short, wide screens (an iPhone on its side): the film moves right, out from under the headline.
-      if (canvas.clientHeight < 560 && w < cw) return { x: cw - w, y: (ch - h) / 2, w: w, h: h };
+      if (height < 560 && w < cw) return { x: cw - w, y: (ch - h) / 2, w: w, h: h };
       return { x: (cw - w) / 2, y: (ch - h) / 2, w: w, h: h };
     }
 
@@ -449,7 +611,7 @@
     // the phone actually rises over it, on every screen shape.
     var phoneTop = 1e9;
     function notePhoneTop(i, f) {
-      var y0 = camAt(FILM_CAM.y0, f), px = canvas.clientHeight / Math.max(1, canvas.height), y;
+      var y0 = camAt(FILM_CAM.y0, f), px = height / Math.max(1, canvas.height), y;
       if (upright) { var cam = camera(f); y = (y0 - cam.y) * cam.s; }
       else { var b = box(i, f); y = b.y + y0 * b.h / 1080; }
       phoneTop = y * px;
@@ -457,52 +619,49 @@
 
     // Between two frames, the next one is blended over the last by how far along it is, so a slow
     // scroll glides instead of stepping from frame to frame.
-    function draw(p) {
-      var set = sets[kind];
-      if (!set) return;
+    function draw(p, speed) {
       var f = clamp01(p) * (FILM_FRAMES - 1);
-      var i0 = Math.floor(f), frac = f - i0;
-      set.seek(i0);
-      var a = set.imgs[i0], b = set.imgs[Math.min(i0 + 1, FILM_FRAMES - 1)];
-      var key;
-      if (a && a.complete && a.naturalWidth) {
-        var blend = (frac > 0.02 && b && b.complete && b.naturalWidth && b !== a) ? Math.round(frac * 24) / 24 : 0;
-        key = kind + i0 + ':' + blend;
-        if (key === drawnKey) return;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        var fq = i0 + blend;
-        notePhoneTop(i0, fq);
-        paint(a, 1, i0, fq);
-        if (blend) paint(b, blend, Math.min(i0 + 1, FILM_FRAMES - 1), fq);
-        softenEdges(box(i0, fq));
-      } else {
-        var idx = set.nearest(Math.round(f));
-        if (idx < 0) return;
-        key = kind + idx + ':n';
-        if (key === drawnKey) return;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        notePhoneTop(idx, idx);
-        paint(set.imgs[idx], 1, idx, idx);
-        softenEdges(box(idx, idx));
-      }
+      sequence.seek(f, speed);
+      if (!f && !sequence.image(0)) return;
+      var i = Math.floor(f), j = i + 1;
+      while (i >= 0 && !sequence.image(i)) i--;
+      while (j < FILM_FRAMES && !sequence.image(j)) j++;
+      if (i < 0 && j === FILM_FRAMES) return;
+      // Interpolate neighbouring samples, never dissolve across a jump.
+      var blend = 0;
+      if (i < 0) i = j;
+      else if (j < FILM_FRAMES && j - i <= 5) {
+        blend = Math.round((f - i) / (j - i) * 24) / 24;
+        if (blend === 1) { i = j; blend = 0; }
+      } else if (j < FILM_FRAMES && j - f < f - i) i = j;
+      var a = sequence.image(i), b = blend && sequence.image(j);
+      // The originals replace preview samples even when scrolling stops.
+      var key = i + ':' + a.height + ':' + (blend ? j + ':' + b.height + ':' + blend : '');
+      if (key === drawnKey) return;
+      var fq = i + (j - i) * blend;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      notePhoneTop(i, fq);
+      paint(a, 1, i, fq);
+      if (blend && a !== b) paint(b, blend, j, fq);
+      softenEdges(box(i, fq));
+      sequence.keep(i);
       reveal();
       drawnKey = key;
     }
 
     function pickKind() {
-      var w = canvas.clientWidth, h = canvas.clientHeight;
+      var w = width, h = height;
       // In narrow landscape windows the centred sheet would cover the
       // headline. Use the same below-the-buttons framing as in portrait.
       upright = h > w || w < 960;
       // The headline's bottom, as a share of the screen, so the iPhone starts just under it.
-      var copy = document.getElementById('film-copy-block');
-      if (copy && stage) {
+      if (copyEl && stage) {
         // Layout positions, not the screen rect: the headline is faded and lifted while the film plays.
         var sh = stage.offsetHeight || 1;
         // Capped at 0.9 (was 0.5): on short upright screens (a phone browser with its toolbars) the
         // headline and both buttons take more than half the height, and the phone used to start on top
         // of the buttons. Now it always starts under them and rises over them only once you scroll.
-        topF = Math.max(0.12, Math.min(0.9, (copy.offsetTop + copy.offsetHeight + 18) / sh));
+        topF = Math.max(0.12, Math.min(0.9, (copyTop + copyHeight + 18) / sh));
         // How much of the stage you can actually see (the stage is 100lvh; with a browser toolbar up the
         // bottom of it is hidden). Measured once per width, so the toolbar sliding away mid-scroll does
         // not resize the phone.
@@ -511,15 +670,16 @@
       var k = (upright && w / Math.max(1, h) <= FILM_PORT_MAX) ? 'port' : 'wide';
       drawnKey = '';
       if (k !== kind) {
+        if (sequence) sequence.stop();
         kind = k;
-        sets = {};
-        sets[k] = frameSequence('hero-frames/' + k, FILM_FRAMES, FILM_V, function () {
-          if (k !== kind || staticFilm()) return;
-          var previous = drawnKey;
-          draw(cur);
-          if (previous !== drawnKey) fadeCopy(cur);
-        });
+        sequence = filmSequence(k, schedule);
       }
+    }
+
+    // Decodes and scroll events can finish in bursts. Present at most once
+    // per refresh and stop scheduling frames as soon as the playhead rests.
+    function schedule() {
+      if (!raf) raf = requestAnimationFrame(tick);
     }
 
     // A light, frame-rate independent glide (same feel at 60 and 120 Hz). Short enough that the
@@ -528,10 +688,11 @@
       raf = 0;
       var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
-      var diff = target - cur;
-      cur += diff * (1 - Math.exp(-dt / 0.07));
-      if (Math.abs(diff) < 0.0004) cur = target;
-      draw(cur);
+      var diff = target - cur, previous = cur;
+      if (!shown || Math.abs(diff) > 0.3 || Math.abs(diff) < 0.0004) cur = target;
+      else cur += diff * (1 - Math.exp(-dt / 0.045));
+      var speed = cur === target || dt <= 0 ? 0 : Math.abs(cur - previous) * (FILM_FRAMES - 1) / dt;
+      draw(cur, speed);
       fadeCopy(cur);
       if (cur !== target) raf = window.requestAnimationFrame(tick); else last = 0;
     }
@@ -543,8 +704,7 @@
     function fadeCopy(p) {
       if (!copyEl) return;
       // 0 while the phone is under the words, 1 once its top edge has passed the top of the headline.
-      var top = copyEl.offsetTop, hgt = Math.max(1, copyEl.offsetHeight);
-      var over = (top + hgt - phoneTop) / hgt;
+      var over = (copyTop + copyHeight - phoneTop) / copyHeight;
       // A wide screen can place the phone beside the text at rest. Only
       // start fading the text after the visitor starts scrolling.
       var overlapFade = smooth01((over - 0.35) / 0.65) * smooth01(p / 0.1);
@@ -552,7 +712,7 @@
       // Upright screens open with the phone below the words, so it rises over all of them. Wide screens
       // open with the phone beside them, so the buttons stay on top there (never cut at rest), and on
       // short wide screens the headline does too.
-      var shortWide = !upright && canvas.clientHeight < 560;
+      var shortWide = !upright && height < 560;
       var foreground = staticFilm() || shortWide || (!upright && p < 0.02);
       var z = [foreground ? 3 : 1, foreground ? 3 : 1, !upright || foreground ? 3 : 1];
       for (var k = 0; k < copyParts.length; k++) {
@@ -568,35 +728,48 @@
     function sync() {
       if (staticFilm()) return;
       target = progress();
-      // Before the film is on screen (a refresh restoring the scroll) go straight there, no glide.
-      // The browser can also restore the scroll just after the first frame is up: snap that too.
-      var fresh = shown && window.performance && performance.now() - shownAt < 700 && Math.abs(target - cur) > 0.05;
-      if (target === cur) return;
-      if (!shown || fresh || Math.abs(target - cur) > 0.3) {
-        cur = target;
-        draw(cur);
-        fadeCopy(cur);
-        return;
-      }
-      if (!raf) raf = window.requestAnimationFrame(tick);
+      if (target !== cur) schedule();
     }
 
     function relayout() {
+      var still = staticFilm();
+      root.classList.toggle('motion', !still);
+      // Wait for CSS before choosing a cut. An unstyled canvas reports
+      // 300 × 150 even on a phone. ResizeObserver handles the first layout.
+      if (!still && getComputedStyle(stage).position !== 'sticky') return;
+      // A mobile toolbar can resize the viewport without resizing our
+      // 100lvh stage. Don't reset the playhead during that scroll.
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      var top = copyEl.offsetTop, ch = Math.max(1, copyEl.offsetHeight);
+      if (!still && sequence && width === w && height === h && copyTop === top && copyHeight === ch) {
+        sync();
+        return;
+      }
       if (raf) cancelAnimationFrame(raf);
       raf = last = 0;
-      root.classList.toggle('motion', !staticFilm());
-      cur = target = staticFilm() ? 0 : progress();
-      if (!staticFilm()) {
-        size();
+      width = w; height = h;
+      copyTop = top; copyHeight = ch;
+      cur = target = still ? 0 : progress();
+      if (still) {
+        if (sequence) sequence.stop();
+        sequence = null;
+        kind = '';
+        fadeCopy(0);
+      } else {
         pickKind();
-        draw(cur);
+        size();
+        schedule();
       }
-      fadeCopy(cur);
     }
 
     media.hidden = poster.complete && !poster.naturalWidth;
     poster.addEventListener('error', checkPoster);
     poster.addEventListener('load', checkPoster);
+    if ('ResizeObserver' in window) {
+      var layout = new ResizeObserver(relayout);
+      layout.observe(stage);
+      layout.observe(copyEl);
+    }
     relayout();
     window.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', relayout, { passive: true });

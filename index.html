@@ -35,6 +35,13 @@
         if (window.innerHeight >= 500 && !(navigator.connection && navigator.connection.saveData) &&
             (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
           root.classList.add('motion');
+          // Start the preview alongside the page so even the first swipe can scrub.
+          var cut = window.matchMedia && window.matchMedia('(max-aspect-ratio: 31/50)').matches ? 'port' : 'wide';
+          var url = '/assets/v5d/hero-frames/' + cut + '/preview.bin?v=1';
+          window.traversalPreview = {
+            url: url,
+            file: fetch(url).then(function (res) { return res.ok ? res.blob() : null; }).catch(function () { return null; })
+          };
         }
         var q = new URLSearchParams(window.location.search).get('device');
         if (q === 'iphone' || q === 'duo' || q === 'ipad' || q === 'all') {
@@ -474,7 +481,7 @@
     </div>
   </footer>
 
-  <script src="/assets/v5d/main.js?v=6" defer onerror="document.documentElement.classList.remove('motion')"></script>
+  <script src="/assets/v5d/main.js?v=7" defer onerror="document.documentElement.classList.remove('motion')"></script>
 <dialog class="notify-dialog" id="notify-dialog" aria-labelledby="notify-dialog-title">
   <button class="notify-close" type="button" data-notify-close aria-label="Close">×</button>
   <h2 id="notify-dialog-title">Get an email when Traversal launches</h2>
