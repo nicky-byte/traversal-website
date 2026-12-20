@@ -85,7 +85,7 @@
           "name": "Is there a Chrome Remote Desktop app for iPhone or iPad in the App Store?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The App Store listing for the Chrome Remote Desktop iOS app (ID 944025852) returned HTTP 404 when we checked on 2026-12-04, and a Google product expert confirmed in August 2026 that the app was removed. On iPhone and iPad you can only use the web app in Safari."
+            "text": "No. The old US listing (ID 944025852) returned HTTP 404 on December 20, 2026. You can still add the web app to your Home Screen in Safari."
           }
         },
         {
@@ -93,7 +93,7 @@
           "name": "Can you use Chrome Remote Desktop on iPhone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, through Safari. Sign in at remotedesktop.google.com/access, tap your computer and enter its PIN. Use Share, then Add to Home Screen, for full-screen mode. On Mac hosts, direct touch mode is unavailable, so the screen works like a trackpad."
+            "text": "Yes. Open Remote Access, sign in and choose a computer you already set up. Enter its PIN. On a Mac, slide a finger to move the pointer and tap to click."
           }
         },
         {
@@ -101,7 +101,7 @@
           "name": "Is Google Remote Desktop on iPhone the same as Chrome Remote Desktop?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Google’s remote desktop service is Chrome Remote Desktop at remotedesktop.google.com, and many people search for it as Google Remote Desktop or Google Chrome Remote Desktop. On iPhone it now works only as a web app in Safari and needs a Google account."
+            "text": "Yes. Google calls the service Chrome Remote Desktop. Opening the Google Chrome browser on your phone won’t show your computers automatically. You’ll find the list at remotedesktop.google.com/access."
           }
         },
         {
@@ -109,7 +109,7 @@
           "name": "Is the Chrome Remote Desktop iPhone app coming back?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Google has not announced any return of the native iOS app. As of December 2026, App Store ID 944025852 returns HTTP 404 and Google support threads direct iPhone users to the web app at remotedesktop.google.com."
+            "text": "We found no return date in Google’s iOS instructions. Google directs people who don’t have the app to the web version."
           }
         },
         {
@@ -117,7 +117,7 @@
           "name": "Why did Chrome Remote Desktop stop working well on iPhone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Google deprecated the native iOS app in favour of the web app in Safari, which has browser limits around full screen, Mac keyboard shortcuts and touch input on macOS hosts."
+            "text": "If the old app asks you to switch, Google has retired it. For the web app, use the Home Screen icon to hide the address bar. If taps miss buttons on the Mac, check where the mouse pointer is."
           }
         },
         {
@@ -125,7 +125,7 @@
           "name": "What is the best native iPhone alternative for controlling a Mac?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For free native Mac apps, try Ferry Remote Desktop, Sill or Remio Free. Traversal, which we make, is coming soon to the App Store as a Mac-only app planned at $39.99 once, with up to 120 fps and full 4:4:4 Sharp Text on your home network (4:2:0, up to 60 fps and at most 10 Mbps over Tailscale), an on-screen Mac keyboard and no Traversal relay."
+            "text": "Start with Ferry if your Mac already allows Screen Sharing. Sill can show just one app window. Remio Free also works with Windows and Linux. All three are available while Traversal is awaiting release."
           }
         }
       ]
@@ -160,109 +160,130 @@
   <h1>Chrome Remote Desktop iPhone and iOS app: how to use it now</h1>
   <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">December 7, 2026</time></span><span>Updated <time datetime="2026-12-20">December 20, 2026</time></span></p>
 
-  <p class="lede">Open <a href="https://remotedesktop.google.com/access">Chrome Remote Desktop in Safari</a>, sign in with the Google account you used on your computer, then select the computer and enter its PIN. Google <a href="https://support.google.com/chrome/thread/366984203/remote-desktop-not-showing-all-my-screens?hl=en">retired the iPhone and iPad app</a>, and its App Store listing (ID 944025852) returned HTTP 404 when we checked on 2026-12-04. The web app still works, including from a Home Screen icon, but on a <strong>Mac host</strong> it comes with input limits described below.</p>
+  <p class="lede">If you’ve already set up your computer, open <a href="https://remotedesktop.google.com/access">Chrome Remote Desktop in Safari</a> on your iPhone or iPad. Sign in with the same Google account, tap the computer and enter its PIN. Google <a href="https://support.google.com/chrome/thread/366984203/remote-desktop-not-showing-all-my-screens?hl=en">retired the iOS app</a>. Your saved computers are still available on the web.</p>
 
-  <h2>First time? Start at the computer</h2>
-  <p>On the Mac, Windows PC or Linux computer you want to control, open <a href="https://remotedesktop.google.com/access">Remote Access</a> in Chrome. Under <strong>Set up Remote Access</strong>, download and install the host software. Follow the prompts to grant permissions, name the computer and choose a PIN. Leave the computer awake and connected to the internet while you try the steps below.</p>
-  <p>If you see <strong>Generate Code</strong>, you’re on the page for <a href="https://support.google.com/chrome/answer/1649523?co=GENIE.Platform%3DDesktop&amp;hl=en">giving someone one-time support access</a>. Switch to Remote Access to set up your own computer.</p>
+  <p>Two details make the web version easier to use. <a href="#full-screen">Open it from a Home Screen icon</a> to hide Safari’s address bar. And if you’re controlling a Mac, <a href="#table-1">watch the mouse pointer</a> when you tap.</p>
+
+  <h2 id="computer">First time? Start at the computer</h2>
+  <p>If you’re already away from home and never enabled remote access, signing in on the phone alone won’t turn it on. You need to set up the computer first.</p>
+  <ol>
+    <li>On your Mac, Windows PC or Linux computer, open <a href="https://remotedesktop.google.com/access">Remote Access</a> in Chrome. Check which Google account is signed in, especially if you have both work and personal accounts.</li>
+    <li>Under <strong>Set up Remote Access</strong>, click the download button. Install the host software and follow the permission prompts.</li>
+    <li>Give the computer a name you’ll recognise on your phone. Choose a PIN for this computer. Leave it awake and connected to the internet.</li>
+  </ol>
+  <p><strong>Seeing Generate Code?</strong> That’s the page for <a href="https://support.google.com/chrome/answer/1649523?co=GENIE.Platform%3DDesktop&amp;hl=en">giving someone one-time support access</a>. Switch to <strong>Remote Access</strong> to set up repeat visits to your own computer.</p>
 
   <h2 id="connect">Connect from your iPhone or iPad in 4 steps</h2>
   <ol>
     <li>In Safari, go to <a href="https://remotedesktop.google.com/access">remotedesktop.google.com/access</a>. If the old app asks you to switch, you can go straight to this address.</li>
     <li>Sign in with the Google account you used for setup. Choose <strong>Remote Access</strong> in the menu if the list isn’t visible.</li>
     <li>Tap your computer’s name. If it’s grey or missing, <a href="/chrome-remote-desktop-on-iphone/computer-offline/">check the computer’s status</a>.</li>
-    <li>Enter the PIN you chose for this computer and tap the arrow. The desktop should appear on your screen.</li>
+    <li>Enter the PIN you chose for that computer and tap the arrow. This PIN is separate from the passcode that unlocks your iPhone.</li>
   </ol>
-  <p>When you finish, choose <strong>Disconnect</strong> from the options menu or close the tab.</p>
+  <p>Once the desktop appears, try something you can easily undo. On a Mac, move the pointer over the Apple logo in the menu bar and tap once. Tap again to close the menu. When you’re done, choose <strong>Disconnect</strong> from the options menu or close the tab.</p>
 
   <h2 id="full-screen">How do I get full screen without Safari’s address bar?</h2>
-  <p>Open the Remote Access page in Safari on each device where you want the shortcut. Google’s iOS help page calls this “the only way to view your remote desktop in full-screen”.</p>
+  <p>Google’s <a href="https://support.google.com/chrome/answer/1649523?co=GENIE.Platform%3DiOS&amp;hl=en">full-screen instructions</a> call for a Home Screen shortcut. Make one on each device where you want to use it. Start on the Remote Access page in Safari.</p>
   <ul>
-    <li><strong>On <a href="https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios">iPhone</a></strong>, tap Share or find Share in the Page Menu. Scroll to <strong>Add to Home Screen</strong>. If it’s missing, tap Edit Actions at the bottom of the list.</li>
-    <li><strong>On <a href="https://support.apple.com/guide/ipad/open-as-web-app-ipad8f1f7a29/ipados">iPad</a></strong>, tap Share, then View More if needed, and choose <strong>Add to Home Screen</strong>.</li>
+    <li><strong>On <a href="https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios">iPhone</a></strong>, tap <strong>Share</strong>. In the compact layout, open the Page Menu first. Scroll to <strong>Add to Home Screen</strong>. If it’s missing, tap <strong>Edit Actions</strong> at the bottom of the list and add it.</li>
+    <li><strong>On <a href="https://support.apple.com/guide/ipad/open-as-web-app-ipad8f1f7a29/ipados">iPad</a></strong>, tap <strong>Share</strong>, then <strong>View More</strong> if needed, and choose <strong>Add to Home Screen</strong>.</li>
   </ul>
-  <p>Turn on <strong>Open as Web App</strong> if the switch appears, then tap <strong>Add</strong>. Go back to your Home Screen and launch the new icon. Your existing Safari tab will still show the address bar.</p>
+  <p>Turn on <strong>Open as Web App</strong> if you see the switch, then tap <strong>Add</strong>. Now leave Safari and tap the new icon on your Home Screen. This last step is easy to miss. The tab you already had open will keep its address bar.</p>
 
   <h2 id="table-1">Why does a tap miss the button on my Mac?</h2>
-  <p>On a Mac or Linux computer, the phone acts like a trackpad. Slide one finger to position the pointer, then tap to click. Windows also supports direct touch. See <a href="/chrome-remote-desktop-on-iphone/right-click/">how to right-click, drag and scroll on iPhone or iPad</a>.</p>
+  <p>On a Mac or Linux computer, your iPhone acts like a trackpad. A tap clicks wherever the pointer is. If the pointer is on the other side of the screen, tapping a button directly can click something else entirely.</p>
+  <p>Try this with a folder in Finder. Slide one finger anywhere on the phone until the pointer rests on the folder. Lift your finger and tap with two fingers. The folder’s shortcut menu should open. Move the pointer outside the menu and tap once to close it.</p>
+  <p>Swipe with two fingers to scroll. To drag a window, position the pointer on its title bar, hold one finger until a grey circle appears, then slide. See <a href="/chrome-remote-desktop-on-iphone/right-click/">how to right-click, drag and scroll on iPhone or iPad</a> for more examples.</p>
 
   <h2 id="offline">What if my computer is missing or greyed out?</h2>
-  <p>For a missing name, check the Google account first. A grey name means the computer is unavailable. Use these <a href="/chrome-remote-desktop-on-iphone/computer-offline/">four checks for an offline computer</a> to narrow down whether the problem is on your phone, at the computer or on the network.</p>
-
-  <h2 id="ios-app">What happened to the Chrome Remote Desktop iOS app</h2>
-  <p>Google’s Chrome support community confirmed the deprecation directly, first in September 2025:</p>
   <ul>
-    <li><strong>Google Chrome Help thread (Sep 5, 2025):</strong> Chrome Community Manager Ellen T wrote that <em>“The iOS Chrome Remote Desktop app has been deprecated”</em> and pointed iOS users to remotedesktop.google.com (<a href="https://support.google.com/chrome/thread/366984203?hl=en&amp;msgid=371040809" rel="noopener">support.google.com/chrome/thread/366984203</a>, checked 2026-12-16).</li>
-    <li><strong>Google Chrome Help thread (Jan 27, 2026):</strong> 36 users marked “I have the same question” on missing the iOS app (<a href="https://support.google.com/chrome/thread/405236681/i-cannot-find-the-chrome-remote-desktop-at-the-apple-app-store?hl=en" rel="noopener">support.google.com/chrome/thread/405236681</a>, checked 2026-12-04).</li>
-    <li><strong>Google Chrome Help thread (Aug 16, 2026):</strong> A product expert reply confirmed: <em>“The App was removed deprecated/removed several months ago and is no longer available.”</em> (<a href="https://support.google.com/chrome/thread/459625610/chrome-remote-desktop-on-app-store-on-iphone-not-available?hl=en" rel="noopener">support.google.com/chrome/thread/459625610</a>, checked 2026-12-04).</li>
-    <li><strong>Dead App Store link:</strong> <code>https://apps.apple.com/us/app/chrome-remote-desktop/id944025852</code> returned HTTP 404 (“The page you’re looking for can’t be found”) on 2026-12-04.</li>
+    <li><strong>The list is empty.</strong> Check the Google account on both devices. Make sure the computer is set up under Remote Access. Generating a support code won’t add it to this list.</li>
+    <li><strong>The computer is grey.</strong> Google can list it but can’t offer a session. Check that the computer is awake and online. Switching networks on your phone won’t wake a sleeping Mac.</li>
+    <li><strong>Only your work computer fails.</strong> A managed account or network may restrict remote access. Ask your administrator before changing any settings.</li>
   </ul>
-  <p>If you still have the old app installed and it asks you to switch, use the web app steps above. Older instructions that send you to the App Store no longer work. Chrome Remote Desktop is not the only remote desktop app Mac owners have lost: our <a href="/discontinued-mac-remote-desktop-apps/">list of discontinued Mac remote desktop apps</a> covers Back to My Mac, Parallels Access, Remotix and others, with the official notices and what replaced each one.</p>
+  <p>These <a href="/chrome-remote-desktop-on-iphone/computer-offline/">four checks for an offline computer</a> can help you narrow the problem down to your phone, the computer or the network.</p>
+
+  <h2 id="ios-app">What happened to the Chrome Remote Desktop iOS app?</h2>
+  <p>The switch to the web app explains why older instructions send you to an App Store page that no longer opens. Google’s own help still mentions the app and then gives you a browser link. If you have the old icon and it asks you to switch, <a href="#connect">start with the browser link</a>.</p>
+  <ul>
+    <li>On September 5, 2025, Chrome community manager Ellen T <a href="https://support.google.com/chrome/thread/366984203?hl=en&amp;msgid=371040809" rel="noopener">confirmed the iOS app’s retirement</a> and directed people to the website.</li>
+    <li>In a <a href="https://support.google.com/chrome/thread/405236681/i-cannot-find-the-chrome-remote-desktop-at-the-apple-app-store?hl=en" rel="noopener">January 27, 2026 thread about the missing listing</a>, 36 people had marked the same question by December 4.</li>
+    <li>On August 16, 2026, a product expert in the <a href="https://support.google.com/chrome/thread/459625610/chrome-remote-desktop-on-app-store-on-iphone-not-available?hl=en" rel="noopener">Google Chrome Help community</a> confirmed the app had been removed.</li>
+    <li>The old US App Store address, <code>https://apps.apple.com/us/app/chrome-remote-desktop/id944025852</code>, returned HTTP 404 when we checked on December 4 and again on December 20, 2026.</li>
+  </ul>
+  <p>Looking for another app that disappeared from your Mac? Our <a href="/discontinued-mac-remote-desktop-apps/">list of discontinued Mac remote desktop apps</a> includes the official notices and replacements for Back to My Mac, Parallels Access and Remotix.</p>
 
   <h2 id="ipad">Chrome Remote Desktop on iPad</h2>
-  <p>The app Google removed was the iPhone and iPad app, so there is no Chrome Remote Desktop app for iPad in the App Store either. On an iPad you use the same web app in Safari at <code>remotedesktop.google.com/access</code>, with the same steps and the same Home Screen shortcut, so expect the same Mac host limits described below. If you want a native iPad app for your Mac, see the <a href="/best-remote-desktop-app-for-ipad/">best remote desktop apps for iPad with a Mac host</a> or our guide to <a href="/control-mac-from-ipad/">controlling a Mac from an iPad</a>.</p>
+  <p>The retired app covered both iPhone and iPad. On your iPad, open <a href="https://remotedesktop.google.com/access">Remote Access</a> in Safari and follow the same four steps. If you added the shortcut on your phone, you’ll still need to <a href="#full-screen">add it on the iPad</a>.</p>
+  <p>Before you take the iPad to a meeting, open the document you’ll use, scroll to the right page and try editing a line. If you need a native app for the keyboard or pointer, see our <a href="/best-remote-desktop-app-for-ipad/">comparison of remote desktop apps for iPad</a> or our guide to <a href="/control-mac-from-ipad/">controlling a Mac from an iPad</a>.</p>
 
-  <h2 id="mac-limits">What is limited on a Mac host from an iPhone browser</h2>
-  <p>Google documents several differences when the computer you are controlling runs macOS. Check these limits before relying on the web app.</p>
+  <h2 id="mac-limits">What’s limited when the computer is a Mac?</h2>
   <ul>
-    <li><strong>No direct touch mode on Mac hosts:</strong> Google’s iOS help page states that touch input modes are Windows only: <em>“If your remote device is a Mac or Linux, this option won’t be available.”</em> You use trackpad mode, as described above.</li>
-    <li><strong>Mac modifier and function keys:</strong> the iPhone and iPad on-screen keyboard has no Command, Option, Control, Esc or F1 to F12 keys. If your work depends on Mac shortcuts such as Command-Tab, test them before a trip, ideally with a hardware keyboard.</li>
-    <li><strong>No published frame rate or 4:4:4 colour mode, and audio complaints:</strong> Google publishes neither for Chrome Remote Desktop, and Chrome Help threads report choppy audio (48 “same question” marks, thread 387877540) and double-tap regressions on iOS and iPadOS (thread 471226679).</li>
-    <li><strong>Google account and session routing:</strong> for access to your own Mac, sign in with your Google account. Google coordinates the connection. The session can run directly or through a relay, as explained in <a href="https://support.google.com/chrome/a/answer/16364503?hl=en">Google’s network guide</a>.</li>
+    <li><strong>Touch input.</strong> Google offers direct touch for Windows. On a Mac or Linux computer, you’ll use the virtual trackpad. There’s no direct touch setting to turn on.</li>
+    <li><strong>Keyboard shortcuts.</strong> The standard iPhone and iPad software keyboards lack Mac keys such as Command, Option, Control, Esc and F1 to F12. If you rely on Command-Tab, test it with your hardware keyboard before a trip. If it switches iPad apps, try clicking the app in the Mac Dock instead.</li>
+    <li><strong>Picture and sound.</strong> Google’s iOS guide gives no frame rate or 4:4:4 colour setting. If you need audio, play a short clip on the remote computer and listen before relying on it. A <a href="https://support.google.com/chrome/thread/387877540/audio-quality-poor-when-using-chrome-remote-desktop?hl=en">report of choppy audio</a> drew 48 people with the same question. Another <a href="https://support.google.com/chrome/thread/471226679?hl=en">report describes a double-tap problem</a> on iPhone and iPad with host version 155. These reports describe individual setups.</li>
+    <li><strong>Accounts and connections.</strong> You’ll need your Google account to reach your own computer. Google coordinates the connection. The session can run directly or through a relay, as explained in <a href="https://support.google.com/chrome/a/answer/16364503?hl=en">Google’s network guide</a>.</li>
   </ul>
 
   <h2 id="alternatives">Practical alternatives for Mac owners on iPhone</h2>
-  <p>Keep the web app if it handles your usual tasks. If you want a native iPhone or iPad app for a Mac instead, these are the closest replacements. See the <a href="/alternatives/chrome-remote-desktop/">full Chrome Remote Desktop alternatives comparison</a> for more detail.</p>
+  <p>If you can open a file, make a change and close it comfortably in Safari, you may be all set. If one of those steps keeps tripping you up, choose an app based on that step. See the <a href="/alternatives/chrome-remote-desktop/">full Chrome Remote Desktop alternatives comparison</a> for more options.</p>
   <div class="table-wrap" role="region" aria-labelledby="alternatives" tabindex="0">
     <table>
       <thead>
         <tr>
-          <th scope="col">Replacement</th>
-          <th scope="col">Price</th>
-          <th scope="col">Mac host and account</th>
-          <th scope="col">Why pick it after Chrome Remote Desktop</th>
+          <th scope="col">App</th>
+          <th scope="col">US price</th>
+          <th scope="col">What you need</th>
+          <th scope="col">When to choose it</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <th scope="row"><strong>Ferry Remote Desktop</strong> (or <strong>Sill</strong>)</th>
-          <td><strong>Free</strong></td>
-          <td>No vendor account or vendor relay (Ferry needs no Mac helper; Sill is Apache-2.0 open source)</td>
-          <td>Closest $0 native iOS replacements for Mac owners who do not want to pay</td>
+          <th scope="row"><a href="https://ferryremote.com/en/">Ferry Remote Desktop</a></th>
+          <td>Free</td>
+          <td>Screen Sharing on your Mac. No extra Mac helper, Ferry account or Ferry relay.</td>
+          <td>You want a native app on the phone and can turn on Screen Sharing.</td>
         </tr>
         <tr>
-          <th scope="row"><strong>Remio Free</strong></th>
-          <td><strong>Free</strong> (Pro optional)</td>
-          <td>No account on the free tier, encrypted relay fallback; Mac, Windows and Linux</td>
-          <td>Free replacement if you also need Windows or Linux hosts and access away from home without a VPN</td>
+          <th scope="row"><a href="https://github.com/Saffsanity/sill">Sill</a></th>
+          <td>Free, open source under Apache 2.0</td>
+          <td>Sill for Mac. No Sill account or relay.</td>
+          <td>You want to work in a single Mac window on the phone.</td>
         </tr>
         <tr>
-          <th scope="row"><strong>Traversal: Remote Desktop</strong> (coming soon)</th>
-          <td>Planned $7.99/mo or $39.99 once</td>
-          <td>Free Traversal Host (macOS 14+), no vendor account, no vendor relay (Tailscale away from home)</td>
-          <td>Native iPhone and iPad app with up to 120 fps and full 4:4:4 Sharp Text on your home network, Mac audio, Mac keys (esc, F1 to F12), Trackpad Mode and a two-way image clipboard</td>
+          <th scope="row"><a href="https://remio.net/">Remio Free</a></th>
+          <td>Free, optional Pro plan</td>
+          <td>Remio Host on Mac, Windows or Linux. No account required.</td>
+          <td>You need more than one operating system, or want an encrypted relay if you can’t connect directly from outside your home.</td>
+        </tr>
+        <tr>
+          <th scope="row">Traversal (coming soon)</th>
+          <td>Planned at $7.99 a month or $39.99 once</td>
+          <td>Free Traversal Host on macOS 14 or later. No Traversal account or relay.</td>
+          <td>You want an on-screen Mac keyboard with Esc and F1 to F12, sound from the Mac and a clipboard for images in both directions.</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p class="verified">Checked 2026-12-04. Traversal is not on the App Store yet; away from home over Tailscale it is limited to 4:2:0, up to 60 fps and at most 10 Mbps. If you also control Windows or Linux PCs from your iPhone, pick Remio Free, Jump Desktop ($14.99 once on iOS) or RustDesk (free), because Traversal is Mac-host only.</p>
+  <p>We make Traversal, which is awaiting its App Store release. On compatible devices at home, it supports up to 120 fps and full 4:4:4 colour with Sharp Text. Over <a href="/tailscale-mac-and-iphone-setup/">Tailscale</a>, video uses 4:2:0 colour at up to 60 fps and 10 Mbps.</p>
+  <p class="verified">For a Windows or Linux PC, consider Remio Free, <a href="https://apps.apple.com/us/app/jump-desktop-rdp-vnc-fluid/id364876095">Jump Desktop</a> ($14.99 once on iOS) or RustDesk (free). Traversal only controls Macs. We checked the original comparison on December 4, 2026.</p>
 
   <h2>Frequently asked questions</h2>
   <section class="qa">
     <h3>Is there a Chrome Remote Desktop app for iPhone or iPad in the App Store?</h3>
-    <p>No. The App Store listing for the Chrome Remote Desktop iOS app (ID 944025852) returned HTTP 404 when we checked on 2026-12-04, and a Google product expert confirmed in August 2026 that the app was removed. On iPhone and iPad you can only use the web app in Safari.</p>
+    <p>No. The old US listing (ID 944025852) returned HTTP 404 on December 20, 2026. You can still add the web app to your Home Screen in Safari.</p>
     <h3>Can you use Chrome Remote Desktop on iPhone?</h3>
-    <p>Yes, through Safari. Sign in at remotedesktop.google.com/access, tap your computer and enter its PIN. Use Share, then Add to Home Screen, for full-screen mode. On Mac hosts, direct touch mode is unavailable, so the screen works like a trackpad.</p>
+    <p>Yes. Open <a href="https://remotedesktop.google.com/access">Remote Access</a>, sign in and choose a computer you already set up. Enter its PIN. On a Mac, slide a finger to move the pointer and tap to click.</p>
     <h3>Is Google Remote Desktop on iPhone the same as Chrome Remote Desktop?</h3>
-    <p>Yes. Google’s remote desktop service is Chrome Remote Desktop at remotedesktop.google.com, and many people search for it as Google Remote Desktop or Google Chrome Remote Desktop. On iPhone it now works only as a web app in Safari and needs a Google account.</p>
+    <p>Yes. Google calls the service Chrome Remote Desktop. Opening the Google Chrome browser on your phone won’t show your computers automatically. You’ll find the list at <a href="https://remotedesktop.google.com/access">remotedesktop.google.com/access</a>.</p>
     <h3>Is the Chrome Remote Desktop iPhone app coming back?</h3>
-    <p>Google has not announced any return of the native iOS app. As of December 2026, App Store ID 944025852 returns HTTP 404 and Google support threads direct iPhone users to the web app at remotedesktop.google.com.</p>
+    <p>We found no return date in Google’s iOS instructions. Google directs people who don’t have the app to the web version.</p>
     <h3>Why did Chrome Remote Desktop stop working well on iPhone?</h3>
-    <p>Google deprecated the native iOS app in favour of the web app in Safari, which has browser limits around full screen, Mac keyboard shortcuts and touch input on macOS hosts.</p>
+    <p>If the old app asks you to switch, Google has retired it. For the web app, use the Home Screen icon to hide the address bar. If taps miss buttons on the Mac, check where the mouse pointer is.</p>
     <h3>What is the best native iPhone alternative for controlling a Mac?</h3>
-    <p>For free native Mac apps, try Ferry Remote Desktop, Sill or Remio Free. Traversal, which we make, is coming soon to the App Store as a Mac-only app planned at $39.99 once, with up to 120 fps and full 4:4:4 Sharp Text on your home network (4:2:0, up to 60 fps and at most 10 Mbps over Tailscale), an on-screen Mac keyboard and no Traversal relay.</p>
+    <p>Start with Ferry if your Mac already allows Screen Sharing. Sill can show just one app window. Remio Free also works with Windows and Linux. All three are available while Traversal is awaiting release.</p>
   </section>
-  <p class="verified">Checked <a href="https://support.google.com/chrome/answer/1649523?co=GENIE.Platform%3DiOS&amp;hl=en">Google’s setup and full-screen instructions</a> and Apple’s Safari steps on December 18, 2026.</p>
+  <p class="verified">Checked <a href="https://support.google.com/chrome/answer/1649523?co=GENIE.Platform%3DiOS&amp;hl=en">Google’s setup and full-screen instructions</a> and Apple’s Safari steps on December 20, 2026.</p>
 
   <section class="related">
     <h2>Other ways to control a Mac</h2>

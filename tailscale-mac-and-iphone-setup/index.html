@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Set up Tailscale on Mac and iPhone in 3 steps | December 2026</title>
 <meta name="author" content="Calotă Cristiana">
-<meta name="description" content="Detailed walkthrough: install Tailscale on macOS and iOS, verify both devices in your tailnet, test on 5G and fix common snags.">
+<meta name="description" content="Install Tailscale on Mac and iPhone, find the Mac’s 100.x address and test a remote desktop over 5G. See what to check if the Mac is online but won’t open.">
 <link rel="canonical" href="https://usetraversal.app/tailscale-mac-and-iphone-setup/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
 <meta property="og:title" content="Set up Tailscale on Mac and iPhone in 3 steps | December 2026">
-<meta property="og:description" content="Detailed walkthrough: install Tailscale on macOS and iOS, verify both devices in your tailnet, test on 5G and fix common snags.">
+<meta property="og:description" content="Install Tailscale on Mac and iPhone, find the Mac’s 100.x address and test a remote desktop over 5G. See what to check if the Mac is online but won’t open.">
 <meta property="og:url" content="https://usetraversal.app/tailscale-mac-and-iphone-setup/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-20">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -54,10 +54,10 @@
     {
       "@type": "Article",
       "headline": "How do I set up Tailscale on my Mac and iPhone?",
-      "description": "Detailed walkthrough: install Tailscale on macOS and iOS, verify both devices in your tailnet, test on 5G and fix common snags.",
+      "description": "Install Tailscale on Mac and iPhone, find the Mac’s 100.x address and test a remote desktop over 5G. See what to check if the Mac is online but won’t open.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "mainEntityOfPage": "https://usetraversal.app/tailscale-mac-and-iphone-setup/",
       "author": {
         "@type": "Person",
@@ -105,48 +105,61 @@
 <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Tailscale Mac and iPhone setup</span></nav>
   <h1>How do I set up Tailscale on my Mac and iPhone?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
 
-  <p class="lede">Test your Mac from your iPhone over cellular while you are still at home. If you can open the desktop with Wi-Fi off on your phone, you have verified that the two devices can communicate outside your home network.</p>
+  <p class="lede">The best place to test a remote connection is right beside your Mac. Turn off Wi-Fi on your iPhone and try opening Finder over cellular. If the Mac asks you to grant a permission, you’re still there to click it.</p>
 
-  <p>To reach just the Mac, you can skip the exit node setting. <a href="/tailscale-mac-and-iphone-setup/exit-node/">Which Tailscale route do I need?</a> explains when to change that setting.</p>
+  <p>Tailscale gives your devices a private network called a <em>tailnet</em>. It lets your iPhone reach the Mac from another network. You’ll still need a <a href="https://tailscale.com/docs/how-to/connect-to-devices">service running on the Mac</a> and an app on your phone to see the desktop. You can try the steps below today with Mac Screen Sharing and a compatible viewer.</p>
+  <p>You can leave the exit node setting alone. You only need one to route other internet traffic through another device. See <a href="/tailscale-mac-and-iphone-setup/exit-node/">which Tailscale route to use</a> if that’s your goal.</p>
 
-  <h2>Step 1: Install Tailscale on your Mac</h2>
+  <h2 id="mac">1. Install Tailscale on your Mac</h2>
   <ol>
-    <li>Download Tailscale from the Mac App Store or the standalone installer at <a href="https://tailscale.com/download/mac" rel="noopener">tailscale.com/download/mac</a>. Choose <a href="https://tailscale.com/docs/concepts/macos-variants">one macOS version</a>. Enable Tailscale at login and remember that a restart may still require someone to sign in on the Mac.</li>
-    <li>Sign in with Apple, Google, GitHub or Microsoft to create your private tailnet.</li>
-    <li>Click the Tailscale icon in the Mac menu bar and verify it says <strong>Connected</strong> and shows a <code>100.x.y.z</code> Tailscale IP next to your Mac's name.</li>
+    <li>Download <a href="https://tailscale.com/download/mac" rel="noopener">Tailscale for Mac</a>. Tailscale recommends the standalone installer. The Mac App Store version also works. <a href="https://tailscale.com/docs/concepts/macos-variants">Install only one version</a>.</li>
+    <li>Open Tailscale and follow the prompts to add its VPN configuration. Sign in with an account you can also use on the phone, such as Apple, Google, GitHub or Microsoft. Tailscale offers a <a href="https://tailscale.com/pricing">free plan for personal use</a>.</li>
+    <li>Click the Tailscale icon in the Mac menu bar. Once connected, look under <strong>This Device</strong> and note the <a href="https://tailscale.com/docs/concepts/ip-and-dns-addresses?tab=macos">Mac’s Tailscale IP address</a>. It usually starts with <code>100.</code> and has four groups of numbers.</li>
+  </ol>
+  <p>Set Tailscale to open at login. Leave the Mac on power and check its <a href="/problems/mac-going-to-sleep/">sleep settings</a>. After a restart, someone may need to sign in on the Mac before the Tailscale app starts again.</p>
+
+  <h2 id="iphone">2. Join the same network on your iPhone or iPad</h2>
+  <ol>
+    <li>Install <a href="https://apps.apple.com/us/app/tailscale/id1470499037">Tailscale from the App Store</a>. Open the app and tap <strong>Get Started</strong>. Allow iOS to add the VPN configuration when prompted.</li>
+    <li>Tap <strong>Log in</strong>. Choose the same sign-in method and the same account as on the Mac. If you have access to several tailnets, choose the one with your Mac in it.</li>
+    <li>Turn on the connection. Look for your Mac in the device list. Match its address to the number you just found on the Mac. Each device has its own address, so the one at the top for your iPhone won’t work here.</li>
+  </ol>
+  <p>If you see only the phone, check which account each device is using before you change any Mac settings. The <strong>Machines</strong> page in the Tailscale admin console also lists the names and addresses of devices in your tailnet.</p>
+
+  <h2 id="test">3. Test the connection over cellular</h2>
+  <p>First open your desktop once on home Wi-Fi. For a free setup, follow <a href="/control-mac-from-iphone/#free">the Screen Sharing steps for iPhone</a>. This checks that the Mac accepts your login. End that session so the next connection starts from scratch.</p>
+  <ol>
+    <li>Leave the Mac online. On the iPhone, open <strong>Settings → Wi-Fi</strong> and turn Wi-Fi off. Check for 5G or LTE and make sure Tailscale is still connected. With a Wi-Fi-only iPad, use a phone hotspot on a different network from the Mac.</li>
+    <li>On the Mac, open the <a href="https://tailscale.com/blog/macos-notch-escape">Tailscale window</a>. Select the phone or iPad and choose <strong>Ping</strong>. A reply tells you the two Tailscale apps can reach each other. You still need to test the screen.</li>
+    <li>In your iPhone viewer, add a connection using the Mac’s <code>100.x.y.z</code> address. Enter the actual numbers from step 1. If your viewer lists Tailscale devices, as <a href="https://ferryremote.com/en/">Ferry</a> can, you can choose the Mac there. A local address such as <code>192.168.1.20</code> is for the home network.</li>
+    <li>Sign in with the Mac account you allowed in Screen Sharing. Open a Finder window and switch folders. You should see the file list change on your phone. Disconnect, wait until the Mac display turns off and try again. That second attempt can catch a sleep problem before you travel.</li>
   </ol>
 
-  <h2>Step 2: Install Tailscale on your iPhone or iPad</h2>
+  <h3 id="traversal">If you’re using the Traversal preview</h3>
+  <p>The <a href="/download/#ios">iPhone and iPad app is awaiting release</a>. If you have a preview build, leave Tailscale running on both devices while you pair at home. Traversal uses its own Mac helper, so you can leave Apple Screen Sharing off for this method.</p>
   <ol>
-    <li>Install Tailscale from the iOS App Store.</li>
-    <li>Sign in with the <strong>exact same identity provider and email</strong> you used on the Mac.</li>
-    <li>Tap <strong>Allow</strong> when iOS asks to add the Tailscale VPN configuration, then toggle the main switch to <strong>Active</strong>.</li>
-    <li>Look at the device list inside the Tailscale iOS app: your Mac must appear in that list with a green status dot.</li>
+    <li>Install the free <a href="/download/#mac">Traversal Host</a> on macOS 14 or later. Allow Screen Recording and Accessibility and turn on <strong>Keep Mac awake for remote access</strong>.</li>
+    <li>On the same Wi-Fi, <a href="/getting-started/">scan the QR code on the Mac</a> in a matching preview build, or select the nearby Mac and enter the PIN it shows. Open the desktop once.</li>
+    <li>Disconnect, switch to cellular, then tap the paired Mac on Home. The preview tries saved addresses automatically. In older builds with <strong>Connect by Address</strong>, enter the Tailscale address from step 1. Some versions of the Mac helper also list it under <strong>Address</strong>.</li>
   </ol>
+  <p>A successful session proves that you can get in from outside your home. The preview can also connect directly over the internet. To test Tailscale specifically, use the Ping check above or connect to the Mac’s Tailscale address in a viewer that accepts it.</p>
 
-  <h2>Step 3: Pair Traversal at home, then test on cellular</h2>
-  <ol>
-    <li>With both devices on home Wi-Fi, install free Traversal Host on your Mac (macOS 14+), allow Screen Recording and Accessibility, and pair your iPhone with the PIN.</li>
-    <li>In <a href="/download/#mac">Traversal Host</a>, turn on <strong>Keep Mac awake for remote access</strong>. Under <strong>Address</strong>, note the Mac’s Tailscale address. The local Wi-Fi address only works on that network.</li>
-    <li>Turn off Wi-Fi on your iPhone, confirm that you have cellular data and that Tailscale is active, then open Traversal. Choose <strong>Connect by Address</strong> and enter the Mac’s Tailscale address. Check that you can see the screen and open a Finder window.</li>
-    <li>Leave your Mac plugged into power with automatic sleep disabled (<a href="/problems/mac-going-to-sleep/">sleep settings guide</a>).</li>
-  </ol>
-
-  <h2>What to check if the cellular test fails</h2>
-  <p>First reconnect to home Wi-Fi. If you cannot open the desktop there either, check Traversal Host, pairing and Mac permissions using the <a href="/problems/mac-remote-desktop-cant-connect/">connection checklist</a>. If local access works, check the Tailscale device list on cellular and look for these common issues.</p>
+  <h2 id="trouble">What to check if the cellular test fails</h2>
   <ul>
-    <li><strong>Expired device key.</strong> Before travelling, check both devices in the Tailscale admin console. If a key will expire during the trip, reauthenticate that device before leaving. New domains default to 180 days, but your settings may differ. See <a href="https://tailscale.com/docs/features/access-control/key-expiry">Tailscale’s key expiry instructions</a>.</li>
-    <li><strong>Conflicting VPNs.</strong> If you also use another VPN, check whether Tailscale is still connected. Follow your organisation’s network policy on managed devices.</li>
+    <li><strong>The Mac won’t open on Wi-Fi either.</strong> Check the service you chose. For Screen Sharing, look at the allowed users. For Traversal, check the helper, pairing and Mac permissions in the <a href="/problems/mac-remote-desktop-cant-connect/">connection checklist</a>.</li>
+    <li><strong>Tailscale disconnects as soon as Wi-Fi goes off.</strong> On your phone, check whether another VPN has taken over. In Tailscale, tap your profile picture and look at <a href="https://tailscale.com/docs/features/client/ios-vpn-on-demand">VPN On Demand</a>. A cellular rule set to <strong>Never</strong> can immediately disconnect you. On a managed device, follow your organisation’s network policy.</li>
+    <li><strong>A device that worked yesterday asks for a login.</strong> Check both devices’ key expiry dates before you travel. The default for new domains is 180 days, though your settings may differ. If either key will expire while you’re away, <a href="https://tailscale.com/docs/features/access-control/key-expiry">reauthenticate that device</a> while you’re still beside it.</li>
+    <li><strong>Ping gets a reply but the desktop won’t open.</strong> Check that the viewer is calling the Mac’s address and that the Mac still allows your user to connect. A <a href="https://tailscale.com/docs/reference/troubleshooting/network-configuration/tcp-connection-two-devices">Tailscale ping</a> can succeed even when a particular service is unreachable.</li>
   </ul>
 
   <h2>Frequently asked questions</h2>
   <section class="qa">
     <h3>Should I use the Mac App Store version or standalone version of Tailscale?</h3>
-    <p>Both work with Traversal Host. The Mac App Store manages updates for its version. The standalone app manages its own updates. Install only one version at a time.</p>
+    <p>Start with the standalone version if you’re setting up a new Mac. It manages its own updates. If you already have the Mac App Store version working, you can keep it and let the store handle updates. Both can connect to Traversal Host.</p>
     <h3>Do I have to leave Tailscale running on my iPhone all day?</h3>
-    <p>No. Leave Tailscale running on your Mac at home; on your iPhone you only need to toggle Tailscale on right before opening Traversal away from home (or set iOS VPN On Demand in Tailscale settings).</p>
+    <p>No. Keep it running on the Mac at home. On the iPhone you can switch it on just before you connect, or use VPN On Demand to connect automatically when you leave home Wi-Fi.</p>
   </section>
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>

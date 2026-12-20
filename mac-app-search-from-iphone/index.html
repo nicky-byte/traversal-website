@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Search Mac apps from iPhone remote desktop</title>
+<title>How to search for Mac apps from your iPhone or iPad</title>
 <meta name="author" content="Calotă Cristiana">
-<meta name="description" content="Find and launch any installed Mac application from your iPhone or iPad with Traversal Remote Desktop's built-in app search.">
+<meta name="description" content="Use Search Apps in Traversal to open Activity Monitor, pin a shortcut to your Home Dock and find a missing Mac window from your iPhone or iPad.">
 <link rel="canonical" href="https://usetraversal.app/mac-app-search-from-iphone/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Search Mac apps from iPhone remote desktop">
-<meta property="og:description" content="Find and launch any installed Mac application from your iPhone or iPad with Traversal Remote Desktop's built-in app search.">
+<meta property="og:title" content="How to search for Mac apps from your iPhone or iPad">
+<meta property="og:description" content="Use Search Apps in Traversal to open Activity Monitor, pin a shortcut to your Home Dock and find a missing Mac window from your iPhone or iPad.">
 <meta property="og:url" content="https://usetraversal.app/mac-app-search-from-iphone/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-20">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -53,11 +53,11 @@
     },
     {
       "@type": "Article",
-      "headline": "Search your Mac's apps from your iPhone remote desktop",
-      "description": "Find and launch any installed Mac application from your iPhone or iPad with Traversal Remote Desktop's built-in app search.",
-      "image": "https://usetraversal.app/assets/media/og-hero.jpg",
+      "headline": "How to open a Mac app from your iPhone",
+      "description": "Use Search Apps in Traversal to open Activity Monitor, pin a shortcut to your Home Dock and find a missing Mac window from your iPhone or iPad.",
+      "image": "https://usetraversal.app/assets/media/guides/traversal-iphone-home-connected.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "mainEntityOfPage": "https://usetraversal.app/mac-app-search-from-iphone/",
       "author": {
         "@type": "Person",
@@ -104,47 +104,66 @@
 
 <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Search Mac apps from iPhone</span></nav>
-  <h1>Search your Mac's apps from your iPhone remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <h1>How to open a Mac app from your iPhone</h1>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
 
-  <p class="lede">To open an app that is missing from your Mac’s Dock, use <strong>Search Apps</strong> in Traversal. Start typing its name on your iPhone and tap the matching icon. The app opens on the Mac you selected.</p>
+  <p class="lede">You can hear your Mac’s fan from the sofa. Which app is keeping it busy? Open Search Apps in Traversal and type <strong>act mon</strong>. That’s enough to find it on a Mac set to English.</p>
 
-  <figure>
-    <img src="/assets/media/close-menu.webp" width="900" height="1000" alt="Traversal's menu open over the Mac: More, Search Apps, Keyboard, Touch Mode, Desktops, Home and Mac Controls." loading="lazy" decoding="async">
-    <figcaption>Search Apps sits directly inside Traversal's in-session Controls menu alongside Keyboard, Desktops and Mac Controls.</figcaption>
-  </figure>
+  <p>These steps show the preview of Traversal for iPhone and iPad, coming soon to the App Store. You’ll need <a href="/getting-started/">a paired Mac</a> running Traversal Host.</p>
 
-  <h2>Open Activity Monitor from your phone</h2>
+  <h2 id="find">Open Activity Monitor</h2>
   <ol>
-    <li>On Traversal Home, swipe to the Mac you want to check. Tap the search button beside its Dock. If you already have that Mac open full screen, tap the floating Controls button and choose <strong>Search Apps</strong>.</li>
-    <li>Type <strong>Activity</strong> and select Activity Monitor. Use the app name as it appears on the Mac if your Mac uses a different language.</li>
-    <li>In the Mac window, select CPU to see busy processes. If the columns are too small, pinch to zoom in and switch to Trackpad Mode for more precise clicks.</li>
+    <li>On Traversal Home, check the Mac’s name above the picture. Tap the magnifying glass beside its Dock.</li>
+    <li>Type <strong>act mon</strong> in the search field. You can use the start of each word. If your Mac uses a different language, try the name you see in Finder.</li>
+    <li>Tap <strong>Activity Monitor</strong> in the results. Traversal opens the Mac desktop full screen and asks the Mac to bring the app forward.</li>
+    <li>Click <strong>CPU</strong> in Activity Monitor, then click the <strong>% CPU</strong> heading to <a href="https://support.apple.com/guide/activity-monitor/-actmntr1001/mac">sort the processes</a>. If the smallest numbers appear first, click the arrow in the heading to reverse the order.</li>
   </ol>
 
-  <h2>Why an app or window might be missing</h2>
-  <ul>
-    <li><strong>The app installed on your other Mac.</strong> Return to Home and check the preview. Each <a href="/several-macs-one-app/">paired Mac</a> has its own apps and Dock.</li>
-    <li><strong>You searched for a document.</strong> Open Finder on the Mac and use <a href="/shortcuts/finder/">Command + F</a> to search for a file. Search Apps is for launching applications.</li>
-    <li><strong>The app is open on another desktop.</strong> Choose <a href="/mac-spaces-from-iphone/">Desktops</a> in Controls to look for an existing window or full-screen Space.</li>
-  </ul>
+  <figure class="walkthrough phone">
+    <img src="/assets/media/guides/traversal-iphone-home-connected.jpg" width="720" height="1048" alt="Traversal Home showing a connected MacBook Pro and a magnifying glass to the right of three Dock icons." loading="lazy" decoding="async">
+    <figcaption>The magnifying glass searches the Mac named at the top. Tap that name to switch Macs.</figcaption>
+  </figure>
 
-  <h2>Frequently asked questions</h2>
+  <p>Already looking at the Mac full screen? Open the three-dot menu and tap the magnifying glass for <strong>Search Apps</strong>. On iPhone Duo you can also tap the magnifying glass in the side Dock. For a closer look at the numbers, open <strong>Display</strong> in the menu and choose <strong>Zoom In</strong>. Choose <strong>Actual Size</strong> to zoom back out.</p>
+
+  <h2 id="pin">Put the app on your Home Dock</h2>
+  <p>If you often check Activity Monitor, save yourself the typing next time.</p>
+  <ol>
+    <li>Open Search Apps again and enter a few letters. Pins only appear after you start typing.</li>
+    <li>Tap the pin beside the app’s name. Tapping the name itself opens the app.</li>
+    <li>Close search and look in <a href="/mac-dock-on-iphone/">Traversal’s Home Dock</a>. To remove your shortcut, repeat the search and tap the filled pin.</li>
+  </ol>
+  <p>You can pin up to six apps per Mac in Traversal. This leaves the actual Dock on your Mac unchanged. An app that already has a permanent place in the Mac’s Dock doesn’t need a pin or count toward the six.</p>
+
+  <h2 id="keyboard">Use a keyboard instead</h2>
+  <p>On Home, press <kbd>Command</kbd> + <kbd>F</kbd> on a connected keyboard and type part of the name. The best match is highlighted. Press <kbd>Return</kbd> to launch it, use the arrow keys to choose a different result, or press <kbd>Escape</kbd> to close search.</p>
+  <p>If the onscreen keyboard disappears when you scroll, tap the search field or the keyboard button. Your search stays in place.</p>
+
+  <h2 id="missing">When the app or window is missing</h2>
   <section class="qa">
-    <h3>Does Mac app search work on iPhone Duo too?</h3>
-    <p>Yes. Folded on an iPhone Duo, Traversal places your Mac Dock and app search side by side next to your live Mac picture.</p>
+    <h3>I see “Loading apps”</h3>
+    <p>Leave search open while the Mac sends its list. Names can arrive before icons. If you see the name you want, you can tap it right away.</p>
+    <h3>I see “No matching apps”</h3>
+    <p>Check which of your <a href="/several-macs-one-app/">paired Macs</a> you’re searching. Clear the query and try a shorter word. To check for an app you just installed, connect to the Mac and reopen search so Traversal can refresh its saved list.</p>
+    <p>Traversal Host checks Spotlight and the Mac’s Applications folders. It skips background helpers and uninstallers. If an app lives on an external drive, check that the drive is connected and that Finder can open the app.</p>
+    <h3>I found the app, but my window is missing</h3>
+    <p>Open the Mac app’s <strong>Window</strong> menu if it has one. The window you want may be in another <a href="/mac-spaces-from-iphone/">macOS Space</a>. To see the Mac’s windows and Spaces, open the three-dot menu and choose <strong>Mac Controls</strong>, then <strong>Mission Control</strong>. If you created a separate desktop in Traversal, check <strong>Desktops</strong> in the same three-dot menu.</p>
+    <h3>Can I search for a document?</h3>
+    <p>Search Apps looks up applications. Open Finder on the Mac and use <a href="/shortcuts/finder/">Command + F</a> there to find a document. The same shortcut does a different job on Traversal Home.</p>
   </section>
+
   <section class="related">
-    <h2>Related Mac remote desktop guides</h2>
+    <h2>After you open an app</h2>
     <ul>
-      <li><a href="/mac-dock-on-iphone/">Your Mac's Dock on your iPhone</a></li>
-      <li><a href="/control-mac-from-iphone/">Control a Mac from an iPhone</a></li>
-      <li><a href="/mac-spaces-from-iphone/">Switch Mac desktops (Spaces) from iPhone</a></li>
+      <li><a href="/use-iphone-as-mouse-for-mac/">Click small controls using Trackpad Mode</a></li>
+      <li><a href="/mac-spaces-from-iphone/">Switch Mac desktops from your iPhone</a></li>
+      <li><a href="/control-mac-from-iphone/">Control your Mac from an iPhone</a></li>
     </ul>
   </section>
 
   <section class="cta">
-    <h2>Leave your Mac at home. Use it anyway.</h2>
-    <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
+    <h2>Get the iPhone and iPad launch email</h2>
+    <p>You can install Traversal Host for Mac now. Planned US pricing for mobile access is $7.99 a month or $39.99 once.</p>
     <div class="actions">
       <a class="btn" href="/download/#notify">Get notified at launch</a>
       <a href="/download/#mac">Get the Mac helper</a>

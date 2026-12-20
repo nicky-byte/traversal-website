@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://usetraversal.app/control-mac-from-iphone/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-02">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-20">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -62,7 +62,7 @@
       "description": "Start with free Mac Screen Sharing on Wi-Fi. Follow the iPhone setup steps, fix a missing Mac and test access away from home with Tailscale.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-02",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "mainEntityOfPage": "https://usetraversal.app/control-mac-from-iphone/",
       "author": {
         "@type": "Person",
@@ -110,170 +110,194 @@
 <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Control a Mac from an iPhone</span></nav>
   <h1>How do I control my Mac from an iPhone?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-02">2 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-02">2 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
 
-  <p class="lede">To see and control your Mac from an iPhone on the same Wi-Fi, turn on Screen Sharing on the Mac and connect with a compatible iPhone app such as Ferry. To connect from elsewhere, set up remote access before you leave. You’ll need the Mac awake for both methods.</p>
+  <p class="lede">To see and control your Mac from an iPhone, turn on Screen Sharing on the Mac and open Ferry on your phone. You can try it free on your home Wi-Fi. If you’ll need that Mac from a train or hotel, test it on cellular while you’re still at your desk.</p>
   <details class="contents">
     <summary>On this page</summary>
     <nav aria-label="On this page">
       <ul>
-        <li><a href="#free">Free setup on Wi-Fi</a></li>
-        <li><a href="#options">Connection options</a></li>
-        <li><a href="#setup">Pairing</a></li>
-        <li><a href="#away">Away from home</a></li>
-        <li><a href="#typing">Mac keyboard</a></li>
-        <li><a href="#trackpad">Trackpad</a></li>
-        <li><a href="#limits">Limitations</a></li>
+        <li><a href="#free">Connect for free on Wi-Fi</a></li>
+        <li><a href="#missing">Find a missing Mac or fix a failed sign-in</a></li>
+        <li><a href="#away">Test access away from home</a></li>
+        <li><a href="#options">Compare three ways to control a Mac</a></li>
+        <li><a href="#setup">Pair the Traversal preview</a></li>
+        <li><a href="#typing">Type and use Mac shortcuts</a></li>
+        <li><a href="#trackpad">Move the pointer and right-click</a></li>
+        <li><a href="#limits">Check Traversal’s limits</a></li>
       </ul>
     </nav>
   </details>
+
   <h2 id="free">Connect for free on your home Wi-Fi</h2>
+  <p>Open a Finder window on the Mac and leave it there. Once the window appears on your phone, you’ll try switching folders from the iPhone. That checks both the picture and the controls.</p>
   <ol>
-    <li><strong>On your Mac,</strong> open <strong>System Settings → General → Sharing</strong> and turn on <strong>Screen Sharing</strong>. Click the info button beside it. Under “Allow access for”, choose “Only these users” and make sure your Mac account is listed.</li>
-    <li><strong>On your iPhone,</strong> connect to the same Wi-Fi and open <a href="https://ferryremote.com/en/">Ferry Remote Desktop</a>. Allow local network access so the app can find nearby computers. Choose your Mac, then sign in with the username and password you use on that Mac.</li>
-    <li><strong>Test control.</strong> In Finder, select a file and try opening it. If the Mac doesn’t appear, make sure neither device is on an isolated guest network. If you can’t enable Screen Sharing, check <a href="/problems/mac-screen-sharing-not-working/">Remote Management and sharing permissions</a>.</li>
+    <li>On your Mac, open <strong>System Settings → General → Sharing</strong>. Click the info button beside <strong>Screen Sharing</strong> and turn it on.</li>
+    <li>Under <strong>Allow access for</strong>, choose <strong>Only these users</strong>. If the Mac account you use to sign in is missing, click the add button and select it. You can leave the separate VNC password option off for Ferry.</li>
+    <li>On your iPhone, join the same Wi-Fi and open <a href="https://ferryremote.com/en/">Ferry Remote Desktop</a>. Allow access to the local network. Look under <strong>Nearby</strong> for your Mac.</li>
+    <li>Select the Mac and enter the username and password for the Mac account you allowed in step 2. If you normally use Touch ID, you’ll need the password you type after a restart.</li>
+    <li>Look for the Finder window on your phone. Select <strong>Downloads</strong> in the sidebar, then <strong>Applications</strong>. If either folder is missing from the sidebar, use <a href="https://support.apple.com/guide/mac-help/mchlp1236/mac">Finder’s Go menu</a>. When you see a list of apps, you’ve sent a click to the Mac without opening or editing a file.</li>
   </ol>
-  <p>This method uses <a href="https://support.apple.com/guide/mac-help/mh11848/mac">Apple’s Screen Sharing service</a>. If you only need it temporarily, turn it off when you’re finished. If you want to see the iPhone on the Mac, use <a href="/iphone-mirroring-vs-remote-desktop/">iPhone Mirroring</a> instead.</p>
+  <p>When you’re finished, disconnect in Ferry. If you only needed remote access once, turn off <a href="https://support.apple.com/guide/mac-help/mh11848/mac">Screen Sharing</a> in the same Mac settings. For the opposite direction, using your iPhone from your Mac, see <a href="/iphone-mirroring-vs-remote-desktop/">iPhone Mirroring</a>.</p>
+
+  <h3 id="missing">What if the Mac never appears or refuses the connection?</h3>
+  <ul>
+    <li><strong>The Screen Sharing switch is unavailable.</strong> macOS prevents you from running Remote Management and Screen Sharing together. On a work Mac, check with your administrator before changing either. See <a href="/problems/mac-screen-sharing-not-working/">Remote Management and sharing permissions</a>.</li>
+    <li><strong>Nearby is empty.</strong> On your iPhone, check <a href="https://support.apple.com/en-us/102229">Settings → Privacy &amp; Security → Local Network</a> and allow Ferry. Wake the Mac and check that both devices are on your main network. Guest Wi-Fi can let each device browse the web while keeping them apart.</li>
+    <li><strong>The Mac appears but rejects the login.</strong> Check the user list in step 2. If you added one Mac account and typed the password for another, the connection will fail. Try that account’s local Mac password before changing any network settings.</li>
+  </ul>
+
+  <h2 id="away">How do I control my Mac from my iPhone away from home?</h2>
+  <p>Ferry’s <strong>Nearby</strong> list won’t follow you to a hotel. To reach the same Mac over 5G, LTE or hotel Wi-Fi, use <a href="https://tailscale.com" rel="noopener">Tailscale</a>. Its <a href="https://tailscale.com/pricing">free personal plan</a> lets you put your Mac and iPhone on a private network. Leave Screen Sharing on for this test.</p>
+  <ol>
+    <li>Install Tailscale on the Mac and on the iPhone. Sign in to the same Tailscale account on both and allow the VPN configuration when prompted. Check that you can see both devices. An iPad can join the same network.</li>
+    <li>Click Tailscale in the Mac menu bar. Under <strong>This Device</strong>, note the Mac’s <a href="https://tailscale.com/docs/concepts/ip-and-dns-addresses?tab=macos">Tailscale address</a>. Look for four groups of numbers starting with <code>100.</code>. The iPhone has its own address, so check the device name before you copy.</li>
+    <li>Disconnect the local session. On your iPhone, turn off Wi-Fi in Settings and look for 5G or LTE. Make sure Tailscale is still connected.</li>
+    <li>In Ferry, choose the Mac from its Tailscale directory if you’ve connected that directory, or add a connection with the Mac’s Tailscale address. Sign in with your Mac account and switch folders in Finder again.</li>
+    <li>Disconnect and wait for the Mac’s display to go dark. Try once more without touching the Mac. If the second test fails until you press a key on the Mac, check its sleep settings before you leave. Turn Wi-Fi back on when you finish.</li>
+  </ol>
+  <p>On a plugged-in MacBook, open <strong>System Settings → Battery → Options</strong> and turn on <strong>Prevent automatic sleeping on power adapter when the display is off</strong>. On a desktop Mac, look under <strong>Energy</strong> or <strong>Energy Saver</strong> for the corresponding setting. Apple lists the <a href="https://support.apple.com/guide/mac-help/mchle41a6ccd/mac">sleep options for each Mac</a>. Test with the lid and power cable exactly as you plan to leave them.</p>
+  <p>If both attempts fail, start with the <a href="/tailscale-mac-and-iphone-setup/">Tailscale connection test</a>. A reply to a ping tells you the devices can reach each other. Only opening the desktop tells you that Screen Sharing and your Mac login also work. There’s no need to open a port on your router.</p>
+  <p>Tailscale adds an app on each device. It tries a direct connection first and can <a href="https://tailscale.com/docs/reference/connection-types">relay encrypted packets</a> when the network blocks that path. If you’d prefer a remote desktop app with its own internet access, Remio and <a href="/vs/taco/">taco</a> both offer it. In December 2026, <a href="https://apps.apple.com/us/app/taco-mac-remote-desktop/id6831844861">taco 1.6.1</a> added internet access with a <a href="https://taco.click/security">Cloudflare TURN relay</a> as a fallback.</p>
+  <p>For more detail, see <a href="/remote-desktop-over-tailscale/">remote desktop over Tailscale</a> or <a href="/remote-desktop-on-cellular/">remote desktop on cellular</a>.</p>
 
   <h2 id="options">Which connection should I use?</h2>
-  <p>Apple does not ship an official iPhone app for macOS Screen Sharing. That leaves three practical routes depending on whether you are in the same room or away from home, and whether you need sound, Mac modifier keys and readable small text.</p>
+  <p>If you can see the Mac and already use an accessibility switch, Apple’s Switch Control may be enough. For a live picture on the phone, you’ll need an iPhone viewer. Some viewers use the Screen Sharing service built into macOS. Others need a helper app on the Mac.</p>
 
   <div class="table-wrap" role="region" aria-labelledby="options" tabindex="0">
     <table>
       <thead>
         <tr>
-          <th>Route</th>
-          <th>What it needs</th>
-          <th>Works away from home</th>
-          <th>Picture and sound</th>
-          <th>Price</th>
+          <th scope="col">Method</th>
+          <th scope="col">What you need</th>
+          <th scope="col">Away from home</th>
+          <th scope="col">Picture and sound</th>
+          <th scope="col">US price examples</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>Apple Switch Control</td>
-          <td>Same Apple Account and Wi-Fi network</td>
+          <td>The same Apple Account and Wi-Fi network</td>
           <td>No</td>
-          <td>No live Mac screen; basic accessibility commands only</td>
-          <td>Free (built into iOS and macOS)</td>
+          <td>Watch the Mac screen while controlling it with your switch</td>
+          <td>Free with iOS and macOS</td>
         </tr>
         <tr>
-          <td>Mac Screen Sharing and a compatible iPhone app</td>
-          <td>Screen Sharing turned on in macOS; client like Ferry, Porthole or Screens 5</td>
-          <td>With Tailscale, VPN or Screens Connect</td>
-          <td>Varies by mode; standard VNC has no audio; High Performance needs Apple silicon</td>
-          <td>Free (Ferry) to $14.99 once (Porthole) or $29.99/yr (Screens 5)</td>
+          <td>Mac Screen Sharing</td>
+          <td>Screen Sharing enabled, plus Ferry, Porthole or Screens 5 on iPhone</td>
+          <td>Use Tailscale, another VPN or Screens Connect with Screens 5</td>
+          <td>Standard VNC has no audio. High Performance requires Apple silicon. Ferry supports local sound on Apple silicon with macOS 14 or later.</td>
+          <td>Ferry is free. <a href="https://getporthole.app/">Porthole</a> costs $14.99 once. <a href="https://help.edovia.com/en/screens-5/faq/s5-pricing">Screens 5</a> offers a $29.99 annual plan.</td>
         </tr>
         <tr>
-          <td>Dedicated Mac remote desktop app (with Mac helper)</td>
-          <td>Helper app on Mac + iOS app (e.g. Traversal, Sill, Remio, Jump Desktop, taco)</td>
-          <td>With Tailscale (Traversal, Sill) or vendor relay (Remio, Jump, taco)</td>
-          <td>Up to 120 fps and 4:4:4 on home Wi-Fi on Traversal (60 fps, 10 Mbps, 4:2:0 on Tailscale); Mac sound; 4:4:4 also claimed by Jump and Remio</td>
-          <td>Free (Sill, Remio Free) to $7.99/mo or $39.99 once (Traversal)</td>
+          <td>Dedicated remote desktop app</td>
+          <td>A Mac helper and its iPhone app, such as Sill, Remio, Jump Desktop, taco or the Traversal preview</td>
+          <td>Sill supports a VPN such as Tailscale. Traversal can try a direct connection or Tailscale. Remio, Jump and taco offer relay connections.</td>
+          <td>Traversal supports Mac sound and up to 120 fps on home Wi-Fi. Traversal, Jump and Remio offer 4:4:4 colour for fine text on supported setups.</td>
+          <td>Sill and Remio have free options. Traversal’s planned price is $7.99 a month or $39.99 once.</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p class="verified">Checked 2026-12-04. Competitor pricing sourced from vendor pages listed on our <a href="/compare/">comparison</a>.</p>
+  <p class="verified">Checked 20 Dec 2026. See the <a href="/compare/">comparison and vendor sources</a> for other plans and hardware requirements.</p>
 
-  <p>For accessibility switches, see <a href="https://support.apple.com/en-us/118667">Apple’s Switch Control instructions</a>. If you prefer a browser, <a href="/chrome-remote-desktop-on-iphone/">Chrome Remote Desktop works in Safari</a> with trackpad gestures. If installing a helper is an option, <a href="/free-remote-desktop-for-mac/">compare Sill, Remio Free and other free clients</a>.</p>
+  <p>To try <a href="https://support.apple.com/en-us/118667">Apple’s Switch Control</a>, open <strong>System Settings → Accessibility → Switch Control</strong> on the Mac and allow platform switching. On the iPhone, use your switch to select <strong>Device → Use Other Device</strong>. Choose your Mac, then <strong>Connect</strong>. Hold the switch for ten seconds to return to the phone.</p>
+  <p>Prefer a browser on the phone? <a href="/chrome-remote-desktop-on-iphone/">Chrome Remote Desktop works in Safari</a> with trackpad gestures. If you can install a helper on the Mac, <a href="/free-remote-desktop-for-mac/">compare Sill, Remio Free and other free clients</a>.</p>
 
   <h2 id="setup">Set up Traversal on your Mac and iPhone</h2>
-  <p>We make Traversal, which uses its own Mac helper. You can leave Apple Screen Sharing off for this method. The <a href="/download/#mac">Mac helper</a> is available now. Pairing requires the <a href="/download/#ios">iPhone app, which is awaiting release</a>.</p>
+  <p>We make Traversal. Its <a href="/download/#ios">iPhone app is awaiting release</a>. You can install the free <a href="/download/#mac">Mac helper</a> today, but you need the iPhone app to pair. These instructions show the preview. It uses its own helper, so you can leave Apple Screen Sharing off.</p>
   <ol>
-    <li><strong>Install Traversal Host on your Mac.</strong> Download and open Traversal Host on macOS 14 or later. When macOS prompts you, turn on <a href="/problems/screen-recording-permission-mac/">Screen Recording</a> (so your iPhone can see the desktop) and <a href="/accessibility-permission-mac/">Accessibility</a> (so your taps, trackpad gestures and typing reach macOS).</li>
-    <li><strong>Pair once with a PIN.</strong> Open Traversal on your iPhone on the same Wi-Fi network, pick your Mac from the list, and enter the PIN shown on your Mac. There is no account to register.</li>
-    <li><strong>Tap your Mac on Home.</strong> Home shows your Mac as a live picture with your Mac's own Dock apps underneath. Tap the screen to open it full screen, or tap a Dock icon to jump straight to that app.</li>
+    <li>Open Traversal Host on macOS 14 or later. Grant <a href="/problems/screen-recording-permission-mac/">Screen Recording</a> so you can see the Mac and <a href="/accessibility-permission-mac/">Accessibility</a> so you can click and type. If you see the screen but the Finder test fails, check Accessibility first.</li>
+    <li>On the same Wi-Fi, open <strong>Connect</strong> in Traversal Host. Tap <strong>Scan QR code</strong> on the iPhone and scan the code on the Mac. If your helper shows only a PIN, choose the nearby Mac by name and enter the six digits. See <a href="/getting-started/">the pairing walkthrough</a> if the code expires. You don’t need a Traversal account.</li>
+    <li>On Home, tap the live picture to open the desktop full screen. You can also tap one of the larger Dock icons underneath it to go straight to that app.</li>
   </ol>
 
   <figure>
-    <img src="/assets/media/close-dock.webp" width="900" height="1000" alt="Traversal's Home screen on iPhone: the Mac's own Dock apps in a row under its live picture, with a search button beside them." loading="lazy" decoding="async">
-    <figcaption>Home shows your Mac's Dock apps under the live screen. Tap one to open it full screen, or tap search to launch any Mac app.</figcaption>
+    <img src="/assets/media/close-dock.webp" width="900" height="1000" alt="The Mac’s small Dock inside the desktop preview and a second row of larger app icons with a search button underneath." loading="lazy" decoding="async">
+    <figcaption>Tap the larger icon below the picture. If the app you want isn’t in that row, tap the magnifying glass to look for it on the Mac.</figcaption>
   </figure>
 
-  <p>Before you walk away from your desk, check your sleep setting. On a MacBook, go to <strong>System Settings &gt; Battery &gt; Options</strong> and turn on <em>Prevent automatic sleeping on power adapter when the display is off</em>. On a desktop Mac, open <strong>System Settings &gt; Energy Saver</strong>. Read our <a href="/problems/mac-going-to-sleep/">Mac sleep guide</a> if sessions drop after you leave.</p>
-
-  <h2 id="away">How do I control my Mac from my iPhone when I am away from home?</h2>
-  <p>At home, Traversal talks straight to your Mac over Wi-Fi. Away from home, over 5G, LTE or hotel Wi-Fi, Traversal uses <a href="https://tailscale.com" rel="noopener">Tailscale</a> (free for personal use) instead of routing your screen through a Traversal relay server:</p>
-  <ol>
-    <li>Install Tailscale on your Mac and sign in.</li>
-    <li>Install Tailscale on your iPhone or iPad and sign in to the same Tailscale account.</li>
-    <li>Find the Mac’s Tailscale address under <strong>Address</strong> in Traversal Host. In Traversal on your iPhone, tap <strong>Connect by Address</strong> and enter that address. Test it on cellular before leaving home.</li>
-  </ol>
-  <p>Be aware of the trade-off: Tailscale is an extra setup step on both devices. Competitors such as <a href="/vs/taco/">taco</a> (which added built-in internet access with a Cloudflare TURN relay fallback in v1.6.1 on 2026-12-02) and Remio work away from home without installing a VPN. Traversal runs no relay. <a href="https://tailscale.com/docs/reference/connection-types">Tailscale can relay encrypted packets</a> if it cannot establish a direct connection. Read the <a href="/remote-desktop-over-tailscale/">full Tailscale setup guide</a> or <a href="/remote-desktop-on-cellular/">remote desktop on cellular</a> for details.</p>
+  <p><strong>Going away?</strong> Turn on <strong>Keep Mac awake for remote access</strong> in Traversal Host. For Tailscale, leave it running on both devices while you pair at home. Then switch to cellular and tap the paired Mac on Home. The preview tries saved addresses automatically and can also connect directly over the internet. Traversal runs no relay.</p>
+  <p>In older builds with <strong>Connect by Address</strong>, enter the Mac’s Tailscale address. Some versions of Traversal Host show it under <strong>Address</strong>. If you lose access after leaving your desk, see the <a href="/problems/mac-going-to-sleep/">Mac sleep guide</a>.</p>
 
   <h2 id="typing">How do I type and use Mac shortcuts from my iPhone?</h2>
-  <p>Typing on a Mac from an iPhone fails in most generic remote desktop apps because the iOS keyboard lacks Command, Option, Control, Esc and function keys. Traversal gives you two input methods:</p>
+  <p>Try finding a file before you type into anything important. On the Mac desktop, open Finder and click the search field. Check for the blinking cursor. In Ferry, open the keyboard toolbar for Mac keys such as Command, Option, Control and Escape. In the Traversal preview, tap the keyboard button.</p>
   <ul>
-    <li><strong>Type to Mac bar:</strong> Type a word, sentence or command using iOS autocorrect and tap Send.</li>
-    <li><strong>Accessory bar and full Mac keyboard:</strong> Above the iOS keyboard sits an accessory bar with <code>esc</code>, <code>tab</code>, <code>Shift</code>, <code>Control</code>, <code>Option</code>, <code>Command</code> and arrows. Tap the <strong>Mac keys</strong> button (or open Mac keys from the Controls menu in landscape or open Duo) for the full 6-row on-screen Mac keyboard with <code>esc</code> and <code>F1</code> to <code>F12</code> across the top row, so shortcuts like Command C, Command V, Command Tab and Control C reach your Mac cleanly.</li>
-    <li><strong>Hardware keyboards:</strong> Any Bluetooth keyboard or iPad Magic Keyboard paired to your iOS device types directly into macOS.</li>
+    <li><strong>To type a filename,</strong> enter a few letters in <strong>Type to Mac</strong> and tap Send. Finder should start listing matches. Traversal keeps autocorrect and smart quotes off in this field so the phone leaves filenames and commands alone.</li>
+    <li><strong>To use a shortcut,</strong> try <kbd>Command</kbd> + <kbd>F</kbd> in a Mac browser. The Find box should open inside the browser on your Mac. The Traversal keyboard toolbar includes Esc, Tab, Shift, Control, Option, Command and the arrow keys.</li>
+    <li><strong>For function keys,</strong> tap the <strong>⌘</strong> button beside the typing field. If the bar is hidden in landscape or on an open Duo, look for <strong>Mac Keys</strong> in the stream menu. The full six-row keyboard has Esc and F1 through F12 at the top. You can also use Command + C, Command + V, Command + Tab and Control + C there.</li>
+    <li><strong>With a Bluetooth keyboard or an iPad Magic Keyboard,</strong> click in the Mac app and type directly. If a hardware shortcut acts on the phone or iPad, use the on-screen Mac keys or the command in the Mac app’s menu.</li>
   </ul>
 
   <figure>
-    <img src="/assets/media/close-type.webp" width="900" height="1000" alt="The Mac full screen in Traversal with a Type to Mac field, a Send button and a Mac keys button underneath." loading="lazy" decoding="async">
-    <figcaption>The Type to Mac bar alongside the full Mac keys toggle.</figcaption>
+    <img src="/assets/media/close-type.webp" width="900" height="1000" alt="An earlier Traversal layout with Type to Mac, a blue Send button and a Command symbol below the Mac desktop." loading="lazy" decoding="async">
+    <figcaption>In this earlier layout, the ⌘ button on the right opens Mac Keys. If you see only a keyboard icon, tap it to bring up the typing controls.</figcaption>
   </figure>
 
-  <p>Read <a href="/use-iphone-as-keyboard-for-mac/">using your iPhone as a keyboard for Mac</a> and <a href="/mac-keyboard-shortcuts-on-iphone/">Mac keyboard shortcuts on iPhone</a> for the full key breakdown.</p>
+  <p>For more examples, see <a href="/use-iphone-as-keyboard-for-mac/">using your iPhone as a keyboard for Mac</a> and <a href="/mac-keyboard-shortcuts-on-iphone/">Mac keyboard shortcuts on iPhone</a>.</p>
 
-  <h2 id="trackpad">Can I use my iPhone as a trackpad and right click on my Mac?</h2>
-  <p>Yes. Direct tapping works for big buttons, but tiny macOS window controls and text cursors are easier with a relative pointer. Switch to <strong>Trackpad Mode</strong> in Traversal and your whole iPhone display behaves like a MacBook trackpad over the live desktop:</p>
+  <h2 id="trackpad">Can I use my iPhone as a trackpad and right-click on my Mac?</h2>
+  <p>Yes. In Traversal’s <strong>Trackpad Mode</strong>, you can move the arrow over a small button while keeping your finger well away from it. Try a right-click on a file in Finder. You should see a menu with options such as <strong>Get Info</strong>.</p>
   <ul>
-    <li><strong>Move cursor:</strong> slide one finger anywhere on the screen.</li>
-    <li><strong>Left click:</strong> tap once with one finger.</li>
-    <li><strong>Right click (secondary click):</strong> tap once with two fingers, or hold <code>Control</code> from the Mac keys bar and tap.</li>
-    <li><strong>Scroll:</strong> drag two fingers up, down or sideways.</li>
-    <li><strong>Zoom:</strong> pinch with two fingers to read small menus or UI controls.</li>
+    <li>Slide one finger to position the pointer. Lift it, then tap once to click where the arrow rests.</li>
+    <li>Tap once with two fingers for a right-click. You can also hold Control on the Mac keyboard while you click.</li>
+    <li>Slide two fingers together to scroll. Try moving sideways across a wide spreadsheet.</li>
+    <li>Pinch with two fingers to zoom. If the document gets bigger but the menu bar stays tiny, choose <strong>This View</strong> under <strong>Pinch to Zoom</strong> in the gesture settings. Choose <strong>Mac Apps</strong> to send the pinch to the app again. <strong>Actual Size</strong> restores the whole picture after you zoom the view.</li>
   </ul>
-  <p>Using <a href="/chrome-remote-desktop-on-iphone/">Chrome Remote Desktop in Safari</a>? When you connect to a Mac, use trackpad mode. For more gestures in Traversal, see <a href="/use-iphone-as-mouse-for-mac/">how to use your iPhone as a Mac trackpad</a>.</p>
+  <p>In <a href="/chrome-remote-desktop-on-iphone/">Chrome Remote Desktop in Safari</a>, use trackpad mode when you connect to a Mac. For more Traversal gestures, see <a href="/use-iphone-as-mouse-for-mac/">how to use your iPhone as a Mac trackpad</a>.</p>
 
   <h2>Sound, clipboard, extra desktops and several Macs</h2>
   <ul>
-    <li><strong>Sound:</strong> Whatever your Mac plays, you hear on your iPhone or iPad. See <a href="/hear-mac-sound-on-iphone/">Mac sound on iPhone</a>.</li>
-    <li><strong>Shared clipboard:</strong> Copy text or images on your iPhone and paste on your Mac, or vice versa. See <a href="/copy-paste-between-mac-and-iphone/">copy and paste between Mac and iPhone</a>.</li>
-    <li><strong>Sharp Text (4:4:4) and 120 fps (home network):</strong> On your home network, Traversal supports up to 120 frames a second and full 4:4:4 colour (1.5x the bitrate of 4:2:0) so thin fonts do not blur. Away from home over Tailscale, streams use standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps. If text looks fuzzy in your current app, try our <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a>.</li>
-    <li><strong>Several Macs, device-shaped display and extra desktops:</strong> Traversal Host creates a virtual display shaped to your iPhone or iPad (no dummy HDMI plug needed on a headless Mac), and lets you add extra desktops ("Add Desktop") and switch between them inside the stream or pair multiple Macs on Home.</li>
+    <li><strong>Hear a video on your phone.</strong> Check <strong>Mac Audio</strong> in Traversal, then play a few seconds of a clip you know has sound. See <a href="/hear-mac-sound-on-iphone/">Mac sound on iPhone</a>.</li>
+    <li><strong>Move text or a picture.</strong> Try copying a link on the iPhone and pasting it into a blank Mac note. The shared clipboard works in both directions. See <a href="/copy-paste-between-mac-and-iphone/">copy and paste between Mac and iPhone</a>.</li>
+    <li><strong>Read small coloured text.</strong> Try the <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a>. If thin coloured letters look softer than black letters, try <strong>Sharp Text</strong> on supported devices. On home Wi-Fi, Traversal can stream at up to 120 fps. Sharp Text keeps colour information for every pixel (4:4:4) and requests about 1.5 times the bitrate of standard colour (4:2:0). Remote connections, including Tailscale, use 4:2:0 at up to 60 fps and 10 Mbps.</li>
+    <li><strong>Switch workspaces.</strong> Traversal Host can create a virtual display shaped to fit the phone or iPad, even on a Mac mini without a monitor or dummy HDMI plug. Choose <strong>Add Desktop</strong> to create another desktop on the same Mac. To control a different computer, pair that Mac separately on Home.</li>
   </ul>
 
   <h2>Where other apps are better than Traversal</h2>
-  <p>No single remote desktop app wins every requirement. Pick a different tool if any of these matter more to you than Traversal's combination:</p>
-  <p><strong>Pick Ferry Remote Desktop</strong> (<a href="https://ferryremote.com/" rel="noopener">ferryremote.com</a>) if you want zero software installed on your Mac and a free app with no vendor account or vendor relay. <strong>Pick OpenScreens</strong> (<a href="https://github.com/burakgon/OpenScreens" rel="noopener">github.com/burakgon/OpenScreens</a>) if you are comfortable building from Xcode and want free open-source access with SFTP file transfer, virtual displays and Wake-on-LAN (note that its Standard and Full Quality modes send picture, clipboard and sound unencrypted; High Performance mode is encrypted). <strong>Pick Remio</strong> (<a href="https://remio.net/" rel="noopener">remio.net</a>) if you want a free tier that includes 120 fps, 4:4:4 where hardware supports it, file send, Apple Pencil and Windows/Linux support. <strong>Pick taco</strong> (<a href="/vs/taco/">read our taco comparison</a>) if you run macOS 26 and want away-from-home access without installing Tailscale, plus Wake-on-LAN and a privacy curtain. <strong>Pick Jump Desktop or Screens 5</strong> if you also connect to Windows or Linux machines.</p>
+  <ul>
+    <li><strong>You can’t install a helper on the Mac.</strong> <a href="https://ferryremote.com/" rel="noopener">Ferry Remote Desktop</a> is free and uses macOS Screen Sharing. You don’t need a Ferry account and Ferry runs no relay.</li>
+    <li><strong>You want open-source software.</strong> You can build <a href="https://github.com/burakgon/OpenScreens" rel="noopener">OpenScreens</a> in Xcode. It supports SFTP file transfer and virtual displays. The Mac app also offers Wake-on-LAN. Its security table matters if you’re on a shared network. High Performance encrypts the picture, clipboard and sound. Standard and Full Quality leave those three unencrypted unless you use a protected connection such as a VPN or SSH tunnel.</li>
+    <li><strong>You control a mix of Macs, Windows PCs and Linux computers.</strong> <a href="https://remio.net/" rel="noopener">Remio</a> has a free tier with file sending, Apple Pencil support and up to 120 fps. It offers 4:4:4 colour on compatible hardware. Jump Desktop and Screens 5 also support connections beyond the Mac.</li>
+    <li><strong>You want remote wake and a privacy curtain.</strong> On macOS 26 or later, <a href="/vs/taco/">taco</a> offers remote wake, a privacy curtain and away-from-home access without setting up Tailscale. Check wake support on your network before you leave.</li>
+  </ul>
 
   <h2 id="limits">What does not work with Traversal</h2>
   <div class="limits-box">
-    <p class="box-title">Traversal limits to keep in mind</p>
+    <p class="box-title">Before you rely on the preview</p>
     <ul>
-      <li><strong>No Windows or Linux hosts, and no Android or web client.</strong> Traversal controls Macs on macOS 14 or later from iPhone and iPad only.</li>
-      <li><strong>No wake feature.</strong> Traversal cannot wake a sleeping or powered-off Mac; the Mac must stay awake.</li>
-      <li><strong>Files through the iOS Files app, not in-stream drag-and-drop.</strong> Traversal adds your paired Mac (Home folder, Macintosh HD and connected drives) to the iPhone and iPad Files app so you can open, save or move files without starting a stream; the shared clipboard moves text and images both ways. See <a href="/remote-desktop-file-transfer-mac/">Mac file access and transfer options</a>.</li>
-      <li><strong>Not a Sidecar-style extra monitor beside your Mac.</strong> Traversal shapes your Mac's desktop to your iPhone or iPad with its own virtual display (while the Mac's own screen mirrors it) and supports extra desktops inside the stream, rather than extending the Mac while you work on the Mac itself.</li>
-      <li><strong>No free tier or free trial.</strong> Planned US pricing is $7.99/month or $39.99 once (the Mac helper is free).</li>
+      <li><strong>Check your devices.</strong> Traversal controls Macs running macOS 14 or later from iPhone and iPad. It has no Windows or Linux host, Android app or browser client.</li>
+      <li><strong>Leave the Mac awake.</strong> Traversal can help keep it awake while the helper runs. It can’t turn on a powered-off Mac or wake one that’s already asleep.</li>
+      <li><strong>For files, open the Files app.</strong> You don’t have to start a stream to open, save or move files. Look for your paired Mac in Files on iPhone or iPad to browse your Home folder, Macintosh HD and connected drives, subject to permissions. Use Files for transfers instead of dragging a file onto the live desktop. See <a href="/remote-desktop-file-transfer-mac/">Mac file access and transfer options</a>.</li>
+      <li><strong>Check the display mode.</strong> In the default mirrored view, dragging a window past the Mac’s edge won’t put it on the phone. For a second monitor, use <a href="#monitor">Extra Display</a> in a compatible preview build.</li>
+      <li><strong>There’s no planned free tier or free trial.</strong> The Mac helper is free. Planned US pricing for the iPhone and iPad app is $7.99 a month or $39.99 once.</li>
     </ul>
   </div>
 
   <h2>Connection and pairing questions</h2>
   <section class="qa">
     <h3>Does controlling my Mac from my iPhone require the same Wi-Fi?</h3>
-    <p>At home, connect directly over Wi-Fi. Away from home, sign in to Tailscale on both devices and use Connect by Address with the Mac’s Tailscale address. No router port forwarding is needed.</p>
+    <p>No. The same Wi-Fi is useful for the first connection. To keep using Mac Screen Sharing when you leave, <a href="#away">try the cellular test with Tailscale</a>. You can leave router port forwarding off.</p>
 
     <h3>Is it safe to control a Mac from an iPhone?</h3>
-    <p>Pair only devices you trust, protect them with passcodes and keep router ports closed. Traversal encrypts every session with Curve25519, HKDF and AES-GCM through Apple CryptoKit, uses a PIN shown physically on your Mac for pairing, and keeps no account or relay server. See <a href="/end-to-end-encrypted-remote-desktop/">end-to-end encrypted remote desktop</a> for the full security model.</p>
+    <p>Limit Screen Sharing to the accounts you trust. Protect your iPhone with a passcode and keep router ports closed. When pairing Traversal, use the QR code or PIN displayed on your own Mac and keep it private. Traversal uses Curve25519, HKDF and AES-GCM through Apple CryptoKit. See <a href="/end-to-end-encrypted-remote-desktop/">how Traversal encrypts a session end to end</a>.</p>
 
     <h3>Does this also work on an iPad?</h3>
-    <p>Yes. The same Traversal app runs on iPhone, iPad and iPhone Duo. On iPad it supports hardware keyboards, mice and trackpads, giving you a larger desktop view for longer sessions. Read the <a href="/control-mac-from-ipad/">iPad guide</a>.</p>
+    <p>Yes. The same Traversal preview runs on iPhone, iPhone Duo and iPad. An iPad gives you more room to work with a hardware keyboard, mouse or trackpad. See the <a href="/control-mac-from-ipad/">iPad guide</a>.</p>
 
     <h3>Can I control my Mac from my iPhone without an account?</h3>
-    <p>Yes. On a local network Traversal, Sill, OpenScreens and Ferry all work with no vendor account. If you connect away from home through Tailscale, you sign in to Tailscale for the private network tunnel, while Traversal itself still needs no account. See <a href="/remote-desktop-without-account/">remote desktop without an account</a>.</p>
+    <p>Ferry, Sill, OpenScreens and Traversal work on your local network without a separate vendor account. You still need your Mac login for the Ferry steps above. Tailscale requires its own sign-in if you choose it for remote access. See <a href="/remote-desktop-without-account/">remote desktop without an account</a>.</p>
 
     <h3>What happens if the connection drops?</h3>
-    <p>Traversal reconnects on its own once the Wi-Fi or cellular signal returns, without requiring you to re-enter the pairing PIN, provided your Mac stayed awake.</p>
+    <p>Traversal tries to reconnect when Wi-Fi or cellular service returns. If the Mac stayed awake and paired, you shouldn’t need the PIN again. If reconnecting fails, check whether you switched from home Wi-Fi to cellular. A local connection alone doesn’t guarantee access from elsewhere.</p>
 
-    <h3>Can I right click on my Mac from my iPhone?</h3>
-    <p>Yes. In Traversal Trackpad Mode, tap with two fingers anywhere on the screen to send a standard Mac right click, or hold Control from the Mac keys bar and tap.</p>
+    <h3>Can I right-click on my Mac from my iPhone?</h3>
+    <p>Yes. In Traversal’s Trackpad Mode, move the pointer over the item and tap once with two fingers. A Control-click also opens the menu. If the page moves instead, lift both fingers and try a shorter tap.</p>
 
-    <h3>Can I use my iPhone as a second monitor for my Mac with Traversal?</h3>
-    <p>Traversal shapes your Mac's desktop to your iPhone or iPad using its own virtual display (while the Mac's own screen mirrors it) and lets you add extra desktops you switch between in the stream. If you want your iPhone as an extra screen beside your Mac while you work on the Mac itself, <a href="https://opendisplay.app/" rel="noopener">OpenDisplay</a> (free, checked 2026-12-04) and <a href="https://www.duetdisplay.com/" rel="noopener">Duet Display</a> (paid, checked 2026-12-04) do that today, and note that Apple Sidecar is iPad only.</p>
+    <h3 id="monitor">Can I use my iPhone as a second monitor for my Mac with Traversal?</h3>
+    <p>In a compatible preview build, connect locally over Wi-Fi or USB, open the main desktop and choose <strong>Use as Extra Display</strong>. Drag a window across the edge of your Mac screen onto the phone. Choose <strong>Mirror Mac</strong> to go back. <strong>Add Desktop</strong> creates another workspace you switch to inside Traversal.</p>
+    <p>If you need an iPhone monitor today, <a href="https://opendisplay.app/" rel="noopener">OpenDisplay</a> is free and <a href="https://www.duetdisplay.com/" rel="noopener">Duet Display</a> offers paid plans. <a href="https://support.apple.com/en-us/102597">Apple’s Sidecar</a> requires an iPad.</p>
   </section>
 
   <section class="related">
@@ -285,7 +309,7 @@
       <li><a href="/compare/">Compare Mac remote desktop apps</a></li>
       <li><a href="/problems/blurry-text-remote-desktop/">Fix blurry text in remote desktop</a></li>
       <li><a href="/remote-desktop-without-account/">Remote desktop without an account</a></li>
-      <li><a href="/traversal-setup/">Traversal setup: Mac and iPhone</a></li>
+      <li><a href="/traversal-setup/">Set up Traversal on Mac and iPhone</a></li>
       <li><a href="/shortcuts/finder/">Finder shortcuts on iPhone</a></li>
     </ul>
   </section>
