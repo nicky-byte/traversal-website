@@ -346,6 +346,19 @@ html:has(.reader, .library, .journal) { scroll-padding-top: 0; }
   font-weight: 430;
   line-height: 1.5;
 }
+.reader #main .connection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .67fr);
+  align-items: end;
+  gap: 8px clamp(16px, 4vw, 42px);
+  padding: clamp(16px, 3vw, 32px) clamp(16px, 6vw, 78px) 20px;
+  background: linear-gradient(145deg, #162440, #224481);
+  border-radius: 20px;
+}
+.reader #main .connection figcaption { grid-column: 1 / -1; color: #eef5ff; }
+.reader #main .connection .expand-shot { margin: 0; }
+.reader #main .connection .expand-shot::after { color: white; }
+.reader #main .connection img { box-shadow: 0 0 0 1px #ffffff42; }
 .reader #main .phone { background: #f3f5f8; padding: clamp(18px, 3vw, 32px); border-radius: 20px; }
 .reader #main .phone :is(img, .expand-shot) { max-width: 320px; }
 .expand-shot {
