@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,15 +100,28 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/alternatives/">Alternatives</a> <span aria-hidden="true">/</span> <span aria-current="page">Parsec alternative</span></nav>
-  <h1>Parsec alternative for Mac remote desktop on iPhone and iPad</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/alternatives/">Alternatives</a> <span aria-hidden="true">/</span> <span aria-current="page">Parsec alternative</span></nav>
+    <h1>Parsec alternative for Mac remote desktop on iPhone and iPad</h1>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Parsec vs iPhone/iPad Mac remote desktop apps (checked 2026-12-04)</a>
+        <a href="#be-clear-on-the-use-case-gaming-vs-mac-work">Be clear on the use case: gaming vs Mac work</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <div class="box">
     <p><strong>Short answer:</strong> Parsec does <strong>not</strong> support iPhone or iPad at all. Parsec's own compatibility documentation states: "Parsec is not currently supported on iOS or iPad, including web access through Safari" (checked 2026-12-04). If you want low-latency game streaming from a Windows PC to iOS, look at <strong>Moonlight + Sunshine</strong> (free). If you want to control a <strong>Mac</strong> from an iPhone or iPad with high frame rate and 4:4:4 colour, look at <strong>Remio</strong> (free tier), <strong>Jump Desktop</strong> ($14.99 iOS once) or <strong>Traversal: Remote Desktop</strong> ($7.99/month or $39.99 once, no vendor account, no vendor relay).</p>
   </div>
@@ -171,7 +186,7 @@
   </div>
   <p class="verified">Checked 2026-12-04. Remio rechecked 2026-12-18.</p>
 
-  <h2>Be clear on the use case: gaming vs Mac work</h2>
+  <h2 id="be-clear-on-the-use-case-gaming-vs-mac-work">Be clear on the use case: gaming vs Mac work</h2>
   <p>Parsec is built for low-latency PC gaming, creative studio teams on Windows/macOS desktops, and game controller passthrough. Traversal is <strong>not</strong> a game-streaming app: it controls macOS 14+ Macs only (no Windows or Linux host) and has no free tier or free trial ($7.99/month or $39.99 once; Mac helper is free; App Store refund policies are Apple's).</p>
   <p>Where Traversal replaces Parsec Warp ($9.99/month, or $99.96/year billed annually; note that Parsec Warp 4:4:4 requires a Windows host and is not supported on Mac hosts) cleanly is for a single Mac owner who wants <strong>4:4:4 sharp text and up to 120 fps on an iPhone or iPad on their home network</strong> for coding, editing timelines, Terminal or checking renders, with no vendor account and a $39.99 one-time payment (less than five months of Parsec Warp). See our <a href="/remote-desktop-for-designers-mac/">measured 4:4:4 vs 4:2:0 Apple M4 Max test</a>.</p>
 
@@ -181,7 +196,7 @@
     <li>Parsec pricing (Personal, Warp, Teams): <a href="https://parsec.app/pricing">parsec.app/pricing</a> (checked 2026-12-04)</li>
   </ol>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Does Parsec have an iPhone or iPad app?</h3>
     <p>No. Parsec documentation explicitly states that iOS and iPadOS are not supported, including through Safari (checked 2026-12-04).</p>
@@ -210,6 +225,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

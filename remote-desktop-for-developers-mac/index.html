@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/use-cases/">Use cases</a> <span aria-hidden="true">/</span> <span aria-current="page">Developers on Mac</span></nav>
-  <h1>Remote desktop for developers on a Mac</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/use-cases/">Use cases</a> <span aria-hidden="true">/</span> <span aria-current="page">Developers on Mac</span></nav>
+    <h1>Remote desktop for developers on a Mac</h1>
+    <p class="lede"><strong>Start with the short answer:</strong> if all you need is a shell, Git, Vim, Docker or a CLI build on your Mac, <strong>use SSH and tmux over Tailscale</strong>. It is free, uses kilobytes of bandwidth, survives flaky train cellular and beats every GUI remote desktop ever built. This page is strictly for the four Mac developer jobs SSH cannot do: <strong>Xcode and iOS Simulator</strong>, <strong>GUI-only signing or notarisation dialogs</strong>, <strong>desktop coding agents or browser OAuth prompts</strong>, and <strong>inspecting rendered apps and UI layouts</strong>.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
-  <p class="lede"><strong>Start with the short answer:</strong> if all you need is a shell, Git, Vim, Docker or a CLI build on your Mac, <strong>use SSH and tmux over Tailscale</strong>. It is free, uses kilobytes of bandwidth, survives flaky train cellular and beats every GUI remote desktop ever built. This page is strictly for the four Mac developer jobs SSH cannot do: <strong>Xcode and iOS Simulator</strong>, <strong>GUI-only signing or notarisation dialogs</strong>, <strong>desktop coding agents or browser OAuth prompts</strong>, and <strong>inspecting rendered apps and UI layouts</strong>.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Developer remote access options for a Mac compared</a>
+        <a href="#can-you-read-your-editor-and-use-its-shortcuts">Can you read your editor and use its shortcuts?</a>
+        <a href="#xcode-over-remote-desktop-what-works-and-what-does-not">Xcode over remote desktop: what works and what does not</a>
+        <a href="#pair-traversal-with-tailscale-and-keep-ssh-alongside-i">Pair Traversal with Tailscale (and keep SSH alongside it)</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">Developer remote access options for a Mac compared</h2>
   <p>Prices and capabilities verified 2026-12-04.</p>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
@@ -177,15 +193,15 @@
   </div>
   <p class="verified">Checked 2026-12-04.</p>
 
-  <h2>Can you read your editor and use its shortcuts?</h2>
+  <h2 id="can-you-read-your-editor-and-use-its-shortcuts">Can you read your editor and use its shortcuts?</h2>
   <p>Open a file in your editor and check the smallest red error message or blue path on a dark background. A 4:2:0 stream can blur thin coloured strokes. Compare our <a href="/remote-desktop-for-designers-mac/">Menlo code samples from the M4 Max encoder test</a> or view the <a href="/problems/blurry-text-remote-desktop/">text test card</a> with your current app.</p>
   <p>Traversal’s 4:4:4 Sharp Text mode works on supported devices at home. Over Tailscale, it switches to 4:2:0 at up to 60 fps and 10 Mbps. If the editor becomes hard to read, increase its font size before increasing the whole desktop resolution.</p>
   <p>On input, Traversal provides the full on-screen Mac keyboard (<code>esc</code>, <code>F1</code> to <code>F12</code>, <code>Command</code>, <code>Option</code>, <code>Control</code>, <code>Shift</code> and arrows) plus hardware keyboard and mouse support on iPad, alongside a two-way text and image clipboard for pasting error screenshots or stack traces straight between devices.</p>
 
-  <h2>Xcode over remote desktop: what works and what does not</h2>
+  <h2 id="xcode-over-remote-desktop-what-works-and-what-does-not">Xcode over remote desktop: what works and what does not</h2>
   <p>On an iPhone, check whether an archive finished, open a build error or restart the simulator. For longer edits, an iPad with a hardware keyboard leaves more of the editor visible. Try the <a href="/shortcuts/xcode/">Xcode shortcuts</a> for building and finding files, or follow the guide to <a href="/use-cases/code-on-a-mac-from-an-ipad/">coding on a Mac from an iPad</a>.</p>
 
-  <h2>Pair Traversal with Tailscale (and keep SSH alongside it)</h2>
+  <h2 id="pair-traversal-with-tailscale-and-keep-ssh-alongside-i">Pair Traversal with Tailscale (and keep SSH alongside it)</h2>
   <p>Because Traversal runs over your own <a href="/remote-desktop-over-tailscale/">Tailscale</a> tailnet away from home, you do not build a separate network stack. Keep SSH + tmux open in your iOS terminal app for pure CLI work, and switch into Traversal over the exact same Tailscale tunnel whenever you need Xcode, Simulator, Safari DevTools or a macOS dialog.</p>
 
   <div class="limits-box">
@@ -193,7 +209,7 @@
     <p>Traversal requires macOS 14 Sonoma or later, controls Mac hosts only (no Linux or Windows servers), has no free tier (files are accessible through the iPhone and iPad Files app, or use scp/rsync/Taildrop from the shell) and cannot wake a sleeping Mac or unlock FileVault after a cold boot.</p>
   </div>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Is SSH better than remote desktop for coding on a Mac?</h3>
     <p>Yes for pure terminal, Git, Neovim and CLI builds. Remote desktop only beats SSH when you need macOS graphical tools like Xcode, iOS Simulator, browser inspection or GUI dialogs.</p>
@@ -225,6 +241,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

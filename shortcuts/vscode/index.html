@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Visual Studio Code shortcuts</span></nav>
-  <h1>VS Code shortcuts for Mac: files, lines and symbols</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Visual Studio Code shortcuts</span></nav>
+    <h1>VS Code shortcuts for Mac: files, lines and symbols</h1>
+    <p class="lede">Use <code>Command + P</code> to find a file in Visual Studio Code. Add <code>Shift</code> to open the Command Palette, where you can run a command by name even if your iPad keyboard lacks the function key for it.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede">Use <code>Command + P</code> to find a file in Visual Studio Code. Add <code>Shift</code> to open the Command Palette, where you can run a command by name even if your iPad keyboard lacks the function key for it.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">General and navigation</a>
+        <a href="#table-2">Editing, multi-cursor and search</a>
+        <a href="#jump-from-a-build-error-to-the-source">Jump from a build error to the source</a>
+        <a href="#check-which-command-received-a-shortcut">Check which command received a shortcut</a>
+        <a href="#sources">Sources</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">General and navigation</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -151,18 +167,18 @@
     </table>
   </div>
 
-  <h2>Jump from a build error to the source</h2>
+  <h2 id="jump-from-a-build-error-to-the-source">Jump from a build error to the source</h2>
   <ol>
     <li>For an error in <code>src/cart.ts:82</code>, send <code>Command + P</code> and type <code>cart.ts</code>. Check the folder in the results before pressing Return.</li>
     <li>Press <code>Control + G</code>, type <code>82</code> and press Return. If you have a function name instead of a line number, search the open file with <code>Shift + Command + O</code>.</li>
     <li>Place the cursor on a symbol. Use <code>Option + F12</code> to peek at its definition without leaving the error, or <code>F12</code> to jump there. On iPhone, open Traversal’s full Mac keyboard for the function row.</li>
   </ol>
 
-  <h2>Check which command received a shortcut</h2>
+  <h2 id="check-which-command-received-a-shortcut">Check which command received a shortcut</h2>
   <p>Click in the editor if the integrated terminal has focus. For persistent conflicts, press <code>Command + K</code>, release the keys, then press <code>Command + S</code>. This opens Code &gt; Settings &gt; Keyboard Shortcuts. Search for the command and check its assigned keys and the conditions in the When column.</p>
   <p>Use 4:4:4 Sharp Text on home Wi-Fi for small editor text. A desktop session gives you the Mac’s extensions, graphical debugger, browser previews and Xcode. For command-line work alone, SSH over Tailscale needs less bandwidth.</p>
 
-  <h2>Sources</h2>
+  <h2 id="sources">Sources</h2>
   <ol class="sources-list">
     <li><a href="https://code.visualstudio.com/docs/getstarted/keybindings">Visual Studio Code · Customize keyboard shortcuts</a> (checked 2026-12-07).</li>
     <li><a href="https://code.visualstudio.com/docs/reference/default-keybindings">Visual Studio Code · Default keyboard shortcuts</a>.</li>
@@ -189,6 +205,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

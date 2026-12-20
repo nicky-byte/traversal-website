@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,21 +100,33 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Copy and paste between Mac and iPhone</span></nav>
-  <h1>Copy and paste between Mac and iPhone in remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Copy and paste between Mac and iPhone</span></nav>
+    <h1>Copy and paste between Mac and iPhone in remote desktop</h1>
+    <p class="lede"><strong>Traversal: Remote Desktop shares your clipboard both ways between your Mac and your iPhone or iPad for both text and images.</strong> Copy a block of code, a 2FA token, a URL or a screenshot on your phone and paste it straight onto your Mac, or copy on your Mac and paste on your iPhone. <strong>Clear split:</strong> clipboard sharing moves text and images only; to open, save or move PDFs, documents or folders, use <strong>Your Mac in the Files app</strong>, where Traversal exposes your Mac's Home folder, Macintosh HD and connected drives without starting a stream (see <a href="/remote-desktop-file-transfer-mac/">Mac remote desktop file transfer options</a>).</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede"><strong>Traversal: Remote Desktop shares your clipboard both ways between your Mac and your iPhone or iPad for both text and images.</strong> Copy a block of code, a 2FA token, a URL or a screenshot on your phone and paste it straight onto your Mac, or copy on your Mac and paste on your iPhone. <strong>Clear split:</strong> clipboard sharing moves text and images only; to open, save or move PDFs, documents or folders, use <strong>Your Mac in the Files app</strong>, where Traversal exposes your Mac's Home folder, Macintosh HD and connected drives without starting a stream (see <a href="/remote-desktop-file-transfer-mac/">Mac remote desktop file transfer options</a>).</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#why-a-two-way-image-clipboard-still-matters-over-apple">Why a two-way image clipboard still matters over Apple Universal Clipboard</a>
+        <a href="#how-traversal-s-clipboard-compares-to-other-mac-apps">How Traversal's clipboard compares to other Mac apps</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>Why a two-way image clipboard still matters over Apple Universal Clipboard</h2>
+    <article class="prose">
+  <h2 id="why-a-two-way-image-clipboard-still-matters-over-apple">Why a two-way image clipboard still matters over Apple Universal Clipboard</h2>
   <p>Apple's built-in Universal Clipboard requires both devices to be signed into the same Apple Account, have Bluetooth and Handoff enabled, and sit within roughly 10 metres of each other. The moment you leave home, Universal Clipboard stops working. Traversal's shared clipboard works across your entire home Wi-Fi and away from home over Tailscale, encrypted end to end inside your session with no Apple Account or cloud relay required.</p>
 
-  <h2>How Traversal's clipboard compares to other Mac apps</h2>
+  <h2 id="how-traversal-s-clipboard-compares-to-other-mac-apps">How Traversal's clipboard compares to other Mac apps</h2>
   <ul>
     <li><strong>Text AND images both ways:</strong> Traversal, Screens 5, Remio, RustDesk, RealVNC and Apple's built-in tools carry images as well as text.</li>
     <li><strong>Text only:</strong> Sill (256 KB cap, 10-minute retention), Jump Desktop, Scry and OpenScreens document text clipboard rather than image clipboard.</li>
@@ -120,7 +134,7 @@
   </ul>
   <p class="verified">Verified 2026-12-07. Note: Traversal shares your active clipboard, not a multi-item clipboard history manager.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Can I copy a photo or screenshot on my iPhone and paste it onto my Mac?</h3>
     <p>Yes. Traversal's two-way shared clipboard supports both text and images in either direction between your iPhone or iPad and your Mac.</p>
@@ -146,6 +160,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

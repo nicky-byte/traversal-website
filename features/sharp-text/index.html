@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,21 +100,34 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Sharp Text &amp; 120Hz</span></nav>
-  <h1>Sharp Text (4:4:4) and 120Hz Mac remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Sharp Text &amp; 120Hz</span></nav>
+    <h1>Sharp Text (4:4:4) and 120Hz Mac remote desktop</h1>
+    <p class="lede">Two picture specifications decide whether a remote Mac session feels crisp or exhausting to read: <strong>full 4:4:4 colour</strong> (which keeps small coloured text and 1px lines sharp instead of smearing them) and <strong>up to 120Hz / 120 frames a second</strong> (which keeps scrolling, cursor tracking and animations fluid on ProMotion iPhones and iPads). Traversal: Remote Desktop ships both together in a Mac-only app with no Traversal account or relay.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
-  <p class="lede">Two picture specifications decide whether a remote Mac session feels crisp or exhausting to read: <strong>full 4:4:4 colour</strong> (which keeps small coloured text and 1px lines sharp instead of smearing them) and <strong>up to 120Hz / 120 frames a second</strong> (which keeps scrolling, cursor tracking and animations fluid on ProMotion iPhones and iPads). Traversal: Remote Desktop ships both together in a Mac-only app with no Traversal account or relay.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#why-4-4-4-sharp-text-matters-more-than-raw-resolution">Why 4:4:4 Sharp Text matters more than raw resolution</a>
+        <a href="#what-120hz-120-frames-a-second-actually-changes-on-a-p">What 120Hz (120 frames a second) actually changes on a phone</a>
+        <a href="#table-1">Who else claims 4:4:4 and 120Hz?</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>Why 4:4:4 Sharp Text matters more than raw resolution</h2>
+    <article class="prose">
+  <h2 id="why-4-4-4-sharp-text-matters-more-than-raw-resolution">Why 4:4:4 Sharp Text matters more than raw resolution</h2>
   <p>Standard video codecs use 4:2:0 chroma subsampling: every pixel keeps its brightness, but four neighbouring pixels share a single colour value. That works fine for movies and ruins macOS interface legibility, especially syntax-highlighted code, red badges, blue hyperlinks and small spreadsheet cells. Traversal's <strong>Sharp Text</strong> uses full <strong>4:4:4 colour</strong> on your home network with devices that support it, preserving exact per-pixel colour alongside brightness (Traversal gives a 4:4:4 stream 1.5 times the bitrate it would give 4:2:0). Away from home over Tailscale, Traversal switches to standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps. See the <a href="/remote-desktop-for-designers-mac/">measured Apple M4 Max 4:4:4 vs 4:2:0 colour test</a>. Want to see whether your current remote desktop app drops colour resolution? Run the <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a> on your Mac right now.</p>
 
-  <h2>What 120Hz (120 frames a second) actually changes on a phone</h2>
+  <h2 id="what-120hz-120-frames-a-second-actually-changes-on-a-p">What 120Hz (120 frames a second) actually changes on a phone</h2>
   <p>Most basic VNC clients and browser viewers run at 30 to 60 frames a second. On an iPhone Pro or iPad Pro with a 120Hz ProMotion display on your home network, streaming up to 120 frames a second halves frame intervals during Trackpad Mode cursor movement, webpage scrolling and window dragging. Away from home over Tailscale or cellular, Traversal caps the stream at 60 frames a second, at most 10 Mbps and standard 4:2:0 colour, adapting down on weak signal rather than freezing the session.</p>
 
   <h2 id="table-1">Who else claims 4:4:4 and 120Hz?</h2>
@@ -175,7 +190,7 @@
   </div>
   <p class="verified">Checked 2026-12-04. Remio rechecked 2026-12-18. Note: Jump Desktop's 480 fps claim requires a display and hardware pipeline capable of rendering and displaying above 120Hz; iPhone and iPad ProMotion screens refresh at up to 120Hz.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>What is Sharp Text in Traversal?</h3>
     <p>Sharp Text is Traversal's full 4:4:4 chroma colour mode, used on your home network with devices that support it, preserving per-pixel colour detail so small Mac fonts and coloured code stay legible instead of blurring under 4:2:0 compression.</p>
@@ -204,6 +219,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

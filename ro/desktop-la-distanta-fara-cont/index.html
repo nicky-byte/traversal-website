@@ -86,8 +86,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Sari la conținut</a>
 
 <header class="top-nav" id="header">
@@ -104,20 +106,35 @@
       <a href="/guides/">English</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Descarcă</a>
+    <a class="nav-download" href="/download/#notify">Anunță-mă la lansare</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Fir de navigare"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ro/">Română</a> <span aria-hidden="true">/</span> <span aria-current="page">Desktop la distanță fără cont</span></nav>
-  <h1>Desktop la distanță fără cont pentru Mac: acces la distanță fără înregistrare</h1>
-  <p class="meta-line"><span>De <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-13">13 dec. 2026</time></span><span>Date despre concurenți verificate <time datetime="2026-12-04">4 dec. 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Fir de navigare"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ro/">Română</a> <span aria-hidden="true">/</span> <span aria-current="page">Desktop la distanță fără cont</span></nav>
+    <h1>Desktop la distanță fără cont pentru Mac: acces la distanță fără înregistrare</h1>
+    <p class="meta-line"><span>De <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-13">13 dec. 2026</time></span><span>Date despre concurenți verificate <time datetime="2026-12-04">4 dec. 2026</time></span><span>4 min de citit</span></p>
+  </header>
 
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="Pe această pagină">
+      <details>
+        <summary>Pe această pagină</summary>
+        <a href="#de-ce-cauta-multi-utilizatori-desktop-la-distanta-fara">De ce caută mulți utilizatori desktop la distanță fără cont</a>
+        <a href="#table-1">Desktop la distanță pentru Mac fără cont, comparat (situația la 2026-12-04)</a>
+        <a href="#ce-compromisuri-implica-o-aplicatie-fara-cont">Ce compromisuri implică o aplicație fără cont</a>
+        <a href="#despre-criptare-clasica-sau-post-cuantica">Despre criptare: clasică sau post-cuantică</a>
+        <a href="#intrebari-frecvente">Întrebări frecvente</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <div class="box">
     <p><strong>Pe scurt:</strong> Multe instrumente cunoscute de acces la distanță (RealVNC, Chrome Remote Desktop, Scry, Jump Desktop sau Splashtop) cer un cont la producător pe ambele dispozitive. La AnyDesk, contul este opțional pentru folosirea de bază, iar TeamViewer permite sesiuni asistate prin ID și parolă, dar ambele trec conexiunile prin propria infrastructură de releu. Dacă vrei să controlezi Mac-ul de pe iPhone sau iPad <strong>fără cont și fără server releu la producător</strong>, ai astăzi mai multe soluții: <strong>Ferry Remote Desktop</strong> (gratuit), <strong>Sill</strong> (gratuit, open source), <strong>OpenScreens</strong> (gratuit, open source), <strong>Porthole</strong> (14,99 $ o singură dată), <strong>Mirage</strong> și <strong>Traversal: Remote Desktop</strong> (7,99 $ pe lună sau 39,99 $ o singură dată, criptare end-to-end permanentă).</p>
   </div>
 
-  <h2>De ce caută mulți utilizatori desktop la distanță fără cont</h2>
+  <h2 id="de-ce-cauta-multi-utilizatori-desktop-la-distanta-fara">De ce caută mulți utilizatori desktop la distanță fără cont</h2>
   <p>De îndată ce o aplicație de acces la distanță cere un cont în cloud la furnizor, serviciul ține o evidență a calculatoarelor tale, a adreselor IP și a orelor de conectare. Adesea, sesiunile trec în plus prin serverele intermediare ale furnizorului, chiar dacă fluxul video este criptat. La conturile gratuite ale marilor furnizori, tocmai această autentificare centralizată stă și la baza avertismentelor automate despre o presupusă utilizare comercială.</p>
   <p>Dacă renunți la contul la producător și la releul furnizorului, asociezi Mac-ul și iPhone-ul sau iPad-ul direct, în propria rețea. Furnizorul aplicației nu primește nici adresa ta de e-mail, nici datele de autentificare, nici metadatele conexiunilor.</p>
 
@@ -188,7 +205,7 @@
   </div>
   <p class="verified">Paginile producătorilor verificate 2026-12-04.</p>
 
-  <h2>Ce compromisuri implică o aplicație fără cont</h2>
+  <h2 id="ce-compromisuri-implica-o-aplicatie-fara-cont">Ce compromisuri implică o aplicație fără cont</h2>
   <p>Accesul la distanță fără cont și fără releu la furnizorul aplicației are consecințe tehnice clare, pe care e bine să le cunoști înainte să alegi:</p>
   <ul>
     <li><strong>Un pas în plus pentru deplasări:</strong> Fără serverele intermediare ale furnizorului aplicației, în afara rețelei tale Wi-Fi ai nevoie de o rețea WireGuard proprie, cum este Tailscale (acolo te autentifici în propriul cont Tailscale, ca dispozitivele tale să se găsească între ele în mod privat).</li>
@@ -196,7 +213,7 @@
     <li><strong>Fără backup în cloud al listei de dispozitive:</strong> Dacă schimbi iPhone-ul, asociezi din nou Mac-ul de acasă, simplu, cu codul PIN din șase cifre.</li>
   </ul>
 
-  <h2>Despre criptare: clasică sau post-cuantică</h2>
+  <h2 id="despre-criptare-clasica-sau-post-cuantica">Despre criptare: clasică sau post-cuantică</h2>
   <p>Traversal folosește criptografie clasică modernă (schimb de chei Curve25519, derivare HKDF și criptare autentificată AES-GCM prin Apple CryptoKit), fără instrumente de analiză de la terți. Dacă un schimb de chei hibrid post-cuantic este obligatoriu pentru tine: Jump Desktop 10.17.21 a introdus, conform changelogului din 2026-12-04, X25519 + ML-KEM-768 hibrid pentru conexiunile Fluid pe Mac, Windows, iPhone și iPad (necesită un cont Jump Desktop pe ambele dispozitive). Mai multe detalii găsești în articolul nostru în engleză <a href="/end-to-end-encrypted-remote-desktop/">End-to-end encrypted remote desktop</a>.</p>
 
   <h3>Surse verificate</h3>
@@ -208,7 +225,7 @@
     <li>Changelog Jump Desktop (versiunea 10.17.21): <a href="https://docs.jumpdesktop.com/whats-new/changelog/jump-desktop/">Jump Desktop · Changelog</a> (verificat 2026-12-04)</li>
   </ol>
 
-  <h2>Întrebări frecvente</h2>
+  <h2 id="intrebari-frecvente">Întrebări frecvente</h2>
   <section class="qa">
     <h3>Colectează Traversal date de utilizare sau telemetrie?</h3>
     <p>Nu. Traversal nu cere cont de utilizator, nu operează servere releu și nu conține SDK-uri de analiză de la terți.</p>
@@ -237,6 +254,8 @@
       <a href="/compare/">Compară aplicațiile pentru Mac</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

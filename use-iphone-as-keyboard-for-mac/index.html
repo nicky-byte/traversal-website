@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,18 +100,33 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Use iPhone as keyboard for Mac</span></nav>
-  <h1>Can I use my iPhone as a keyboard for my Mac?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Use iPhone as keyboard for Mac</span></nav>
+    <h1>Can I use my iPhone as a keyboard for my Mac?</h1>
+    <p class="lede">If you can see your Mac’s screen, a remote keyboard app can send text over Wi-Fi. If you need to see where you’re typing, use a remote desktop app. For a Mac that has just restarted and is waiting for FileVault unlock, have a physical keyboard ready.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
-  <p class="lede">If you can see your Mac’s screen, a remote keyboard app can send text over Wi-Fi. If you need to see where you’re typing, use a remote desktop app. For a Mac that has just restarted and is waiting for FileVault unlock, have a physical keyboard ready.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#try-typing-in-a-blank-document-first">Try typing in a blank document first</a>
+        <a href="#table-1">Which keys can you send from an iPhone?</a>
+        <a href="#table-2">Remote keyboard, remote desktop or physical keyboard?</a>
+        <a href="#using-a-headless-mac-or-a-macbook-with-a-broken-keyboa">Using a headless Mac or a MacBook with a broken keyboard</a>
+        <a href="#limits-to-know-before-downloading">Limits to know before downloading</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>Try typing in a blank document first</h2>
+    <article class="prose">
+  <h2 id="try-typing-in-a-blank-document-first">Try typing in a blank document first</h2>
   <ol>
     <li>Connect both devices to the same network. Pair the app you chose with your Mac. For remote desktop, you can start with <a href="/control-mac-from-iphone/#free">free Mac Screen Sharing</a>.</li>
     <li>Open TextEdit on the Mac and click in a blank document. Type a short sentence on the phone and check that Backspace and Return work.</li>
@@ -208,16 +225,16 @@
   </div>
   <p class="verified">Checked 2026-12-04. The <a href="/mac-remote-desktop-latency/">typing latency measurements</a> use a simulator and exclude the delay from Wi-Fi or cellular service.</p>
 
-  <h2>Using a headless Mac or a MacBook with a broken keyboard</h2>
+  <h2 id="using-a-headless-mac-or-a-macbook-with-a-broken-keyboa">Using a headless Mac or a MacBook with a broken keyboard</h2>
   <p>If you have already paired the Mac and Traversal Host is running, your iPhone can stand in for a broken MacBook keyboard. Open a blank document on the Mac and check that typing and Backspace work. If the Mac is waiting at the FileVault screen after a restart, use a physical keyboard to unlock it first.</p>
 
-  <h2>Limits to know before downloading</h2>
+  <h2 id="limits-to-know-before-downloading">Limits to know before downloading</h2>
   <div class="limits-box">
     <p class="box-title">Where an iPhone keyboard cannot replace a physical keyboard</p>
     <p>Traversal requires Traversal Host on macOS 14 or later with Accessibility permission enabled, and <strong>cannot type at the FileVault pre-boot decryption screen or macOS Recovery</strong> because network helpers have not launched yet. It has no free tier or free trial, does not emulate Bluetooth HID, does not control Windows or Linux, and for writing a 2,000-word essay a physical keyboard is always faster.</p>
   </div>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Can I use my iPhone as a Bluetooth keyboard for my Mac without an app?</h3>
     <p>Pairing your iPhone in the Mac’s Bluetooth settings won’t turn it into a keyboard. For nearby access without installing an iPhone app, use <a href="/chrome-remote-desktop-on-iphone/">Chrome Remote Desktop in Safari</a> after setting up the host on your Mac.</p>
@@ -248,6 +265,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

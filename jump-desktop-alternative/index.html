@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/alternatives/">Alternatives</a> <span aria-hidden="true">/</span> <span aria-current="page">Jump Desktop alternative</span></nav>
-  <h1>Jump Desktop alternative for Mac remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/alternatives/">Alternatives</a> <span aria-hidden="true">/</span> <span aria-current="page">Jump Desktop alternative</span></nav>
+    <h1>Jump Desktop alternative for Mac remote desktop</h1>
+    <p class="lede"><strong>Jump Desktop</strong> (Phase Five Systems, <a href="https://jumpdesktop.com/">jumpdesktop.com</a>) is the benchmark cross-platform remote desktop for good reason: it reaches Mac, Windows and Linux from iPhone, iPad, Mac, Windows, Android and web browsers, claims up to 480 fps with 4:4:4 colour over its Fluid protocol, and costs $14.99 once on iOS ($34.99 once for the Mac client). <strong>Traversal: Remote Desktop</strong> ($39.99 once or $7.99/month) is the Mac-only alternative for people who do not want a vendor account, a relay server or enterprise paywalls, and want a simpler iPhone and iPad interface built only for macOS.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
-  <p class="lede"><strong>Jump Desktop</strong> (Phase Five Systems, <a href="https://jumpdesktop.com/">jumpdesktop.com</a>) is the benchmark cross-platform remote desktop for good reason: it reaches Mac, Windows and Linux from iPhone, iPad, Mac, Windows, Android and web browsers, claims up to 480 fps with 4:4:4 colour over its Fluid protocol, and costs $14.99 once on iOS ($34.99 once for the Mac client). <strong>Traversal: Remote Desktop</strong> ($39.99 once or $7.99/month) is the Mac-only alternative for people who do not want a vendor account, a relay server or enterprise paywalls, and want a simpler iPhone and iPad interface built only for macOS.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Jump Desktop vs Traversal side by side</a>
+        <a href="#where-jump-desktop-beats-traversal">Where Jump Desktop beats Traversal</a>
+        <a href="#where-traversal-makes-more-sense-than-jump-desktop">Where Traversal makes more sense than Jump Desktop</a>
+        <a href="#also-consider-these-free-alternatives-to-jump-desktop">Also consider these free alternatives to Jump Desktop</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">Jump Desktop vs Traversal side by side</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -189,10 +205,10 @@
     <li>Jump Desktop Mac App Store listing ($34.99): <a href="https://apps.apple.com/us/app/jump-desktop-rdp-vnc-fluid/id524141863?mt=12" aria-label="App Store listing for Jump Desktop for Mac">App Store</a> (checked 2026-12-04)</li>
   </ol>
 
-  <h2>Where Jump Desktop beats Traversal</h2>
+  <h2 id="where-jump-desktop-beats-traversal">Where Jump Desktop beats Traversal</h2>
   <p>Stick with Jump Desktop if you connect to Windows or Linux machines, need a browser or Android client, want team management (SSO, SCIM, Access Groups, audit logs), want a lower upfront iOS purchase ($14.99 once), or care about hybrid post-quantum key exchange (shipped for Fluid across Mac, Windows, iPhone and iPad in v10.17.21 on 2026-12-04 per changelog; App Store iOS listing was 10.17.5 when checked). Jump Desktop also supports up to 480 fps and virtual displays (with multi-display tiers under Teams Enterprise).</p>
 
-  <h2>Where Traversal makes more sense than Jump Desktop</h2>
+  <h2 id="where-traversal-makes-more-sense-than-jump-desktop">Where Traversal makes more sense than Jump Desktop</h2>
   <ul>
     <li><strong>No vendor account or vendor relay by default:</strong> Jump Desktop requires an account and routes through its cloud infrastructure unless you pay for Teams Enterprise Cloudless Fluid ($15.99/user/month). Traversal has no vendor account or vendor relay on every plan.</li>
     <li><strong>Your iPhone or iPad as the Mac's microphone:</strong> Jump Desktop documents <a href="https://changelog.jumpdesktop.com/microphone-forwarding-for-fluid-4CTeHS">microphone forwarding from a Mac to another Mac</a>, and its iPhone and iPad app <a href="https://docs.jumpdesktop.com/whats-new/changelog/jump-desktop/">types dictated text</a> instead. Traversal lets Mac apps hear your iPhone or iPad through the Traversal Microphone driver. Details in our <a href="/blog/remote-desktop-microphone-mac/">remote desktop microphone support</a> check.</li>
@@ -201,10 +217,10 @@
     <li><strong>No feature-tier creep:</strong> Every Traversal feature is included at $39.99 once (or $7.99/month) with no Enterprise paywall for colour quality or core controls.</li>
   </ul>
 
-  <h2>Also consider these free alternatives to Jump Desktop</h2>
+  <h2 id="also-consider-these-free-alternatives-to-jump-desktop">Also consider these free alternatives to Jump Desktop</h2>
   <p>If you are leaving Jump Desktop specifically for $0 software, check <strong>Sill</strong> (free, Apache-2.0 open source, Mac-only), <strong>OpenScreens</strong> (free, MIT open source, Mac/Windows/Linux, client built with Xcode) or <strong>Ferry Remote Desktop</strong> (free, Mac/Windows/Linux, no Mac helper).</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Is Jump Desktop cheaper than Traversal on iPhone?</h3>
     <p>Yes upfront: Jump Desktop for iPhone and iPad costs $14.99 once, compared to $39.99 once for Traversal (or $7.99/month). Adding Jump Desktop for Mac costs an extra $34.99 once ($49.98 combined), and Teams Enterprise features cost $15.99/user/month.</p>
@@ -232,6 +248,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

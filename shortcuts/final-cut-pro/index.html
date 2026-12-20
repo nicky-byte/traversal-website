@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Final Cut Pro shortcuts</span></nav>
-  <h1>Final Cut Pro shortcuts for Mac: playback and cuts</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Final Cut Pro shortcuts</span></nav>
+    <h1>Final Cut Pro shortcuts for Mac: playback and cuts</h1>
+    <p class="lede">Press <code>B</code> to switch to the Blade tool, or <code>Command + B</code> to make a cut immediately. On a remote Mac, check where the pointer is resting before you cut. The skimmer can be several frames away from the playhead.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede">Press <code>B</code> to switch to the Blade tool, or <code>Command + B</code> to make a cut immediately. On a remote Mac, check where the pointer is resting before you cut. The skimmer can be several frames away from the playhead.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Playback and timeline navigation</a>
+        <a href="#table-2">Editing and tools</a>
+        <a href="#make-a-cut-at-a-line-of-dialogue">Make a cut at a line of dialogue</a>
+        <a href="#undo-a-cut-that-landed-in-the-wrong-place">Undo a cut that landed in the wrong place</a>
+        <a href="#source">Source</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">Playback and timeline navigation</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -148,18 +164,18 @@
     </table>
   </div>
 
-  <h2>Make a cut at a line of dialogue</h2>
+  <h2 id="make-a-cut-at-a-line-of-dialogue">Make a cut at a line of dialogue</h2>
   <ol>
     <li>Click the timeline. Use <code>L</code> to play forward, <code>K</code> to pause and <code>J</code> to shuttle backwards. You can listen to Mac system sound through AirPods connected to your iPhone or iPad.</li>
     <li>Check the paused frame visually. Move the pointer off the clips so the skimmer clears. Select only the clip you want to split, then check the playhead again.</li>
     <li>Use <code>Command + B</code> for the selected clip. With no clip selected, this cuts the primary storyline. Use <code>Shift + Command + B</code> only when you want to cut across all clips at that position.</li>
   </ol>
 
-  <h2>Undo a cut that landed in the wrong place</h2>
+  <h2 id="undo-a-cut-that-landed-in-the-wrong-place">Undo a cut that landed in the wrong place</h2>
   <p>Press <code>Command + Z</code> and switch back to Select with <code>A</code>. Check for a skimmer under the pointer before trying again. To look up Blade and Blade All in your command set, open Final Cut Pro &gt; Commands &gt; Customize with <code>Option + Command + K</code>.</p>
   <p>When you <a href="/use-cases/check-a-render-from-your-phone/">check an export from your phone</a> over Tailscale, the stream uses 4:2:0 at up to 60 fps and 10 Mbps. Review the final grade on a calibrated display connected to the Mac.</p>
 
-  <h2>Source</h2>
+  <h2 id="source">Source</h2>
   <ol class="sources-list">
     <li><a href="https://support.apple.com/guide/final-cut-pro/keyboard-shortcuts-ver90ba5929/mac">Apple Support · Keyboard shortcuts in Final Cut Pro for Mac</a> (checked 2026-12-07).</li>
   </ol>
@@ -185,6 +201,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">DaVinci Resolve shortcuts</span></nav>
-  <h1>DaVinci Resolve shortcuts for Mac: markers and edits</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">DaVinci Resolve shortcuts</span></nav>
+    <h1>DaVinci Resolve shortcuts for Mac: markers and edits</h1>
+    <p class="lede">Press <code>M</code> with no clips selected to put a marker on the timeline. To attach a note to a shot so it travels with the edit, select the clip under the playhead before pressing <code>M</code>.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede">Press <code>M</code> with no clips selected to put a marker on the timeline. To attach a note to a shot so it travels with the edit, select the clip under the playhead before pressing <code>M</code>.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Playback, marking and timeline navigation</a>
+        <a href="#table-2">Edit page and Color page</a>
+        <a href="#leave-a-review-note-at-a-cut">Leave a review note at a cut</a>
+        <a href="#if-the-function-keys-trigger-the-wrong-edits">If the function keys trigger the wrong edits</a>
+        <a href="#sources">Sources</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">Playback, marking and timeline navigation</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -150,19 +166,19 @@
     </table>
   </div>
 
-  <h2>Leave a review note at a cut</h2>
+  <h2 id="leave-a-review-note-at-a-cut">Leave a review note at a cut</h2>
   <ol>
     <li>On the Edit page, click the timeline. Send <code>L</code> to play, <code>K</code> to pause or <code>J</code> to go back. Use the Up and Down arrows to step between edit points.</li>
     <li>For a note about the cut itself, click an empty part of the timeline to clear clip selections. Check the playhead position, then press <code>M</code>.</li>
     <li>Press <code>M</code> again at that marker to add a name or note. If the marker appears on the clip instead of the timeline ruler, check which clips were selected.</li>
   </ol>
 
-  <h2>If the function keys trigger the wrong edits</h2>
+  <h2 id="if-the-function-keys-trigger-the-wrong-edits">If the function keys trigger the wrong edits</h2>
   <p>The edit commands above depend on the keyboard preset. Open DaVinci Resolve &gt; Keyboard Customization with <code>Option + Command + K</code> and search for the command, especially if you imported a different editor’s shortcuts.</p>
   <p>On iPhone, open Traversal’s full Mac keyboard to send <code>F9</code> through <code>F12</code>. If <code>F11</code> shows the Mac desktop, check Show Desktop under System Settings &gt; Keyboard &gt; Keyboard Shortcuts &gt; Mission Control before trying Replace again.</p>
   <p>From an iPad you can also check the render queue on the Deliver page. Use a reference monitor connected to the Mac for the final colour grade.</p>
 
-  <h2>Sources</h2>
+  <h2 id="sources">Sources</h2>
   <ol class="sources-list">
     <li>DaVinci Resolve &gt; Keyboard Customization and <a href="https://www.blackmagicdesign.com/support/family/davinci-resolve-and-fusion">Blackmagic Design · DaVinci Resolve support and manuals</a> (checked 2026-12-07).</li>
     <li><a href="https://documents.blackmagicdesign.com/UserManuals/DaVinci-Resolve-20-Fairlight-Audio-Post.pdf#page=193">Blackmagic Design · The Fairlight Audio Guide to DaVinci Resolve 20, adding markers (PDF)</a>.</li>
@@ -189,6 +205,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

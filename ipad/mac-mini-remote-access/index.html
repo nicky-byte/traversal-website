@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,26 +100,40 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ipad/">iPad remote desktop</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac mini remote access from iPad</span></nav>
-  <h1>How do I control a Mac mini from an iPad without a monitor?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ipad/">iPad remote desktop</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac mini remote access from iPad</span></nav>
+    <h1>How do I control a Mac mini from an iPad without a monitor?</h1>
+    <p class="lede">After setup, you can leave a Mac mini running without a monitor and use an iPad to control it. Choose an app that can create a virtual display, then check that the Mac stays awake and accepts a second connection after you unplug the screen.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
-  <p class="lede">After setup, you can leave a Mac mini running without a monitor and use an iPad to control it. Choose an app that can create a virtual display, then check that the Mac stays awake and accepts a second connection after you unplug the screen.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#why-a-headless-mac-mini-behaves-differently-from-a-mac">Why a headless Mac mini behaves differently from a MacBook</a>
+        <a href="#settings-to-check-before-you-unplug-the-monitor">Settings to check before you unplug the monitor</a>
+        <a href="#table-1">Mac mini from iPad: app options compared (checked 2026-12-04)</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <p>Still unboxing the Mac? <a href="/ipad/mac-mini-remote-access/first-setup/">Here’s what to connect for first setup</a>. Apple’s option to copy settings from the iPad often causes confusion at this step.</p>
 
-  <h2>Why a headless Mac mini behaves differently from a MacBook</h2>
+  <h2 id="why-a-headless-mac-mini-behaves-differently-from-a-mac">Why a headless Mac mini behaves differently from a MacBook</h2>
   <p>Without a built-in screen, the Mac mini depends on how your app creates a desktop. Try these checks with a display attached first.</p>
   <ol>
     <li><strong>Display setup on headless Macs:</strong> Traversal Host creates its own virtual display shaped to your iPad (plus extra desktops in the stream), so a headless Mac mini needs no dummy HDMI plug. Standard VNC and other apps that only mirror a physical display can fall back to a low-resolution screen without a monitor or HDMI dummy plug.</li>
     <li><strong>First-run macOS permissions need an interactive screen.</strong> Grant Traversal Host both <strong>Screen Recording</strong> and <strong>Accessibility</strong> while a monitor (or local Screen Sharing session) is active, before unplugging the monitor.</li>
   </ol>
 
-  <h2>Settings to check before you unplug the monitor</h2>
+  <h2 id="settings-to-check-before-you-unplug-the-monitor">Settings to check before you unplug the monitor</h2>
   <ul>
     <li><strong>Energy Saver:</strong> Open <code>System Settings &gt; Energy Saver</code>, turn on <em>Prevent automatic sleeping when the display is off</em> and <em>Start up automatically after a power failure</em>. Traversal cannot wake a sleeping Mac remotely.</li>
     <li><strong>Ethernet over Wi-Fi:</strong> Plug the Mac mini into your router via Ethernet whenever possible. It cuts local jitter and keeps home-network 120 fps and 4:4:4 Sharp Text smooth when your iPad is on 5 GHz or 6 GHz Wi-Fi.</li>
@@ -178,7 +194,7 @@
   </div>
   <p class="verified">Checked 2026-12-04.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Can I run a Mac mini with no monitor at all using Traversal?</h3>
     <p>Yes. Grant Traversal Host macOS Screen Recording and Accessibility permissions during initial setup, disable automatic sleep in Energy Saver, and plug the Mac mini into Ethernet where possible.</p>
@@ -207,6 +223,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,25 +100,39 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Headless Mac</span></nav>
-  <h1>How do I access a Mac without a monitor?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Headless Mac</span></nav>
+    <h1>How do I access a Mac without a monitor?</h1>
+    <p class="lede">Set up remote access with a display still attached, then unplug it and try to reconnect. If you can see Finder and type in a document from your phone or tablet, the Mac can run without a monitor. Before you leave it unattended, check what happens after sleep and a restart.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
-  <p class="lede">Set up remote access with a display still attached, then unplug it and try to reconnect. If you can see Finder and type in a document from your phone or tablet, the Mac can run without a monitor. Before you leave it unattended, check what happens after sleep and a restart.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#1-test-the-display">1. Test the display</a>
+        <a href="#2-approve-permissions-at-the-mac">2. Approve permissions at the Mac</a>
+        <a href="#3-test-a-restart-with-filevault">3. Test a restart with FileVault</a>
+        <a href="#4-check-power-and-sleep-settings">4. Check power and sleep settings</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>1. Test the display</h2>
+    <article class="prose">
+  <h2 id="1-test-the-display">1. Test the display</h2>
   <p>When no display is plugged into a Mac mini or Mac Studio, macOS may not initialise GPU-accelerated desktop scaling, leaving remote sessions black or stuck at a low fallback resolution.</p>
   <ul>
     <li><strong>With standard VNC or physical-display apps:</strong> Apps that only mirror a physical display (including standard macOS Screen Sharing) can drop resolution when no monitor is plugged in, which is why many Mac mini owners use a monitor or HDMI dummy plug.</li>
     <li><strong>With Traversal and modern Mac-first apps:</strong> Traversal Host creates its own virtual display shaped to your iPhone or iPad (plus extra desktops you can add and switch between inside the stream), so a headless Mac or Mac mini needs no dummy HDMI plug. Configure Screen Recording and Accessibility while a display is attached and test a full session before moving the Mac headless. Apps like Screens 5.10+, Sill, OpenScreens, Jump Desktop and Mirage also document virtual display modes.</li>
   </ul>
 
-  <h2>2. Approve permissions at the Mac</h2>
+  <h2 id="2-approve-permissions-at-the-mac">2. Approve permissions at the Mac</h2>
   <p>Approve privacy settings at the Mac while you still have a monitor and keyboard attached. You can do the first two steps now with Traversal Host 1.0.1. The rest of the checklist shows the preview builds. Pairing and remote access require the <a href="/download/#ios">upcoming iPhone or iPad app</a>.</p>
   <ol>
     <li>Install Traversal Host (macOS 14+) locally.</li>
@@ -125,17 +141,17 @@
     <li>Turn off Wi-Fi on your iPhone or connect your iPad to a phone hotspot. Reopen the saved Mac and try Finder again. If the direct connection fails, try signing in to Tailscale on both devices. Open the Mac once over home Wi-Fi, then repeat the test on the other network. Leave the monitor attached until you can connect and control the Mac from the other network.</li>
   </ol>
 
-  <h2>3. Test a restart with FileVault</h2>
+  <h2 id="3-test-a-restart-with-filevault">3. Test a restart with FileVault</h2>
   <p>After a cold restart, FileVault can pause startup until the disk is unlocked. Traversal Host cannot enter the password on that screen. Turning off FileVault and enabling automatic login would reduce protection against physical access.</p>
   <ul>
     <li>Keep a monitor and keyboard available and test a restart while you are on site. Verify that Traversal Host opens when you log in.</li>
     <li>On Apple silicon with macOS 26 or newer, Apple also supports <a href="https://support.apple.com/guide/security/sec8447f5049/web">FileVault unlock over SSH</a> if Remote Login is enabled and a network path is available. This requires separate setup. Do not rely on the Tailscale app on the locked Mac to provide that path.</li>
   </ul>
 
-  <h2>4. Check power and sleep settings</h2>
+  <h2 id="4-check-power-and-sleep-settings">4. Check power and sleep settings</h2>
   <p>Open <strong>System Settings &gt; Energy Saver</strong> and enable both <strong>Prevent automatic sleeping when the display is off</strong> and <strong>Start up automatically after a power failure</strong>. Plug the Mac into Ethernet and a small UPS if your home sees brief power flickers.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>What must I set up on a headless Mac mini before unplugging the monitor?</h3>
     <p>Install Traversal Host and approve Screen Recording and Accessibility while a display is attached. Disable automatic sleep in Energy Saver. Once you have the mobile app, test access from your iPhone or iPad before unplugging the monitor.</p>
@@ -164,6 +180,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

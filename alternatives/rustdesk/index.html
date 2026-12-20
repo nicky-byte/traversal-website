@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,15 +100,29 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/alternatives/">Alternatives</a> <span aria-hidden="true">/</span> <span aria-current="page">RustDesk alternative</span></nav>
-  <h1>RustDesk alternative for Mac remote desktop on iPhone and iPad</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/alternatives/">Alternatives</a> <span aria-hidden="true">/</span> <span aria-current="page">RustDesk alternative</span></nav>
+    <h1>RustDesk alternative for Mac remote desktop on iPhone and iPad</h1>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">RustDesk vs Mac-first options (checked 2026-12-04)</a>
+        <a href="#why-some-mac-owners-move-from-rustdesk-to-a-mac-first">Why some Mac owners move from RustDesk to a Mac-first app</a>
+        <a href="#where-rustdesk-clearly-wins">Where RustDesk clearly wins</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <div class="box">
     <p><strong>Short answer:</strong> <strong>RustDesk</strong> (<a href="https://rustdesk.com/">rustdesk.com</a>, AGPL open source) is already the strongest free cross-platform alternative to TeamViewer and AnyDesk across Windows, macOS, Linux, Android and web. Keep RustDesk if you need Windows/Linux hosts, Android clients, cross-platform in-app file transfer, or a self-hosted corporate server. Look at a Mac-native alternative like <strong>Sill</strong> (free, open source) or <strong>Traversal: Remote Desktop</strong> ($7.99/month or $39.99 once, no free tier) if you only control a personal Mac from an iPhone or iPad and want Mac-specific controls (Dock, App Search, iPhone Duo layout) without running your own relay server.</p>
   </div>
@@ -170,13 +186,13 @@
   </div>
   <p class="verified">Checked 2026-12-04.</p>
 
-  <h2>Why some Mac owners move from RustDesk to a Mac-first app</h2>
+  <h2 id="why-some-mac-owners-move-from-rustdesk-to-a-mac-first">Why some Mac owners move from RustDesk to a Mac-first app</h2>
   <ul>
     <li><strong>No VPS to maintain for private away-from-home routing:</strong> To avoid RustDesk's shared public relay servers, you host your own <code>hbbs</code>/<code>hbbr</code> server on a VPS. With Traversal or Sill you can use Tailscale without maintaining a server. Tailscale can relay the encrypted packets.</li>
     <li><strong>iPhone ergonomics for macOS:</strong> RustDesk's iOS client is built to reach Windows, Linux, Android and macOS alike. Traversal puts your Mac's Dock, App Search, Spaces, Trackpad Mode and full Mac modifier row (Command, Option, Control, Esc, F1-F12) first.</li>
   </ul>
 
-  <h2>Where RustDesk clearly wins</h2>
+  <h2 id="where-rustdesk-clearly-wins">Where RustDesk clearly wins</h2>
   <p>RustDesk is open source (AGPL), free to use and self-host, supports macOS back to 10.14, reaches Windows, Linux and Android hosts, includes a built-in cross-platform file manager and offers a web client. Traversal is Mac-to-iPhone/iPad only (with Mac file access through the iOS Files app) and has no free tier or free trial ($7.99/month or $39.99 once; App Store refund policies are Apple's).</p>
 
   <h3>Sources checked</h3>
@@ -185,7 +201,7 @@
     <li>RustDesk iOS App Store listing: <a href="https://apps.apple.com/us/app/rustdesk-remote-desktop/id1581225015" aria-label="App Store listing for RustDesk">App Store</a> (checked 2026-12-04)</li>
   </ol>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Is RustDesk free on Mac and iPhone?</h3>
     <p>Yes. RustDesk client apps and its open-source self-hosted server are free. Paid plans (starting at $11.88/month billed annually) are for RustDesk Pro self-hosted management servers.</p>
@@ -214,6 +230,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

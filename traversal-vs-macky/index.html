@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/compare/">Compare</a> <span aria-hidden="true">/</span> <span aria-current="page">Traversal vs Macky</span></nav>
-  <h1>Traversal vs Macky: Mac remote desktop comparison</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/compare/">Compare</a> <span aria-hidden="true">/</span> <span aria-current="page">Traversal vs Macky</span></nav>
+    <h1>Traversal vs Macky: Mac remote desktop comparison</h1>
+    <p class="lede">The one-line difference: <strong>Macky</strong> (macky.dev, by Velosify Private Limited) is a mobile terminal for Zsh, Bash, Claude Code and Codex with a Mac screen view attached; <strong>Traversal: Remote Desktop</strong> is a dedicated Mac remote desktop built around the live screen. If your main job is driving Claude Code or shell commands from your iPhone, Macky is built for you and Traversal is not trying to replace it. If you want full graphical Mac control at up to 120 fps and 4:4:4 colour with no account and no signalling server, read on.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
-  <p class="lede">The one-line difference: <strong>Macky</strong> (macky.dev, by Velosify Private Limited) is a mobile terminal for Zsh, Bash, Claude Code and Codex with a Mac screen view attached; <strong>Traversal: Remote Desktop</strong> is a dedicated Mac remote desktop built around the live screen. If your main job is driving Claude Code or shell commands from your iPhone, Macky is built for you and Traversal is not trying to replace it. If you want full graphical Mac control at up to 120 fps and 4:4:4 colour with no account and no signalling server, read on.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Traversal vs Macky: every claim cited</a>
+        <a href="#where-macky-wins">Where Macky wins</a>
+        <a href="#where-traversal-wins">Where Traversal wins</a>
+        <a href="#how-to-check-both-yourself">How to check both yourself</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">Traversal vs Macky: every claim cited</h2>
   <p>For coding tasks, decide whether you need a terminal or the full Mac desktop. The table uses Macky’s documentation and App Store listing.</p>
 
@@ -201,24 +217,24 @@
     <li>Macky App Store listing (v6.0.0, 26 ratings): <a href="https://apps.apple.com/us/app/macky-remote-mac-terminal/id6758050739" aria-label="App Store listing for Macky">App Store</a> (checked 2026-12-04)</li>
   </ol>
 
-  <h2>Where Macky wins</h2>
+  <h2 id="where-macky-wins">Where Macky wins</h2>
   <ul>
     <li><strong>Built-in native shell and coding-agent focus:</strong> If you spend your day in Zsh, Bash, tmux, Claude Code or Codex, Macky's PTY terminal is faster over bad connections than streaming a full graphical desktop.</li>
     <li><strong>Lower lifetime price and a free tier:</strong> $29 lifetime is $10.99 less than Traversal's $39.99, and Macky's 5-minute free tier lets you test on your own Mac before paying.</li>
     <li><strong>Extensive coding-agent troubleshooting guides:</strong> Macky covers Claude Code, Codex and caffeinate workflows in its blog.</li>
   </ul>
 
-  <h2>Where Traversal wins</h2>
+  <h2 id="where-traversal-wins">Where Traversal wins</h2>
   <ul>
     <li><strong>No account and no signalling server:</strong> Macky requires an account, a Master Password and its signalling server (and advertises 30-day connection logs on Pro). Traversal has no account, no server and no logs.</li>
     <li><strong>120 fps, full 4:4:4 Sharp Text and Mac audio:</strong> Macky publishes no frame rate, no 4:4:4 colour mode, no Mac sound and no iPhone Duo layout. Traversal is engineered first for crisp graphical Mac work, sound and two-way image clipboard.</li>
     <li><strong>macOS 14 Sonoma support:</strong> Traversal Host supports macOS 14+, whereas Macky requires macOS 15+.</li>
   </ul>
 
-  <h2>How to check both yourself</h2>
+  <h2 id="how-to-check-both-yourself">How to check both yourself</h2>
   <p>Because Macky publishes no picture quality spec, open our <a href="/problems/blurry-text-remote-desktop/">15-second 4:4:4 test card</a> (9pt text, a 1px red rule and red text on black) on your Mac and view it from your iPhone. Text fringing tells you immediately whether a stream is dropping colour resolution.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Is Macky a remote desktop app or a terminal app?</h3>
     <p>Both, with terminal first. Macky's homepage leads with Zsh, Bash, Claude Code and Codex over WebRTC, while also offering Mac screen viewing.</p>
@@ -246,6 +262,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

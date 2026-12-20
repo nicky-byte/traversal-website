@@ -83,8 +83,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Ir al contenido</a>
 
 <header class="top-nav" id="header">
@@ -101,15 +103,29 @@
       <a href="/guides/">English</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Descargar</a>
+    <a class="nav-download" href="/download/#notify">Avísame al salir</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/es/">Español</a> <span aria-hidden="true">/</span> <span aria-current="page">Escritorio remoto para Mac</span></nav>
-  <h1>Escritorio remoto para Mac: guía y comparativa 2026</h1>
-  <p class="meta-line"><span>Por <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 dic 2026</time></span><span>Actualizado <time datetime="2026-12-18">18 dic 2026</time></span><span>Datos de terceros revisados <time datetime="2026-12-04">4 dic 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/es/">Español</a> <span aria-hidden="true">/</span> <span aria-current="page">Escritorio remoto para Mac</span></nav>
+    <h1>Escritorio remoto para Mac: guía y comparativa 2026</h1>
+    <p class="meta-line"><span>Por <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 dic 2026</time></span><span>Actualizado <time datetime="2026-12-18">18 dic 2026</time></span><span>Datos de terceros revisados <time datetime="2026-12-04">4 dic 2026</time></span><span>4 min de lectura</span></p>
+  </header>
 
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="En esta página">
+      <details>
+        <summary>En esta página</summary>
+        <a href="#table-1">Comparativa de apps de escritorio remoto para Mac (revisado 2026-12-04)</a>
+        <a href="#texto-nitido-4-4-4-y-120-fps-red-local-frente-a-tailsc">Texto nítido 4:4:4 y 120 fps: red local frente a Tailscale</a>
+        <a href="#donde-ganan-otras-apps-frente-a-traversal">Dónde ganan otras apps frente a Traversal</a>
+        <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <div class="box">
     <p><strong>Respuesta rápida:</strong> La mejor app de escritorio remoto para un Mac depende de qué dispositivo usas para conectarte y de si prefieres software gratuito o una licencia de pago único. Para controlar otro Mac en el mismo Wi-Fi, Apple Compartir pantalla es gratis. Para controlar tu Mac desde iPhone o iPad gratis, destacan <strong>Sill</strong>, <strong>Ferry</strong> y <strong>Remio Free</strong>. Si prefieres un pago único en Mac, compara <strong>Jump Desktop</strong> ($14.99 USD en iOS, multiplataforma, requiere cuenta Jump Desktop en ambos extremos) y <strong>Traversal: Remote Desktop</strong> ($39.99 USD una sola vez, solo Mac, sin cuenta ni servidor de retransmisión de Traversal, con Sharp Text 4:4:4 y hasta 120 fps en tu red doméstica).</p>
   </div>
@@ -197,10 +213,10 @@
   </div>
   <p class="verified">Revisado 2026-12-04. Remio actualizado el 2026-12-18. Precios verificados en las webs oficiales de cada fabricante.</p>
 
-  <h2>Texto nítido 4:4:4 y 120 fps: red local frente a Tailscale</h2>
+  <h2 id="texto-nitido-4-4-4-y-120-fps-red-local-frente-a-tailsc">Texto nítido 4:4:4 y 120 fps: red local frente a Tailscale</h2>
   <p>En la mayoría de apps de escritorio remoto, el texto pequeño y las líneas finas de color se ven borrosas debido al submuestreo de croma 4:2:0. En nuestra <a href="/remote-desktop-for-designers-mac/">prueba de codificador HEVC en un Apple M4 Max</a> (1720 x 1210 a 120 fps), el perfil 4:4:4 que usa Traversal Sharp Text alcanzó 56.26 dB de PSNR en rojo frente a 30.34 dB en 4:2:0 (error de color entre 16 y 23 veces menor). En Traversal, el modo 4:4:4 Sharp Text y hasta 120 fps funcionan en tu red local Wi-Fi; fuera de casa con Tailscale, la transmisión pasa a color 4:2:0, máximo 60 fps y hasta 10 Mbps. Tailscale requiere iniciar sesión y puede retransmitir los datos cifrados si falla la conexión directa.</p>
 
-  <h2>Dónde ganan otras apps frente a Traversal</h2>
+  <h2 id="donde-ganan-otras-apps-frente-a-traversal">Dónde ganan otras apps frente a Traversal</h2>
   <ul>
     <li><strong>Opciones gratuitas (incluyendo código abierto):</strong> Sill (código abierto Apache-2.0), OpenScreens (código abierto MIT) y Ferry Remote Desktop (gratuito) cuestan $0, y Remio Free incluye funciones avanzadas sin pagar. Traversal no tiene plan gratuito ni prueba gratuita.</li>
     <li><strong>Windows, Linux, Android o navegador:</strong> Traversal controla únicamente Mac (macOS 14+) desde iPhone o iPad. Si necesitas otros sistemas, elige Jump Desktop, Remio, RustDesk o Scry.</li>
@@ -218,7 +234,7 @@
     <li>Scry precios: <a href="https://bravely.dev/scry">bravely.dev/scry</a> (revisado 2026-12-04)</li>
   </ol>
 
-  <h2>Preguntas frecuentes</h2>
+  <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
   <section class="qa">
     <h3>¿Qué requisitos de macOS pide Traversal: Remote Desktop?</h3>
     <p>Traversal Host requiere un Mac (Apple Silicon o Intel) con macOS 14 Sonoma o posterior. No funciona en macOS 13 ni en Windows o Linux.</p>
@@ -247,6 +263,8 @@
       <a href="/compare/">Comparar apps para Mac</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

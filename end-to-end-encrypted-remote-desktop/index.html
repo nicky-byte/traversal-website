@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,18 +100,33 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">End-to-end encrypted remote desktop</span></nav>
-  <h1>End-to-end encrypted remote desktop: architecture and limits</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">End-to-end encrypted remote desktop</span></nav>
+    <h1>End-to-end encrypted remote desktop: architecture and limits</h1>
+    <p class="lede">Your Mac encrypts the screen and audio it sends to your iPhone or iPad. Your mobile device encrypts taps and keystrokes on the way back. End-to-end encryption keeps intermediaries from reading those messages. It does not hide every detail about the connection, or protect an unlocked device from someone standing next to it.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
-  <p class="lede">Your Mac encrypts the screen and audio it sends to your iPhone or iPad. Your mobile device encrypts taps and keystrokes on the way back. End-to-end encryption keeps intermediaries from reading those messages. It does not hide every detail about the connection, or protect an unlocked device from someone standing next to it.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#what-encryption-leaves-visible">What encryption leaves visible</a>
+        <a href="#table-1">Three remote desktop security architectures compared</a>
+        <a href="#how-traversal-remote-desktop-encrypts-sessions">How Traversal: Remote Desktop encrypts sessions</a>
+        <a href="#five-question-buyer-checklist-before-trusting-any-remo">Five-question buyer checklist before trusting any remote desktop</a>
+        <a href="#limits-of-traversal-s-architecture">Limits of Traversal's architecture</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>What encryption leaves visible</h2>
+    <article class="prose">
+  <h2 id="what-encryption-leaves-visible">What encryption leaves visible</h2>
   <ul>
     <li><strong>Connection metadata.</strong> Servers involved in device discovery or relaying packets may see network addresses, connection times and the amount of data sent. What they store depends on the provider.</li>
     <li><strong>Mode-dependent fallbacks:</strong> Not every "encrypted" app encrypts every mode. For example, OpenScreens' own GitHub README table (checked 2026-12-04 at <a href="https://github.com/burakgon/OpenScreens">github.com/burakgon/OpenScreens</a>) states plainly that its Mac Standard and Full Quality modes send picture, clipboard and sound <em>Not encrypted</em>, while High Performance mode is encrypted. Always check whether encryption is always on or mode-dependent.</li>
@@ -157,7 +174,7 @@
   </div>
   <p class="verified">Checked 2026-12-04.</p>
 
-  <h2>How Traversal: Remote Desktop encrypts sessions</h2>
+  <h2 id="how-traversal-remote-desktop-encrypts-sessions">How Traversal: Remote Desktop encrypts sessions</h2>
   <ul>
     <li><strong>Pairing.</strong> Enter the six-digit PIN shown in Traversal Host only on a device you trust. Once paired, each device remembers the other’s public key. If your Mac’s key changes, verify the Mac before you forget and pair it again. You can remove a lost device from the Host window on the Mac.</li>
     <li><strong>Encryption.</strong> The devices exchange keys with Curve25519 and derive separate keys for control and media in each direction using HKDF-SHA256. Apple CryptoKit provides AES-GCM to encrypt and authenticate the messages. See the <a href="https://nicky-byte.github.io/traversal-support/security.html">Traversal protocol description</a>.</li>
@@ -166,7 +183,7 @@
     <li><strong>Note on post-quantum key exchange:</strong> On 2026-12-04, Jump Desktop 10.17.21 shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) for Fluid connections across Mac, Windows, iPhone and iPad per its changelog (<a href="https://docs.jumpdesktop.com/whats-new/changelog/jump-desktop/">Jump Desktop · Changelog</a>). Traversal currently uses classical Curve25519, HKDF and AES-GCM. Classical Curve25519 is standard today, not broken, but we state plainly where we stand rather than pretending we ship post-quantum exchange.</li>
   </ul>
 
-  <h2>Five-question buyer checklist before trusting any remote desktop</h2>
+  <h2 id="five-question-buyer-checklist-before-trusting-any-remo">Five-question buyer checklist before trusting any remote desktop</h2>
   <ol>
     <li><strong>Who holds the session keys?</strong> Keys should be negotiated device-to-device, never escrowed on vendor servers.</li>
     <li><strong>Is an account required?</strong> Check which device details and connection records the service stores.</li>
@@ -175,13 +192,13 @@
     <li><strong>What stays on the device?</strong> Check for saved previews, local logs and settings for removing trusted devices.</li>
   </ol>
 
-  <h2>Limits of Traversal's architecture</h2>
+  <h2 id="limits-of-traversal-s-architecture">Limits of Traversal's architecture</h2>
   <div class="limits-box">
     <p class="box-title">Where Traversal's security model is a trade-off</p>
     <p>Because Traversal has no relay server, it will not punch through a corporate firewall that blocks Tailscale. Because it has no account, there is no web admin console, no SSO, no audit logs and no ad-hoc remote support for strangers. And Traversal only supports Mac hosts (macOS 14+) from iPhone and iPad. If you need free cross-platform E2EE across Windows and Linux with an in-app file manager, look at HopToDesk or self-hosted RustDesk.</p>
   </div>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Can Traversal see my Mac screen or keystrokes?</h3>
     <p>No. Your paired devices encrypt the session end to end and Traversal operates no relay server. Someone with access to an unlocked paired device could still use the app.</p>
@@ -211,6 +228,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

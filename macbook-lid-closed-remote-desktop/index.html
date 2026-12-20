@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,18 +100,30 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">MacBook lid closed</span></nav>
-  <h1>Use a MacBook with the lid closed over remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">MacBook lid closed</span></nav>
+    <h1>Use a MacBook with the lid closed over remote desktop</h1>
+    <p class="lede">The short answer: <strong>an undocked MacBook goes to sleep the moment you close the lid</strong>, cutting off Wi-Fi, Tailscale and every remote desktop app. Apple's supported way to keep a MacBook awake with the lid shut is <strong>clamshell mode</strong>, which requires <strong>both a power adapter and an external display</strong> plugged in. Traversal cannot wake a sleeping MacBook once the lid puts it to sleep.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede">The short answer: <strong>an undocked MacBook goes to sleep the moment you close the lid</strong>, cutting off Wi-Fi, Tailscale and every remote desktop app. Apple's supported way to keep a MacBook awake with the lid shut is <strong>clamshell mode</strong>, which requires <strong>both a power adapter and an external display</strong> plugged in. Traversal cannot wake a sleeping MacBook once the lid puts it to sleep.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#how-apple-clamshell-mode-actually-works">How Apple clamshell mode actually works</a>
+        <a href="#what-if-you-do-not-have-an-external-display-attached">What if you do not have an external display attached?</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>How Apple clamshell mode actually works</h2>
+    <article class="prose">
+  <h2 id="how-apple-clamshell-mode-actually-works">How Apple clamshell mode actually works</h2>
   <ol>
     <li><strong>Plug in the power adapter:</strong> Clamshell mode does not stay active on battery power.</li>
     <li><strong>Plug in an external display:</strong> Apple clamshell mode requires an external monitor and power adapter for macOS to stay awake with the lid closed.</li>
@@ -117,10 +131,10 @@
     <li><strong>Test before you leave home:</strong> Close the lid, wait two minutes, turn off Wi-Fi on your iPhone so it uses 5G/LTE through Tailscale, and open Traversal to confirm your MacBook stays live.</li>
   </ol>
 
-  <h2>What if you do not have an external display attached?</h2>
+  <h2 id="what-if-you-do-not-have-an-external-display-attached">What if you do not have an external display attached?</h2>
   <p>Leave the MacBook lid open (or mostly open) on your desk while plugged into power, and let the display turn itself off after 2 to 5 minutes under <strong>System Settings &gt; Lock Screen</strong>. Leaving the lid open also lets your MacBook dissipate heat properly through the keyboard deck during long renders or builds. We do not recommend third-party kernel tweaks that force lid-closed awake mode inside a backpack or sleeve, which can overheat a laptop.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Will Prevent automatic sleeping on power adapter keep my MacBook awake with the lid closed?</h3>
     <p>No, not by itself. That setting prevents sleep when the display turns off with the lid open. Closing the lid still sleeps an undocked MacBook unless an external display and power adapter are connected in Apple clamshell mode.</p>
@@ -146,6 +160,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

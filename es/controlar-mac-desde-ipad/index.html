@@ -85,8 +85,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Ir al contenido</a>
 
 <header class="top-nav" id="header">
@@ -103,17 +105,30 @@
       <a href="/guides/">English</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Descargar</a>
+    <a class="nav-download" href="/download/#notify">Avísame al salir</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/es/">Español</a> <span aria-hidden="true">/</span> <span aria-current="page">Controlar Mac desde iPad</span></nav>
-  <h1>Cómo controlar un Mac desde un iPad con escritorio remoto</h1>
-  <p class="meta-line"><span>Por <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 dic 2026</time></span><span>Actualizado <time datetime="2026-12-20">20 dic 2026</time></span><span>Datos de terceros revisados <time datetime="2026-12-04">4 dic 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/es/">Español</a> <span aria-hidden="true">/</span> <span aria-current="page">Controlar Mac desde iPad</span></nav>
+    <h1>Cómo controlar un Mac desde un iPad con escritorio remoto</h1>
+    <p class="lede">Para usar las aplicaciones del Mac desde el iPad cuando estás fuera de casa, necesitas una app de escritorio remoto. Si tienes el Mac al lado, Sidecar te permite duplicar o ampliar su pantalla. Con Control Universal puedes usar el mismo ratón y teclado en los dos dispositivos mientras el iPad muestra sus propias apps.</p>
+    <p class="meta-line"><span>Por <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 dic 2026</time></span><span>Actualizado <time datetime="2026-12-20">20 dic 2026</time></span><span>Datos de terceros revisados <time datetime="2026-12-04">4 dic 2026</time></span><span>4 min de lectura</span></p>
+  </header>
 
-  <p class="lede">Para usar las aplicaciones del Mac desde el iPad cuando estás fuera de casa, necesitas una app de escritorio remoto. Si tienes el Mac al lado, Sidecar te permite duplicar o ampliar su pantalla. Con Control Universal puedes usar el mismo ratón y teclado en los dos dispositivos mientras el iPad muestra sus propias apps.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="En esta página">
+      <details>
+        <summary>En esta página</summary>
+        <a href="#table-1">Sidecar vs Control Universal vs escritorio remoto en iPad</a>
+        <a href="#controlar-un-mac-mini-con-ipad-sin-monitor-fisico">Controlar un Mac mini con iPad (sin monitor físico)</a>
+        <a href="#teclado-fisico-raton-y-limites-en-ipados">Teclado físico, ratón y límites en iPadOS</a>
+        <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">Sidecar vs Control Universal vs escritorio remoto en iPad</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -149,7 +164,7 @@
   </div>
   <p>A partir de macOS 27 y iPadOS 27, Sidecar permite interactuar con las ventanas y los menús del Mac tocando la pantalla del iPad. <a href="https://support.apple.com/es-es/102597">Guía de Sidecar de Apple</a>.</p>
 
-  <h2>Controlar un Mac mini con iPad (sin monitor físico)</h2>
+  <h2 id="controlar-un-mac-mini-con-ipad-sin-monitor-fisico">Controlar un Mac mini con iPad (sin monitor físico)</h2>
   <p>Si vas a controlar un <strong>Mac mini</strong> desde el iPad con un teclado físico, prueba primero la conexión con el monitor encendido. Ya puedes descargar Traversal Host 1.0.1 para Mac. La app para iPad aún no está en el App Store. Estos pasos corresponden a las versiones preliminares.</p>
   <ol>
     <li><strong>Concede los permisos.</strong> Instala Traversal Host (macOS 14 o posterior) y activa <em>Grabación de pantalla</em> y <em>Accesibilidad</em> mientras tengas el monitor conectado.</li>
@@ -158,12 +173,12 @@
     <li><strong>Prueba el acceso desde otra red.</strong> Comparte los datos móviles del teléfono con el iPad. Abre el Mac guardado en Traversal e intenta abrir una carpeta del Finder. Si la conexión directa falla, puedes conectar ambos dispositivos a la misma red de Tailscale. Abre el Mac primero desde la red de casa para que el iPad guarde la nueva dirección. Luego prueba otra vez con los datos del teléfono. No hace falta escribir una dirección IP. Tailscale puede retransmitir los datos cifrados.</li>
   </ol>
 
-  <h2>Teclado físico, ratón y límites en iPadOS</h2>
+  <h2 id="teclado-fisico-raton-y-limites-en-ipados">Teclado físico, ratón y límites en iPadOS</h2>
   <p>Traversal es compatible con <strong>Magic Keyboard</strong>, teclados Bluetooth y ratones o trackpads conectados al iPad, además de Modo Trackpad y toque directo en pantalla. En red Wi-Fi local alcanza hasta 120 fps con modo Sharp Text 4:4:4 para que el código y el texto pequeño se vean nítidos. El perfil que probamos fuera de casa usaba color 4:2:0, hasta 60 fps y un límite de 10 Mbps.</p>
   <p>Traversal crea una pantalla virtual adaptada al iPad y permite alternar entre escritorios. También puedes abrir archivos del Mac en la app Archivos de iPadOS. A diferencia de Sidecar, no sirve como segunda pantalla para trabajar a la vez frente al Mac. No hay un plan gratuito previsto. Si necesitas <strong>Apple Pencil</strong>, que Traversal no admite, revisa <strong>Sill</strong> (gratis), <strong>Remio</strong> (plan gratuito) o <strong>Mirage</strong>.</p>
   <p class="verified">Revisado 2026-12-04.</p>
 
-  <h2>Preguntas frecuentes</h2>
+  <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
   <section class="qa">
     <h3>¿Puedo usar mi iPad como segundo monitor del Mac con Traversal?</h3>
     <p>Traversal Host crea su propia pantalla virtual adaptada a tu iPad (mientras la pantalla del Mac la refleja) y te permite añadir escritorios adicionales para alternar entre ellos en la transmisión. Si quieres usar el iPad como pantalla adicional junto al Mac mientras sigues trabajando en el propio Mac, Apple Sidecar, OpenDisplay y Duet Display hacen eso hoy.</p>
@@ -194,6 +209,8 @@
       <a href="/compare/">Comparar apps para Mac</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

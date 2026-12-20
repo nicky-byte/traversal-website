@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,15 +100,29 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/compare/">Compare</a> <span aria-hidden="true">/</span> <span aria-current="page">Traversal vs Remio Remote Desktop</span></nav>
-  <h1>Traversal: Remote Desktop vs Remio Remote Desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/compare/">Compare</a> <span aria-hidden="true">/</span> <span aria-current="page">Traversal vs Remio Remote Desktop</span></nav>
+    <h1>Traversal: Remote Desktop vs Remio Remote Desktop</h1>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Remio Free, Remio Pro and Traversal compared</a>
+        <a href="#when-remio-free-covers-the-whole-job">When Remio Free covers the whole job</a>
+        <a href="#when-to-compare-the-paid-options">When to compare the paid options</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <div class="box">
     <p>For remote control of a Mac from an iPhone or iPad, start with <a href="https://remio.net/pricing">Remio Free</a> if you need Apple Pencil or want to connect over the internet without setting up a VPN. You can try it without an account. If you need to bring files back from the Mac, compare Remio Pro with <a href="/download/">Traversal</a>, which puts Mac folders in the iOS Files app and uses your Tailscale network away from home.</p>
   </div>
@@ -177,10 +193,10 @@
   </div>
   <p class="verified">Remio features, pricing and security checked 2026-12-18.</p>
 
-  <h2>When Remio Free covers the whole job</h2>
+  <h2 id="when-remio-free-covers-the-whole-job">When Remio Free covers the whole job</h2>
   <p>You can close your MacBook, use your iPad as a second display or invite someone to help with a code or link on the free plan. If you draw with Apple Pencil, check both app versions. <a href="https://remio.net/features">Remio 4.1 on iPad</a> handles pointing and scrolling. Pen input needs version 4.2 or later and a compatible Remio Host on the Mac.</p>
 
-  <h2>When to compare the paid options</h2>
+  <h2 id="when-to-compare-the-paid-options">When to compare the paid options</h2>
   <ul>
     <li><strong>Zero vendor relay infrastructure and Tailscale integration:</strong> Remio uses a vendor connection server for handshakes and falls back to a Remio-operated encrypted relay when peer-to-peer fails, with no Tailscale integration (<a href="https://remio.net/security">remio.net/security</a>, <a href="https://remio.net/pricing">remio.net/pricing</a>). Traversal runs no relay or signalling servers at all; traffic stays on your home Wi-Fi or your own Tailscale tailnet.</li>
     <li><strong>Published 4:4:4 measurement:</strong> Remio claims up to 6K 120 fps and true 4:4:4 where hardware supports it. Traversal publishes an <a href="/remote-desktop-for-designers-mac/">Apple M4 Max hardware HEVC 4:4:4 vs 4:2:0 test</a> with PSNR numbers and lossless 8x crops.</li>
@@ -193,7 +209,7 @@
     <li>Remio Remote Desktop home, pricing, features and security: <a href="https://remio.net/">remio.net</a>, <a href="https://remio.net/pricing">remio.net/pricing</a>, <a href="https://remio.net/features">remio.net/features</a>, <a href="https://remio.net/security">remio.net/security</a> (checked 2026-12-18)</li>
   </ol>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Is Remio Remote Desktop really free?</h3>
     <p>Yes. On <a href="https://remio.net/pricing">Remio Free</a>, pair with a QR code or a device ID and PIN. You can stream without a time limit and send a file from your iPad to your Mac over a direct connection. To download the edited file from the Mac through Remio, you need Pro.</p>
@@ -222,6 +238,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

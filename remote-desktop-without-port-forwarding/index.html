@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,18 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Without port forwarding</span></nav>
-  <h1>Remote desktop without port forwarding on a Mac</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Without port forwarding</span></nav>
+    <h1>Remote desktop without port forwarding on a Mac</h1>
+    <p class="lede">Avoid exposing Mac Screen Sharing on TCP port 5900 to the public internet. Some internet providers also put residential lines behind <strong>Carrier-Grade NAT (CGNAT)</strong>, meaning your router does not even have a public IPv4 address to forward. You have three ways around port forwarding on a Mac: a <strong>mesh VPN (Tailscale)</strong>, an <strong>encrypted vendor relay</strong>, or a <strong>self-hosted tunnel</strong>.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
-  <p class="lede">Avoid exposing Mac Screen Sharing on TCP port 5900 to the public internet. Some internet providers also put residential lines behind <strong>Carrier-Grade NAT (CGNAT)</strong>, meaning your router does not even have a public IPv4 address to forward. You have three ways around port forwarding on a Mac: a <strong>mesh VPN (Tailscale)</strong>, an <strong>encrypted vendor relay</strong>, or a <strong>self-hosted tunnel</strong>.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#why-port-forwarding-fails-in-2026">Why port forwarding fails in 2026</a>
+        <a href="#table-1">Three ways to reach a Mac without port forwarding</a>
+        <a href="#why-traversal-uses-tailscale-instead-of-a-vendor-relay">Why Traversal uses Tailscale instead of a vendor relay</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>Why port forwarding fails in 2026</h2>
+    <article class="prose">
+  <h2 id="why-port-forwarding-fails-in-2026">Why port forwarding fails in 2026</h2>
   <p>Even if your ISP still gives you a public IPv4 address, forwarding VNC port 5900 exposes your Mac's login prompt to automated internet scanners within minutes, breaks every time your ISP rotates your dynamic IP, and fails behind apartment or university double-NAT routers. Behind CGNAT, port forwarding does not work at all.</p>
 
   <h2 id="table-1">Three ways to reach a Mac without port forwarding</h2>
@@ -151,10 +166,10 @@
   </div>
   <p class="verified">Checked 2026-12-04.</p>
 
-  <h2>Why Traversal uses Tailscale instead of a vendor relay</h2>
+  <h2 id="why-traversal-uses-tailscale-instead-of-a-vendor-relay">Why Traversal uses Tailscale instead of a vendor relay</h2>
   <p>Traversal pairs directly over Wi-Fi at home and uses <a href="/remote-desktop-over-tailscale/">Tailscale</a> away from home with zero port forwarding and zero Traversal relay servers. Sign in to Tailscale on both devices. If a router or firewall prevents a direct connection, Tailscale can forward encrypted traffic through a relay. If you prefer zero extra VPN install and accept an encrypted vendor relay, Remio Free, taco (macOS 26+), Jump Desktop and Scry are solid options.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Does Traversal require port forwarding on my router?</h3>
     <p>No. Traversal never needs router port forwarding. At home it connects over local Wi-Fi, and away from home it connects through Tailscale, which can use an encrypted relay when CGNAT prevents a direct connection.</p>
@@ -182,6 +197,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

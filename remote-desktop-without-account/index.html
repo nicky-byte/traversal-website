@@ -85,8 +85,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -103,18 +105,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Without an account</span></nav>
-  <h1>Remote desktop without an account or login for Mac</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Without an account</span></nav>
+    <h1>Remote desktop without an account or login for Mac</h1>
+    <p class="lede">Many mainstream remote desktop tools (Splashtop, Jump Desktop, Scry, Chrome Remote Desktop, Macky) require a vendor account on both devices, while AnyDesk makes accounts optional for basic use (requiring one for licences or address books) and TeamViewer allows attended ID-and-password sessions (requiring an account for saved devices and unattended access). For a personal Mac and iPhone, you do not need a vendor account. <strong>Traversal, Ferry Remote Desktop, Sill, OpenScreens, Remio Free, Porthole, taco and Apple Screen Sharing</strong> all work without creating a remote desktop vendor account.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
-  <p class="lede">Many mainstream remote desktop tools (Splashtop, Jump Desktop, Scry, Chrome Remote Desktop, Macky) require a vendor account on both devices, while AnyDesk makes accounts optional for basic use (requiring one for licences or address books) and TeamViewer allows attended ID-and-password sessions (requiring an account for saved devices and unattended access). For a personal Mac and iPhone, you do not need a vendor account. <strong>Traversal, Ferry Remote Desktop, Sill, OpenScreens, Remio Free, Porthole, taco and Apple Screen Sharing</strong> all work without creating a remote desktop vendor account.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#remote-desktop-without-login-what-an-account-actually">Remote desktop without login: what an account actually costs you</a>
+        <a href="#table-1">No-account Mac remote desktop apps compared</a>
+        <a href="#what-you-genuinely-give-up-when-you-skip-an-account">What you genuinely give up when you skip an account</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>Remote desktop without login: what an account actually costs you</h2>
+    <article class="prose">
+  <h2 id="remote-desktop-without-login-what-an-account-actually">Remote desktop without login: what an account actually costs you</h2>
   <p>A mandatory login is not just an extra password to remember. It turns your personal computer into a row in a vendor's cloud database: email address, device names, IP history, session timestamps, and a central credential that becomes an attractive target for credential-stuffing attacks. Skipping the vendor account removes that entire surface.</p>
   <p><strong>Note on away-from-home use:</strong> on home Wi-Fi, pair once with a PIN shown on your Mac. For remote access, sign in to Tailscale on both devices. Tailscale may <a href="https://tailscale.com/docs/reference/connection-types">relay encrypted packets</a> if a direct connection fails. Traversal runs no relay and requires no Traversal account.</p>
 
@@ -192,14 +207,14 @@
   </div>
   <p class="verified">Checked 2026-12-04. Ferry, Porthole and Remio rechecked 2026-12-18. Note: for cross-platform Windows/Linux passwordless tools without vendor accounts, look at HopToDesk or self-hosted RustDesk.</p>
 
-  <h2>What you genuinely give up when you skip an account</h2>
+  <h2 id="what-you-genuinely-give-up-when-you-skip-an-account">What you genuinely give up when you skip an account</h2>
   <ul>
     <li><strong>No web dashboard or team management:</strong> You cannot manage 20 employee Macs, assign role permissions or export audit logs from a browser console.</li>
     <li><strong>Helping another person.</strong> Traversal pairs with your own Mac. <a href="https://remio.net/features">Remio Free</a> also supports invitations by code or link, with approval on the computer.</li>
     <li><strong>Slightly more setup away from home:</strong> Avoiding a vendor relay means installing free Tailscale once on your Mac and iPhone.</li>
   </ul>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Can I control my Mac from my iPhone with no login or sign-up?</h3>
     <p>Yes. Traversal, Ferry, Sill, OpenScreens and Porthole work on your home Wi-Fi without creating a vendor account. Ferry and Porthole can use your existing Mac login. To use Traversal away from home, you’ll need a Tailscale sign-in.</p>
@@ -227,6 +242,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

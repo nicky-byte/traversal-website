@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,19 +100,33 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Several Macs in one app</span></nav>
-  <h1>Control several Macs in one remote desktop app</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Several Macs in one app</span></nav>
+    <h1>Control several Macs in one remote desktop app</h1>
+    <p class="lede">Have a Mac mini or Mac Studio at home and a MacBook Pro on your desk? In the Traversal preview you can pair <strong>several Macs to the same iPhone or iPad</strong>. Each gets its own preview and Dock on Home. Swipe sideways to move between them.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
-  <p class="lede">Have a Mac mini or Mac Studio at home and a MacBook Pro on your desk? In the Traversal preview you can pair <strong>several Macs to the same iPhone or iPad</strong>. Each gets its own preview and Dock on Home. Swipe sideways to move between them.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#how-multiple-macs-work-in-traversal">How multiple Macs work in Traversal</a>
+        <a href="#when-one-mac-works-and-the-other-is-missing">When one Mac works and the other is missing</a>
+        <a href="#remove-one-pairing">Remove one pairing</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <p>Traversal Host 1.0.1 is available now. The iPhone and iPad app is coming to the App Store. The planned price covers multiple Macs, with no extra charge per machine.</p>
 
-  <h2>How multiple Macs work in Traversal</h2>
+  <h2 id="how-multiple-macs-work-in-traversal">How multiple Macs work in Traversal</h2>
   <ol>
     <li>Install free <a href="/download/#mac">Traversal Host</a> on each Mac running macOS 14 Sonoma or later.</li>
     <li>Pair each Mac while you’re on its local network. In the preview, open <strong>Add a Mac</strong> and scan the QR code in Traversal Host. If the Mac shows only a PIN, select it from the nearby list and enter the six digits. There’s no Traversal account or per-seat licence.</li>
@@ -118,7 +134,7 @@
     <li>Switch to cellular data or a phone hotspot. Swipe sideways on Home and open each saved Mac separately. Try opening a Finder folder on each one. The preview tries saved addresses automatically.</li>
   </ol>
 
-  <h2>When one Mac works and the other is missing</h2>
+  <h2 id="when-one-mac-works-and-the-other-is-missing">When one Mac works and the other is missing</h2>
   <p>If you can reach your Mac mini but your MacBook is missing, keep the working pairing in place. Check the MacBook first.</p>
   <ol>
     <li>Make sure it is awake and running Traversal Host. If the problem starts when you close the lid, check the <a href="/macbook-lid-closed-remote-desktop/">MacBook sleep guide</a>.</li>
@@ -126,11 +142,11 @@
     <li>If the Mac appears but shows a black picture or ignores clicks, check <a href="/problems/screen-recording-permission-mac/">Screen Recording</a> and <a href="/accessibility-permission-mac/">Accessibility</a> on that Mac. Each Mac needs its own permissions.</li>
   </ol>
 
-  <h2>Remove one pairing</h2>
+  <h2 id="remove-one-pairing">Remove one pairing</h2>
   <p>To remove a Mac from your phone, open the three-dot menu in Traversal and choose <strong>Forget This Mac</strong>. To revoke a device’s access from the Mac, open Traversal Host on that Mac. In the preview, open <strong>Devices</strong> and choose <strong>Unpair</strong> for the correct phone or tablet under <strong>Paired Devices</strong>. Repeat on each Mac that the old device could reach. See <a href="https://nicky-byte.github.io/traversal-support/">Traversal help</a> for pairing details.</p>
   <p>If you only want a separate workspace for each project on one Mac, use <a href="/mac-spaces-from-iphone/">Desktops</a> inside your session. No additional pairing is required.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Do I have to pay per Mac in Traversal?</h3>
     <p>No. Traversal Host for macOS is free. One iPhone and iPad purchase is planned to cover several Macs at $7.99 per month or $39.99 once in the US.</p>
@@ -156,6 +172,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

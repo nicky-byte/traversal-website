@@ -74,8 +74,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Ir al contenido</a>
 
 <header class="top-nav" id="header">
@@ -92,22 +94,33 @@
       <a href="/guides/">English</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Descargar</a>
+    <a class="nav-download" href="/download/#notify">Avísame al salir</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">Español</span></nav>
-  <h1>Traversal: escritorio remoto para Mac en español</h1>
-  <p class="meta-line"><span>Por <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Actualizado <time datetime="2026-12-18">18 dic 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">Español</span></nav>
+    <h1>Traversal: escritorio remoto para Mac en español</h1>
+    <p class="lede">Todo lo necesario para ver y controlar la pantalla real de tu Mac (macOS 14 o posterior) desde un iPhone o iPad, tanto en casa por Wi-Fi como fuera de casa mediante Tailscale. No necesitas una cuenta de Traversal.</p>
+    <p class="meta-line"><span>Por <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Actualizado <time datetime="2026-12-18">18 dic 2026</time></span><span>3 min de lectura</span></p>
+  </header>
 
-  <p class="lede">Todo lo necesario para ver y controlar la pantalla real de tu Mac (macOS 14 o posterior) desde un iPhone o iPad, tanto en casa por Wi-Fi como fuera de casa mediante Tailscale. No necesitas una cuenta de Traversal.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="En esta página">
+      <details>
+        <summary>En esta página</summary>
+        <a href="#guias-principales-en-espanol">Guías principales en español</a>
+        <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <div class="box">
     <p><strong>Resumen rápido:</strong> Traversal: Remote Desktop funciona con Mac con macOS 14 Sonoma o posterior y dispositivos iPhone, iPad o iPhone Duo. El precio previsto es de <strong>$7.99 USD al mes o $39.99 USD en un solo pago</strong> (sin plan gratuito ni prueba gratuita; Traversal Host en Mac es gratis; la política de reembolsos del App Store es de Apple). En tu red Wi-Fi local ofrece hasta 120 fps y modo Sharp Text 4:4:4; fuera de casa con Tailscale se limita a 60 fps, 10 Mbps y color 4:2:0.</p>
   </div>
 
-  <h2>Guías principales en español</h2>
+  <h2 id="guias-principales-en-espanol">Guías principales en español</h2>
   <div class="card-grid">
     <a class="card" href="/es/controlar-mac-desde-iphone/">
       <h3>Controlar un Mac desde iPhone</h3>
@@ -132,7 +145,7 @@
     <p>Traversal solo controla ordenadores Mac (macOS 14 o posterior) desde iPhone o iPad. No controla Windows ni Linux, no tiene cliente para Android ni navegador web, no convierte el iPhone o iPad en una pantalla adicional estilo Sidecar junto al Mac mientras trabajas en el propio ordenador, no tiene soporte para Apple Pencil y no puede despertar un Mac en reposo. (Traversal Host crea una pantalla virtual adaptada a tu iPhone o iPad con escritorios adicionales en la transmisión, sin necesidad de adaptador HDMI en un Mac sin monitor; el acceso a archivos funciona desde la app Archivos de iPhone y iPad, y puedes usar tu dispositivo como micrófono del Mac mediante el controlador Traversal Microphone instalado desde Traversal Host.)</p>
   </div>
 
-  <h2>Preguntas frecuentes</h2>
+  <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
   <section class="qa">
     <h3>¿Traversal tiene plan gratuito o versión de prueba?</h3>
     <p>No. El precio previsto de Traversal es de $7.99 USD al mes o $39.99 USD en un solo pago en el App Store, sin plan gratuito ni prueba gratuita. La app auxiliar Traversal Host para Mac es gratuita. Si prefieres probar una opción gratuita primero, revisa Sill, Ferry Remote Desktop o Remio Free.</p>
@@ -161,6 +174,8 @@
       <a href="/compare/">Comparar apps para Mac</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

@@ -86,8 +86,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -104,25 +106,37 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/problems/">Troubleshooting</a> <span aria-hidden="true">/</span> <a href="/problems/mac-screen-sharing-not-working/">Mac Screen Sharing</a> <span aria-hidden="true">/</span> <span aria-current="page">Greyed-out switch</span></nav>
-  <h1>Why is Screen Sharing greyed out on my Mac?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/problems/">Troubleshooting</a> <span aria-hidden="true">/</span> <a href="/problems/mac-screen-sharing-not-working/">Mac Screen Sharing</a> <span aria-hidden="true">/</span> <span aria-current="page">Greyed-out switch</span></nav>
+    <h1>Why is Screen Sharing greyed out on my Mac?</h1>
+    <p class="lede">First check <strong>System Settings → General → Sharing → Remote Management</strong>. When Remote Management is on, macOS disables the separate Screen Sharing switch. Apple allows only one of these services at a time.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-18">18 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede">First check <strong>System Settings → General → Sharing → Remote Management</strong>. When Remote Management is on, macOS disables the separate Screen Sharing switch. Apple allows only one of these services at a time.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#1-check-which-switch-you-need">1. Check which switch you need</a>
+        <a href="#2-find-out-who-uses-remote-management">2. Find out who uses Remote Management</a>
+        <a href="#3-switch-services-on-a-mac-you-manage">3. Switch services on a Mac you manage</a>
+      </details>
+    </nav>
 
-  <h2>1. Check which switch you need</h2>
+    <article class="prose">
+  <h2 id="1-check-which-switch-you-need">1. Check which switch you need</h2>
   <p>Use <strong>Screen Sharing</strong> when another device needs to see and control the Mac using Apple’s built-in service. If a browser or meeting app can’t present a window, check <a href="/problems/screen-recording-permission-mac/">Screen Recording permission for that app</a>. Turning on remote access won’t fix a blocked video call.</p>
 
-  <h2>2. Find out who uses Remote Management</h2>
+  <h2 id="2-find-out-who-uses-remote-management">2. Find out who uses Remote Management</h2>
   <p>If this is a work or school Mac, leave the setting in place and contact the administrator. Mention whether Remote Management is already on and which app you’re trying to use.</p>
   <p>If Remote Management is your only connection to a Mac in another location, wait until you can use the keyboard and display there. Switching it off can end your session before you have a chance to set up the replacement.</p>
 
-  <h2>3. Switch services on a Mac you manage</h2>
+  <h2 id="3-switch-services-on-a-mac-you-manage">3. Switch services on a Mac you manage</h2>
   <p>At the Mac, if you no longer need Remote Management, turn it off in Sharing. Open the information button beside Screen Sharing, turn it on and choose <strong>Only these users</strong>. Add the Mac account you plan to use. Apple lists the <a href="https://support.apple.com/guide/mac-help/mh11848/mac">screen sharing options and access controls</a>.</p>
   <p>Connect once from a second device on your own network while you’re still at the Mac. Check that you can open a Finder window. If you see the screen but cannot click, the switch is working. Check the client’s view-only mode and the permissions for the account you used.</p>
   <p>If both switches are off and you can’t change either, check with the person who manages the Mac before you change any other sharing settings.</p>
@@ -134,6 +148,8 @@
       <li><a href="/ipad/screen-sharing-with-mac/">Choose an iPad client for Apple Screen Sharing</a></li>
     </ul>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

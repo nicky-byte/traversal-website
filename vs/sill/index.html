@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,15 +100,29 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/compare/">Compare</a> <span aria-hidden="true">/</span> <span aria-current="page">Traversal vs Sill</span></nav>
-  <h1>Traversal: Remote Desktop vs Sill Mac streaming</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/compare/">Compare</a> <span aria-hidden="true">/</span> <span aria-current="page">Traversal vs Sill</span></nav>
+    <h1>Traversal: Remote Desktop vs Sill Mac streaming</h1>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Traversal vs Sill side by side (checked 2026-12-04)</a>
+        <a href="#where-sill-beats-traversal-plainly">Where Sill beats Traversal plainly</a>
+        <a href="#where-traversal-still-earns-its-39-99-one-time-price">Where Traversal still earns its $39.99 one-time price</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <div class="box">
     <p><strong>Short answer:</strong> <strong>Sill</strong> (<a href="https://getsill.app/">getsill.app</a>, Apache-2.0 open source by Noah Saffer) is 100% free, requires no vendor account or vendor relay, and ships up to 120 fps, a virtual display on by default, per-window streaming, Apple Pencil with hover, Mac sound, iPhone Duo support and Intel Mac support. <strong>Traversal: Remote Desktop</strong> ($7.99/month or $39.99 once, no free tier) shares the Mac-only model and uses Tailscale away from home, and differentiates specifically on <strong>full 4:4:4 Sharp Text</strong> on your home network and a <strong>two-way image clipboard</strong> (Sill claims no 4:4:4 mode and caps its text-only clipboard at 256 KB).</p>
   </div>
@@ -182,10 +198,10 @@
   </div>
   <p class="verified">Checked 2026-12-04.</p>
 
-  <h2>Where Sill beats Traversal plainly</h2>
+  <h2 id="where-sill-beats-traversal-plainly">Where Sill beats Traversal plainly</h2>
   <p>For most people trying Mac-on-iPhone for the first time, Sill is the obvious $0 starting point. It is Apache-2.0 open source (you can inspect the code on GitHub), completely free with zero in-app purchases, supports individual Mac window streaming alongside the full desktop, turns on a virtual display by default, supports Apple Pencil with hover and Picture in Picture, and offers direct USB cable and Direct Wireless connections.</p>
 
-  <h2>Where Traversal still earns its $39.99 one-time price</h2>
+  <h2 id="where-traversal-still-earns-its-39-99-one-time-price">Where Traversal still earns its $39.99 one-time price</h2>
   <ul>
     <li><strong>Full 4:4:4 Sharp Text on your home network:</strong> Sill makes no 4:4:4 or chroma-subsampling claim on its site or support page. In our <a href="/remote-desktop-for-designers-mac/">Apple M4 Max hardware HEVC encoder test</a>, 4:4:4 held 56.26 dB red PSNR versus 30.34 dB under 4:2:0 (16x to 23x lower colour error on small coloured code and 1 px rules).</li>
     <li><strong>Two-way image clipboard:</strong> Sill's clipboard is text-only and capped at 256 KB. Traversal syncs both text and images between your Mac and iPhone or iPad.</li>
@@ -199,7 +215,7 @@
     <li>Sill App Store listing: <a href="https://apps.apple.com/us/app/sill-mac-streaming/id6816359860" aria-label="App Store listing for Sill">App Store</a> (checked 2026-12-04)</li>
   </ol>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Why pay for Traversal when Sill is free and open source?</h3>
     <p>If Sill meets your needs, use Sill. Pay $39.99 once for Traversal specifically if you want HEVC 4:4:4 Sharp Text for small code and UI typography on your home Wi-Fi, two-way image clipboard support, or a dedicated commercial Mac remote desktop app.</p>
@@ -230,6 +246,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

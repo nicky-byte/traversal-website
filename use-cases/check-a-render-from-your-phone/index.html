@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,23 +100,34 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/use-cases/">Use cases</a> <span aria-hidden="true">/</span> <span aria-current="page">Check a render from your phone</span></nav>
-  <h1>Check a Mac render or download from your phone with remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/use-cases/">Use cases</a> <span aria-hidden="true">/</span> <span aria-current="page">Check a render from your phone</span></nav>
+    <h1>Check a Mac render or download from your phone with remote desktop</h1>
+    <p class="lede">You start a 90-minute DaVinci Resolve export, a Blender render, an Xcode archive or a 40 GB upload on your Mac, then leave the desk for dinner or errands. Instead of walking back upstairs to check a progress bar, open <strong>Traversal: Remote Desktop</strong> on your iPhone: <strong>Traversal Home shows your Mac as a live picture immediately</strong>, so you can see the progress bar in two seconds, tap in if a dialog stalled the queue, or start the next export.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede">You start a 90-minute DaVinci Resolve export, a Blender render, an Xcode archive or a 40 GB upload on your Mac, then leave the desk for dinner or errands. Instead of walking back upstairs to check a progress bar, open <strong>Traversal: Remote Desktop</strong> on your iPhone: <strong>Traversal Home shows your Mac as a live picture immediately</strong>, so you can see the progress bar in two seconds, tap in if a dialog stalled the queue, or start the next export.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#why-traversal-fits-render-monitoring">Why Traversal fits render monitoring</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <figure>
     <img src="/assets/media/home.webp" width="720" height="1565" alt="Traversal's Home screen showing a Mac as a live picture, with the Mac's apps in a dock below." loading="lazy" decoding="async">
     <figcaption>Check progress bars directly on Home, or tap full screen to inspect frame errors and queue the next render.</figcaption>
   </figure>
 
-  <h2>Why Traversal fits render monitoring</h2>
+  <h2 id="why-traversal-fits-render-monitoring">Why Traversal fits render monitoring</h2>
   <ul>
     <li><strong>Live preview right on Home:</strong> Glance at your Mac's screen without waiting through multi-step account logins.</li>
     <li><strong>Mac sound included:</strong> Hear render-complete chimes or spot audio sync glitches right from your iPhone.</li>
@@ -124,7 +137,7 @@
 
   <p><strong>Remember sleep settings:</strong> keep your Mac plugged in with automatic sleep disabled (<a href="/problems/mac-going-to-sleep/">sleep guide</a>) so macOS does not pause the machine right after the first export finishes.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Will watching my render over remote desktop slow down the export on my Mac?</h3>
     <p>Checking in briefly for 30 seconds uses minimal resources on modern Apple silicon Macs with dedicated hardware media engines, and closing Traversal on your iPhone stops screen capture immediately.</p>
@@ -150,6 +163,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

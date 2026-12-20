@@ -86,8 +86,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -104,29 +106,42 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/remote-desktop-file-transfer-mac/">File transfer</a> <span aria-hidden="true">/</span> <span aria-current="page">iPhone Files</span></nav>
-  <h1>How do I open a Mac folder in the iPhone Files app?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-18">18 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/remote-desktop-file-transfer-mac/">File transfer</a> <span aria-hidden="true">/</span> <span aria-current="page">iPhone Files</span></nav>
+    <h1>How do I open a Mac folder in the iPhone Files app?</h1>
+    <p class="lede">On the same home network, turn on <strong>File Sharing</strong> on the Mac. In Files on the iPhone, choose <strong>Browse → More → Connect to Server</strong> and enter the Mac’s address. You can open a document this way without starting a remote desktop session.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-18">18 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede">On the same home network, turn on <strong>File Sharing</strong> on the Mac. In Files on the iPhone, choose <strong>Browse → More → Connect to Server</strong> and enter the Mac’s address. You can open a document this way without starting a remote desktop session.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#1-choose-a-folder-on-the-mac">1. Choose a folder on the Mac</a>
+        <a href="#2-copy-the-macs-address">2. Copy the Mac’s address</a>
+        <a href="#3-connect-from-files">3. Connect from Files</a>
+        <a href="#what-if-i-cant-open-the-folder">What if I can’t open the folder?</a>
+      </details>
+    </nav>
 
-  <h2>1. Choose a folder on the Mac</h2>
+    <article class="prose">
+  <h2 id="1-choose-a-folder-on-the-mac">1. Choose a folder on the Mac</h2>
   <p>Make a folder called <strong>Phone</strong> and put a sample PDF inside. In <strong>System Settings → General → Sharing</strong>, open the information button next to File Sharing. Turn it on and add Phone to Shared Folders.</p>
   <p>Select the folder and check who has access. Choose <strong>Read Only</strong> for an account that only needs to retrieve files, or <strong>Read &amp; Write</strong> to send files back. Review other shares too. An administrator may have broader access than this one folder. Apple explains <a href="https://support.apple.com/guide/mac-help/mh17131/mac">folder permissions and sharing-only accounts</a>.</p>
 
-  <h2>2. Copy the Mac’s address</h2>
+  <h2 id="2-copy-the-macs-address">2. Copy the Mac’s address</h2>
   <p>Open Options and check that <a href="https://support.apple.com/guide/mac-help/mh14107/mac">sharing files and folders using SMB</a> is on. SMB is the file sharing protocol. Note the address shown in File Sharing, for example <code>smb://192.168.1.23</code>. Use the address on your own Mac.</p>
 
-  <h2>3. Connect from Files</h2>
+  <h2 id="3-connect-from-files">3. Connect from Files</h2>
   <p>Keep the Mac awake. Open <strong>Files → Browse</strong> on the iPhone, tap the three dots, then <strong>Connect to Server</strong>. Enter the address and choose <strong>Registered User</strong>. Sign in with the username and password for the account you allowed on the Mac. Open Phone and tap the PDF.</p>
   <p>Need the document on a flight? Copy it to <strong>On My iPhone</strong>, disconnect from the server and open the local copy. Edits to that copy won’t automatically update the Mac. Follow the <a href="/guides/external-drive-on-iphone/#copy">offline check</a> before you leave.</p>
 
-  <h2>What if I can’t open the folder?</h2>
+  <h2 id="what-if-i-cant-open-the-folder">What if I can’t open the folder?</h2>
   <ul>
     <li><strong>The server never appears.</strong> Try the address again on the same home network. Guest Wi-Fi can separate devices. A home network address won’t usually work over cellular.</li>
     <li><strong>I can read the PDF but can’t save changes.</strong> Check the folder’s write permissions for the account you used in Files. Keep read-only access if you only need a copy.</li>
@@ -140,6 +155,8 @@
       <li><a href="/tailscale-mac-and-iphone-setup/exit-node/">How to reach just your Mac over Tailscale</a></li>
     </ul>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

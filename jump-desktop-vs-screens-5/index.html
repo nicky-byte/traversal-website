@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,15 +100,30 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/compare/">Compare</a> <span aria-hidden="true">/</span> <span aria-current="page">Jump Desktop vs Screens 5</span></nav>
-  <h1>Jump Desktop vs Screens 5 for Mac remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/compare/">Compare</a> <span aria-hidden="true">/</span> <span aria-current="page">Jump Desktop vs Screens 5</span></nav>
+    <h1>Jump Desktop vs Screens 5 for Mac remote desktop</h1>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Jump Desktop vs Screens 5 side by side (checked 2026-12-04)</a>
+        <a href="#price-over-time-why-the-gap-is-so-large">Price over time: why the gap is so large</a>
+        <a href="#protocol-and-picture-quality">Protocol and picture quality</a>
+        <a href="#who-should-pick-jump-desktop-screens-5-or-neither">Who should pick Jump Desktop, Screens 5, or neither?</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <div class="box">
     <p><strong>Short answer:</strong> For an owner with one Mac and an iPhone or iPad, <strong>Jump Desktop</strong> is dramatically cheaper ($14.99 once on iOS, $34.99 once on Mac) and uses its own Fluid protocol with post-quantum key exchange (Mac, Windows, iPhone and iPad per changelog) and Windows/Linux support. <strong>Screens 5</strong> ($4.99/month, $29.99/year, or $249.99 lifetime) is a polished Apple-ecosystem client that added Apple High Performance screen sharing, multiple virtual displays and remote Mac audio in version 5.10 (2026-11-10) plus iPhone Duo Adaptive Laptop Mode in 5.10.8 (2026-12-04). Pick neither if you want no app vendor account or relay.</p>
   </div>
@@ -188,14 +205,14 @@
   </div>
   <p class="verified">Checked 2026-12-04. See <a href="https://support.edovia.com/en/screens-5/faq/s5-pricing">Edovia’s pricing FAQ</a> for current Screens 5 options.</p>
 
-  <h2>Price over time: why the gap is so large</h2>
+  <h2 id="price-over-time-why-the-gap-is-so-large">Price over time: why the gap is so large</h2>
   <p>Jump Desktop's iPhone and iPad app is a single $14.99 purchase on the App Store (with free Jump Desktop Connect on your Mac). If you also control machines from a second Mac, add $34.99 once ($49.98 total). Screens 5 bundles iPhone, iPad, Mac and Vision Pro into one plan: $4.99/month, $29.99/year ($89.97 over three years), or $249.99 lifetime. Eight annual payments cost $239.92 and nine cost $269.91. Lifetime saves money from the ninth payment.</p>
 
-  <h2>Protocol and picture quality</h2>
+  <h2 id="protocol-and-picture-quality">Protocol and picture quality</h2>
   <p>Historically, Jump Desktop's Fluid protocol was much smoother than Screens's VNC stream and supported Mac audio and 4:4:4 colour. That gap narrowed sharply on 2026-11-10 when <strong>Screens 5.10</strong> added Apple's High Performance Screen Sharing on iOS and iPadOS alongside multiple virtual displays and remote Mac audio. Jump Desktop still claims up to 480 fps on Fluid and shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) in version 10.17.21 on 2026-12-04 (covering Mac, Windows, iPhone and iPad per changelog).</p>
   <p>Note on public vendor activity: both products are maintained through releases, though neither actively runs video marketing (Jump Desktop's YouTube channel has no uploads in six years and the @screensvnc X account has been inactive since 2022-06-24, while @edovia posted on 2026-11-25 and 2026-11-27, per checks on 2026-12-04).</p>
 
-  <h2>Who should pick Jump Desktop, Screens 5, or neither?</h2>
+  <h2 id="who-should-pick-jump-desktop-screens-5-or-neither">Who should pick Jump Desktop, Screens 5, or neither?</h2>
   <ul>
     <li><strong>Pick Jump Desktop</strong> if you want one low $14.99 one-time iOS purchase, need Windows and Linux hosts, or want Fluid's broad hardware and protocol support.</li>
     <li><strong>Pick Screens 5</strong> if you want a single subscription across Mac, iPhone, iPad and Vision Pro, use Tailscale with macOS Screen Sharing, or want Screens 5.10's virtual displays and Adaptive Laptop Mode.</li>
@@ -209,7 +226,7 @@
     <li>Screens 5 release notes (v5.10 High Performance &amp; v5.10.8 Adaptive Laptop Mode): <a href="https://help.edovia.com/en/screens-5/faq/release-notes">help.edovia.com/en/screens-5/faq/release-notes</a> (checked 2026-12-04)</li>
   </ol>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Is Screens 5 really $249.99 for lifetime?</h3>
     <p>Yes. According to Edovia support FAQ (<a href="https://support.edovia.com/en/screens-5/faq/s5-pricing">support.edovia.com/en/screens-5/faq/s5-pricing</a>, checked 2026-12-04), Screens 5 costs $4.99/month, $29.99/year or $249.99 lifetime.</p>
@@ -240,6 +257,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

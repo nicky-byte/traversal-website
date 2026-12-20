@@ -121,8 +121,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -139,17 +141,30 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Best remote desktop app for iPad</span></nav>
-  <h1>Which remote desktop app should I use on iPad for a Mac?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Best remote desktop app for iPad</span></nav>
+    <h1>Which remote desktop app should I use on iPad for a Mac?</h1>
+    <p class="lede">The best remote desktop app for your iPad depends on what you connect to and how you use the screen. For Windows or Linux alongside a Mac, Jump Desktop costs $14.99 once on iPad. For a Mac on the same network, Sill and Ferry are free. If you draw with Apple Pencil, check that the app supports the pressure or tilt features you use.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>5 min read</span></p>
+  </header>
 
-  <p class="lede">The best remote desktop app for your iPad depends on what you connect to and how you use the screen. For Windows or Linux alongside a Mac, Jump Desktop costs $14.99 once on iPad. For a Mac on the same network, Sill and Ferry are free. If you draw with Apple Pencil, check that the app supports the pressure or tilt features you use.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Mac-host iPad remote desktop apps: 3-year cost and limits</a>
+        <a href="#ipad-and-ipad-pro-controls-what-works-in-traversal">iPad and iPad Pro controls: what works in Traversal</a>
+        <a href="#mac-host-setup-helper-vs-no-helper">Mac host setup: helper vs no helper</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <p>Traversal is designed for keyboard and pointer work on a Mac. It supports up to 120 fps and 4:4:4 Sharp Text on compatible iPads at home, with no Apple Pencil support. Its <a href="/pricing/">planned US prices</a> are $39.99 once or $7.99 a month.</p>
   <p>These are vendor specifications and prices checked December 4, 2026. We did not measure iPad input latency across these apps. Our separate <a href="/mac-remote-desktop-latency/">Traversal latency test</a> used a simulator on the same Mac, so it excludes network and physical touchscreen delays.</p>
 
@@ -228,7 +243,7 @@
   </div>
   <p class="verified">Checked 2026-12-04. Ferry and Remio rechecked 2026-12-18. Note: Windows App Mobile, frequently recommended on iPad lists, cannot connect to a Mac at all. DeskIn's 4:4:4 mode sits on its $39.90/month Performance tier (<a href="https://deskin.io/">deskin.io</a>).</p>
 
-  <h2>iPad and iPad Pro controls: what works in Traversal</h2>
+  <h2 id="ipad-and-ipad-pro-controls-what-works-in-traversal">iPad and iPad Pro controls: what works in Traversal</h2>
   <ul>
     <li><strong>Hardware keyboard (Magic Keyboard &amp; Bluetooth):</strong> Supported. Standard typing and Mac shortcuts reach macOS, backed by Traversal's on-screen Mac keyboard (<code>esc</code>, <code>F1</code> to <code>F12</code>, <code>Command</code>, <code>Option</code>, <code>Control</code>, <code>Shift</code>, arrows) when you detach the keyboard. See <a href="/use-a-hardware-keyboard-with-your-ipad/">using a hardware keyboard with your iPad</a>.</li>
     <li><strong>Hardware mouse and trackpad:</strong> Supported alongside on-screen Trackpad Mode (tap to click, two-finger right click and scroll, pinch to zoom). See <a href="/use-a-mouse-with-your-ipad/">using a mouse with your iPad</a>.</li>
@@ -236,10 +251,10 @@
     <li><strong>Sidecar-style extra monitor beside your Mac:</strong> Traversal shapes your Mac's desktop to your iPad using its own virtual display (while the Mac's own screen mirrors it) and lets you add extra desktops you switch between in the stream. If you want your iPad as an extra extended screen next to your MacBook while you work on the Mac itself, Apple Sidecar (free, built in) and Duet Display do that today.</li>
   </ul>
 
-  <h2>Mac host setup: helper vs no helper</h2>
+  <h2 id="mac-host-setup-helper-vs-no-helper">Mac host setup: helper vs no helper</h2>
   <p>One thing generic iPad roundups skip is what you have to install on the Mac. <strong>Ferry</strong> and <strong>Screens 5</strong> (on Apple silicon Macs running macOS 14+) can connect straight to macOS built-in Screen Sharing with nothing installed on the Mac. <strong>Traversal</strong>, <strong>Sill</strong>, <strong>Remio</strong>, <strong>Jump Desktop</strong> and <strong>Splashtop</strong> install a Mac helper app and ask for Screen Recording and Accessibility permissions in exchange for features like Mac audio, custom controls, and high frame rate or 4:4:4 colour (in Traversal, 120 fps and 4:4:4 Sharp Text run on your home network, while Tailscale away from home runs at up to 60 fps, 10 Mbps and 4:2:0). Away from home, Traversal, Sill and Ferry pair with free Tailscale (zero port forwarding, zero vendor relay), while Jump Desktop, Screens 5, Remio and Splashtop use vendor relays.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>What is the best remote desktop app for iPad?</h3>
     <p>It depends on what you connect to. If you also use Windows or Linux PCs, the usual pick is Jump Desktop ($14.99 once on iPad). If you want to pay nothing, Sill and Ferry reach a Mac for free. If you draw with Apple Pencil, look at Screens 5, Sill or Remio. If you only control your own Mac and want no vendor account, no vendor relay, and up to 120 fps with 4:4:4 Sharp Text on your home network (on supported iPads), Traversal costs $39.99 once or $7.99 a month.</p>
@@ -273,6 +288,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

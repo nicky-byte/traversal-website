@@ -75,8 +75,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -93,22 +95,33 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">iPad remote desktop</span></nav>
-  <h1>Remote desktop from iPad to Mac</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Updated <time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">iPad remote desktop</span></nav>
+    <h1>Remote desktop from iPad to Mac</h1>
+    <p class="lede">Using an iPad to see and control your Mac is different from Sidecar or Universal Control. These guides cover every iPad-to-Mac workflow, from built-in Screen Sharing to headless Mac mini setups, hardware keyboards and away-from-home Tailscale sessions.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Updated <time datetime="2026-12-07">7 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
-  <p class="lede">Using an iPad to see and control your Mac is different from Sidecar or Universal Control. These guides cover every iPad-to-Mac workflow, from built-in Screen Sharing to headless Mac mini setups, hardware keyboards and away-from-home Tailscale sessions.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#all-ipad-to-mac-remote-desktop-guides">All iPad-to-Mac remote desktop guides</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <div class="box">
     <p><strong>Sidecar vs remote desktop:</strong> Sidecar extends your Mac onto a nearby iPad as a second screen. Remote desktop puts your Mac's real screen on your iPad from another room or another city. Traversal: Remote Desktop ($7.99/month or $39.99 once, no free tier) runs on iPadOS with Magic Keyboard, Bluetooth mouse, Mac sound, two-way image clipboard and home-network 120 fps + 4:4:4 Sharp Text (capped at 60 fps, 10 Mbps, 4:2:0 away from home over Tailscale; virtual display shaped to your iPad plus extra desktops; no Apple Pencil).</p>
   </div>
 
-  <h2>All iPad-to-Mac remote desktop guides</h2>
+  <h2 id="all-ipad-to-mac-remote-desktop-guides">All iPad-to-Mac remote desktop guides</h2>
   <div class="card-grid">
     <a class="card" href="/control-mac-from-ipad/">
       <h3>How to control your Mac from an iPad</h3>
@@ -148,7 +161,7 @@
     </a>
   </div>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Does Traversal support Apple Pencil on iPad?</h3>
     <p>No. Traversal does not claim Apple Pencil pressure, tilt or hover input. If Apple Pencil support is a requirement for your Mac workflow, look at Sill (free), Remio (free tier), Mirage or Astropad.</p>
@@ -177,6 +190,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

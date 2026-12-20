@@ -85,8 +85,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Ir al contenido</a>
 
 <header class="top-nav" id="header">
@@ -103,20 +105,35 @@
       <a href="/guides/">English</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Descargar</a>
+    <a class="nav-download" href="/download/#notify">Avísame al salir</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/es/">Español</a> <span aria-hidden="true">/</span> <span aria-current="page">Escritorio remoto sin cuenta</span></nav>
-  <h1>Escritorio remoto para Mac sin cuenta del proveedor de la app</h1>
-  <p class="meta-line"><span>Por <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 dic 2026</time></span><span>Datos de terceros revisados <time datetime="2026-12-04">4 dic 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/es/">Español</a> <span aria-hidden="true">/</span> <span aria-current="page">Escritorio remoto sin cuenta</span></nav>
+    <h1>Escritorio remoto para Mac sin cuenta del proveedor de la app</h1>
+    <p class="meta-line"><span>Por <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 dic 2026</time></span><span>Datos de terceros revisados <time datetime="2026-12-04">4 dic 2026</time></span><span>4 min de lectura</span></p>
+  </header>
 
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="En esta página">
+      <details>
+        <summary>En esta página</summary>
+        <a href="#que-implica-realmente-crear-una-cuenta-en-escritorio-r">Qué implica realmente crear una cuenta en escritorio remoto</a>
+        <a href="#table-1">Opciones de escritorio remoto para Mac sin cuenta (revisado 2026-12-04)</a>
+        <a href="#lo-que-aceptas-al-elegir-una-app-sin-cuenta">Lo que aceptas al elegir una app sin cuenta</a>
+        <a href="#nota-sobre-criptografia-clasica-frente-a-post-cuantica">Nota sobre criptografía clásica frente a post-cuántica</a>
+        <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <div class="box">
     <p><strong>Respuesta rápida:</strong> Muchas apps populares de escritorio remoto (RealVNC, Chrome Remote Desktop, Scry, Jump Desktop o Splashtop) exigen una cuenta y pueden utilizar servidores del fabricante (en AnyDesk la cuenta es opcional para uso básico y en TeamViewer las sesiones asistidas funcionan por ID y contraseña, aunque ambos usan servidores de retransmisión del fabricante). Para controlar un Mac desde iPhone o iPad <strong>sin cuenta ni servidor de retransmisión del fabricante</strong>, existen varias opciones hoy: <strong>Ferry Remote Desktop</strong> (gratis), <strong>Sill</strong> (gratis, código abierto), <strong>OpenScreens</strong> (gratis, código abierto), <strong>Porthole</strong> ($14.99 USD una vez), <strong>Mirage</strong> y <strong>Traversal: Remote Desktop</strong> ($7.99 USD/mes o $39.99 USD una vez, cifrado de extremo a extremo siempre activo).</p>
   </div>
 
-  <h2>Qué implica realmente crear una cuenta en escritorio remoto</h2>
+  <h2 id="que-implica-realmente-crear-una-cuenta-en-escritorio-r">Qué implica realmente crear una cuenta en escritorio remoto</h2>
   <p>Cuando una app de acceso remoto te obliga a iniciar sesión en la nube del proveedor, el servicio mantiene un directorio con tus ordenadores, direcciones IP, horarios de conexión y, con frecuencia, servidores de retransmisión por los que circula la sesión (aunque el vídeo vaya cifrado). También es el mecanismo que permite alertas de uso comercial en cuentas gratuitas.</p>
   <p>Quitar la cuenta del fabricante y el servidor de retransmisión significa que tu Mac y tu iPhone se vinculan directamente en tu red local y que el fabricante nunca recibe tu correo, tus contraseñas ni tu tráfico de pantalla.</p>
 
@@ -179,7 +196,7 @@
   </div>
   <p class="verified">Revisado 2026-12-04.</p>
 
-  <h2>Lo que aceptas al elegir una app sin cuenta</h2>
+  <h2 id="lo-que-aceptas-al-elegir-una-app-sin-cuenta">Lo que aceptas al elegir una app sin cuenta</h2>
   <p>No tener cuenta ni servidores en la nube tiene contrapartidas claras que conviene conocer antes de instalar:</p>
   <ul>
     <li><strong>Paso adicional para salir de casa:</strong> sin un servidor de retransmisión del fabricante, conectarte desde otra red requiere tu propia red privada WireGuard como Tailscale (donde sí usas tu cuenta de Tailscale para autenticar tus dispositivos entre sí).</li>
@@ -187,7 +204,7 @@
     <li><strong>Sin respaldo en la nube de ajustes:</strong> si cambias de iPhone, vuelves a vincular tu Mac con el PIN en casa en unos pocos pasos.</li>
   </ul>
 
-  <h2>Nota sobre criptografía clásica frente a post-cuántica</h2>
+  <h2 id="nota-sobre-criptografia-clasica-frente-a-post-cuantica">Nota sobre criptografía clásica frente a post-cuántica</h2>
   <p>Traversal usa criptografía moderna clásica (intercambio de claves Curve25519, derivación HKDF y cifrado autenticado AES-GCM) sin analítica de terceros. Si el intercambio de claves post-cuántico es un requisito estricto para ti, Jump Desktop 10.17.21 añadió intercambio híbrido X25519 + ML-KEM-768 para conexiones Fluid en Mac, Windows, iPhone y iPad el 2026-12-04 (según su registro de cambios). Consulta más detalles técnicos en nuestra guía <a href="/end-to-end-encrypted-remote-desktop/">End-to-end encrypted remote desktop</a>.</p>
 
   <h3>Fuentes verificadas</h3>
@@ -198,7 +215,7 @@
     <li>Remio seguridad: <a href="https://remio.net/security">remio.net/security</a> (revisado 2026-12-04)</li>
   </ol>
 
-  <h2>Preguntas frecuentes</h2>
+  <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
   <section class="qa">
     <h3>¿Traversal recopila datos de uso o telemetría?</h3>
     <p>No. Traversal no requiere cuenta propia, no gestiona servidores de retransmisión y no incluye SDKs de analítica.</p>
@@ -227,6 +244,8 @@
       <a href="/compare/">Comparar apps para Mac</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

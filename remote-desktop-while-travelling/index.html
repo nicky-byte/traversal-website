@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,19 +100,37 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop while travelling</span></nav>
-  <h1>Remote desktop while travelling: Mac to iPhone checklist</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop while travelling</span></nav>
+    <h1>Remote desktop while travelling: Mac to iPhone checklist</h1>
+    <p class="lede">Before you pack, turn off Wi-Fi on your iPhone and try opening a folder on your Mac. You’ll find out whether you can get in from another network while you’re still close enough to approve a permission, wake the Mac or check the router.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>5 min read</span></p>
+  </header>
 
-  <p class="lede">Before you pack, turn off Wi-Fi on your iPhone and try opening a folder on your Mac. You’ll find out whether you can get in from another network while you’re still close enough to approve a permission, wake the Mac or check the router.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#1-the-5-minute-pre-trip-checklist-on-your-mac">1. The 5-minute pre-trip checklist on your Mac</a>
+        <a href="#2-what-breaks-on-hotel-wi-fi-and-how-to-fix-it">2. What breaks on hotel Wi-Fi (and how to fix it)</a>
+        <a href="#3-can-you-use-remote-desktop-from-far-away">3. Can you use remote desktop from far away?</a>
+        <a href="#4-is-it-possible-to-work-remotely-while-traveling-with">4. Is it possible to work remotely while traveling with just an iPhone or iPad?</a>
+        <a href="#5-can-i-travel-with-my-desktop-in-flight">5. Can I travel with my desktop in flight?</a>
+        <a href="#6-what-to-do-if-your-mac-goes-to-sleep-while-you-are-a">6. What to do if your Mac goes to sleep while you are away</a>
+        <a href="#comparing-away-from-home-travel-routes-free-and-paid">Comparing away-from-home travel routes (free and paid)</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <p>The Mac checks below work with the public Traversal Host 1.0.1 download. The iPhone and iPad app is coming to the App Store. The pairing and cellular test show the preview builds.</p>
 
-  <h2>1. The 5-minute pre-trip checklist on your Mac</h2>
+  <h2 id="1-the-5-minute-pre-trip-checklist-on-your-mac">1. The 5-minute pre-trip checklist on your Mac</h2>
   <ol>
     <li><strong>Permissions checked locally:</strong> Open Traversal Host (macOS 14+) and confirm both <a href="/problems/screen-recording-permission-mac/">Screen Recording</a> and <a href="/accessibility-permission-mac/">Accessibility</a> work right now. Set Traversal Host to <strong>Open at Login</strong>. Do the same for Tailscale if you use it.</li>
     <li><strong>Sleep disabled on power:</strong> On a MacBook, go to <strong>System Settings &gt; Battery &gt; Options</strong> and enable <em>Prevent automatic sleeping on power adapter when the display is off</em>, leave the charger plugged in, and leave the lid open (unless docked in clamshell mode). On a Mac mini, Mac Studio or iMac, open <strong>System Settings &gt; Energy Saver</strong> and enable both <em>Prevent automatic sleeping</em> and <em>Start up automatically after a power failure</em>.</li>
@@ -120,28 +140,28 @@
     <li><strong>Headless Mac mini or Mac Studio?</strong> Test connecting once before leaving home so you know permissions and display settings are working.</li>
   </ol>
 
-  <h2>2. What breaks on hotel Wi-Fi (and how to fix it)</h2>
+  <h2 id="2-what-breaks-on-hotel-wi-fi-and-how-to-fix-it">2. What breaks on hotel Wi-Fi (and how to fix it)</h2>
   <p>Hotel, airport and cafe Wi-Fi may require a browser sign-in before other apps can connect. Open Safari and complete that step. If you use Tailscale, check that it reconnects. Some networks also restrict VPNs or filter UDP traffic. If you still can’t reach the Mac, check roaming costs before trying 5G, LTE or a travel eSIM. See <a href="/remote-desktop-from-a-hotel/">using your Mac from a hotel room</a>.</p>
 
-  <h2>3. Can you use remote desktop from far away?</h2>
+  <h2 id="3-can-you-use-remote-desktop-from-far-away">3. Can you use remote desktop from far away?</h2>
   <p>Yes. Distance does not stop remote desktop, though round-trip latency increases slightly across continents because light takes time through undersea fibre. Typing, checking builds, reviewing documents, sending forgotten files via iCloud and restarting stuck Mac apps all remain practical across thousands of kilometres on a clean Tailscale or relay link. High-speed video editing or rhythm games are not realistic over transoceanic cellular roaming.</p>
 
-  <h2>4. Is it possible to work remotely while traveling with just an iPhone or iPad?</h2>
+  <h2 id="4-is-it-possible-to-work-remotely-while-traveling-with">4. Is it possible to work remotely while traveling with just an iPhone or iPad?</h2>
   <p>Yes, especially with an iPad and Magic Keyboard (or an iPhone Duo) paired to a desktop Mac wired to Ethernet at home. Keep your expectations realistic: remote desktop requires an active internet connection, and you should keep a backup plan (such as iCloud Drive for offline copies, since Traversal's Files app integration still requires your Mac to be online) in case your home power or ISP drops while you are away. If you will work over a phone plan or a metered hotspot, estimate the data first with the <a href="/tools/remote-desktop-data-calculator/">remote desktop data usage calculator</a>.</p>
 
-  <h2>5. Can I travel with my desktop in flight?</h2>
+  <h2 id="5-can-i-travel-with-my-desktop-in-flight">5. Can I travel with my desktop in flight?</h2>
   <p>In-flight satellite Wi-Fi (such as Starlink Aviation or newer Ka-band connections) can run remote desktop sessions, while older slow air-to-ground plane Wi-Fi often has high packet loss and blocks VPN ports. Do not rely on live remote desktop for a mission-critical deadline mid-flight; treat plane Wi-Fi as a bonus for quick checks and keep urgent files synced offline before boarding.</p>
 
-  <h2>6. What to do if your Mac goes to sleep while you are away</h2>
+  <h2 id="6-what-to-do-if-your-mac-goes-to-sleep-while-you-are-a">6. What to do if your Mac goes to sleep while you are away</h2>
   <p><strong>What happens if the Mac sleeps:</strong> Traversal cannot wake a sleeping or shut-down Mac, and neither can Sill or Scry. If your Mac falls asleep while you are in another city, nobody can wake it remotely from the app unless someone physically at home wakes it or you have a separate Wake-on-LAN bridge running on your home router. That is why Step 2 in the pre-trip checklist above is non-negotiable.</p>
 
-  <h2>Comparing away-from-home travel routes (free and paid)</h2>
+  <h2 id="comparing-away-from-home-travel-routes-free-and-paid">Comparing away-from-home travel routes (free and paid)</h2>
   <ul>
     <li><strong>Tailscale + direct app (no vendor relay):</strong> Traversal (planned at $39.99 once or $7.99/mo), Ferry Remote Desktop (free), Sill (free, Apache-2.0) or OpenScreens (free, MIT, Xcode build).</li>
     <li><strong>Built-in encrypted vendor relay (no VPN step):</strong> Remio Free ($0 core), taco ($39/yr, macOS 26+), Jump Desktop ($14.99 iOS), Screens 5 ($29.99/yr) or Scry ($9.99/mo).</li>
   </ul>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>What should I set on my Mac before travelling so remote desktop works?</h3>
     <p>Plug your Mac into power, disable automatic sleep in Battery Options on MacBook or Energy Saver on desktop, and verify Screen Recording and Accessibility permissions. Test from cellular before leaving home. If you use Tailscale, check both devices are connected.</p>
@@ -170,6 +190,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

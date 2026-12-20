@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Safari shortcuts</span></nav>
-  <h1>Safari shortcuts for Mac: tabs and navigation</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Safari shortcuts</span></nav>
+    <h1>Safari shortcuts for Mac: tabs and navigation</h1>
+    <p class="lede">In Safari on Mac, <code>Command + L</code> selects the address field. After typing a URL, press <code>Return</code> to open it here or <code>Shift + Command + Return</code> to open it in a new tab and switch to it.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
-  <p class="lede">In Safari on Mac, <code>Command + L</code> selects the address field. After typing a URL, press <code>Return</code> to open it here or <code>Shift + Command + Return</code> to open it in a new tab and switch to it.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Tabs and windows</a>
+        <a href="#table-2">Navigation, reading and zoom</a>
+        <a href="#open-a-mac-development-server-from-your-phone">Open a Mac development server from your phone</a>
+        <a href="#when-a-shortcut-opens-the-wrong-tab">When a shortcut opens the wrong tab</a>
+        <a href="#source">Source</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">Tabs and windows</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -152,15 +168,15 @@
     </table>
   </div>
 
-  <h2>Open a Mac development server from your phone</h2>
+  <h2 id="open-a-mac-development-server-from-your-phone">Open a Mac development server from your phone</h2>
   <p>Suppose your development server prints <code>http://localhost:3000</code>. The name <code>localhost</code> refers to the device running the browser. Type that address into Safari in the Mac session to reach the Mac’s server. Opening it in Safari on the iPhone looks for a server on the phone.</p>
   <p>If you have a URL in a message, copy it on the phone. Use Traversal’s clipboard to paste it with <code>Command + V</code> after selecting the Mac address field. Check the port before you load it. You can also copy text or screenshots back to the phone.</p>
 
-  <h2>When a shortcut opens the wrong tab</h2>
+  <h2 id="when-a-shortcut-opens-the-wrong-tab">When a shortcut opens the wrong tab</h2>
   <p>If a new tab opens on your iPad, switch back to the remote window and send <code>Command + T</code> from Traversal’s on-screen Mac keyboard. Look for the new tab beside your Mac tabs. This also keeps you in your desktop browser profile with its extensions and signed-in accounts.</p>
   <p><code>Command + 9</code> goes to the last tab even if ten or more are open. To recover a closed tab, try <code>Shift + Command + T</code> or open History. The File, View and Bookmarks menus show the Mac’s bindings. Menu overrides live under System Settings &gt; Keyboard &gt; Keyboard Shortcuts &gt; App Shortcuts.</p>
 
-  <h2>Source</h2>
+  <h2 id="source">Source</h2>
   <ol class="sources-list">
     <li><a href="https://support.apple.com/guide/safari/keyboard-and-other-shortcuts-cpsh003/mac">Apple Support · Keyboard and other shortcuts in Safari</a> (checked 2026-12-07).</li>
   </ol>
@@ -186,6 +202,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

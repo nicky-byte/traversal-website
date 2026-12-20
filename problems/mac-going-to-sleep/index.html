@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,18 +100,32 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/problems/">Problems</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac going to sleep</span></nav>
-  <h1>Mac goes to sleep and remote desktop drops: the real fix</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/problems/">Problems</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac going to sleep</span></nav>
+    <h1>Mac goes to sleep and remote desktop drops: the real fix</h1>
+    <p class="lede">When your Mac goes to sleep, its network stack suspends and your remote desktop connection dies. Here is the plain truth most vendors hide: <strong>Traversal cannot wake a sleeping or shut-down Mac, and no iPhone app reliably wakes a sleeping Mac over cellular or the public internet by itself.</strong> The real fix is setting macOS not to sleep before you leave your desk.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
-  <p class="lede">When your Mac goes to sleep, its network stack suspends and your remote desktop connection dies. Here is the plain truth most vendors hide: <strong>Traversal cannot wake a sleeping or shut-down Mac, and no iPhone app reliably wakes a sleeping Mac over cellular or the public internet by itself.</strong> The real fix is setting macOS not to sleep before you leave your desk.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#where-the-sleep-setting-actually-lives-on-macos-14">Where the sleep setting actually lives on macOS 14+</a>
+        <a href="#check-your-real-sleep-state-with-pmset-and-caffeinate">Check your real sleep state with pmset and caffeinate</a>
+        <a href="#wake-on-lan-and-bonjour-sleep-proxy-what-actually-work">Wake on LAN and Bonjour Sleep Proxy: what actually works</a>
+        <a href="#why-a-macbook-still-sleeps-when-you-close-the-lid">Why a MacBook still sleeps when you close the lid</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>Where the sleep setting actually lives on macOS 14+</h2>
+    <article class="prose">
+  <h2 id="where-the-sleep-setting-actually-lives-on-macos-14">Where the sleep setting actually lives on macOS 14+</h2>
   <p>Older guides send everyone to "Energy Saver", which no longer exists on MacBooks. The exact path depends on whether your Mac has a battery:</p>
   <ul>
     <li><strong>MacBook Air and MacBook Pro:</strong> Open <strong>System Settings &gt; Battery &gt; Options</strong> (at the bottom right of the Battery pane). Turn on <strong>Prevent automatic sleeping on power adapter when the display is off</strong>. Keep the MacBook plugged into power and leave the lid open (unless connected to an external display; see <a href="/macbook-lid-closed-remote-desktop/">MacBook lid-closed rules</a>).</li>
@@ -117,14 +133,14 @@
   </ul>
   <p>Allowing the <em>display</em> to turn off in System Settings &gt; Lock Screen saves electricity and screen wear without putting the Mac's CPU or Wi-Fi/Ethernet to sleep, as long as automatic system sleep is disabled.</p>
 
-  <h2>Check your real sleep state with pmset and caffeinate</h2>
+  <h2 id="check-your-real-sleep-state-with-pmset-and-caffeinate">Check your real sleep state with pmset and caffeinate</h2>
   <p>If your Mac still drops offline after changing System Settings, open Terminal and check what macOS is actually enforcing:</p>
   <pre><code>pmset -g custom</code></pre>
   <p>Under <code>AC Power</code>, look for <code>sleep 0</code>. A value of <code>0</code> means the Mac will not enter system sleep while plugged into power. If you want a temporary keep-awake session only while a render, download or weekend trip is running, use Apple's built-in <code>caffeinate</code> command:</p>
   <pre><code>caffeinate -s</code></pre>
   <p>The <code>-s</code> flag keeps the Mac awake on AC power (even if the display dims) until you press Control-C. You can also wrap a single command or set a timer in seconds, such as <code>caffeinate -s -t 14400</code> for four hours.</p>
 
-  <h2>Wake on LAN and Bonjour Sleep Proxy: what actually works</h2>
+  <h2 id="wake-on-lan-and-bonjour-sleep-proxy-what-actually-work">Wake on LAN and Bonjour Sleep Proxy: what actually works</h2>
   <p>Wake for network access can help a sleeping Mac respond to a request on the local network. To wake it from a cellular connection, you also need a way to deliver that request inside the home network. Check what your app and router support before relying on it.</p>
   <ul>
     <li><strong>Same local network only (Magic Packet):</strong> Standard Wake-on-LAN sends a Layer-2 broadcast frame that does not cross internet routers or cellular networks. On the same Wi-Fi/Ethernet network, Apple's <em>Wake for network access</em> setting (under Battery Options or Energy Saver) works best when an Apple TV or HomePod acts as a <strong>Bonjour Sleep Proxy</strong> on your LAN, or when the Mac is wired over Ethernet.</li>
@@ -132,10 +148,10 @@
     <li><strong>What Traversal does:</strong> Traversal has <strong>no Wake-on-LAN feature</strong> and cannot wake a sleeping Mac. Apps like taco (v1.1.0/1.2.0) and OpenScreens (from the Mac app) document Wake-on-LAN / Wake for Network Access helpers, while Scry, Sill and Traversal all state plainly that a sleeping Mac cannot be reached.</li>
   </ul>
 
-  <h2>Why a MacBook still sleeps when you close the lid</h2>
+  <h2 id="why-a-macbook-still-sleeps-when-you-close-the-lid">Why a MacBook still sleeps when you close the lid</h2>
   <p>Preventing automatic sleep on power adapter keeps a MacBook awake when the <em>display</em> turns off, not when you physically shut the lid. Without an external monitor attached in Apple's clamshell mode, closing the lid puts the MacBook to sleep. Read <a href="/control-macbook-from-iphone/">control a MacBook from your iPhone</a> and <a href="/macbook-lid-closed-remote-desktop/">use a MacBook with the lid closed</a> before leaving home.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Can an iPhone remote desktop app wake a sleeping Mac?</h3>
     <p>Not reliably over the internet by itself, and Traversal has no wake feature. When macOS sleeps, background apps and Tailscale pause. Prevent system sleep on AC power before leaving your Mac.</p>
@@ -165,6 +181,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

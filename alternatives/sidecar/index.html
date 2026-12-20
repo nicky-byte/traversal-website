@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,29 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/alternatives/">Alternatives</a> <span aria-hidden="true">/</span> <span aria-current="page">Sidecar alternative</span></nav>
-  <h1>Sidecar alternative for iPad remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/alternatives/">Alternatives</a> <span aria-hidden="true">/</span> <span aria-current="page">Sidecar alternative</span></nav>
+    <h1>Sidecar alternative for iPad remote desktop</h1>
+    <p class="lede"><strong>Apple Sidecar</strong> is free, built into macOS and iPadOS, and turns an iPad sitting on your desk into a second extended display with full Apple Pencil support. Keep using Sidecar if your iPad is within 10 metres of your Mac and you want extra screen space. You only need a Sidecar alternative when you want to <strong>leave your Mac at your desk and control it from another room, a cafe or another city</strong>, or when you want to reach a Mac from an iPhone (where Sidecar does not exist).</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
-  <p class="lede"><strong>Apple Sidecar</strong> is free, built into macOS and iPadOS, and turns an iPad sitting on your desk into a second extended display with full Apple Pencil support. Keep using Sidecar if your iPad is within 10 metres of your Mac and you want extra screen space. You only need a Sidecar alternative when you want to <strong>leave your Mac at your desk and control it from another room, a cafe or another city</strong>, or when you want to reach a Mac from an iPhone (where Sidecar does not exist).</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Apple Sidecar vs iPad remote desktop apps</a>
+        <a href="#when-remote-desktop-beats-sidecar-on-ipad">When remote desktop beats Sidecar on iPad</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <div class="limits-box">
     <p class="box-title">Important distinction: Traversal is NOT a second extended monitor</p>
     <p>Traversal Host creates its own virtual display shaped to your iPad (with extra desktops you switch between in the stream, while your Mac's own screen mirrors that display) and has <strong>no Apple Pencil support</strong>. If you want an extra extended monitor beside your Mac while you keep working on the Mac itself, or Apple Pencil pressure, look at <strong>Apple Sidecar</strong> (free nearby), <strong>Duet Display</strong>, <strong>Luna Display</strong> or <strong>Mirage</strong> instead.</p>
@@ -167,14 +181,14 @@
   </div>
   <p class="verified">Checked 2026-12-04.</p>
 
-  <h2>When remote desktop beats Sidecar on iPad</h2>
+  <h2 id="when-remote-desktop-beats-sidecar-on-ipad">When remote desktop beats Sidecar on iPad</h2>
   <ul>
     <li><strong>Leaving your Mac at home:</strong> Take only a lightweight iPad and Magic Keyboard to a coffee shop or flight while your Mac Studio or Mac mini stays plugged in at home.</li>
     <li><strong>Using your Mac from the couch or patio:</strong> Sidecar drops as soon as Bluetooth/Wi-Fi Direct proximity breaks. Traversal runs cleanly over your whole home Wi-Fi or over 5G with Tailscale.</li>
     <li><strong>Hearing your Mac's audio and using Touch/Trackpad Mode:</strong> Sidecar expects you to sit in front of the Mac's keyboard; Traversal gives you full remote mouse, trackpad, keyboard, clipboard and Mac sound directly on the iPad.</li>
   </ul>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Can Sidecar work over the internet when I am away from home?</h3>
     <p>No. Apple Sidecar requires both devices to be signed into the same Apple Account and physically near each other (roughly within 10 metres) over local Bluetooth/Wi-Fi Direct or a USB cable.</p>
@@ -202,6 +216,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

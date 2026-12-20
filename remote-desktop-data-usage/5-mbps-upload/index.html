@@ -86,8 +86,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -104,18 +106,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/remote-desktop-data-usage/">Remote desktop data usage</a> <span aria-hidden="true">/</span> <span aria-current="page">5 Mbps upload</span></nav>
-  <h1>Is 5 Mbps upload enough for remote desktop from a Mac?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-18">December 18, 2026</time></span><span>Measured <time datetime="2026-12-08">December 8, 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/remote-desktop-data-usage/">Remote desktop data usage</a> <span aria-hidden="true">/</span> <span aria-current="page">5 Mbps upload</span></nav>
+    <h1>Is 5 Mbps upload enough for remote desktop from a Mac?</h1>
+    <p class="lede"><strong>Yes for typing. Scrolling leaves little room for other traffic, and the video we tested exceeded 5 Mbps.</strong> With Traversal’s away settings, the Mac sent an average of 0.10 Mbps while typing, 3.92 Mbps while scrolling and 5.37 Mbps during full-screen video. Those figures come from an iPhone simulator and exclude network headers.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-18">December 18, 2026</time></span><span>Measured <time datetime="2026-12-08">December 8, 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede"><strong>Yes for typing. Scrolling leaves little room for other traffic, and the video we tested exceeded 5 Mbps.</strong> With Traversal’s away settings, the Mac sent an average of 0.10 Mbps while typing, 3.92 Mbps while scrolling and 5.37 Mbps during full-screen video. Those figures come from an iPhone simulator and exclude network headers.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#whose-upload-speed-matters">Whose upload speed matters?</a>
+        <a href="#capacity">How much of a 5 Mbps upload is left?</a>
+        <a href="#what-if-a-backup-is-running">What if a backup is running?</a>
+        <a href="#how-to-check-the-estimate">How to check the estimate</a>
+      </details>
+    </nav>
 
-  <h2>Whose upload speed matters?</h2>
+    <article class="prose">
+  <h2 id="whose-upload-speed-matters">Whose upload speed matters?</h2>
   <p>If you control a Mac at home from an iPhone on the train, the Mac uploads the screen and the iPhone downloads it. Check the <strong>upload speed at the Mac</strong> first. Faster downloads on the train can’t compensate for a slow upload at home.</p>
 
   <h2 id="capacity">How much of a 5 Mbps upload is left?</h2>
@@ -134,14 +149,15 @@
   </div>
   <p class="verified">Rates are rounded to two decimal places. The typing estimate rises from 0.097 to 0.104 Mbps. Both round to 0.10 Mbps.</p>
 
-  <h2>What if a backup is running?</h2>
+  <h2 id="what-if-a-backup-is-running">What if a backup is running?</h2>
   <p>A backup uploading at 1 Mbps leaves 4 Mbps for the stream. That’s about <strong>0.20 Mbps short</strong> of the scrolling estimate even before a burst of motion. Pause the backup and try the same scrolling task again. If it improves, schedule large uploads outside the session.</p>
   <p>Another option is to reduce the frame rate. The <a href="/tools/remote-desktop-data-calculator/#s=test&amp;c=away&amp;f=30&amp;t=scroll&amp;k=420&amp;h=1&amp;n=1&amp;p=15&amp;o=1">calculator’s 30 fps scrolling example</a> comes to <strong>2.10 Mbps</strong> with headers. It halves the media traffic from the 60 fps run and keeps control traffic unchanged. That’s an estimate. We measured only 60 fps.</p>
 
-  <h2>How to check the estimate</h2>
+  <h2 id="how-to-check-the-estimate">How to check the estimate</h2>
   <p>In the <a href="/assets/data/traversal-data-usage.csv" download>source CSV</a>, the Mac sent 150,012,437 bytes in 306 seconds of scrolling. Multiply by 8 bits per byte, divide by 306 seconds, then divide by one million to get 3.92 megabits per second. The calculator adds about 7.1% for headers, assuming 100 extra bytes for every 1,400 sent.</p>
   <p>The <a href="/remote-desktop-data-usage/#measurements">test used local loopback</a> at 1146 × 1776 pixels. We didn’t throttle a real connection to 5 Mbps. The stream can briefly exceed its average, and the away profile allows an encoder rate up to 10 Mbps. If the picture lags even on a still page, check <a href="/mac-remote-desktop-latency/">latency</a> as well as bandwidth.</p>
-
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

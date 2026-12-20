@@ -104,8 +104,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -122,22 +124,35 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac app shortcuts</span></nav>
-  <h1>Mac app keyboard shortcuts for iPhone and iPad remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac app shortcuts</span></nav>
+    <h1>Mac app keyboard shortcuts for iPhone and iPad remote desktop</h1>
+    <p class="lede">Pick the Mac app you’re controlling. Each guide pairs a shortcut table with a task you can try from your iPhone or iPad, plus a fix for keys that don’t behave as expected. Each page cites the exact official vendor shortcut page where one is published, or the app’s own macOS menus and key-binding panels.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
-  <p class="lede">Pick the Mac app you’re controlling. Each guide pairs a shortcut table with a task you can try from your iPhone or iPad, plus a fix for keys that don’t behave as expected. Each page cites the exact official vendor shortcut page where one is published, or the app’s own macOS menus and key-binding panels.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#choose-an-app-12-mac-app-shortcut-guides">Choose an app: 12 Mac app shortcut guides</a>
+        <a href="#general-macos-shortcuts-and-hardware-keyboards">General macOS shortcuts and hardware keyboards</a>
+        <a href="#if-a-shortcut-runs-on-the-ipad-instead">If a shortcut runs on the iPad instead</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <div class="box">
     <p><strong>Why Mac keys matter on iOS:</strong> standard iPhone and iPad on-screen keyboards do not have Command, Option, Control, Escape or F1 to F12. A remote desktop app needs its own Mac keys for these shortcuts. Traversal’s <a href="/download/#ios">upcoming mobile app</a> puts an accessory bar (esc, tab, Shift, Control, Option, Command and arrows) above the iOS keyboard, adds a switchable full 6-row on-screen Mac keyboard with esc and F1 to F12 across the top row, and passes hardware keyboard combos through on iPad.</p>
   </div>
 
-  <h2>Choose an app: 12 Mac app shortcut guides</h2>
+  <h2 id="choose-an-app-12-mac-app-shortcut-guides">Choose an app: 12 Mac app shortcut guides</h2>
   <div class="card-grid">
     <a class="card" href="/shortcuts/xcode/">
       <h3>Xcode shortcuts</h3>
@@ -189,14 +204,14 @@
     </a>
   </div>
 
-  <h2>General macOS shortcuts and hardware keyboards</h2>
+  <h2 id="general-macos-shortcuts-and-hardware-keyboards">General macOS shortcuts and hardware keyboards</h2>
   <p>Looking for system-wide macOS shortcuts or iPad Magic Keyboard tips? Read <a href="/mac-keyboard-shortcuts-on-iphone/">Mac keyboard shortcuts on iPhone</a>, <a href="/use-iphone-as-keyboard-for-mac/">use iPhone as a keyboard for Mac</a>, and <a href="/use-a-hardware-keyboard-with-your-ipad/">use a hardware keyboard with your iPad</a>.</p>
 
-  <h2>If a shortcut runs on the iPad instead</h2>
+  <h2 id="if-a-shortcut-runs-on-the-ipad-instead">If a shortcut runs on the iPad instead</h2>
   <p>First click in the Mac app you want to control. If a hardware shortcut switches iPad apps or opens iPad search, send it from your remote desktop app’s on-screen Mac keyboard. In Traversal’s <a href="/download/#ios">upcoming mobile app</a>, tap Mac keys to see Command, Option, Control and the function row.</p>
   <p>The guides link to vendor documentation or explain how to check the app’s current commands. If your shortcut differs, look at the Mac app’s menu or shortcut editor. Keyboard layouts and custom presets can change a binding.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Can I press Command, Option, Control and F1 to F12 from an iPhone screen?</h3>
     <p>Not with the standard iOS keyboard, which has none of those keys. You need a remote desktop app with its own Mac keys. Traversal’s upcoming app includes an accessory bar (esc, tab, Shift, Control, Option, Command and arrows) above the iOS keyboard, and tapping the Mac keys button switches to a full 6-row on-screen Mac keyboard whose top function row holds esc and F1 to F12.</p>
@@ -225,6 +240,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,30 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/pricing/">Pricing</a> <span aria-hidden="true">/</span> <span aria-current="page">Lifetime licence</span></nav>
-  <h1>What happens to my lifetime licence when I switch devices?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/pricing/">Pricing</a> <span aria-hidden="true">/</span> <span aria-current="page">Lifetime licence</span></nav>
+    <h1>What happens to my lifetime licence when I switch devices?</h1>
+    <p class="lede">Traversal Lifetime is a single purchase for your Apple Account. Under <a href="https://nicky-byte.github.io/traversal-support/terms.html#s7">section 7 of the Traversal terms</a>, it unlocks Traversal <strong>for as long as the app is offered</strong>. There are no renewal charges. Separate products are outside the licence.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
-  <p class="lede">Traversal Lifetime is a single purchase for your Apple Account. Under <a href="https://nicky-byte.github.io/traversal-support/terms.html#s7">section 7 of the Traversal terms</a>, it unlocks Traversal <strong>for as long as the app is offered</strong>. There are no renewal charges. Separate products are outside the licence.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">What to do when your device or plan changes</a>
+        <a href="#restoring-a-purchase-and-pairing-a-mac-are-separate-st">Restoring a purchase and pairing a Mac are separate steps</a>
+        <a href="#what-happens-if-an-app-stops-receiving-updates">What happens if an app stops receiving updates?</a>
+        <a href="#where-does-a-lifetime-purchase-live">Where does a lifetime purchase live?</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">What to do when your device or plan changes</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -124,15 +139,15 @@
     </table>
   </div>
 
-  <h2>Restoring a purchase and pairing a Mac are separate steps</h2>
+  <h2 id="restoring-a-purchase-and-pairing-a-mac-are-separate-st">Restoring a purchase and pairing a Mac are separate steps</h2>
   <p>If Traversal shows a purchase screen on a replacement iPhone, check which Apple Account appears on your original receipt. Use that account to restore the purchase before paying again. If it still fails, follow <a href="https://support.apple.com/en-us/108096">Apple’s steps for missing in-app purchases</a> or <a href="mailto:hello@usetraversal.app">contact Traversal support</a>.</p>
   <p>If the app is unlocked but the Mac is missing, check that Traversal Host is running, both devices can reach each other and the Mac is awake. Follow the <a href="/traversal-setup/">pairing guide</a> to authorise the device.</p>
 
-  <h2>What happens if an app stops receiving updates?</h2>
+  <h2 id="what-happens-if-an-app-stops-receiving-updates">What happens if an app stops receiving updates?</h2>
   <p>Check whether the app relies on a vendor service for sign-in or to carry every session. A service shutdown could end remote access even on hardware that still works. Traversal connects locally without a Traversal account or relay. Outside your home, access relies on your own Tailscale setup.</p>
   <p>You may still lose access if an operating system update breaks compatibility or if you need to reinstall an app that is no longer available. Keep another way to reach important files. See <a href="/discontinued-mac-remote-desktop-apps/">what happened to older Mac remote desktop apps</a>.</p>
 
-  <h2>Where does a lifetime purchase live?</h2>
+  <h2 id="where-does-a-lifetime-purchase-live">Where does a lifetime purchase live?</h2>
   <p>The word “lifetime” tells you how often you pay. To find out what happens when you change devices, look for the account or licence key that identifies your purchase. These examples come from the vendors’ terms and pricing pages, checked December 18, 2026.</p>
   <ul>
     <li><strong>Apple Account.</strong> Under the <a href="https://nicky-byte.github.io/traversal-support/terms.html#s7">Traversal terms</a>, you can restore Lifetime on another iPhone or iPad signed in to the purchasing Apple Account. The Mac helper remains free.</li>
@@ -160,6 +175,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

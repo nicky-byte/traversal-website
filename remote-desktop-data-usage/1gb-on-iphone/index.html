@@ -86,8 +86,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -104,17 +106,30 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/remote-desktop-data-usage/">Remote desktop data usage</a> <span aria-hidden="true">/</span> <span aria-current="page">1 GB on iPhone</span></nav>
-  <h1>How long will 1 GB last for remote desktop on an iPhone?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-18">December 18, 2026</time></span><span>Measured <time datetime="2026-12-08">December 8, 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/remote-desktop-data-usage/">Remote desktop data usage</a> <span aria-hidden="true">/</span> <span aria-current="page">1 GB on iPhone</span></nav>
+    <h1>How long will 1 GB last for remote desktop on an iPhone?</h1>
+    <p class="lede">With 1 GB, you could scroll through an illustrated document for about <strong>34 minutes</strong>, watch full-screen video for <strong>25 minutes</strong> or type code for <strong>23 hours</strong>. Those estimates use Traversal’s away-from-home settings in an iPhone simulator. Allowing for network headers cuts the scrolling estimate to about <strong>32 minutes</strong>.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-18">December 18, 2026</time></span><span>Measured <time datetime="2026-12-08">December 8, 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede">With 1 GB, you could scroll through an illustrated document for about <strong>34 minutes</strong>, watch full-screen video for <strong>25 minutes</strong> or type code for <strong>23 hours</strong>. Those estimates use Traversal’s away-from-home settings in an iPhone simulator. Allowing for network headers cuts the scrolling estimate to about <strong>32 minutes</strong>.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#budget">How long can I type, scroll or watch video?</a>
+        <a href="#will-1-gb-cover-a-half-hour-commute">Will 1 GB cover a half-hour commute?</a>
+        <a href="#what-if-i-switch-between-reading-typing-and-scrolling">What if I switch between reading, typing and scrolling?</a>
+        <a href="#how-we-calculated-the-time">How we calculated the time</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="budget">How long can I type, scroll or watch video?</h2>
   <p>These estimates assume you spend the whole gigabyte on one activity. We used decimal units, so 1 GB is 1,000 MB. The last column adds the calculator’s estimate for IP, UDP and Tailscale headers.</p>
   <div class="table-wrap" role="region" aria-labelledby="budget" tabindex="0">
@@ -131,11 +146,11 @@
   </div>
   <p class="verified">The scrolling test included a half-second pause every 4.5 seconds. The video was muted. The typing test added about 65 words a minute to a code editor.</p>
 
-  <h2>Will 1 GB cover a half-hour commute?</h2>
+  <h2 id="will-1-gb-cover-a-half-hour-commute">Will 1 GB cover a half-hour commute?</h2>
   <p>Half an hour of scrolling comes to <strong>945 MB</strong> with estimated headers. That leaves only 55 MB for other traffic. If you want to keep 200 MB in reserve, the same calculation allows about 25 minutes of scrolling.</p>
   <p><a href="/tools/remote-desktop-data-calculator/#s=test&amp;c=away&amp;f=60&amp;t=scroll&amp;k=420&amp;h=0.5&amp;n=1&amp;p=1&amp;o=1">Open the 30-minute example in the calculator</a> and change the screen size or activity to match your trip.</p>
 
-  <h2>What if I switch between reading, typing and scrolling?</h2>
+  <h2 id="what-if-i-switch-between-reading-typing-and-scrolling">What if I switch between reading, typing and scrolling?</h2>
   <p>For a one-hour coding session, add up the minutes you expect the screen to spend in each state. Here’s one possible hour using the rates before headers.</p>
   <ul>
     <li>Typing code for 45 minutes uses about 32.8 MB.</li>
@@ -144,10 +159,11 @@
   </ul>
   <p>That adds up to <strong>181 MB</strong>, or about <strong>194 MB</strong> with estimated headers. Five minutes of scrolling account for 81% of the total. If you need to stretch the allowance, jump to a heading or search for a word instead of scrolling through the whole document.</p>
 
-  <h2>How we calculated the time</h2>
+  <h2 id="how-we-calculated-the-time">How we calculated the time</h2>
   <p>In the <a href="/assets/data/traversal-data-usage.csv" download>source CSV</a>, the Mac sent 150,012,437 bytes in 306 seconds of active scrolling. Divide 1,000,000,000 bytes by that count and multiply by 306 seconds. The result is about 2,040 seconds, or 34 minutes. We used the unrounded counts for every row.</p>
   <p>The header estimate adds 100 bytes per 1,400 bytes sent, about 7.1%. Smaller packets can add a larger share. The <a href="/remote-desktop-data-usage/#measurements">test used a 1146 × 1776 stream at 60 fps</a> on one Mac. It measured traffic from the Mac to the simulator. Your carrier can also count return traffic, retries and other apps, so leave a margin.</p>
-
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

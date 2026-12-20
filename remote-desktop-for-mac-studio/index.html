@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,25 +100,37 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop for Mac Studio</span></nav>
-  <h1>Remote desktop for Mac Studio from iPhone and iPad</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop for Mac Studio</span></nav>
+    <h1>Remote desktop for Mac Studio from iPhone and iPad</h1>
+    <p class="lede">Most Mac Studio owners keep heavy workloads parked at their desk: Xcode builds, Final Cut Pro and DaVinci Resolve exports, Logic Pro projects, Blender renders or local ML jobs. With <strong>Traversal: Remote Desktop</strong>, you leave the Mac Studio plugged into Ethernet at your desk and check or drive its real desktop from an iPhone or iPad at up to 120 fps with full 4:4:4 Sharp Text and Mac sound, with no vendor account or vendor relay.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
-  <p class="lede">Most Mac Studio owners keep heavy workloads parked at their desk: Xcode builds, Final Cut Pro and DaVinci Resolve exports, Logic Pro projects, Blender renders or local ML jobs. With <strong>Traversal: Remote Desktop</strong>, you leave the Mac Studio plugged into Ethernet at your desk and check or drive its real desktop from an iPhone or iPad at up to 120 fps with full 4:4:4 Sharp Text and Mac sound, with no vendor account or vendor relay.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#why-mac-studio-is-an-ideal-remote-desktop-host">Why Mac Studio is an ideal remote desktop host</a>
+        <a href="#studio-display-spaces-and-headless-mac-studio-setup">Studio Display, Spaces and headless Mac Studio setup</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>Why Mac Studio is an ideal remote desktop host</h2>
+    <article class="prose">
+  <h2 id="why-mac-studio-is-an-ideal-remote-desktop-host">Why Mac Studio is an ideal remote desktop host</h2>
   <ul>
     <li><strong>Built-in 10Gb Ethernet:</strong> Wiring your Mac Studio directly into your router eliminates Wi-Fi jitter on the host side, keeping frame delivery steady when you check in from another room or over 5G via Tailscale.</li>
     <li><strong>Apple silicon hardware media engines:</strong> Every Mac Studio runs Apple silicon (M1 Max/Ultra, M2 Max/Ultra and newer) and supports macOS 14 Sonoma or later cleanly, handling desktop encoding with minimal CPU impact while your renders keep running.</li>
     <li><strong>Desktop Energy Saver controls:</strong> Open <strong>System Settings &gt; Energy Saver</strong> and enable <em>Prevent automatic sleeping when the display is off</em> and <em>Start up automatically after a power failure</em>.</li>
   </ul>
 
-  <h2>Studio Display, Spaces and headless Mac Studio setup</h2>
+  <h2 id="studio-display-spaces-and-headless-mac-studio-setup">Studio Display, Spaces and headless Mac Studio setup</h2>
   <ul>
     <li><strong>Single monitor (e.g. Studio Display):</strong> Works out of the box. Turn off the display sleep panic; your Studio Display can sleep while the Mac Studio stays awake and reachable.</li>
     <li><strong>Headless Mac Studio setup:</strong> Complete Traversal Host installation, Screen Recording and Accessibility permissions, and Energy Saver checks while a monitor is attached before running the Mac Studio headless.</li>
@@ -124,7 +138,7 @@
     <li><strong>Creative work limits:</strong> On your home network, 4:4:4 Sharp Text keeps timelines, node labels and menus crisp, and Mac audio lets you monitor playback (away from home over Tailscale, streams use 4:2:0 at up to 60 fps and at most 10 Mbps). Traversal has no Apple Pencil input (files on your Mac Studio and connected drives are accessible in the iPhone and iPad Files app), so it fits render checks, exports and timeline tweaks while final colour grading belongs on your local calibrated display.</li>
   </ul>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Does Traversal work with every Mac Studio model?</h3>
     <p>Yes. Every Mac Studio runs Apple silicon and supports macOS 14 Sonoma or later, which meets Traversal Host's requirements.</p>
@@ -152,6 +166,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop on cellular</span></nav>
-  <h1>Remote desktop on cellular data: Mac to iPhone and iPad</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop on cellular</span></nav>
+    <h1>Remote desktop on cellular data: Mac to iPhone and iPad</h1>
+    <p class="lede">Yes, you can control your Mac from an iPhone or cellular iPad over 5G or 4G LTE. On a Mac, the four things that decide whether cellular remote desktop works reliably are <strong>Carrier-Grade NAT (CGNAT)</strong>, <strong>the route between your devices</strong>, <strong>keeping the Mac awake</strong>, and <strong>how much screen motion you stream over mobile data</strong>.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>5 min read</span></p>
+  </header>
 
-  <p class="lede">Yes, you can control your Mac from an iPhone or cellular iPad over 5G or 4G LTE. On a Mac, the four things that decide whether cellular remote desktop works reliably are <strong>Carrier-Grade NAT (CGNAT)</strong>, <strong>the route between your devices</strong>, <strong>keeping the Mac awake</strong>, and <strong>how much screen motion you stream over mobile data</strong>.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Why cellular remote desktop fails with port forwarding (CGNAT explained)</a>
+        <a href="#how-to-test-traversal-on-5g-or-lte">How to test Traversal on 5G or LTE</a>
+        <a href="#data-usage-and-latency-on-5g-lte-and-throttled-hotspot">Data usage and latency on 5G, LTE and throttled hotspots</a>
+        <a href="#do-not-forget-mac-sleep-on-cellular">Do not forget Mac sleep on cellular</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">Why cellular remote desktop fails with port forwarding (CGNAT explained)</h2>
   <p>Mobile carriers and some home internet providers share public IPv4 addresses among customers using carrier-grade NAT (CGNAT). If your home connection sits behind CGNAT, forwarding a port on your own router alone won’t give the Mac a public IPv4 address. The route your app can use depends on both networks.</p>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
@@ -150,7 +166,7 @@
     </table>
   </div>
 
-  <h2>How to test Traversal on 5G or LTE</h2>
+  <h2 id="how-to-test-traversal-on-5g-or-lte">How to test Traversal on 5G or LTE</h2>
   <p>The public Mac download is Traversal Host 1.0.1. The mobile app is coming to the App Store. Here’s how to test the preview builds without leaving home.</p>
   <ol>
     <li>Pair on your home network. Scan the QR code in Traversal Host. If the Mac shows only a PIN, select it in the nearby list on your phone and enter those six digits.</li>
@@ -159,7 +175,7 @@
   </ol>
   <p>If a direct connection fails, try <a href="/remote-desktop-over-tailscale/">Tailscale</a> on the Mac and iPhone or iPad. Sign in to the same private network on both. Reopen the Mac on home Wi-Fi so your phone can save its new address, then repeat the cellular test. There’s no address to enter. Traversal runs no relay server or paid relay tier. Tailscale can relay encrypted packets when it can’t connect directly.</p>
 
-  <h2>Data usage and latency on 5G, LTE and throttled hotspots</h2>
+  <h2 id="data-usage-and-latency-on-5g-lte-and-throttled-hotspot">Data usage and latency on 5G, LTE and throttled hotspots</h2>
   <p><strong>Measured data usage (2026-12-08):</strong> in host-side measurements of Traversal's away-from-home profile (4:2:0, up to 60 fps, at most 10 Mbps at 1146 x 1776 pixels), still screens and reading used about 4 to 10 MB per hour, typing code used about 44 MB per hour, nonstop scrolling used about 1.8 GB per hour, and full-screen video used about 2.4 GB per hour (real mobile data totals will be somewhat higher once cellular and Tailscale overhead is included). Read the full tables and method caveats on <a href="/remote-desktop-data-usage/">remote desktop data usage measured on Traversal</a>, or work out GB per session for your own iPhone or iPad and plan with the <a href="/tools/remote-desktop-data-calculator/">remote desktop data usage calculator</a>. For our loopback pipeline latency measurements (before network and screen time), see <a href="/mac-remote-desktop-latency/">Mac remote desktop latency</a>; live over-the-air cellular round-trip measurements across 5G, LTE and a throttled hotspot remain pending, so we do not invent carrier latency numbers. What holds true across cellular sessions:</p>
   <ul>
     <li><strong>Static text uses far less data than scrolling or video:</strong> Reading an email, checking a terminal log or clicking a button sends very few changing pixels. Scrolling long web pages or watching Mac video over 5G multiplies bitrate quickly.</li>
@@ -168,7 +184,7 @@
     <li><strong>Cellular iPad advantage:</strong> A cellular iPad with a hardware keyboard gives you a full Mac screen on trains and flights with Wi-Fi without tethering to your phone battery.</li>
   </ul>
 
-  <h2>Do not forget Mac sleep on cellular</h2>
+  <h2 id="do-not-forget-mac-sleep-on-cellular">Do not forget Mac sleep on cellular</h2>
   <p>When you are miles away on 5G, nobody is at home to tap your Mac's spacebar. <strong>Traversal cannot wake a sleeping Mac.</strong> Disable automatic sleep on power adapter in System Settings &gt; Battery &gt; Options (MacBook) or Energy Saver (desktop Mac) before you leave. Read <a href="/problems/mac-going-to-sleep/">our Mac sleep guide</a>.</p>
 
   <div class="limits-box">
@@ -176,7 +192,7 @@
     <p>Mac host only (macOS 14+), iPhone and iPad clients only. $7.99/month or $39.99 once (no free tier or free trial; Mac helper is free). No Windows or Linux and no wake feature (Traversal creates a device-shaped virtual display plus extra desktops in the stream, and file access works through the iPhone and iPad Files app).</p>
   </div>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Does Traversal work on 5G and 4G cellular data?</h3>
     <p>Yes, if the Mac is awake and reachable. The preview can connect directly over the internet when the network allows it. You can also use Tailscale on both devices. Tailscale may relay encrypted traffic if a direct connection fails.</p>
@@ -207,6 +223,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,20 +100,36 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/compare/">Compare</a> <span aria-hidden="true">/</span> <span aria-current="page">Traversal vs Remolo</span></nav>
-  <h1>Traversal: Remote Desktop vs Remolo Remote Desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/compare/">Compare</a> <span aria-hidden="true">/</span> <span aria-current="page">Traversal vs Remolo</span></nav>
+    <h1>Traversal: Remote Desktop vs Remolo Remote Desktop</h1>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#two-year-cost-math-on-screen">Two-year cost math on screen</a>
+        <a href="#table-1">Traversal vs Remolo side by side (checked 2026-12-04)</a>
+        <a href="#the-free-tier-and-trial-difference">The free tier and trial difference</a>
+        <a href="#relay-vs-tailscale-and-60-fps-vs-home-120-fps-4-4-4">Relay vs Tailscale, and 60 fps vs home 120 fps + 4:4:4</a>
+        <a href="#who-should-pick-which">Who should pick which</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <div class="box">
     <p><strong>Short answer:</strong> <strong>Remolo</strong> (<a href="https://remolo.app/">remolo.app</a>, solo developer Kiril Treitiak) is a touch-first Mac remote desktop with a real free tier (1 Mac at home, 10 minutes a day away), file movement, custom hotkey buttons and direct connections with a built-in encrypted relay fallback, capped at 60 fps and requiring macOS 15+. <strong>Traversal: Remote Desktop</strong> has no free tier and no free trial ($7.99/month or $39.99 once), runs on macOS 14+, uses Wi-Fi locally and Tailscale remotely, and supports up to 120 fps and 4:4:4 Sharp Text on your home network.</p>
   </div>
 
-  <h2>Two-year cost math on screen</h2>
+  <h2 id="two-year-cost-math-on-screen">Two-year cost math on screen</h2>
   <ul>
     <li><strong>Remolo Pro yearly ($29.99/year):</strong> $59.98 over two years, $89.97 over three years (starts with 7 free days on the yearly plan).</li>
     <li><strong>Remolo Pro once ("For good"):</strong> $79.99 one time.</li>
@@ -190,14 +208,14 @@
   </div>
   <p class="verified">Checked 2026-12-04. Note: Remolo's site noted EU App Store rollout pending at check time.</p>
 
-  <h2>The free tier and trial difference</h2>
+  <h2 id="the-free-tier-and-trial-difference">The free tier and trial difference</h2>
   <p>Remolo's biggest advantage for an undecided buyer is risk: you can install Remolo Free on your own Mac at home, test 10 minutes a day away from home, or take the 7-day free trial on the $29.99/year plan. Traversal has no free tier and no free trial ($7.99/month or $39.99 once; Traversal Host on Mac is free; App Store refund policies are Apple's). If you want to test on your own Mac for $0 before paying anything, Remolo Free (or Sill / Ferry) lets you do that.</p>
 
-  <h2>Relay vs Tailscale, and 60 fps vs home 120 fps + 4:4:4</h2>
+  <h2 id="relay-vs-tailscale-and-60-fps-vs-home-120-fps-4-4-4">Relay vs Tailscale, and 60 fps vs home 120 fps + 4:4:4</h2>
   <p>Remolo connects directly when possible and falls back to its own end-to-end encrypted relay when a direct line fails, with no VPN step required. Traversal connects directly on home Wi-Fi. Away from home you sign in to Tailscale on both devices. Tailscale may relay encrypted packets when a direct route is unavailable.</p>
   <p>On your home network, Traversal pushes up to 120 fps and full 4:4:4 Sharp Text for small code and UI lines, and costs $39.99 once versus Remolo's $79.99 one-time price. Away from home over Tailscale, Traversal drops to 60 fps, 10 Mbps and standard 4:2:0 colour.</p>
 
-  <h2>Who should pick which</h2>
+  <h2 id="who-should-pick-which">Who should pick which</h2>
   <ul>
     <li><strong>Pick Remolo</strong> if you want a free tier to test at home, need built-in away-from-home access without installing Tailscale, want file movement or slide/custom hotkey pads, and are on macOS 15+.</li>
     <li><strong>Pick Traversal</strong> if you want a $39.99 one-time licence (half of Remolo's $79.99), need macOS 14 support, want no vendor relay servers, or want 120 fps and 4:4:4 Sharp Text on your home Wi-Fi.</li>
@@ -209,7 +227,7 @@
     <li>Remolo App Store listing: <a href="https://apps.apple.com/us/app/remolo-remote-desktop-for-mac/id6819399547" aria-label="App Store listing for Remolo">App Store</a> (checked 2026-12-04)</li>
   </ol>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Is Remolo cheaper than Traversal?</h3>
     <p>Remolo has a free tier (1 Mac at home, 10 min/day away) and a $5.99/month plan, so it costs less upfront. Over two years on annual billing ($59.98) or on a one-time licence ($79.99), Traversal lifetime ($39.99 once) costs less.</p>
@@ -240,6 +258,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

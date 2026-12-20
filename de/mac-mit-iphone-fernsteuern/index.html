@@ -85,8 +85,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
 <header class="top-nav" id="header">
@@ -103,15 +105,31 @@
       <a href="/guides/">English</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Laden</a>
+    <a class="nav-download" href="/download/#notify">Start vormerken</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/de/">Deutsch</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac mit iPhone fernsteuern</span></nav>
-  <h1>Mac mit iPhone steuern: Remote Desktop und Fernzugriff</h1>
-  <p class="meta-line"><span>Von <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-08">8. Dez. 2026</time></span><span>Aktualisiert <time datetime="2026-12-20">20. Dez. 2026</time></span><span>Anbieterdaten geprüft <time datetime="2026-12-04">4. Dez. 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/de/">Deutsch</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac mit iPhone fernsteuern</span></nav>
+    <h1>Mac mit iPhone steuern: Remote Desktop und Fernzugriff</h1>
+    <p class="meta-line"><span>Von <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-08">8. Dez. 2026</time></span><span>Aktualisiert <time datetime="2026-12-20">20. Dez. 2026</time></span><span>Anbieterdaten geprüft <time datetime="2026-12-04">4. Dez. 2026</time></span><span>5 Min. Lesezeit</span></p>
+  </header>
 
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="Auf dieser Seite">
+      <details>
+        <summary>Auf dieser Seite</summary>
+        <a href="#table-1">Die drei Wege, einen Mac vom iPhone aus fernzusteuern</a>
+        <a href="#kann-man-einen-mac-kostenlos-mit-dem-iphone-fernsteuer">Kann man einen Mac kostenlos mit dem iPhone fernsteuern?</a>
+        <a href="#mac-mit-traversal-in-drei-schritten-einrichten">Mac mit Traversal in drei Schritten einrichten</a>
+        <a href="#mac-von-unterwegs-uber-mobilfunk-4g-5g-fernsteuern">Mac von unterwegs über Mobilfunk (4G/5G) fernsteuern</a>
+        <a href="#bedienung-auf-dem-iphone-dateien-app-mikrofon-und-gren">Bedienung auf dem iPhone, Dateien-App, Mikrofon und Grenzen</a>
+        <a href="#haufig-gestellte-fragen">Häufig gestellte Fragen</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <div class="box">
     <p><strong>Kurzantwort:</strong> Um einen Mac vom iPhone aus zu steuern, gibt es drei Wege: Apples Schaltersteuerung (im selben WLAN ohne Bildübertragung), die in macOS integrierte <strong>Bildschirmfreigabe</strong> mit einer VNC-App auf dem iPhone oder eine dedizierte Remote-Desktop-App mit Mac-Begleitprogramm. Wichtig zur Abgrenzung: Apples <strong>iPhone-Synchronisierung</strong> arbeitet in die umgekehrte Richtung (zeigt das iPhone auf dem Mac); auf dieser Seite geht es um die Steuerung Ihres Mac vom iPhone aus.</p>
   </div>
@@ -155,19 +173,19 @@
   </div>
   <p class="verified">Herstellerseiten geprüft 2026-12-04.</p>
 
-  <h2>Kann man einen Mac kostenlos mit dem iPhone fernsteuern?</h2>
+  <h2 id="kann-man-einen-mac-kostenlos-mit-dem-iphone-fernsteuer">Kann man einen Mac kostenlos mit dem iPhone fernsteuern?</h2>
   <p>Ja. Wenn Sie zunächst nichts bezahlen möchten, stehen echte kostenlose Alternativen bereit: <strong>Sill</strong> (Open Source unter Apache 2.0, ohne Konto und Relay des Herstellers, bis 120 fps, virtuelles Display, Apple Pencil als Zeiger mit Hover), <strong>Ferry Remote Desktop</strong> (kostenlos, ohne zusätzliche Software auf dem Mac) und <strong>Remio Free</strong> (6K bis 120 fps, HDR, 4:4:4 wo die Hardware es unterstützt, Datei senden ohne Zeitlimit, mit verschlüsseltem Relay-Fallback).</p>
   <p><strong>Traversal: Remote Desktop</strong> erscheint demnächst für das iPhone. In den USA sind <strong>7,99 US-Dollar pro Monat oder einmalig 39,99 US-Dollar</strong> vorgesehen. Ein Gratistarif oder eine Testversion ist nicht geplant. Traversal Host ist kostenlos. Für Erstattungen ist Apple zuständig.</p>
   <p>In der Vorabversion können Sie vom iPhone aus das Mac-Dock öffnen, nach Apps suchen und in der Dateien-App auf Mac-Dateien zugreifen. Die Zwischenablage überträgt Texte und Bilder in beide Richtungen. Die Verbindung ist Ende zu Ende verschlüsselt. Im heimischen WLAN unterstützt Traversal Sharp Text (4:4:4) und bis zu 120 fps.</p>
 
-  <h2>Mac mit Traversal in drei Schritten einrichten</h2>
+  <h2 id="mac-mit-traversal-in-drei-schritten-einrichten">Mac mit Traversal in drei Schritten einrichten</h2>
   <ol>
     <li><strong>Traversal Host installieren.</strong> Auf der <a href="/download/#mac">Download-Seite</a> finden Sie Version 1.0.1 für macOS 14 oder neuer. Starten Sie die App aus dem Ordner Programme. Die Kopplung per QR-Code zeigen wir hier für die Vorabversionen.</li>
     <li><strong>Zwei macOS-Freigaben erteilen:</strong> Öffnen Sie <code>Systemeinstellungen &gt; Datenschutz &amp; Sicherheit</code> und aktivieren Sie Traversal Host unter <em>Bildschirm &amp; Aufnahme von Systemaudio</em> sowie unter <em>Bedienungshilfen</em>.</li>
     <li><strong>iPhone koppeln.</strong> Verbinden Sie das iPhone mit dem Heimnetz und scannen Sie in Traversal den QR-Code aus Traversal Host. Zeigt der Mac nur eine PIN an, wählen Sie ihn in der Liste der Macs in der Nähe und geben Sie die sechs Ziffern ein.</li>
   </ol>
 
-  <h2>Mac von unterwegs über Mobilfunk (4G/5G) fernsteuern</h2>
+  <h2 id="mac-von-unterwegs-uber-mobilfunk-4g-5g-fernsteuern">Mac von unterwegs über Mobilfunk (4G/5G) fernsteuern</h2>
   <p>Schalten Sie zu Hause das WLAN am iPhone aus und öffnen Sie in Traversal über Mobilfunk den gespeicherten Mac. Können Sie im Finder einen Ordner öffnen? Dann wissen Sie schon vor der Abfahrt, dass der Zugriff auch von außerhalb funktioniert.</p>
   <p>Falls keine direkte Internetverbindung zustande kommt, können Sie Mac und iPhone im selben <strong>Tailscale</strong>-Netz anmelden. Öffnen Sie den Mac zunächst im Heimnetz, damit das iPhone die neue Adresse speichern kann. Testen Sie den Zugriff dann erneut über Mobilfunk. Der Privattarif ist kostenlos. Sie brauchen keine IP-Adresse einzugeben und keine Ports am Router freizugeben. Traversal betreibt keine eigenen Relay-Server. Tailscale kann die verschlüsselten Daten über einen Relay-Server weiterleiten.</p>
   <ul>
@@ -175,7 +193,7 @@
     <li><strong>Der Mac muss wach bleiben:</strong> Traversal kann keinen ruhenden Mac aufwecken. Deaktivieren Sie auf einem MacBook den automatischen Ruhezustand im Netzbetrieb unter <code>Systemeinstellungen &gt; Batterie &gt; Optionen</code>; auf einem Mac mini, iMac oder Mac Studio unter <code>Systemeinstellungen &gt; Energie sparen</code>.</li>
   </ul>
 
-  <h2>Bedienung auf dem iPhone, Dateien-App, Mikrofon und Grenzen</h2>
+  <h2 id="bedienung-auf-dem-iphone-dateien-app-mikrofon-und-gren">Bedienung auf dem iPhone, Dateien-App, Mikrofon und Grenzen</h2>
   <p>Traversal Host erzeugt ein eigenes virtuelles Display, das genau auf Ihr iPhone zugeschnitten ist (während der Bildschirm des Mac diese Ansicht spiegelt), und ermöglicht über „Schreibtisch hinzufügen“ (Add Desktop) zusätzliche Schreibtische direkt im Stream. Über der iOS-Tastatur steht eine Zusatztastenleiste (<code>esc</code>, <code>tab</code>, <code>⇧</code>, <code>⌃</code>, <code>⌥</code>, <code>⌘</code>, Pfeiltasten) bereit; über die Schaltfläche für Mac-Tasten wechseln Sie zu einer vollständigen 6-reihigen Mac-Bildschirmtastatur mit <code>esc</code> und <code>F1</code> bis <code>F12</code> in der obersten Reihe. Dazu kommen Ihr Mac-Dock, die App-Suche, Mac-Systemton, Ihr iPhone als Mikrofon für Mac-Apps (über den selbst installierten Audiotreiber „Traversal Microphone“; Aufnahme erfolgt nur, wenn eine Mac-App zuhört), Ihr Mac in der iOS-Dateien-App sowie der Trackpad-Modus.</p>
   <p><strong>Grenzen, die Sie kennen sollten:</strong> Traversal steuert keine Windows- oder Linux-Rechner, bietet keine Android- oder Web-Version, unterstützt keinen Apple Pencil, weckt keinen ruhenden Mac auf und macht das iPhone nicht zu einem Sidecar-artigen Zweitbildschirm neben Ihrem eigenen Mac-Bildschirm.</p>
 
@@ -186,7 +204,7 @@
     <li>Remio Free Preise: <a href="https://remio.net/pricing">remio.net/pricing</a> (geprüft 2026-12-04)</li>
   </ol>
 
-  <h2>Häufig gestellte Fragen</h2>
+  <h2 id="haufig-gestellte-fragen">Häufig gestellte Fragen</h2>
   <section class="qa">
     <h3>Muss sich mein iPhone für den Fernzugriff im selben WLAN befinden?</h3>
     <p>Sie brauchen kein Traversal-Konto. Die Vorabversion verbindet sich über das Heimnetz oder, wenn das Netz es zulässt, direkt über das Internet. Für den Zugriff von unterwegs können Sie auch Tailscale nutzen. Eine Portweiterleitung ist nicht erforderlich.</p>
@@ -217,6 +235,8 @@
       <a href="/compare/">Mac-Apps vergleichen</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

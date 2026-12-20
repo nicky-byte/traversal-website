@@ -85,8 +85,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
 <header class="top-nav" id="header">
@@ -103,20 +105,35 @@
       <a href="/guides/">English</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Laden</a>
+    <a class="nav-download" href="/download/#notify">Start vormerken</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/de/">Deutsch</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote Desktop ohne Anmeldung</span></nav>
-  <h1>Remote Desktop ohne Anmeldung für Mac: Fernzugriff ohne Konto</h1>
-  <p class="meta-line"><span>Von <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-08">8. Dez. 2026</time></span><span>Anbieterdaten geprüft <time datetime="2026-12-04">4. Dez. 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/de/">Deutsch</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote Desktop ohne Anmeldung</span></nav>
+    <h1>Remote Desktop ohne Anmeldung für Mac: Fernzugriff ohne Konto</h1>
+    <p class="meta-line"><span>Von <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-08">8. Dez. 2026</time></span><span>Anbieterdaten geprüft <time datetime="2026-12-04">4. Dez. 2026</time></span><span>3 Min. Lesezeit</span></p>
+  </header>
 
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="Auf dieser Seite">
+      <details>
+        <summary>Auf dieser Seite</summary>
+        <a href="#warum-viele-nutzer-remote-desktop-ohne-anmeldung-suche">Warum viele Nutzer Remote Desktop ohne Anmeldung suchen</a>
+        <a href="#table-1">Mac Remote Desktop ohne Anmeldung im Vergleich (Stand 2026-12-04)</a>
+        <a href="#welche-abstriche-eine-app-ohne-konto-mit-sich-bringt">Welche Abstriche eine App ohne Konto mit sich bringt</a>
+        <a href="#hinweis-zur-verschlusselung-klassisch-versus-post-quan">Hinweis zur Verschlüsselung: klassisch versus Post-Quantum</a>
+        <a href="#haufig-gestellte-fragen">Häufig gestellte Fragen</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <div class="box">
     <p><strong>Kurzantwort:</strong> Viele bekannte Fernzugriffs-Tools (RealVNC, Chrome Remote Desktop, Scry, Jump Desktop oder Splashtop) verlangen ein Herstellerkonto auf beiden Geräten. Bei AnyDesk ist ein Konto für die Grundnutzung optional, und TeamViewer erlaubt betreute Sitzungen per ID und Passwort, doch beide leiten Verbindungen über eigene Relay-Infrastruktur. Wenn Sie Ihren Mac vom iPhone oder iPad aus <strong>ohne Konto und Relay-Server des Herstellers</strong> steuern möchten, stehen heute mehrere Lösungen bereit: <strong>Ferry Remote Desktop</strong> (kostenlos), <strong>Sill</strong> (kostenlos, Open Source), <strong>OpenScreens</strong> (kostenlos, Open Source), <strong>Porthole</strong> (14,99 $ einmalig), <strong>Mirage</strong> sowie <strong>Traversal: Remote Desktop</strong> (7,99 $ pro Monat oder 39,99 $ einmalig, durchgehende Ende-zu-Ende-Verschlüsselung).</p>
   </div>
 
-  <h2>Warum viele Nutzer Remote Desktop ohne Anmeldung suchen</h2>
+  <h2 id="warum-viele-nutzer-remote-desktop-ohne-anmeldung-suche">Warum viele Nutzer Remote Desktop ohne Anmeldung suchen</h2>
   <p>Sobald eine Fernzugriffs-App ein Cloud-Konto beim Anbieter voraussetzt, führt der Dienst ein Verzeichnis Ihrer Rechner, IP-Adressen und Verbindungszeiten. Häufig fließen die Sitzungen zusätzlich über Vermittlungsserver des Anbieters, selbst wenn der Videostrom verschlüsselt ist. Bei kostenlosen Konten großer Anbieter ist genau diese zentrale Anmeldung auch die Grundlage für automatische Hinweise auf angeblich kommerzielle Nutzung.</p>
   <p>Verzichten Sie auf Herstellerkonto und Anbieter-Relay, koppeln Sie Mac und iPhone oder iPad direkt in Ihrem eigenen Netz. Der App-Anbieter erhält weder Ihre E-Mail-Adresse noch Ihre Zugangsdaten oder Verbindungsmetadaten.</p>
 
@@ -187,7 +204,7 @@
   </div>
   <p class="verified">Herstellerseiten geprüft 2026-12-04.</p>
 
-  <h2>Welche Abstriche eine App ohne Konto mit sich bringt</h2>
+  <h2 id="welche-abstriche-eine-app-ohne-konto-mit-sich-bringt">Welche Abstriche eine App ohne Konto mit sich bringt</h2>
   <p>Ein Fernzugriff ohne Konto und Relay des App-Anbieters hat klare technische Folgen, die Sie vor der Entscheidung kennen sollten:</p>
   <ul>
     <li><strong>Zusätzlicher Schritt für unterwegs:</strong> Ohne Vermittlungsserver des App-Anbieters benötigen Sie außerhalb Ihres WLAN ein eigenes WireGuard-Netz wie Tailscale (dort melden Sie sich bei Ihrem eigenen Tailscale-Konto an, damit Ihre Geräte sich privat finden).</li>
@@ -195,7 +212,7 @@
     <li><strong>Kein Cloud-Backup Ihrer Geräte-Liste:</strong> Wechseln Sie das iPhone, koppeln Sie Ihren Mac zu Hause einfach erneut per sechsstelligem PIN-Code.</li>
   </ul>
 
-  <h2>Hinweis zur Verschlüsselung: klassisch versus Post-Quantum</h2>
+  <h2 id="hinweis-zur-verschlusselung-klassisch-versus-post-quan">Hinweis zur Verschlüsselung: klassisch versus Post-Quantum</h2>
   <p>Traversal nutzt moderne klassische Kryptografie (Curve25519-Schlüsselaustausch, HKDF-Ableitung und authentifizierte AES-GCM-Verschlüsselung über Apple CryptoKit) ohne Drittanbieter-Analytik. Falls ein hybrider Post-Quantum-Schlüsselaustausch für Sie zwingend ist: Jump Desktop 10.17.21 hat laut Changelog vom 2026-12-04 hybrides X25519 + ML-KEM-768 für Fluid-Verbindungen auf Mac, Windows, iPhone und iPad eingeführt (erfordert ein Jump-Desktop-Konto auf beiden Geräten). Mehr Details finden Sie in unserem englischen Beitrag <a href="/end-to-end-encrypted-remote-desktop/">End-to-end encrypted remote desktop</a>.</p>
 
   <h3>Geprüfte Quellen</h3>
@@ -207,7 +224,7 @@
     <li>Jump Desktop Changelog (Version 10.17.21): <a href="https://docs.jumpdesktop.com/whats-new/changelog/jump-desktop/">Jump Desktop · Changelog</a> (geprüft 2026-12-04)</li>
   </ol>
 
-  <h2>Häufig gestellte Fragen</h2>
+  <h2 id="haufig-gestellte-fragen">Häufig gestellte Fragen</h2>
   <section class="qa">
     <h3>Erhebt Traversal Nutzungsdaten oder Telemetrie?</h3>
     <p>Nein. Traversal verlangt kein Benutzerkonto, betreibt keine Relay-Server und enthält keine Analyse-SDKs von Drittanbietern.</p>
@@ -236,6 +253,8 @@
       <a href="/compare/">Mac-Apps vergleichen</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

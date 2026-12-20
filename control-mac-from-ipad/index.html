@@ -85,8 +85,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -103,29 +105,32 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Control a Mac from an iPad</span></nav>
-  <h1>How do I control my Mac from an iPad?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Control a Mac from an iPad</span></nav>
+    <h1>How do I control my Mac from an iPad?</h1>
+    <p class="lede">To use Mac apps on your iPad from another room or while travelling, connect with a remote desktop app. If you’re beside the Mac, try Sidecar first. It can show the same desktop or give you space for a second window.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>6 min read</span></p>
+  </header>
 
-  <p class="lede">To use Mac apps on your iPad from another room or while travelling, connect with a remote desktop app. If you’re beside the Mac, try Sidecar first. It can show the same desktop or give you space for a second window.</p>
-  <details class="contents">
-    <summary>On this page</summary>
-    <nav aria-label="On this page">
-      <ul>
-        <li><a href="#options">Choose a method</a></li>
-        <li><a href="#accessories">Keyboard and mouse</a></li>
-        <li><a href="#setup">Pairing</a></li>
-        <li><a href="#screen-sharing">Screen Sharing</a></li>
-        <li><a href="#apps">Compare apps</a></li>
-      </ul>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#options">Choose a method</a>
+        <a href="#accessories">Keyboard and mouse</a>
+        <a href="#setup">Pairing</a>
+        <a href="#screen-sharing">Screen Sharing</a>
+        <a href="#apps">Compare apps</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
     </nav>
-  </details>
 
+    <article class="prose">
   <h2 id="options">Remote desktop, Sidecar or Universal Control?</h2>
   <div class="table-wrap" role="region" aria-labelledby="options" tabindex="0">
     <table>
@@ -256,7 +261,7 @@
   </div>
   <p class="verified">Checked 2026-12-04. Full sources and 22-row comparison at <a href="/compare/">/compare/</a>.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Can I control my Mac from my iPad when I am away from home?</h3>
     <p>Yes, if your Mac is awake and reachable. Try the saved Mac over cellular data or a phone hotspot. If you use Tailscale, leave it connected on both devices. Tailscale can relay encrypted traffic when the devices can’t connect directly.</p>
@@ -292,6 +297,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,20 +100,34 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/alternatives/">Alternatives</a> <span aria-hidden="true">/</span> <span aria-current="page">Chrome Remote Desktop alternative</span></nav>
-  <h1>Chrome Remote Desktop alternative for Mac remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/alternatives/">Alternatives</a> <span aria-hidden="true">/</span> <span aria-current="page">Chrome Remote Desktop alternative</span></nav>
+    <h1>Chrome Remote Desktop alternative for Mac remote desktop</h1>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#what-breaks-with-chrome-remote-desktop-on-a-mac-iphone">What breaks with Chrome Remote Desktop on a Mac + iPhone</a>
+        <a href="#table-1">Chrome Remote Desktop vs Mac alternatives (checked 2026-12-04)</a>
+        <a href="#when-to-keep-chrome-remote-desktop">When to keep Chrome Remote Desktop</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <div class="box">
     <p><strong>Short answer:</strong> Google retired the native Chrome Remote Desktop iPhone and iPad app (its App Store listing returned HTTP 404 when checked 2026-12-04), leaving iOS users with a mobile web app that Google's own help page restricts to trackpad-only input on Mac hosts. If you want a real iPhone or iPad app for your Mac instead, look at <strong>Sill</strong> (free, open source), <strong>Ferry Remote Desktop</strong> (free, zero Mac install), <strong>Remio Free</strong> (free, cross-platform), <strong>Jump Desktop</strong> ($14.99 iOS once) or <strong>Traversal: Remote Desktop</strong> ($7.99/month or $39.99 once, no Google account or Traversal relay).</p>
   </div>
 
-  <h2>What breaks with Chrome Remote Desktop on a Mac + iPhone</h2>
+  <h2 id="what-breaks-with-chrome-remote-desktop-on-a-mac-iphone">What breaks with Chrome Remote Desktop on a Mac + iPhone</h2>
   <ul>
     <li><strong>No native iOS or iPadOS app:</strong> You have to open <code>remotedesktop.google.com</code> in Safari or Chrome and use Add to Home Screen for full screen. See our full breakdown of the removal on <a href="/chrome-remote-desktop-on-iphone/">Chrome Remote Desktop on iPhone</a>.</li>
     <li><strong>Google account and session routing.</strong> For access to your own Mac, sign in with your Google account. Google coordinates the connection. The session can run directly or through a relay, as explained in <a href="https://support.google.com/chrome/a/answer/16364503?hl=en">Google’s network guide</a>.</li>
@@ -178,7 +194,7 @@
   </div>
   <p class="verified">Checked 2026-12-04. Ferry and Remio rechecked 2026-12-18.</p>
 
-  <h2>When to keep Chrome Remote Desktop</h2>
+  <h2 id="when-to-keep-chrome-remote-desktop">When to keep Chrome Remote Desktop</h2>
   <p>Chrome Remote Desktop is still useful if you connect from a locked-down work laptop using a browser, need to reach Windows and Linux PCs from Android for free, or send a one-time support code to help someone briefly. Traversal does not work from a browser, Windows, Linux or Android, has no free tier or free trial ($7.99/month or $39.99 once; Mac helper is free; App Store refund policies are Apple's), and requires Tailscale away from home.</p>
 
   <h3>Sources checked</h3>
@@ -188,7 +204,7 @@
     <li>Ferry Remote Desktop and Remio pricing: <a href="https://ferryremote.com/en/">ferryremote.com</a> and <a href="https://remio.net/pricing">remio.net/pricing</a> (checked 2026-12-18)</li>
   </ol>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Why did Google remove the Chrome Remote Desktop iPhone app?</h3>
     <p>Google moved iOS access to the mobile web app at remotedesktop.google.com; the native iOS App Store URL returned HTTP 404 when checked on 2026-12-04. Check our Chrome Remote Desktop on iPhone page for status updates.</p>
@@ -217,6 +233,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

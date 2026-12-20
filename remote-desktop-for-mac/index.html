@@ -83,8 +83,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -101,16 +103,35 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop for Mac</span></nav>
-  <h1>Remote desktop for Mac on iPhone and iPad</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop for Mac</span></nav>
+    <h1>Remote desktop for Mac on iPhone and iPad</h1>
+    <p class="lede">Want to use your own Mac from an iPhone or iPad? Traversal shows your Mac’s desktop, plays its sound and lets you copy images in both directions. On your home network, it supports up to 120 frames a second with full 4:4:4 Sharp Text. You don’t need a Traversal account, and Traversal runs no relay servers.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>7 min read</span></p>
+  </header>
 
-  <p class="lede">Want to use your own Mac from an iPhone or iPad? Traversal shows your Mac’s desktop, plays its sound and lets you copy images in both directions. On your home network, it supports up to 120 frames a second with full 4:4:4 Sharp Text. You don’t need a Traversal account, and Traversal runs no relay servers.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">What you need</a>
+        <a href="#how-it-works-in-three-steps">How it works in three steps</a>
+        <a href="#table-2">How Traversal compares to other Mac remote desktop apps</a>
+        <a href="#frame-rate-and-sharp-text-4-4-4">Frame rate and Sharp Text (4:4:4)</a>
+        <a href="#privacy-no-vendor-account-no-vendor-relay-end-to-end-e">Privacy: no vendor account, no vendor relay, end-to-end encrypted</a>
+        <a href="#remote-desktop-for-imac">Remote desktop for iMac</a>
+        <a href="#remote-desktop-for-macbook-macbook-air-and-macbook-pro">Remote desktop for MacBook (MacBook Air and MacBook Pro)</a>
+        <a href="#what-traversal-does-not-do">What Traversal does not do</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <p>The remote profile we measured used standard 4:2:0 colour, up to 60 frames a second and a 10 Mbps limit. If you’re going the other way and need to reach a Windows PC from a Mac, use Microsoft’s Windows App. See <a href="/mac-remote-desktop-app/">Mac remote desktop apps sorted by job</a>.</p>
 
   <h2 id="table-1">What you need</h2>
@@ -148,7 +169,7 @@
     </table>
   </div>
 
-  <h2>How it works in three steps</h2>
+  <h2 id="how-it-works-in-three-steps">How it works in three steps</h2>
   <p>Traversal Host 1.0.1 is available now. The iPhone and iPad app is coming to the App Store. These steps show the preview builds.</p>
   <ol>
     <li><strong>Install Traversal Host on your Mac</strong> and allow Screen Recording and Accessibility when macOS asks.</li>
@@ -224,19 +245,19 @@
   </div>
   <p class="verified">Checked 2026-12-04. Remio rechecked 2026-12-18.</p>
 
-  <h2>Frame rate and Sharp Text (4:4:4)</h2>
+  <h2 id="frame-rate-and-sharp-text-4-4-4">Frame rate and Sharp Text (4:4:4)</h2>
   <p>On your home network, Traversal streams at up to 120 frames a second and supports Sharp Text with full 4:4:4 colour (using 1.5 times the bitrate of 4:2:0) so small fonts, thin borders and red or blue text on dark backgrounds stay crisp instead of smearing. The remote profile we measured used standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps. In an encoder-level test on an Apple M4 Max hardware HEVC encoder (1720 x 1210 test card at 120 fps, not a full-app network test), the HEVC Main 4:4:4 profile Traversal uses scored 56.26 dB red PSNR versus 30.34 dB under 4:2:0, with mean Cb/Cr colour error 16 to 23 times smaller (see our <a href="/remote-desktop-for-designers-mac/">measured 4:4:4 vs 4:2:0 colour test</a>). We are not the only app making high-frame-rate claims: Jump Desktop claims up to 480 fps with 4:4:4, Remio claims 120 fps (up to 240 on desktop) with 4:4:4 where hardware supports it, and Sill claims up to 120 fps on ProMotion. If you want to test whether your current remote app compresses text with 4:2:0 chroma subsampling, try our <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a> or read <a href="/features/sharp-text/">Sharp Text and 120Hz explained</a>.</p>
 
-  <h2>Privacy: no vendor account, no vendor relay, end-to-end encrypted</h2>
+  <h2 id="privacy-no-vendor-account-no-vendor-relay-end-to-end-e">Privacy: no vendor account, no vendor relay, end-to-end encrypted</h2>
   <p>Traversal pairs your iPhone or iPad directly to your Mac using a QR code or a PIN for a nearby Mac and encrypts every session with Curve25519, HKDF and AES-GCM through Apple CryptoKit. Traversal runs no account directory or relay server and collects no analytics. Away from home, Tailscale can send encrypted traffic directly or through a relay. Read <a href="/end-to-end-encrypted-remote-desktop/">how our encryption works and what it does not cover</a>.</p>
 
-  <h2>Remote desktop for iMac</h2>
+  <h2 id="remote-desktop-for-imac">Remote desktop for iMac</h2>
   <p>An iMac is one of the easiest Macs to control remotely because its built-in display is always attached. Unlike a headless Mac mini or Mac Studio, an iMac always has its built-in screen attached for initial setup, permissions and recovery. Because an iMac has no battery, its sleep settings live in <strong>System Settings &gt; Energy Saver</strong> rather than Battery. Even though it stays plugged into the wall, macOS will still sleep an idle iMac by default and drop remote access, so turn on <em>Prevent automatic sleeping when the display is off</em> before leaving home. If your iMac has an Ethernet port on the back or on the power brick, plug it into your router with Ethernet instead of relying on Wi-Fi; a wired host removes one full wireless hop and cuts jitter. Check that your iMac runs macOS 14 Sonoma or later (Apple silicon iMacs and recent Intel iMacs supported by Sonoma and newer work with Traversal Host; older Intel iMacs stuck on macOS 13 Ventura or earlier do not). Finally, note a frequent misconception: remote desktop lets you control your iMac from an iPhone or iPad, but it cannot turn an iMac into a second external display for another MacBook, and Apple discontinued Target Display Mode years ago.</p>
 
-  <h2>Remote desktop for MacBook (MacBook Air and MacBook Pro)</h2>
+  <h2 id="remote-desktop-for-macbook-macbook-air-and-macbook-pro">Remote desktop for MacBook (MacBook Air and MacBook Pro)</h2>
   <p>MacBooks introduce two quirks desktops never face: the lid closes, and the sleep toggle moved out of Energy Saver. On macOS 14 and newer, the setting lives under <strong>System Settings &gt; Battery &gt; Options</strong>, where you enable <em>Prevent automatic sleeping on power adapter when the display is off</em>. Closing the lid without both power and an external display still sleeps a MacBook, and Traversal cannot wake a sleeping Mac remotely (taco documents starting sessions with a sleeping or locked Mac on macOS 26, and OpenScreens documents Wake-on-LAN). Read our dedicated <a href="/control-macbook-from-iphone/">control a MacBook from your iPhone guide</a> and <a href="/macbook-lid-closed-remote-desktop/">using a MacBook with the lid closed</a> for exact MacBook Air and MacBook Pro steps. If you are looking to connect a MacBook out to a Windows server or another Mac, see <a href="/mac-remote-desktop-app/">Mac remote desktop apps by job</a>.</p>
 
-  <h2>What Traversal does not do</h2>
+  <h2 id="what-traversal-does-not-do">What Traversal does not do</h2>
   <div class="limits-box">
     <p class="box-title">Hard limits to check before buying</p>
     <ul>
@@ -248,7 +269,7 @@
     </ul>
   </div>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>What is the best remote desktop for Mac from an iPhone?</h3>
     <p>Ferry Remote Desktop is free with nothing to install on your Mac. Sill and Remio Free have free feature sets, and Jump Desktop and Screens 5 cover Windows and Linux alongside Mac. The Traversal preview combines home-network 120 fps and full 4:4:4 Sharp Text, an image clipboard and no vendor account or relay in a Mac-only app. The planned one-time price is $39.99.</p>
@@ -280,6 +301,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

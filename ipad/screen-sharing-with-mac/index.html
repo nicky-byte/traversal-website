@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,20 +100,34 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ipad/">iPad remote desktop</a> <span aria-hidden="true">/</span> <span aria-current="page">Screen sharing Mac with iPad</span></nav>
-  <h1>How do I share my Mac screen with an iPad?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ipad/">iPad remote desktop</a> <span aria-hidden="true">/</span> <span aria-current="page">Screen sharing Mac with iPad</span></nav>
+    <h1>How do I share my Mac screen with an iPad?</h1>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#why-macos-screen-sharing-alone-is-not-enough-on-an-ipa">Why macOS Screen Sharing alone is not enough on an iPad</a>
+        <a href="#table-1">Two ways to share your Mac screen with an iPad</a>
+        <a href="#using-traversal-for-ipad-to-mac-screen-sharing">Using Traversal for iPad-to-Mac screen sharing</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <div class="box">
     <p>Turn on Screen Sharing on your Mac and connect from an iPad with Ferry, Porthole, OpenScreens or Screens 5. All four use the service built into macOS. If you can install a helper on the Mac, Traversal, Sill, Remio and Jump Desktop give you other ways to connect.</p>
   </div>
 
-  <h2>Why macOS Screen Sharing alone is not enough on an iPad</h2>
+  <h2 id="why-macos-screen-sharing-alone-is-not-enough-on-an-ipa">Why macOS Screen Sharing alone is not enough on an iPad</h2>
   <p>Turning on <strong>Screen Sharing</strong> under <code>System Settings &gt; General &gt; Sharing</code> lets another Mac connect immediately via the macOS Screen Sharing app. On an iPad, there is no built-in Screen Sharing app at all. Even if you use a standard VNC client from the App Store to connect to macOS Screen Sharing, standard VNC on a Mac has clear limits:</p>
   <ul>
     <li><strong>No system sound on standard VNC:</strong> Apple's Screen Sharing documentation covers clipboard and file exchange between Macs, not audio over standard third-party VNC clients (High Performance mode on macOS 14+ Apple Silicon adds audio for clients that support it, such as Screens 5.10 and OpenScreens).</li>
@@ -151,11 +167,11 @@
   </div>
   <p class="verified">Checked 2026-12-04. Ferry and Porthole rechecked 2026-12-18.</p>
 
-  <h2>Using Traversal for iPad-to-Mac screen sharing</h2>
+  <h2 id="using-traversal-for-ipad-to-mac-screen-sharing">Using Traversal for iPad-to-Mac screen sharing</h2>
   <p>With Traversal, you install the free Traversal Host app on your Mac (macOS 14 or later), approve Screen Recording and Accessibility, and pair your iPad with a PIN. On your home Wi-Fi, you get up to 120 fps, optional 4:4:4 Sharp Text, Mac system audio, a two-way text and image clipboard, Trackpad Mode, full Mac modifier keys and your Mac's Dock and App Search. Away from home over Tailscale, Traversal stays end-to-end encrypted even if Tailscale uses a relay. The stream is capped at 60 fps, 10 Mbps and standard 4:2:0 colour.</p>
   <p><strong>Trade-offs to note:</strong> Traversal has no free tier and no free trial ($7.99/month or $39.99 once), requires Traversal Host on the Mac and does not support Apple Pencil (Traversal Host creates a virtual display shaped to your iPad plus extra desktops in the stream, and file access works through the iPad Files app rather than in-stream drag-and-drop). If you want zero Mac install for free, start with Ferry Remote Desktop; if you want a free open-source helper app with a virtual display and Apple Pencil, look at Sill.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Does Apple have a Screen Sharing app for iPad?</h3>
     <p>No. Apple ships Screen Sharing on macOS only. To view a Mac screen on an iPad over the network, you need a third-party iPad client such as Ferry, Porthole, OpenScreens, Screens 5, Sill, Remio, Jump Desktop or Traversal.</p>
@@ -185,6 +201,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

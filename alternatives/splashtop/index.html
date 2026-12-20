@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,18 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/alternatives/">Alternatives</a> <span aria-hidden="true">/</span> <span aria-current="page">Splashtop alternative</span></nav>
-  <h1>Splashtop alternative for one Mac remote desktop and iPhone</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/alternatives/">Alternatives</a> <span aria-hidden="true">/</span> <span aria-current="page">Splashtop alternative</span></nav>
+    <h1>Splashtop alternative for one Mac remote desktop and iPhone</h1>
+    <p class="lede"><strong>Read this first if you are in IT:</strong> if you manage a fleet of Windows, Mac and Linux machines, run a helpdesk, need SOC 2 / SSO / SIEM logs, or deliver ad-hoc remote support to clients, <strong>Splashtop is built for your job and Traversal is not</strong>. This page is only for a single person who wants to reach their own Mac from their own iPhone or iPad without a business subscription.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
-  <p class="lede"><strong>Read this first if you are in IT:</strong> if you manage a fleet of Windows, Mac and Linux machines, run a helpdesk, need SOC 2 / SSO / SIEM logs, or deliver ad-hoc remote support to clients, <strong>Splashtop is built for your job and Traversal is not</strong>. This page is only for a single person who wants to reach their own Mac from their own iPhone or iPad without a business subscription.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#why-single-mac-owners-leave-splashtop">Why single Mac owners leave Splashtop</a>
+        <a href="#table-1">Splashtop vs Traversal for one Mac and one iPhone</a>
+        <a href="#where-traversal-fits-and-free-options-if-you-want-0">Where Traversal fits (and free options if you want $0)</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>Why single Mac owners leave Splashtop</h2>
+    <article class="prose">
+  <h2 id="why-single-mac-owners-leave-splashtop">Why single Mac owners leave Splashtop</h2>
   <p>Splashtop Personal (<a href="https://www.splashtop.com/products/personal">splashtop.com/products/personal</a>) is free on your local home Wi-Fi for up to 2 computers, but Splashtop explicitly restricts it to non-commercial use ("Commercial use, including working from home, requires a business trial or subscription") and charges EUR 6.99/month or EUR 24.99/year for its Anywhere Access Pack outside the home. Stepping up to Splashtop Remote Access starts at <strong>EUR 66/year (Solo, 2 computers)</strong>, <strong>EUR 90/year (Pro)</strong>, and <strong>EUR 135/year (Performance)</strong>, with 4:4:4 colour, 240 fps and remote stylus gated behind the Performance plan (<a href="https://www.splashtop.com/pricing">splashtop.com/pricing</a>, checked 2026-12-04). Splashtop offers no one-time lifetime licence.</p>
 
   <h2 id="table-1">Splashtop vs Traversal for one Mac and one iPhone</h2>
@@ -153,10 +168,10 @@
   </div>
   <p class="verified">Checked 2026-12-04. Sources: <a href="https://www.splashtop.com/pricing">splashtop.com/pricing</a> and <a href="https://www.splashtop.com/products/personal">splashtop.com/products/personal</a> (checked 2026-12-04; prices displayed in EUR on check).</p>
 
-  <h2>Where Traversal fits (and free options if you want $0)</h2>
+  <h2 id="where-traversal-fits-and-free-options-if-you-want-0">Where Traversal fits (and free options if you want $0)</h2>
   <p>If all you own is a Mac (macOS 14+) and an iPhone or iPad, Traversal replaces annual subscriptions with a $39.99 one-time licence that includes 120 fps, full 4:4:4 Sharp Text, Mac audio, two-way image clipboard, Mac keys and zero vendor servers. Splashtop documents <a href="https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/360055835272-Microphone-Passthrough">microphone passthrough</a> on its Enterprise and Business Access Performance plans; see our <a href="/blog/remote-desktop-microphone-mac/">remote desktop microphone comparison</a> for how that compares on a Mac host. If you want a free Splashtop Personal alternative that also works away from home, look at <strong>Ferry Remote Desktop</strong> (free), <strong>Sill</strong> (free, Apache-2.0) or <strong>Remio Free</strong> (free cross-platform).</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Can I use Splashtop Personal for working from home?</h3>
     <p>No. Splashtop's Personal product page states explicitly that commercial use, including working from home, requires a paid business subscription.</p>
@@ -184,6 +199,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Logic Pro shortcuts</span></nav>
-  <h1>Logic Pro shortcuts for Mac: cycle, record and mix</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Logic Pro shortcuts</span></nav>
+    <h1>Logic Pro shortcuts for Mac: cycle, record and mix</h1>
+    <p class="lede">To hear a region repeat in Logic Pro, select it and press <code>Command + U</code>. That sets the cycle locators to its exact edges. Use <code>U</code> alone to round the cycle range to bars.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede">To hear a region repeat in Logic Pro, select it and press <code>Command + U</code>. That sets the cycle locators to its exact edges. Use <code>U</code> alone to round the cycle range to bars.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Playback, recording and transport</a>
+        <a href="#table-2">Editing and window panels</a>
+        <a href="#listen-to-a-short-pickup-in-context">Listen to a short pickup in context</a>
+        <a href="#before-sending-the-record-command">Before sending the Record command</a>
+        <a href="#source">Source</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">Playback, recording and transport</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -149,15 +165,15 @@
     </table>
   </div>
 
-  <h2>Listen to a short pickup in context</h2>
+  <h2 id="listen-to-a-short-pickup-in-context">Listen to a short pickup in context</h2>
   <p>For a vocal pickup that starts halfway through a bar, select the region in the Tracks area. Press <code>U</code> and check the yellow cycle strip in the ruler. Start playback with <code>Space</code> to hear the surrounding beat. Stop, press <code>Command + U</code> and play again to hear the region on its own.</p>
   <p>If playback keeps jumping back, check the Cycle button. Press <code>C</code> to turn it off when it’s lit. For a level adjustment, press <code>X</code> to open the Mixer without hunting for the toolbar on a small screen.</p>
 
-  <h2>Before sending the Record command</h2>
+  <h2 id="before-sending-the-record-command">Before sending the Record command</h2>
   <p><code>R</code> starts recording. Check the input and record-enable button on the intended track first. If your recording keys differ, press <code>Option + K</code> to open Logic Pro &gt; Key Commands &gt; Edit and search for Record.</p>
   <p>Traversal streams Mac system sound for checking a bounce or auditioning stems from another room. Wi-Fi adds delay, so monitor a live vocal take through the audio interface at the Mac.</p>
 
-  <h2>Source</h2>
+  <h2 id="source">Source</h2>
   <ol class="sources-list">
     <li><a href="https://support.apple.com/en-gb/guide/logicpro/lgcp02bf31b6/mac">Apple Support · Logic Pro key commands for Mac</a> (checked 2026-12-07).</li>
   </ol>
@@ -183,6 +199,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

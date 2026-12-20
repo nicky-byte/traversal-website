@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,22 +100,35 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac mini AI agent server</span></nav>
-  <h1>Mac mini AI agent server: reach it with remote desktop on iPhone</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac mini AI agent server</span></nav>
+    <h1>Mac mini AI agent server: reach it with remote desktop on iPhone</h1>
+    <p class="lede">Many developers run an always-on M4 or M2 Mac mini in a closet for local models, background builds or coding agents such as Claude Code and Codex. Most of the time, SSH and tmux are faster and lighter than any screen stream. This page is for the moments SSH cannot fix: a macOS permission dialog pops up, Xcode or iOS Simulator stalls, OAuth needs a real Safari click, or a desktop app hangs and you only have your iPhone.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
-  <p class="lede">Many developers run an always-on M4 or M2 Mac mini in a closet for local models, background builds or coding agents such as Claude Code and Codex. Most of the time, SSH and tmux are faster and lighter than any screen stream. This page is for the moments SSH cannot fix: a macOS permission dialog pops up, Xcode or iOS Simulator stalls, OAuth needs a real Safari click, or a desktop app hangs and you only have your iPhone.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#do-you-need-the-desktop-or-just-the-conversation">Do you need the desktop or just the conversation?</a>
+        <a href="#the-reliable-headless-mac-mini-setup-for-remote-check">The reliable headless Mac mini setup for remote check-ins</a>
+        <a href="#limits-on-an-unattended-mac-mini">Limits on an unattended Mac mini</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>Do you need the desktop or just the conversation?</h2>
+    <article class="prose">
+  <h2 id="do-you-need-the-desktop-or-just-the-conversation">Do you need the desktop or just the conversation?</h2>
   <p>If you left Claude Code running in Terminal, you can <a href="/guides/claude-code-on-iphone/">pick up that session from the Claude app</a>. For a failed UI test, you may also want to look at the Simulator window on the Mac.</p>
   <p>Traversal: Remote Desktop does <strong>not</strong> include a built-in terminal, chat wrapper or AI agent dashboard. If you want a mobile terminal built around Claude Code or Codex, use SSH (Termius, Blink, Prompt) or terminal-first apps like <a href="/traversal-vs-macky/">Macky</a> or Astropad Workbench. The Traversal preview shows the Mac mini’s desktop, including Safari and Xcode, without a Traversal account or relay. On your home network you can use up to 120 fps and full 4:4:4 Sharp Text.</p>
 
-  <h2>The reliable headless Mac mini setup for remote check-ins</h2>
+  <h2 id="the-reliable-headless-mac-mini-setup-for-remote-check">The reliable headless Mac mini setup for remote check-ins</h2>
   <ol>
     <li><strong>Finish setup before going headless:</strong> Grant Screen Recording and Accessibility permissions and verify your Traversal session while a display is attached, before moving the Mac mini into a closet or rack.</li>
     <li><strong>Wire Ethernet + disable sleep:</strong> Connect Ethernet to your router and enable <em>Prevent automatic sleeping when the display is off</em> plus <em>Start up automatically after a power failure</em> in System Settings &gt; Energy Saver.</li>
@@ -121,13 +136,13 @@
     <li><strong>Use Traversal's Mac keys for stuck prompts:</strong> Open Traversal's on-screen Mac keyboard for <code>esc</code>, <code>Control</code>, <code>Command</code>, <code>Option</code> and <code>F1</code> to <code>F12</code>, or use the two-way clipboard to copy an API token or screenshot directly between your iPhone and your Mac mini.</li>
   </ol>
 
-  <h2>Limits on an unattended Mac mini</h2>
+  <h2 id="limits-on-an-unattended-mac-mini">Limits on an unattended Mac mini</h2>
   <div class="limits-box">
     <p class="box-title">Limits to plan for before leaving the Mac mini unattended</p>
     <p>Traversal cannot wake a sleeping Mac, cannot bypass a FileVault pre-boot prompt, and requires Traversal Host running on macOS 14 or later (for files, Traversal exposes your Mac's Home folder, Macintosh HD and connected drives in the iPhone and iPad Files app, or you can use Taildrop, scp or iCloud Drive). See <a href="/headless-mac/">our headless Mac setup guide</a> for FileVault and auto-login rules.</p>
   </div>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Should I use SSH or remote desktop for a Mac mini running coding agents?</h3>
     <p>Use SSH + tmux for day-to-day CLI work; it is faster and uses minimal data. Keep Traversal paired over the same Tailscale network for GUI-only moments: Xcode, iOS Simulator, browser logins, permission prompts and desktop apps.</p>
@@ -155,6 +170,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

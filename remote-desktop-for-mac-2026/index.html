@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,24 +100,41 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac remote desktop in 2026</span></nav>
-  <h1>Remote desktop for Mac: what actually changed in 2026</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac remote desktop in 2026</span></nav>
+    <h1>Remote desktop for Mac: what actually changed in 2026</h1>
+    <p class="lede">If you used Chrome Remote Desktop on an iPhone, the biggest change in 2026 was losing the native app. You can still use the browser. If you want a native client, several apps now connect through the Screen Sharing feature built into your Mac.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
-  <p class="lede">If you used Chrome Remote Desktop on an iPhone, the biggest change in 2026 was losing the native app. You can still use the browser. If you want a native client, several apps now connect through the Screen Sharing feature built into your Mac.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#1-chrome-remote-desktop-moved-to-the-browser-on-iphone">1. Chrome Remote Desktop moved to the browser on iPhone</a>
+        <a href="#2-which-device-do-you-want-to-control">2. Which device do you want to control?</a>
+        <a href="#3-more-ways-to-connect-for-free">3. More ways to connect for free</a>
+        <a href="#4-tailscale-offers-a-route-around-port-forwarding">4. Tailscale offers a route around port forwarding</a>
+        <a href="#5-apps-adapted-to-iphone-duo-screens">5. Apps adapted to iPhone Duo screens</a>
+        <a href="#6-post-quantum-key-exchange-shipped-in-jump-desktop-10">6. Post-quantum key exchange shipped in Jump Desktop 10.17.21</a>
+        <a href="#what-this-means-if-you-are-picking-a-mac-app-today">What this means if you are picking a Mac app today</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>1. Chrome Remote Desktop moved to the browser on iPhone</h2>
+    <article class="prose">
+  <h2 id="1-chrome-remote-desktop-moved-to-the-browser-on-iphone">1. Chrome Remote Desktop moved to the browser on iPhone</h2>
   <p>Google directs iPhone and iPad users to the web app. With a Mac host, the browser uses trackpad controls. A swipe moves the pointer, and a tap clicks where the pointer is. See <a href="/chrome-remote-desktop-on-iphone/">how to open the web app and save it to your Home Screen</a>.</p>
 
-  <h2>2. Which device do you want to control?</h2>
+  <h2 id="2-which-device-do-you-want-to-control">2. Which device do you want to control?</h2>
   <p>Apple’s <a href="https://support.apple.com/en-us/120421">iPhone Mirroring</a> lets you use a nearby iPhone from your Mac, where available. To work on the Mac from your phone, you need a remote desktop client. An iPad can also act as a second display nearby with Sidecar. See <a href="/iphone-mirroring-vs-remote-desktop/">which direction each tool works in</a>.</p>
 
-  <h2>3. More ways to connect for free</h2>
+  <h2 id="3-more-ways-to-connect-for-free">3. More ways to connect for free</h2>
   <p>Some apps let you skip installing a helper on your Mac. Others use a helper to add features such as a virtual display.</p>
   <ul>
     <li><strong>Remio Remote Desktop</strong> offers 6K at 120 fps, HDR, true 4:4:4 where hardware supports it, image clipboard, file send and Apple Pencil free with no account and no time limit, using direct peer-to-peer with an encrypted relay fallback.</li>
@@ -124,16 +143,16 @@
     <li><strong>Screens 5</strong> added support for Apple’s High Performance Screen Sharing and virtual displays in version 5.10.1. Check Mac compatibility before paying for the app.</li>
   </ul>
 
-  <h2>4. Tailscale offers a route around port forwarding</h2>
+  <h2 id="4-tailscale-offers-a-route-around-port-forwarding">4. Tailscale offers a route around port forwarding</h2>
   <p>Some internet providers share a public address across homes, so a port forwarding rule on your router may not work. With <a href="/tailscale-mac-and-iphone-setup/">Tailscale on your Mac and iPhone</a>, you can reach the Mac over a private network. Tailscale can relay encrypted traffic if it can’t establish a direct connection.</p>
 
-  <h2>5. Apps adapted to iPhone Duo screens</h2>
+  <h2 id="5-apps-adapted-to-iphone-duo-screens">5. Apps adapted to iPhone Duo screens</h2>
   <p>On an open Duo, do you want the keyboard to double as a trackpad, or would you prefer a separate area for pointing? Screens 5.10.8 offers both. If you switch apps with Command-Tab or select text with Shift and the arrow keys, check which keys stay on screen as you type. See <a href="/control-mac-from-iphone-duo/">how the Duo layouts compare</a>.</p>
 
-  <h2>6. Post-quantum key exchange shipped in Jump Desktop 10.17.21</h2>
+  <h2 id="6-post-quantum-key-exchange-shipped-in-jump-desktop-10">6. Post-quantum key exchange shipped in Jump Desktop 10.17.21</h2>
   <p>On 2026-12-04, Jump Desktop 10.17.21 shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) for Fluid connections across Mac, Windows, iPhone and iPad (per changelog). Most indie Mac apps, including Traversal (Curve25519 + HKDF + AES-GCM), still use classical modern cryptography. See <a href="/end-to-end-encrypted-remote-desktop/">end-to-end encrypted remote desktop</a>.</p>
 
-  <h2>What this means if you are picking a Mac app today</h2>
+  <h2 id="what-this-means-if-you-are-picking-a-mac-app-today">What this means if you are picking a Mac app today</h2>
   <p>Start by testing a connection at home. Try <a href="/free-remote-desktop-for-mac/">a free option</a> such as Ferry if you can turn on Screen Sharing. Then disconnect your phone from Wi-Fi and test the same task over cellular while you still have access to the Mac. This catches problems with sleep, pairing and network access before you leave.</p>
   <p>We make Traversal, which uses a Mac helper and supports access over Tailscale. The <a href="/download/#ios">iPhone and iPad app is coming soon</a>. If you need access today, the <a href="/compare/">comparison table</a> lists alternatives, their prices and what they require on your Mac.</p>
 
@@ -147,7 +166,7 @@
     <li>taco changelog (1.6.1): <a href="https://taco.click/changelog">taco.click/changelog</a> (checked 2026-12-04)</li>
   </ol>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>What is the biggest change in Mac remote desktop in 2026?</h3>
     <p>Chrome Remote Desktop moved iPhone users to a browser. Native clients also gained new options for controlling a Mac, including virtual displays in Screens 5 and keyboard layouts for iPhone Duo.</p>
@@ -177,6 +196,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

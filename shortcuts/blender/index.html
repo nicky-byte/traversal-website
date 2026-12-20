@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Blender shortcuts</span></nav>
-  <h1>Blender shortcuts for Mac: transforms and renders</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Blender shortcuts</span></nav>
+    <h1>Blender shortcuts for Mac: transforms and renders</h1>
+    <p class="lede">In Blender’s 3D Viewport, press <code>G</code>, then <code>Z</code>, then <code>1</code> to move the selection one unit along the Z axis. Press <code>Return</code> to confirm or <code>Esc</code> to cancel. Send these keys one at a time.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede">In Blender’s 3D Viewport, press <code>G</code>, then <code>Z</code>, then <code>1</code> to move the selection one unit along the Z axis. Press <code>Return</code> to confirm or <code>Esc</code> to cancel. Send these keys one at a time.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">General, search and rendering</a>
+        <a href="#table-2">Viewport transforms and Edit Mode</a>
+        <a href="#why-only-part-of-the-mesh-moved">Why only part of the mesh moved</a>
+        <a href="#see-the-last-render-without-starting-another">See the last render without starting another</a>
+        <a href="#sources">Sources</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">General, search and rendering</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -151,15 +167,15 @@
     </table>
   </div>
 
-  <h2>Why only part of the mesh moved</h2>
+  <h2 id="why-only-part-of-the-mesh-moved">Why only part of the mesh moved</h2>
   <p>Check the mode selector at the top of the 3D Viewport. In Edit Mode, <code>G</code> moves selected geometry. To move a whole object, switch to Object Mode first. Keep the pointer over the viewport while typing. A different editor under the pointer can give the same keys a different job.</p>
   <p>To orbit in Traversal’s Trackpad Mode, open Edit &gt; Preferences &gt; Input and turn on Emulate 3 Button Mouse. Use <code>Option</code> while dragging in the viewport. If you also enable Emulate Numpad, the number row controls views, which can get in the way of <code>1</code>, <code>2</code> and <code>3</code> for mesh selection modes.</p>
 
-  <h2>See the last render without starting another</h2>
+  <h2 id="see-the-last-render-without-starting-another">See the last render without starting another</h2>
   <p>Use <code>F11</code> to view the render result. <code>F12</code> starts a render of the current frame. Both are on the top row of Traversal’s full Mac keyboard on iPhone and iPad.</p>
   <p>If <code>F11</code> reveals the desktop, choose Render &gt; View Render in Blender. Check the Mac’s Show Desktop assignment under System Settings &gt; Keyboard &gt; Keyboard Shortcuts &gt; Mission Control. Blender’s own mappings are under Edit &gt; Preferences &gt; Keymap.</p>
 
-  <h2>Sources</h2>
+  <h2 id="sources">Sources</h2>
   <ol class="sources-list">
     <li><a href="https://docs.blender.org/manual/en/latest/interface/keymap/blender_default.html">Blender Manual · Default keymap</a> (checked 2026-12-07).</li>
     <li><a href="https://docs.blender.org/manual/en/latest/editors/preferences/input.html">Blender Manual · Input preferences</a>.</li>
@@ -186,6 +202,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

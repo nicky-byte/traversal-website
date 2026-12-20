@@ -19,7 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="article:published_time" content="2026-12-16">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-20">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -61,7 +61,7 @@
       "description": "Can your iPhone or iPad be the microphone of a Mac you control remotely? We checked Jump Desktop, Screens 5, Splashtop, Parsec and Traversal on 2026-12-16.",
       "image": "https://usetraversal.app/assets/media/remote-microphone.png",
       "datePublished": "2026-12-16",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "mainEntityOfPage": "https://usetraversal.app/blog/remote-desktop-microphone-mac/",
       "author": {
         "@type": "Person",
@@ -84,6 +84,8 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
 <body class="journal">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -102,7 +104,7 @@
       <a href="/blog/">Blog</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
@@ -111,7 +113,7 @@
     <header class="post-header">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/blog/">Blog</a> <span aria-hidden="true">/</span> <span aria-current="page">iPhone microphone</span></nav>
       <h1 id="headline">Can you use your iPhone as a microphone for a remote Mac?</h1>
-      <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-16">16 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>3 min read</span></p>
+      <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-16">16 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>3 min read</span></p>
     </header>
 
     <nav class="post-contents" aria-label="On this page">
@@ -122,7 +124,6 @@
         <a href="#setup">Set up Traversal</a>
         <a href="#troubleshooting">If no one can hear you</a>
       </details>
-      <script>if (matchMedia("(min-width: 961px)").matches) document.querySelector(".post-contents details").open = true;</script>
     </nav>
 
     <div class="post-copy">
@@ -169,15 +170,19 @@
       <h2 id="setup">Set up the microphone in Traversal</h2>
       <p>Once you have the mobile app, <a href="/traversal-setup/">pair it with your Mac</a>. Install the driver while you’re at the Mac, before you need it for a call.</p>
       <ol>
-        <li><strong>Install the driver.</strong> In Traversal Host, open Microphone and choose Install. Mac audio pauses while macOS reloads its sound system. If the driver says it’s waiting, choose Restart Sound.</li>
+        <li><strong>Install the driver.</strong> In the preview, open Settings in Traversal Host and choose Install beside Traversal Microphone. Mac audio pauses while macOS reloads its sound system. If the driver says it’s waiting, choose Restart Sound.</li>
         <li><strong>Choose the input.</strong> In the meeting or recording app on the Mac, select Traversal Microphone. Give that app <a href="https://support.apple.com/guide/mac-help/control-access-to-the-microphone-on-mac-mchla1b1e1fe/mac">microphone access</a> in System Settings → Privacy &amp; Security.</li>
         <li><strong>Check sharing on your phone.</strong> Open Sound in the remote session. Turn on Share iPhone Mic or Share iPad Mic.</li>
-        <li><strong>Test before joining.</strong> Speak and watch the meeting app’s input meter. Look for Sharing Microphone in Traversal and the microphone indicator on your device.</li>
+        <li><strong>Test before joining.</strong> Speak and watch the meeting app’s input meter. Check the microphone indicator on the iPhone or iPad.</li>
       </ol>
+      <figure class="walkthrough">
+        <img src="/assets/media/guides/traversal-sound-settings.jpg" width="800" height="582" alt="Sound settings showing two independent switches for playback and microphone access." loading="lazy" decoding="async">
+        <figcaption>From Home, open Settings and choose Sound &amp; Microphone. The second switch lets Mac apps use your microphone. The first changes where you hear the call.</figcaption>
+      </figure>
       <p>Sharing stops when the Mac app stops listening or you leave Traversal. To disable it, turn off <strong>Use as Mac Microphone</strong> in Traversal settings. You can also remove the driver in Traversal Host.</p>
 
       <h2 id="troubleshooting">If no one can hear you</h2>
-      <p><strong>The meter moves, but the call is silent.</strong> Check the meeting app’s mute button and its own input selection. Some apps keep a different microphone selected even after you change the Mac’s default.</p>
+      <p><strong>The meter moves, but no one hears you.</strong> Check the meeting app’s mute button and its own input selection. Some apps keep a different microphone selected even after you change the Mac’s default.</p>
       <p><strong>The meter stays flat.</strong> With AirPods connected, speak near the iPhone. Traversal uses the phone’s microphone and keeps the AirPods in playback mode. Check the phone’s microphone permission as well as the Mac app’s permission.</p>
       <p><strong>It works at home, but the whole session drops when you leave.</strong> Microphone audio travels over the same encrypted connection as the screen. Keep your Mac awake and <a href="/tailscale-mac-and-iphone-setup/">check Tailscale on both devices</a> before testing again over cellular.</p>
 

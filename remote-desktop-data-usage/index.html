@@ -86,8 +86,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -104,17 +106,30 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/remote-desktop-on-cellular/">Remote desktop on cellular</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop data usage</span></nav>
-  <h1>How much data does remote desktop use per hour?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-08">December 8, 2026</time></span><span>Updated <time datetime="2026-12-18">December 18, 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/remote-desktop-on-cellular/">Remote desktop on cellular</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop data usage</span></nav>
+    <h1>How much data does remote desktop use per hour?</h1>
+    <p class="lede">An hour of typing code would use about <strong>44 MB</strong> with Traversal’s away settings. Scrolling through an illustrated document would use <strong>1.76 GB</strong> and watching full-screen video <strong>2.42 GB</strong>. We projected those totals from the bytes a Mac sent to an iPhone simulator, before network overhead.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-08">December 8, 2026</time></span><span>Updated <time datetime="2026-12-18">December 18, 2026</time></span><span>1 min read</span></p>
+  </header>
 
-  <p class="lede">An hour of typing code would use about <strong>44 MB</strong> with Traversal’s away settings. Scrolling through an illustrated document would use <strong>1.76 GB</strong> and watching full-screen video <strong>2.42 GB</strong>. We projected those totals from the bytes a Mac sent to an iPhone simulator, before network overhead.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">How much data will I use away from home?</a>
+        <a href="#table-2">How much bandwidth does Sharp Text use at home?</a>
+        <a href="#measurements">How we measured the 10 runs</a>
+        <a href="#how-can-i-use-less-mobile-data">How can I use less mobile data?</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <p>Use the <a href="/tools/remote-desktop-data-calculator/">remote desktop data calculator</a> to change the screen size, frame rate or session length. You can also <a href="#measurements">check the measurement method and download all 10 runs</a>.</p>
 
   <h2 id="table-1">How much data will I use away from home?</h2>
@@ -240,7 +255,7 @@
     <p>We measured traffic sent by the host. A carrier can also count data going back to the Mac, network and VPN headers, and retransmissions. We didn’t measure a live LTE or 5G link. The calculator’s optional 7.1% allowance models headers on full packets. Smaller packets can carry a larger proportion of overhead.</p>
   </div>
 
-  <h2>How can I use less mobile data?</h2>
+  <h2 id="how-can-i-use-less-mobile-data">How can I use less mobile data?</h2>
   <p>Search a document for a phrase or jump to its next heading. Pause video and hide windows with moving charts or live logs while you work on a still page. Traversal sends new video frames when pixels change, so even a muted clip can increase traffic.</p>
   <p>When you connect away from home over <a href="/remote-desktop-over-tailscale/">Tailscale</a>, your mobile connection carries the stream whether the route is direct or uses a Tailscale relay. Traversal operates no relay server.</p>
 
@@ -264,6 +279,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

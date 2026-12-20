@@ -86,8 +86,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -104,17 +106,32 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/remote-desktop-on-cellular/">Remote desktop on cellular</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac remote desktop latency</span></nav>
-  <h1>How much delay did Traversal measure on one Mac?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-08">8 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Measured <time datetime="2026-12-08">8 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/remote-desktop-on-cellular/">Remote desktop on cellular</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac remote desktop latency</span></nav>
+    <h1>How much delay did Traversal measure on one Mac?</h1>
+    <p class="lede">In a test on one Mac, the median time from sending a key to presenting the updated frame was <strong>24 to 27 ms</strong> with the home settings and <strong>31 to 39 ms</strong> with the away settings. Those figures exclude the network, your phone’s touch sensor and the time its screen takes to light up.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-08">8 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Measured <time datetime="2026-12-08">8 Dec 2026</time></span><span>5 min read</span></p>
+  </header>
 
-  <p class="lede">In a test on one Mac, the median time from sending a key to presenting the updated frame was <strong>24 to 27 ms</strong> with the home settings and <strong>31 to 39 ms</strong> with the away settings. Those figures exclude the network, your phone’s touch sensor and the time its screen takes to light up.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Headline results by profile and workload</a>
+        <a href="#measurements">Reading the timing data</a>
+        <a href="#table-2">Where the milliseconds go (per-stage medians)</a>
+        <a href="#why-watching-typing-and-away-from-home-settings-behave">Why watching, typing and away-from-home settings behave differently</a>
+        <a href="#how-we-measured-this-and-what-this-test-does-not-cover">How we measured this (and what this test does not cover)</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">Headline results by profile and workload</h2>
   <p>Each row below reflects 120 synthetic key presses and roughly 3,200 steady-state frames at 1206 x 2622 pixels and 60 Hz on one Mac over loopback, with zero dropped frames and zero packet resends. Figures are rounded to one decimal place.</p>
 
@@ -210,13 +227,13 @@
   </div>
   <p class="verified">Measured 2026-12-08 (1,752 interactive frames per run). Key-press totals also include waiting for the next 60 Hz host frame capture (about 8.3 to 8.8 ms median).</p>
 
-  <h2>Why watching, typing and away-from-home settings behave differently</h2>
+  <h2 id="why-watching-typing-and-away-from-home-settings-behave">Why watching, typing and away-from-home settings behave differently</h2>
   <ul>
     <li><strong>The playout smoothing cushion:</strong> While you sit back and watch without touching or typing, Traversal holds a larger smoothing buffer (about 40 to 65 ms capture-to-screen in these runs) so video stays steady across wireless jitter. The moment you type, tap or drag, that playout cushion drops to a few milliseconds so the next decoded frame lands right on the upcoming screen refresh.</li>
     <li><strong>Why away-from-home settings encode slower:</strong> On away-from-home sessions over Tailscale, Traversal enables strict hardware bitrate control so the 4:2:0 stream respects its 10 Mbps mobile-data ceiling (see what that ceiling means in GB per hour with the <a href="/tools/remote-desktop-data-calculator/">remote desktop data usage calculator</a>). On Apple silicon, strict rate control takes about 8.3 to 8.4 ms per frame to encode, compared with about 5.4 to 5.5 ms for home Sharp Text (4:4:4). Decoding 4:2:0 is slightly faster (about 2.7 to 2.9 ms vs 3.4 to 3.6 ms), and independent 60 Hz capture-to-display phase alignment explains why the still and scrolling away runs differed by about 8.3 ms in screen wait.</li>
   </ul>
 
-  <h2>How we measured this (and what this test does not cover)</h2>
+  <h2 id="how-we-measured-this-and-what-this-test-does-not-cover">How we measured this (and what this test does not cover)</h2>
   <p>We ran an Apple silicon MacBook Pro on macOS 27.3 with the iPhone 17 Pro simulator at <strong>1206 x 2622 pixels and 60 Hz</strong>. Each run measured <strong>120 synthetic key presses</strong> and about <strong>3,200 frames</strong> on a single shared kernel clock using a debug-build instrumentation probe that is excluded from App Store release builds. To avoid disturbing physical monitors, the test host generated desktop text frames in memory right before hardware HEVC encoding.</p>
 
   <div class="limits-box">
@@ -228,7 +245,7 @@
     </ul>
   </div>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Are these latency figures a real Wi-Fi or 5G glass-to-glass camera test?</h3>
     <p>No. Both Traversal Host and the iPhone 17 Pro simulator ran on the same Apple silicon MacBook Pro over loopback. These figures measure Traversal's software, hardware encode/decode and playout pipeline before real Wi-Fi, Tailscale or cellular network time and before a physical device's touch sensor and screen scanout time.</p>
@@ -257,6 +274,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

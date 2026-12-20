@@ -86,8 +86,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Sari la conținut</a>
 
 <header class="top-nav" id="header">
@@ -104,15 +106,31 @@
       <a href="/guides/">English</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Descarcă</a>
+    <a class="nav-download" href="/download/#notify">Anunță-mă la lansare</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Fir de navigare"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ro/">Română</a> <span aria-hidden="true">/</span> <span aria-current="page">Controlează Mac-ul de pe iPhone</span></nav>
-  <h1>Controlează Mac-ul de pe iPhone: desktop la distanță și control de la distanță</h1>
-  <p class="meta-line"><span>De <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-13">13 dec. 2026</time></span><span>Actualizat <time datetime="2026-12-20">20 dec. 2026</time></span><span>Date despre concurenți verificate <time datetime="2026-12-04">4 dec. 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Fir de navigare"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ro/">Română</a> <span aria-hidden="true">/</span> <span aria-current="page">Controlează Mac-ul de pe iPhone</span></nav>
+    <h1>Controlează Mac-ul de pe iPhone: desktop la distanță și control de la distanță</h1>
+    <p class="meta-line"><span>De <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-13">13 dec. 2026</time></span><span>Actualizat <time datetime="2026-12-20">20 dec. 2026</time></span><span>Date despre concurenți verificate <time datetime="2026-12-04">4 dec. 2026</time></span><span>6 min de citit</span></p>
+  </header>
 
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="Pe această pagină">
+      <details>
+        <summary>Pe această pagină</summary>
+        <a href="#table-1">Cele trei metode de a controla un Mac de la distanță de pe iPhone</a>
+        <a href="#poti-controla-gratuit-un-mac-de-pe-iphone">Poți controla gratuit un Mac de pe iPhone?</a>
+        <a href="#configureaza-mac-ul-cu-traversal-in-trei-pasi">Configurează Mac-ul cu Traversal în trei pași</a>
+        <a href="#controleaza-mac-ul-de-la-distanta-prin-date-mobile-4g">Controlează Mac-ul de la distanță prin date mobile (4G/5G)</a>
+        <a href="#controlul-pe-iphone-aplicatia-fisiere-microfonul-si-li">Controlul pe iPhone, aplicația Fișiere, microfonul și limitele</a>
+        <a href="#intrebari-frecvente">Întrebări frecvente</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <div class="box">
     <p><strong>Pe scurt:</strong> Ca să controlezi un Mac de pe iPhone, ai trei variante: funcția de accesibilitate Switch Control de la Apple (în aceeași rețea Wi-Fi, fără transmisie de imagine), funcția <strong>Partajare ecran</strong> integrată în macOS, împreună cu o aplicație VNC pe iPhone, sau o aplicație dedicată de desktop la distanță, cu o aplicație însoțitoare pe Mac. O precizare importantă: <strong>oglindirea iPhone-ului</strong> de la Apple (iPhone Mirroring) funcționează în sens invers (afișează iPhone-ul pe Mac); pagina aceasta este despre controlul Mac-ului tău de pe iPhone.</p>
   </div>
@@ -156,19 +174,19 @@
   </div>
   <p class="verified">Paginile producătorilor verificate 2026-12-04.</p>
 
-  <h2>Poți controla gratuit un Mac de pe iPhone?</h2>
+  <h2 id="poti-controla-gratuit-un-mac-de-pe-iphone">Poți controla gratuit un Mac de pe iPhone?</h2>
   <p>Da. Dacă deocamdată nu vrei să plătești nimic, există alternative gratuite reale: <strong>Sill</strong> (open source sub licența Apache 2.0, fără cont și fără releu la producător, până la 120 fps, afișaj virtual, Apple Pencil ca indicator cu hover), <strong>Ferry Remote Desktop</strong> (gratuit, fără software suplimentar pe Mac) și <strong>Remio Free</strong> (6K până la 120 fps, HDR, 4:4:4 acolo unde hardware-ul permite, trimitere de fișiere fără limită de timp, cu releu criptat ca rezervă).</p>
   <p><strong>Traversal: Remote Desktop</strong> urmează să apară în App Store. Prețurile planificate în SUA sunt <strong>7,99 USD pe lună sau 39,99 USD o singură dată</strong>. Nu sunt prevăzute un plan gratuit sau o perioadă de probă. Traversal Host pentru Mac este gratuit. Apple gestionează rambursările.</p>
   <p>În versiunea de test poți deschide Dock-ul Mac-ului de pe iPhone, poți căuta aplicații și poți accesa documente din aplicația Fișiere. Poți copia text și imagini în ambele sensuri. Conexiunea este criptată integral și nu ai nevoie de cont Traversal. În rețeaua Wi-Fi de acasă ai Sharp Text (4:4:4) și până la 120 fps.</p>
 
-  <h2>Configurează Mac-ul cu Traversal în trei pași</h2>
+  <h2 id="configureaza-mac-ul-cu-traversal-in-trei-pasi">Configurează Mac-ul cu Traversal în trei pași</h2>
   <ol>
     <li><strong>Instalează Traversal Host.</strong> Versiunea 1.0.1 pentru macOS 14 sau mai nou este disponibilă pe <a href="/download/#mac">pagina oficială de descărcare</a>. Pornește aplicația din dosarul Aplicații. Asocierea prin cod QR descrisă aici este disponibilă în versiunile de test.</li>
     <li><strong>Acordă două permisiuni macOS:</strong> Deschide <code>Configurări sistem &gt; Intimitate și securitate</code> (în engleză: System Settings &gt; Privacy &amp; Security) și activează Traversal Host la <em>Înregistrare ecran și audio sistem</em>, precum și la <em>Accesibilitate</em>.</li>
     <li><strong>Asociază iPhone-ul.</strong> Conectează-l la rețeaua de acasă și scanează în Traversal codul QR din Traversal Host. Dacă pe Mac apare doar un PIN, alege Mac-ul din lista dispozitivelor din apropiere și introdu cele șase cifre.</li>
   </ol>
 
-  <h2>Controlează Mac-ul de la distanță prin date mobile (4G/5G)</h2>
+  <h2 id="controleaza-mac-ul-de-la-distanta-prin-date-mobile-4g">Controlează Mac-ul de la distanță prin date mobile (4G/5G)</h2>
   <p>Înainte să pleci de acasă, oprește conexiunea Wi-Fi pe iPhone și deschide Mac-ul salvat în Traversal folosind datele mobile. Dacă poți deschide un dosar în Finder, știi că ai acces la Mac și din altă rețea.</p>
   <p>Dacă nu te poți conecta direct prin internet, poți adăuga Mac-ul și iPhone-ul în aceeași rețea <strong>Tailscale</strong>, cu planul personal gratuit. Deschide Mac-ul din rețeaua de acasă pentru ca iPhone-ul să salveze noua adresă. Repetă apoi testul cu datele mobile. Nu trebuie să introduci adresa IP sau să redirecționezi porturi pe router. Traversal nu folosește servere de retransmisie proprii. Tailscale poate transmite datele criptate printr-un releu.</p>
   <ul>
@@ -176,7 +194,7 @@
     <li><strong>Mac-ul trebuie să rămână treaz:</strong> Traversal nu poate trezi un Mac aflat în repaus. Pe un MacBook, dezactivează trecerea automată în repaus când este conectat la alimentare, din <code>Configurări sistem &gt; Baterie &gt; Opțiuni</code>; pe un Mac mini, iMac sau Mac Studio, din <code>Configurări sistem &gt; Energie</code>.</li>
   </ul>
 
-  <h2>Controlul pe iPhone, aplicația Fișiere, microfonul și limitele</h2>
+  <h2 id="controlul-pe-iphone-aplicatia-fisiere-microfonul-si-li">Controlul pe iPhone, aplicația Fișiere, microfonul și limitele</h2>
   <p>Traversal Host creează un afișaj virtual propriu, croit exact pentru iPhone-ul tău (în timp ce ecranul Mac-ului oglindește această imagine), și îți permite să adaugi desktopuri suplimentare direct în flux, cu „Add Desktop” (Adaugă desktop). Deasupra tastaturii iOS ai un rând de taste suplimentare (<code>esc</code>, <code>tab</code>, <code>⇧</code>, <code>⌃</code>, <code>⌥</code>, <code>⌘</code>, săgeți); cu butonul pentru tastele Mac treci la o tastatură Mac completă pe ecran, cu 6 rânduri, cu <code>esc</code> și <code>F1</code> până la <code>F12</code> pe rândul de sus. Pe lângă acestea ai Dock-ul Mac-ului, căutarea aplicațiilor, sunetul sistemului Mac, iPhone-ul ca microfon pentru aplicațiile de pe Mac (prin driverul audio „Traversal Microphone”, instalat de tine; înregistrarea are loc doar când o aplicație de pe Mac ascultă), Mac-ul tău în aplicația Fișiere din iOS și modul trackpad.</p>
   <p><strong>Limite pe care e bine să le știi:</strong> Traversal nu controlează calculatoare cu Windows sau Linux, nu are versiune pentru Android sau web, nu acceptă Apple Pencil, nu trezește un Mac aflat în repaus și nu transformă iPhone-ul într-un al doilea ecran în stil Sidecar, lângă ecranul propriu al Mac-ului.</p>
 
@@ -187,7 +205,7 @@
     <li>Prețuri Remio Free: <a href="https://remio.net/pricing">remio.net/pricing</a> (verificat 2026-12-04)</li>
   </ol>
 
-  <h2>Întrebări frecvente</h2>
+  <h2 id="intrebari-frecvente">Întrebări frecvente</h2>
   <section class="qa">
     <h3>Trebuie ca iPhone-ul să fie în aceeași rețea Wi-Fi pentru accesul la distanță?</h3>
     <p>Acasă, Traversal se conectează direct prin rețeaua Wi-Fi, fără cont Traversal. În afara casei, versiunea de test se poate conecta direct prin internet dacă rețeaua permite acest lucru. Poți folosi și Tailscale. Nu trebuie să redirecționezi porturi pe router.</p>
@@ -218,6 +236,8 @@
       <a href="/compare/">Compară aplicațiile pentru Mac</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

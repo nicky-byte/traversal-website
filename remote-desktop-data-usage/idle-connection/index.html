@@ -86,8 +86,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -104,18 +106,30 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/remote-desktop-data-usage/">Remote desktop data usage</a> <span aria-hidden="true">/</span> <span aria-current="page">Idle connections</span></nav>
-  <h1>How much data does an idle remote desktop use in 8 hours?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-18">December 18, 2026</time></span><span>Measured <time datetime="2026-12-08">December 8, 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/remote-desktop-data-usage/">Remote desktop data usage</a> <span aria-hidden="true">/</span> <span aria-current="page">Idle connections</span></nav>
+    <h1>How much data does an idle remote desktop use in 8 hours?</h1>
+    <p class="lede">About <strong>32 MB in 8 hours</strong> if the connection stays open and the Mac desktop stays still. That’s a projection from Traversal’s iPhone simulator test, before network overhead. Just one minute of muted full-screen video would use about <strong>40 MB</strong>.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-18">December 18, 2026</time></span><span>Measured <time datetime="2026-12-08">December 8, 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede">About <strong>32 MB in 8 hours</strong> if the connection stays open and the Mac desktop stays still. That’s a projection from Traversal’s iPhone simulator test, before network overhead. Just one minute of muted full-screen video would use about <strong>40 MB</strong>.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#do-i-need-to-disconnect-during-lunch">Do I need to disconnect during lunch?</a>
+        <a href="#what-still-travels-over-an-idle-connection">What still travels over an idle connection?</a>
+        <a href="#what-happens-if-i-lock-my-iphone">What happens if I lock my iPhone?</a>
+      </details>
+    </nav>
 
-  <h2>Do I need to disconnect during lunch?</h2>
+    <article class="prose">
+  <h2 id="do-i-need-to-disconnect-during-lunch">Do I need to disconnect during lunch?</h2>
   <p>A 30-minute break with a still desktop would use about <strong>2 MB</strong>. Over 20 workdays, disconnecting for every lunch would avoid about <strong>40 MB</strong> of outgoing traffic from the Mac, before counting the cost of reconnecting.</p>
   <p>What you leave on screen matters. Compare three ways to spend the same half hour at the measured rates.</p>
   <ul>
@@ -126,14 +140,15 @@
   <p>If you can keep a document still, closing the session for a short break saves little data. If a clip keeps playing, pause it or disconnect. Muting the clip leaves the picture moving.</p>
   <p><a href="/tools/remote-desktop-data-calculator/#s=test&amp;c=away&amp;f=60&amp;t=idle&amp;k=420&amp;h=0.5&amp;n=20&amp;p=1&amp;o=0">Adjust the 20 lunch breaks in the calculator</a>. Change the session length to 8 hours and the session count to 1 to reproduce the overnight estimate.</p>
 
-  <h2>What still travels over an idle connection?</h2>
+  <h2 id="what-still-travels-over-an-idle-connection">What still travels over an idle connection?</h2>
   <p>Traversal sends new video frames when the Mac’s picture changes. The connection still carries small packets to keep it open and control messages. In the away profile, the Mac sent <strong>315,893 media bytes</strong> and <strong>27,540 control bytes</strong> over 306 seconds with a plain desktop on screen.</p>
   <p>Eight hours is 28,800 seconds. Multiplying 343,433 bytes by 28,800 and dividing by 306 gives about 32.3 million bytes, or 32.3 decimal MB. You can check the <a href="/assets/data/traversal-data-usage.csv" download>idle desktop row in the CSV</a> against the <a href="/remote-desktop-data-usage/#measurements">measurement method</a>.</p>
 
-  <h2>What happens if I lock my iPhone?</h2>
+  <h2 id="what-happens-if-i-lock-my-iphone">What happens if I lock my iPhone?</h2>
   <p>The test kept an iPhone simulator connected to a Mac over local loopback for 5 minutes and 6 seconds. It didn’t measure a locked iPhone, a suspended app, sleep or reconnection. Only count the time the stream actually stays connected.</p>
   <p>The figures exclude traffic back to the Mac, VPN and network headers, and retransmissions. Small keepalive packets can carry more overhead per byte than full video packets. For a strict mobile limit, disconnect when you finish and check <a href="/remote-desktop-data-usage/1gb-on-iphone/">how long 1 GB covers active use</a>.</p>
-
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

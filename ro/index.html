@@ -75,8 +75,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Sari la conținut</a>
 
 <header class="top-nav" id="header">
@@ -93,22 +95,34 @@
       <a href="/guides/">English</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Descarcă</a>
+    <a class="nav-download" href="/download/#notify">Anunță-mă la lansare</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Fir de navigare"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">Română</span></nav>
-  <h1>Traversal: desktop la distanță și acces la distanță pentru Mac, în limba română</h1>
-  <p class="meta-line"><span>De <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Actualizat <time datetime="2026-12-13">13 dec. 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Fir de navigare"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">Română</span></nav>
+    <h1>Traversal: desktop la distanță și acces la distanță pentru Mac, în limba română</h1>
+    <p class="lede">Aici găsești ghiduri în limba română pentru accesul la distanță la Mac-ul tău (macOS 14 sau mai nou) de pe iPhone și iPad: direct în rețeaua Wi-Fi de acasă sau, când ești plecat, prin Tailscale. Nu ai nevoie de cont Traversal.</p>
+    <p class="meta-line"><span>De <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Actualizat <time datetime="2026-12-13">13 dec. 2026</time></span><span>3 min de citit</span></p>
+  </header>
 
-  <p class="lede">Aici găsești ghiduri în limba română pentru accesul la distanță la Mac-ul tău (macOS 14 sau mai nou) de pe iPhone și iPad: direct în rețeaua Wi-Fi de acasă sau, când ești plecat, prin Tailscale. Nu ai nevoie de cont Traversal.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="Pe această pagină">
+      <details>
+        <summary>Pe această pagină</summary>
+        <a href="#ghiduri-de-desktop-la-distanta-pentru-mac-in-romana">Ghiduri de desktop la distanță pentru Mac, în română</a>
+        <a href="#ce-ofera-traversal-astazi-si-unde-sunt-limitele">Ce oferă Traversal astăzi și unde sunt limitele</a>
+        <a href="#intrebari-frecvente">Întrebări frecvente</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <div class="box">
     <p><strong>Pe scurt:</strong> Traversal: Remote Desktop conectează iPhone-ul, iPad-ul sau iPhone Duo la Mac-ul tău (Apple Silicon sau Intel, macOS 14 Sonoma sau mai nou). Prețul planificat este de <strong>7,99 $ pe lună sau 39,99 $ o singură dată</strong> (fără plan gratuit, fără versiune de probă; Traversal Host pentru Mac este gratuit; politica de rambursare din App Store ține de Apple). În rețeaua Wi-Fi de acasă, Traversal transmite până la 120 fps și Sharp Text cu eșantionare completă a culorilor 4:4:4; în deplasare, prin Tailscale, fluxul folosește culori standard 4:2:0, până la 60 fps și cel mult 10 Mbit/s.</p>
   </div>
 
-  <h2>Ghiduri de desktop la distanță pentru Mac, în română</h2>
+  <h2 id="ghiduri-de-desktop-la-distanta-pentru-mac-in-romana">Ghiduri de desktop la distanță pentru Mac, în română</h2>
   <div class="card-grid">
     <a class="card" href="/ro/desktop-la-distanta-fara-cont/">
       <h3>Desktop la distanță fără cont pentru Mac</h3>
@@ -124,7 +138,7 @@
     </a>
   </div>
 
-  <h2>Ce oferă Traversal astăzi și unde sunt limitele</h2>
+  <h2 id="ce-ofera-traversal-astazi-si-unde-sunt-limitele">Ce oferă Traversal astăzi și unde sunt limitele</h2>
   <ul>
     <li><strong>Afișaj virtual și desktopuri suplimentare:</strong> Traversal Host creează un afișaj virtual propriu, adaptat exact la iPhone-ul sau iPad-ul tău. Bara de meniu, Dock-ul și ferestrele încap pe ecranul tău, iar un Mac mini fără monitor nu are nevoie de un adaptor HDMI dummy. În timpul sesiunii, ecranul propriu al Mac-ului oglindește această imagine. Cu „Add Desktop” (Adaugă desktop) creezi desktopuri suplimentare și treci de la unul la altul direct în flux.</li>
     <li><strong>Mac-ul tău în aplicația Fișiere:</strong> Traversal adaugă Mac-ul asociat ca furnizor de fișiere iOS în aplicația Fișiere de pe iPhone și iPad. Dosarele utilizatorului, Macintosh HD și unitățile conectate apar acolo, așa că poți deschide, salva sau muta fișiere fără să pornești un flux.</li>
@@ -132,7 +146,7 @@
     <li><strong>Limite clare:</strong> Traversal nu controlează calculatoare cu Windows sau Linux, nu are aplicație pentru Android sau pentru browser, nu acceptă Apple Pencil, nu poate trezi un Mac aflat în repaus și nu extinde Mac-ul ca al doilea ecran în stil Sidecar în timp ce lucrezi în continuare pe ecranul propriu al Mac-ului.</li>
   </ul>
 
-  <h2>Întrebări frecvente</h2>
+  <h2 id="intrebari-frecvente">Întrebări frecvente</h2>
   <section class="qa">
     <h3>Are Traversal un plan gratuit sau o versiune de probă?</h3>
     <p>Nu. Prețul planificat pentru Traversal este de 7,99 $ pe lună sau 39,99 $ o singură dată, fără plan gratuit și fără versiune de probă. Aplicația însoțitoare pentru Mac, Traversal Host, pentru macOS 14 sau mai nou, este gratuită, iar pentru rambursări se aplică politicile Apple. Dacă vrei să încerci mai întâi o soluție gratuită, uită-te la Sill, Ferry Remote Desktop sau Remio Free.</p>
@@ -161,6 +175,8 @@
       <a href="/compare/">Compară aplicațiile pentru Mac</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

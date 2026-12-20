@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Finder shortcuts</span></nav>
-  <h1>Finder shortcuts for Mac: Quick Look and file moves</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Finder shortcuts</span></nav>
+    <h1>Finder shortcuts for Mac: Quick Look and file moves</h1>
+    <p class="lede">Select a file in Finder and press <code>Space</code> to preview it. Pressing <code>Return</code> starts renaming it. Use <code>Command + O</code> to open it in its usual Mac app.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede">Select a file in Finder and press <code>Space</code> to preview it. Pressing <code>Return</code> starts renaming it. Use <code>Command + O</code> to open it in its usual Mac app.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">File actions and Quick Look</a>
+        <a href="#table-2">Jump straight to Mac folders</a>
+        <a href="#find-the-right-download-before-moving-it">Find the right download before moving it</a>
+        <a href="#when-move-item-here-is-missing">When Move Item Here is missing</a>
+        <a href="#source">Source</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">File actions and Quick Look</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -150,18 +166,18 @@
     </table>
   </div>
 
-  <h2>Find the right download before moving it</h2>
+  <h2 id="find-the-right-download-before-moving-it">Find the right download before moving it</h2>
   <ol>
     <li>In Finder on the remote Mac, press <code>Option + Command + L</code> for Downloads. For a folder inside it, use <code>Shift + Command + G</code>, type a path such as <code>~/Downloads/Invoices</code> and press <code>Return</code>.</li>
     <li>Select a PDF and press <code>Space</code>. Use the arrow keys to preview neighbouring files. Press <code>Space</code> again to close Quick Look. For two versions with similar names, compare their sizes and modification dates with <code>Command + I</code>.</li>
     <li>Press <code>Command + C</code>, navigate to the destination and press <code>Option + Command + V</code> to move the file. Plain <code>Command + V</code> leaves a copy in Downloads.</li>
   </ol>
 
-  <h2>When Move Item Here is missing</h2>
+  <h2 id="when-move-item-here-is-missing">When Move Item Here is missing</h2>
   <p>Copy the file icon in Finder first. If you see a text cursor in its name, you may have copied the name alone. Open the destination folder and hold <code>Option</code> while viewing the Edit menu to see the move command. Finder also lists shortcuts in File, View and Go. To change one, use System Settings &gt; Keyboard &gt; Keyboard Shortcuts &gt; App Shortcuts.</p>
   <p>To save the PDF directly to an iPhone or iPad, use <a href="/remote-desktop-file-transfer-mac/">Traversal’s integration with the Files app</a>. It gives you access to your Mac’s home folder, Macintosh HD and connected drives without starting a screen stream.</p>
 
-  <h2>Source</h2>
+  <h2 id="source">Source</h2>
   <ol class="sources-list">
     <li><a href="https://support.apple.com/en-us/102650">Apple Support · Mac keyboard shortcuts</a> (checked 2026-12-07).</li>
   </ol>
@@ -187,6 +203,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Terminal shortcuts</span></nav>
-  <h1>Terminal shortcuts for Mac: interrupts, tabs and panes</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Terminal shortcuts</span></nav>
+    <h1>Terminal shortcuts for Mac: interrupts, tabs and panes</h1>
+    <p class="lede"><code>Control + C</code> asks the foreground command to stop. <code>Command + C</code> copies selected text. On an iPhone, use the Control or Command key above Traversal’s keyboard to send the one you need.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede"><code>Control + C</code> asks the foreground command to stop. <code>Command + C</code> copies selected text. On an iPhone, use the Control or Command key above Traversal’s keyboard to send the one you need.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Command line and process control</a>
+        <a href="#table-2">Tabs, windows, panes and font size</a>
+        <a href="#compare-an-error-with-the-latest-output">Compare an error with the latest output</a>
+        <a href="#if-control-c-seems-to-do-nothing">If Control + C seems to do nothing</a>
+        <a href="#source">Source</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">Command line and process control</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -149,15 +165,15 @@
     </table>
   </div>
 
-  <h2>Compare an error with the latest output</h2>
+  <h2 id="compare-an-error-with-the-latest-output">Compare an error with the latest output</h2>
   <p>Press <code>Command + D</code> while a build is running. Scroll one pane back to the first error and leave the other at the latest output. Both panes show the same Terminal session. To run a separate command without disturbing the build, open a new tab with <code>Command + T</code>.</p>
   <p>Close the split with <code>Shift + Command + D</code>. If the new tab starts in a different folder, run <code>pwd</code> to check its location. When recalling a command with the Up Arrow, read it through before pressing Return.</p>
 
-  <h2>If Control + C seems to do nothing</h2>
+  <h2 id="if-control-c-seems-to-do-nothing">If Control + C seems to do nothing</h2>
   <p>Confirm the right tab has focus, then wait for the prompt. A program may handle or ignore the interrupt, and a remote screen can lag behind the shell. To check for a keyboard conflict, look in Terminal’s Shell, Edit, View and Window menus. Your shell and its editing mode control what happens to shortcuts such as <code>Control + U</code> at the prompt.</p>
   <p>For small coloured logs, try 4:4:4 Sharp Text on home Wi-Fi or enlarge Terminal’s font with <code>Command + Plus</code>. If you only need a shell over cellular, an SSH client over Tailscale generally uses less data than streaming the desktop.</p>
 
-  <h2>Source</h2>
+  <h2 id="source">Source</h2>
   <ol class="sources-list">
     <li><a href="https://support.apple.com/guide/terminal/keyboard-shortcuts-trmlshtcts/mac">Apple Support · Keyboard shortcuts in Terminal</a> (checked 2026-12-07).</li>
   </ol>
@@ -183,6 +199,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

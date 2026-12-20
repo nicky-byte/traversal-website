@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,18 +100,34 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop over Tailscale</span></nav>
-  <h1>How do I check my remote desktop connection over Tailscale?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop over Tailscale</span></nav>
+    <h1>How do I check my remote desktop connection over Tailscale?</h1>
+    <p class="lede">Can your phone reach the Mac over Tailscale, and is that connection direct or relayed? Test the desktop over cellular and check the route on the Mac. Tailscale gives each device an address on a private network called a tailnet. You can use it without forwarding a port on your router.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>6 min read</span></p>
+  </header>
 
-  <p class="lede">Can your phone reach the Mac over Tailscale, and is that connection direct or relayed? Test the desktop over cellular and check the route on the Mac. Tailscale gives each device an address on a private network called a tailnet. You can use it without forwarding a port on your router.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#how-to-tell-if-your-session-uses-a-relay">How to tell if your session uses a relay</a>
+        <a href="#set-up-remote-access-in-four-steps">Set up remote access in four steps</a>
+        <a href="#four-checks-if-you-cannot-connect-or-the-session-is-sl">Four checks if you cannot connect or the session is slow</a>
+        <a href="#tailscale-free-plan-limits">Tailscale free plan limits</a>
+        <a href="#remote-desktop-for-mac-over-a-vpn-tailscale-vs-wiregua">Remote desktop for Mac over a VPN (Tailscale vs WireGuard vs commercial VPN)</a>
+        <a href="#table-1">Mac remote desktop apps that work over Tailscale</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>How to tell if your session uses a relay</h2>
+    <article class="prose">
+  <h2 id="how-to-tell-if-your-session-uses-a-relay">How to tell if your session uses a relay</h2>
   <p>Traversal runs no relay servers. Tailscale tries to send traffic directly between your devices, but some firewalls and routers prevent that. In that case a Tailscale relay can forward the encrypted packets. WireGuard protects the traffic on both routes.</p>
   <p>With the Tailscale command line installed, run <code>tailscale status</code> on your Mac while the desktop is open. Find your iPhone or iPad and check the row again after a few seconds. Routes can change. This shows how Tailscale reaches that device. An app that tries several addresses, including the Traversal preview, may have opened the desktop over a different connection.</p>
   <ul>
@@ -119,7 +137,7 @@
   </ul>
   <p>If a session feels slow on hotel Wi-Fi, try cellular and check the route again. A switch to a direct connection may help. See <a href="https://tailscale.com/docs/reference/connection-types">Tailscale’s guide to connection types</a> for sample output.</p>
 
-  <h2>Set up remote access in four steps</h2>
+  <h2 id="set-up-remote-access-in-four-steps">Set up remote access in four steps</h2>
   <ol>
     <li><strong>Install Tailscale on your Mac:</strong> Download Tailscale from <a href="https://tailscale.com/download/mac" rel="noopener">tailscale.com/download/mac</a> (or the Mac App Store), sign in and confirm the menu bar icon shows Connected.</li>
     <li><strong>Install Tailscale on your iPhone or iPad:</strong> Install Tailscale from the App Store, sign in with the <strong>exact same account</strong>, allow the iOS VPN profile and toggle it ON. Confirm both your Mac and iPhone appear under your Devices list.</li>
@@ -131,7 +149,7 @@
   <p>You can install Traversal Host 1.0.1 on macOS 14 or later now. The iPhone and iPad app is coming to the App Store. If you have matching preview builds, leave Tailscale running on both devices while you pair at home. Scan the QR code in Traversal Host or select the nearby Mac and enter the six-digit PIN it shows. If you added Tailscale after pairing, open the saved Mac on home Wi-Fi with Tailscale connected so the phone can save the new address.</p>
   <p>Once the desktop opens over home Wi-Fi, switch to cellular, tap the saved Mac on Home and try opening Finder. The preview tries saved addresses automatically. There’s no field to paste an IP address into. If the desktop opens, you’ve confirmed that you can get in from outside your home network. To check Tailscale specifically, test the Mac’s Tailscale address in a viewer that accepts it.</p>
 
-  <h2>Four checks if you cannot connect or the session is slow</h2>
+  <h2 id="four-checks-if-you-cannot-connect-or-the-session-is-sl">Four checks if you cannot connect or the session is slow</h2>
   <ol>
     <li><strong>Your Mac fell asleep:</strong> Tailscale pauses when macOS sleeps. Set Battery Options (MacBook) or Energy Saver (desktop Mac) to prevent automatic sleep on power before leaving home. See <a href="/problems/mac-going-to-sleep/">Mac sleep fixes</a>.</li>
     <li><strong>Carrier-grade NAT (CGNAT).</strong> Some home and mobile providers share public IPv4 addresses between customers. Port forwarding on a home router alone can’t provide a public IPv4 address behind CGNAT. Tailscale tries to connect directly and can use encrypted DERP relays when needed.</li>
@@ -139,10 +157,10 @@
     <li><strong>Different tailnets.</strong> Check the device list in Tailscale. If your Mac is missing, verify that both devices are signed in to the same tailnet and have permission to communicate.</li>
   </ol>
 
-  <h2>Tailscale free plan limits</h2>
+  <h2 id="tailscale-free-plan-limits">Tailscale free plan limits</h2>
   <p>The <a href="https://tailscale.com/pricing">Tailscale Personal plan</a> is free for non-commercial use and covers up to six users with unlimited user devices, including your Mac and iPhone. Older plans can have different limits. The upcoming Traversal app will be a separate purchase.</p>
 
-  <h2>Remote desktop for Mac over a VPN (Tailscale vs WireGuard vs commercial VPN)</h2>
+  <h2 id="remote-desktop-for-mac-over-a-vpn-tailscale-vs-wiregua">Remote desktop for Mac over a VPN (Tailscale vs WireGuard vs commercial VPN)</h2>
   <p>Check what your VPN connects you to before relying on it for remote access.</p>
   <ul>
     <li><strong>Mesh / home VPN (Tailscale, self-hosted WireGuard, router VPN):</strong> Lets your iPhone reach the Mac over a private network when both are configured for access.</li>
@@ -197,7 +215,7 @@
   </div>
   <p class="verified">Checked 2026-12-04.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Do I need Tailscale to use Traversal at home?</h3>
     <p>No. Traversal can connect locally over your home network. Away from home the preview can also connect directly over the internet when the network allows it. Tailscale offers another way to reach the Mac.</p>
@@ -226,6 +244,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

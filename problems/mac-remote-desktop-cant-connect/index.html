@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,19 +100,33 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/problems/">Problems</a> <span aria-hidden="true">/</span> <span aria-current="page">Cannot connect</span></nav>
-  <h1>Mac remote desktop cannot connect: step-by-step fixes</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/problems/">Problems</a> <span aria-hidden="true">/</span> <span aria-current="page">Cannot connect</span></nav>
+    <h1>Mac remote desktop cannot connect: step-by-step fixes</h1>
+    <p class="lede">Can you reach your Mac on home Wi-Fi? Try that first. If you can, leave the pairing alone and test cellular. If the Mac never appears, check whether it’s awake, then look at Local Network permission, Wi-Fi isolation and the Mac firewall.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
-  <p class="lede">Can you reach your Mac on home Wi-Fi? Try that first. If you can, leave the pairing alone and test cellular. If the Mac never appears, check whether it’s awake, then look at Local Network permission, Wi-Fi isolation and the Mac firewall.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#case-1-works-at-home-fails-away-from-home-cellular-or">Case 1: Works at home, fails away from home (cellular or another Wi-Fi)</a>
+        <a href="#case-2-fails-even-on-the-same-home-wi-fi">Case 2: Fails even on the same home Wi-Fi</a>
+        <a href="#case-3-connects-briefly-then-freezes-or-drops">Case 3: Connects briefly, then freezes or drops</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <p>You can check the Mac settings now with Traversal Host 1.0.1. The iPhone and iPad app is coming soon. The mobile steps below show the preview builds.</p>
 
-  <h2>Case 1: Works at home, fails away from home (cellular or another Wi-Fi)</h2>
+  <h2 id="case-1-works-at-home-fails-away-from-home-cellular-or">Case 1: Works at home, fails away from home (cellular or another Wi-Fi)</h2>
   <ol>
     <li><strong>Check whether your Mac fell asleep.</strong> You may need someone there to wake it. Before your next trip, turn on <strong>Keep Mac awake for remote access</strong> in Traversal Host. See <a href="/problems/mac-going-to-sleep/">Mac sleep settings</a>.</li>
     <li><strong>Try the saved Mac on cellular.</strong> Turn off Wi-Fi on the phone and tap the Mac on Home. If it opens on cellular but fails on hotel Wi-Fi, check the hotel network. The preview can connect directly over the internet when a route is available. It has no manual address field.</li>
@@ -118,7 +134,7 @@
     <li><strong>Check hotel or corporate Wi-Fi captive portals:</strong> Public Wi-Fi networks often intercept traffic until you complete a browser login page, or block UDP VPN tunnels. Switch your iPhone to 5G/LTE to test immediately. See <a href="/remote-desktop-from-a-hotel/">hotel Wi-Fi workarounds</a>.</li>
   </ol>
 
-  <h2>Case 2: Fails even on the same home Wi-Fi</h2>
+  <h2 id="case-2-fails-even-on-the-same-home-wi-fi">Case 2: Fails even on the same home Wi-Fi</h2>
   <ol>
     <li><strong>iOS Local Network permission is off:</strong> On your iPhone or iPad, open <strong>Settings &gt; Privacy &amp; Security &gt; Local Network</strong> and verify <strong>Traversal</strong> (or your client app) is toggled ON. Without this switch, iOS silently drops every Bonjour and LAN discovery packet.</li>
     <li><strong>Guest Wi-Fi or AP isolation:</strong> If your iPhone is on your router's "Guest" SSID while your Mac is on the main network (or wired to Ethernet), router client isolation blocks devices from talking directly.</li>
@@ -127,10 +143,10 @@
     <li><strong>macOS Firewall blocking incoming connections:</strong> Open <strong>System Settings &gt; Network &gt; Firewall</strong>. If Firewall is on, click Options and confirm <em>Block all incoming connections</em> is OFF and Traversal Host is set to <em>Allow incoming connections</em>.</li>
   </ol>
 
-  <h2>Case 3: Connects briefly, then freezes or drops</h2>
+  <h2 id="case-3-connects-briefly-then-freezes-or-drops">Case 3: Connects briefly, then freezes or drops</h2>
   <p>A picture that appears for a few seconds and then stalls can indicate congestion. Move your Mac to Ethernet if possible, switch both devices to 5 GHz or 6 GHz Wi-Fi instead of 2.4 GHz, and read <a href="/remote-desktop-lag-on-wifi/">fixing remote desktop lag on Wi-Fi</a>. Traversal automatically reconnects on its own once the network recovers, provided the Mac stays awake.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Why does my iPhone not see my Mac on the same Wi-Fi?</h3>
     <p>Check iPhone Settings > Privacy & Security > Local Network and make sure the remote desktop app is turned ON. Also confirm neither device is on a Guest Wi-Fi network or commercial VPN blocking LAN traffic.</p>
@@ -159,6 +175,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

@@ -64,8 +64,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -82,16 +84,30 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">Pricing</span></nav>
-  <h1>Traversal: Remote Desktop pricing</h1>
-  <p class="meta-line"><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">Pricing</span></nav>
+    <h1>Traversal: Remote Desktop pricing</h1>
+    <p class="lede">Traversal has two planned US prices for iPhone and iPad. <strong>$7.99 a month</strong> costs less for up to five months of use. <strong>$39.99 once</strong> costs less from the sixth paid month. Both plans include the same features and a free Mac helper.</p>
+    <p class="meta-line"><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
-  <p class="lede">Traversal has two planned US prices for iPhone and iPad. <strong>$7.99 a month</strong> costs less for up to five months of use. <strong>$39.99 once</strong> costs less from the sixth paid month. Both plans include the same features and a free Mac helper.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Which plan costs less?</a>
+        <a href="#what-both-plans-include">What both plans include</a>
+        <a href="#how-billing-works">How billing works</a>
+        <a href="#questions-about-payment">Questions about payment</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <p>Check <a href="/download/">App Store availability</a> before setting up your Mac. Live access to your own Mac requires a purchase. There is no free tier or trial for live control.</p>
 
   <h2 id="table-1">Which plan costs less?</h2>
@@ -111,18 +127,18 @@
   <p class="verified">These totals use planned USD prices before tax, assuming the monthly rate stays the same. Check the price in your local currency before confirming a purchase.</p>
   <p>Count the months you expect to pay for. A trip lasting one billing period each summer for four years would cost $31.96 if you turn off automatic renewal in time each year. Two semesters of four months each would cost $63.92 on Monthly.</p>
 
-  <h2>What both plans include</h2>
+  <h2 id="what-both-plans-include">What both plans include</h2>
   <p>Pair your iPhone and iPad with <a href="/several-macs-one-app/">several Macs</a> running macOS 14 or later. Each plan includes Mac sound, a two-way clipboard for text and images, keyboard and mouse controls, app search and access to your Mac through the Files app. On supported devices, home Wi-Fi allows up to 120 fps and 4:4:4 Sharp Text. Away from home, <a href="/remote-desktop-over-tailscale/">access over Tailscale</a> uses 4:2:0 colour at up to 60 fps and 10 Mbps.</p>
   <div class="limits-box">
     <p class="box-title">Before you buy</p>
     <p>Traversal requires an awake Mac and an iPhone or iPad. It cannot wake a sleeping Mac, connect to Windows or Linux, act as a second monitor beside your Mac, or forward Apple Pencil pressure or tilt. See the <a href="/macos-version-and-mac-requirements/">Mac requirements</a> or compare <a href="/free-remote-desktop-for-mac/">free apps</a>.</p>
   </div>
 
-  <h2>How billing works</h2>
+  <h2 id="how-billing-works">How billing works</h2>
   <p><strong>Monthly</strong> renews automatically. To stop renewal, open Settings on your iPhone or iPad, tap your name, open Subscriptions, choose Traversal and tap Cancel Subscription. The <a href="https://nicky-byte.github.io/traversal-support/terms.html#s7">Traversal terms</a> say to cancel at least 24 hours before the next billing period. Access continues until the paid period ends.</p>
   <p><strong>Lifetime</strong> has no renewal. It covers the app for as long as it is offered. Read <a href="/remote-desktop-lifetime-license/">how the licence works on a replacement device</a>. Apple handles <a href="https://support.apple.com/en-us/118428">subscription changes</a> and <a href="https://support.apple.com/en-us/118223">refund requests</a>.</p>
 
-  <h2>Questions about payment</h2>
+  <h2 id="questions-about-payment">Questions about payment</h2>
   <section class="qa">
     <h3>Will I pay again to use my iPad after buying on my iPhone?</h3>
     <p>No. Sign in to the App Store on the iPad with the Apple Account used for the purchase and tap Restore Purchases in Traversal. You will still need to pair the iPad with the Mac.</p>
@@ -150,6 +166,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

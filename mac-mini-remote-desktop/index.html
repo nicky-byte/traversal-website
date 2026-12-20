@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,25 +100,38 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac mini remote desktop</span></nav>
-  <h1>Mac mini remote desktop from your iPhone or iPad</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac mini remote desktop</span></nav>
+    <h1>Mac mini remote desktop from your iPhone or iPad</h1>
+    <p class="lede">A Mac mini is the most popular always-on Mac host for remote desktop because it uses very little power, has built-in Ethernet and sits quietly on a shelf. Before unplugging its monitor, install Traversal Host, approve macOS Screen Recording and Accessibility permissions, disable automatic sleep in Energy Saver and verify your iPhone or iPad connection.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
-  <p class="lede">A Mac mini is the most popular always-on Mac host for remote desktop because it uses very little power, has built-in Ethernet and sits quietly on a shelf. Before unplugging its monitor, install Traversal Host, approve macOS Screen Recording and Accessibility permissions, disable automatic sleep in Energy Saver and verify your iPhone or iPad connection.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#why-a-mac-mini-works-so-well-with-remote-desktop">Why a Mac mini works so well with remote desktop</a>
+        <a href="#essential-mac-mini-settings-before-you-tuck-it-away">Essential Mac mini settings before you tuck it away</a>
+        <a href="#what-breaks-on-a-mac-mini-after-a-macos-update-or-rebo">What breaks on a Mac mini after a macOS update or reboot</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>Why a Mac mini works so well with remote desktop</h2>
+    <article class="prose">
+  <h2 id="why-a-mac-mini-works-so-well-with-remote-desktop">Why a Mac mini works so well with remote desktop</h2>
   <ul>
     <li><strong>Built-in Ethernet:</strong> Plugging your Mac mini straight into your router removes one full Wi-Fi hop and gives you steadier frame pacing at up to 120 frames a second.</li>
     <li><strong>No battery or lid:</strong> Unlike a MacBook, a Mac mini never sleeps because of a closed lid or a low battery.</li>
     <li><strong>Quiet 24/7 desktop power:</strong> Run Xcode, Docker, media servers, downloads or local Mac tools on the Mac mini and control them from your iPhone or iPad whenever you need to step in.</li>
   </ul>
 
-  <h2>Essential Mac mini settings before you tuck it away</h2>
+  <h2 id="essential-mac-mini-settings-before-you-tuck-it-away">Essential Mac mini settings before you tuck it away</h2>
   <ol>
     <li><strong>Disable automatic sleep:</strong> Open <strong>System Settings &gt; Energy Saver</strong>. Turn ON <strong>Prevent automatic sleeping when the display is off</strong> and turn ON <strong>Start up automatically after a power failure</strong>.</li>
     <li><strong>Complete first-run setup with a monitor attached:</strong> Grant macOS Screen Recording and Accessibility permissions, configure Energy Saver, and test a session before moving the Mac mini headless. Once set up, Traversal Host creates its own virtual display shaped to your iPhone or iPad (plus extra desktops in the stream), so your headless Mac mini needs no dummy HDMI plug. (Standard VNC or other apps that only mirror a physical monitor still need a display or HDMI dummy plug to avoid low-resolution fallbacks.)</li>
@@ -124,10 +139,10 @@
     <li><strong>Install Tailscale for away-from-home access:</strong> Install free Tailscale on the Mac mini and your iPhone/iPad using the same account. See <a href="/remote-desktop-over-tailscale/">remote desktop over Tailscale</a>.</li>
   </ol>
 
-  <h2>What breaks on a Mac mini after a macOS update or reboot</h2>
+  <h2 id="what-breaks-on-a-mac-mini-after-a-macos-update-or-rebo">What breaks on a Mac mini after a macOS update or reboot</h2>
   <p>Two things catch headless Mac mini owners off guard: <strong>FileVault</strong> and <strong>permission resets</strong>. If FileVault disk encryption is enabled and the Mac mini reboots after an update or power cut, macOS pauses at the pre-boot unlock screen before Traversal Host or Tailscale starts, requiring local unlock (or SSH unlock only if you have configured advanced networking). And major macOS upgrades occasionally require re-approving Screen Recording locally. Read <a href="/headless-mac/">our full headless Mac setup guide</a> for the exact FileVault and auto-login trade-offs.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Do I need a monitor plugged into my Mac mini to use Traversal?</h3>
     <p>Connect a monitor during initial setup to install Traversal Host, grant Screen Recording and Accessibility permissions, disable automatic sleep in Energy Saver, and pair your iPhone or iPad before going headless.</p>
@@ -155,6 +170,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

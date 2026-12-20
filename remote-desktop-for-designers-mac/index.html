@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,18 +100,34 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac remote desktop for designers</span></nav>
-  <h1>Mac remote desktop for designers: 4:4:4 vs 4:2:0 colour test</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac remote desktop for designers</span></nav>
+    <h1>Mac remote desktop for designers: 4:4:4 vs 4:2:0 colour test</h1>
+    <p class="lede">UI designers, product designers and design-system engineers run into a specific remote desktop problem: thin 1 px rules, red error states, coloured Figma annotations and small inspector labels turn fuzzy or washed out long before photographs do. That blur comes from 4:2:0 chroma subsampling. Below is a measured Apple M4 Max hardware HEVC encoder test comparing the 4:4:4 profile <strong>Traversal: Remote Desktop</strong> uses for Sharp Text against standard 4:2:0, alongside the exact limits designers should know before buying.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>10 min read</span></p>
+  </header>
 
-  <p class="lede">UI designers, product designers and design-system engineers run into a specific remote desktop problem: thin 1 px rules, red error states, coloured Figma annotations and small inspector labels turn fuzzy or washed out long before photographs do. That blur comes from 4:2:0 chroma subsampling. Below is a measured Apple M4 Max hardware HEVC encoder test comparing the 4:4:4 profile <strong>Traversal: Remote Desktop</strong> uses for Sharp Text against standard 4:2:0, alongside the exact limits designers should know before buying.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#what-we-actually-measured-and-what-we-did-not">What we actually measured (and what we did not)</a>
+        <a href="#table-1">Measured results: 4:4:4 vs 4:2:0 at 1720 x 1210, 120 fps</a>
+        <a href="#zoomed-renders-from-the-test">Zoomed renders from the test</a>
+        <a href="#what-traversal-does-and-does-not-do-for-designers">What Traversal does and does not do for designers</a>
+        <a href="#table-2">How rivals compare on 4:4:4 and 120 fps</a>
+        <a href="#when-to-pick-another-tool-instead">When to pick another tool instead</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>What we actually measured (and what we did not)</h2>
+    <article class="prose">
+  <h2 id="what-we-actually-measured-and-what-we-did-not">What we actually measured (and what we did not)</h2>
   <p>Be clear about the scope of this measurement: <strong>this is an encoder-level test on an Apple M4 Max, not a test of the full Traversal app over a live network</strong>. It isolates what Apple's hardware HEVC encoder does to crisp UI elements and coloured text under 4:4:4 versus 4:2:0, without Wi-Fi packet loss, display scaling or end-to-end network jitter.</p>
   <p>We generated a 1720 x 1210 sRGB test card containing a dark editor background, Menlo code at 11, 13 and 16 px in six colours (red, blue, green, orange, purple and white), red text on a blue panel, and 60 vertical 1 px coloured lines. The Mac's hardware HEVC encoder (VideoToolbox in real-time mode, frame reordering off, ITU-R BT.709 / sRGB colour tags) encoded that card for one second at 120 frames a second with a 40 Mbps bitrate target: once with the HEVC Main 4:4:4 profile Traversal uses for <a href="/features/sharp-text/">Sharp Text</a>, and once with standard HEVC Main 4:2:0. Each 120-frame stream was decoded back in order to 32-bit BGRA and the final decoded frame was compared pixel by pixel with the original.</p>
 
@@ -171,7 +189,7 @@
   <p>Notice that <strong>red and blue suffer most under 4:2:0</strong> (dropping to 30.34 dB and 29.75 dB, with mean Cb and Cr colour errors about 16 to 23 times larger than 4:4:4). Standard 4:2:0 keeps full brightness for every pixel, but shares one pair of colour values across every 2 x 2 block of 4 pixels. Green carries most of the perceived brightness signal, so green survives slightly better (40.30 dB). Red and blue carry the chromatic detail, so red badges, blue links, coloured syntax tokens and 1 px coloured borders bleed into neighbouring pixels.</p>
   <p>Full 4:4:4 costs more bandwidth: on this static test card it produced 2,153,163 bytes for one second versus 1,190,931 bytes for 4:2:0. In the real app, Traversal gives a 4:4:4 stream <strong>1.5 times the bitrate</strong> it would give 4:2:0.</p>
 
-  <h2>Zoomed renders from the test</h2>
+  <h2 id="zoomed-renders-from-the-test">Zoomed renders from the test</h2>
   <p>The images below are lossless PNG crops from the actual Apple M4 Max encoder output, zoomed with nearest-neighbour scaling so individual pixels stay visible.</p>
 
   <figure>
@@ -198,7 +216,7 @@
 
   <p>Want to test whatever remote desktop app you already use on your own Mac? Open our <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a> and look at it from your phone or iPad.</p>
 
-  <h2>What Traversal does and does not do for designers</h2>
+  <h2 id="what-traversal-does-and-does-not-do-for-designers">What Traversal does and does not do for designers</h2>
   <p>Traversal works well on your home Wi-Fi for checking Figma layouts, inspecting spacing tokens, nudging components in Sketch or Affinity, reviewing design builds in Xcode or a browser, and copying UI screenshots back to your phone with the two-way image clipboard. Before paying for it, know the exact boundaries:</p>
 
   <div class="limits-box">
@@ -309,14 +327,14 @@
     <li>DeskIn personal pricing (4:4:4 True Color on Performance at $39.9/mo): <a href="https://deskin.io/pricing/deskin-personal">https://deskin.io/pricing/deskin-personal</a> (checked 2026-12-04).</li>
   </ul>
 
-  <h2>When to pick another tool instead</h2>
+  <h2 id="when-to-pick-another-tool-instead">When to pick another tool instead</h2>
   <ul>
     <li><strong>You need Apple Pencil pressure, tilt or 10-bit P3 claims on an iPad:</strong> Use Apple Sidecar at the same desk, or test Mirage ($7.99/month or $199 once; pressure, tilt and orientation), or Remio (free tier includes Apple Pencil input and HDR).</li>
     <li><strong>You need 4:4:4 away from home over the internet:</strong> Traversal switches to 4:2:0 (up to 60 fps, max 10 Mbps) over Tailscale. Check Jump Desktop or Remio if remote-network 4:4:4 is a requirement.</li>
     <li><strong>You want a free tool or a 7-day trial on your own Mac first:</strong> Traversal has no free tier and no free trial ($7.99/month or $39.99 once; Traversal Host on Mac is free; App Store refund policy is Apple's). Try Remio Free, Sill (free, Apache-2.0) or Jump Desktop ($14.99 once on iOS) if you want a different pricing model.</li>
   </ul>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Does Traversal Sharp Text (4:4:4) work away from home over Tailscale?</h3>
     <p>No. Sharp Text (4:4:4) and up to 120 frames a second work on your home network only. Away from home over Tailscale, Traversal streams standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps.</p>
@@ -349,6 +367,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

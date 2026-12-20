@@ -86,8 +86,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -104,18 +106,30 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ipad/">iPad</a> <span aria-hidden="true">/</span> <a href="/ipad/mac-mini-remote-access/">Mac mini</a> <span aria-hidden="true">/</span> <span aria-current="page">First setup</span></nav>
-  <h1>Can I set up a new Mac mini with only an iPad?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ipad/">iPad</a> <span aria-hidden="true">/</span> <a href="/ipad/mac-mini-remote-access/">Mac mini</a> <span aria-hidden="true">/</span> <span aria-current="page">First setup</span></nav>
+    <h1>Can I set up a new Mac mini with only an iPad?</h1>
+    <p class="lede"><strong>No.</strong> Apple’s “Set up with iPhone or iPad” option copies settings and helps you sign in. The setup screens still appear on a display connected to the Mac mini.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-18">18 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede"><strong>No.</strong> Apple’s “Set up with iPhone or iPad” option copies settings and helps you sign in. The setup screens still appear on a display connected to the Mac mini.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#what-to-borrow-for-setup">What to borrow for setup</a>
+        <a href="#why-a-usb-cable-and-sidecar-wont-start-the-mac">Why a USB cable and Sidecar won’t start the Mac</a>
+        <a href="#when-can-i-return-the-display">When can I return the display?</a>
+      </details>
+    </nav>
 
-  <h2>What to borrow for setup</h2>
+    <article class="prose">
+  <h2 id="what-to-borrow-for-setup">What to borrow for setup</h2>
   <ol>
     <li><strong>A display.</strong> A TV with a compatible HDMI cable works. Pick the matching input on the TV before switching on the Mac. You can also use a compatible Thunderbolt display.</li>
     <li><strong>A keyboard.</strong> Make sure its plug fits the Mac or bring an adapter. You’ll need to create a Mac user and password.</li>
@@ -123,10 +137,10 @@
   </ol>
   <p>Apple’s <a href="https://support.apple.com/guide/mac-mini/set-up-your-mac-apd5bdcf1655/mac">Mac mini setup instructions</a> show when to connect each accessory. If the screen offers the option to use an iPad, you’re already partway through setup.</p>
 
-  <h2>Why a USB cable and Sidecar won’t start the Mac</h2>
+  <h2 id="why-a-usb-cable-and-sidecar-wont-start-the-mac">Why a USB cable and Sidecar won’t start the Mac</h2>
   <p>With <a href="https://support.apple.com/102597">Sidecar</a> you select the iPad as a display from a Mac that’s already set up. Both devices need to be signed in to the same Apple Account. Plugging in the iPad doesn’t show the Mac’s first welcome screen.</p>
 
-  <h2>When can I return the display?</h2>
+  <h2 id="when-can-i-return-the-display">When can I return the display?</h2>
   <p>While the TV is still connected, open your chosen <a href="/ipad/screen-sharing-with-mac/">screen sharing app</a> on the iPad. Check that you can see Finder, move the pointer and type into a blank document. Now disconnect the display, end the session and connect again from the iPad.</p>
   <p>If you get a blank screen, reconnect the display while it’s still nearby. Check whether your app supports a virtual display. Before leaving the Mac unattended, also try a restart while you’re there. <a href="/headless-mac/">FileVault can stop a restarted Mac at the disk unlock screen</a> before your remote app starts.</p>
 
@@ -137,6 +151,8 @@
       <li><a href="/problems/mac-going-to-sleep/">Keep the Mac reachable when the display is off</a></li>
     </ul>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

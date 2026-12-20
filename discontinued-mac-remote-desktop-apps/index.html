@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,36 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Discontinued Mac remote desktop apps</span></nav>
-  <h1 id="table-1">Discontinued Mac remote desktop apps (and what replaced them)</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-16">16 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Sources checked <time datetime="2026-12-16">16 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Discontinued Mac remote desktop apps</span></nav>
+    <h1 id="table-1">Discontinued Mac remote desktop apps (and what replaced them)</h1>
+    <p class="lede">Back to My Mac and Parallels Access have shut down. Microsoft Remote Desktop changed its name to Windows App. If you use Remotix, now Acronis Cyber Protect Connect, plan for <a href="#remotix">two separate deadlines in 2027</a>.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-16">16 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Sources checked <time datetime="2026-12-16">16 Dec 2026</time></span><span>8 min read</span></p>
+  </header>
 
-  <p class="lede">Back to My Mac and Parallels Access have shut down. Microsoft Remote Desktop changed its name to Windows App. If you use Remotix, now Acronis Cyber Protect Connect, plan for <a href="#remotix">two separate deadlines in 2027</a>.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#remotix">Remotix, later Acronis Cyber Protect Connect</a>
+        <a href="#screens-4">Screens 4 and the older Screens listings</a>
+        <a href="#chrome-remote-desktop">Chrome Remote Desktop for iPhone and iPad</a>
+        <a href="#microsoft-remote-desktop">Microsoft Remote Desktop, now Windows App</a>
+        <a href="#parallels-access">Parallels Access</a>
+        <a href="#back-to-my-mac">Apple Back to My Mac</a>
+        <a href="#logmein-free">LogMeIn Free</a>
+        <a href="#remoter-vnc">Is Remoter VNC discontinued?</a>
+        <a href="#where-traversal-fits">Where Traversal fits</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <p>Look up the app you use, then follow its link for migration details. We make Traversal. Its Mac helper is available now, and the <a href="/download/">mobile app is coming soon</a>.</p>
 
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
@@ -231,10 +252,10 @@
   <p>The <a href="https://apps.apple.com/us/app/remoter-vnc-remote-desktop/id369626098" rel="noopener">Remoter VNC App Store listing</a> is active in the US. We checked it again on December 18, 2026, after an earlier lookup failed. Apple lists version 7.0.1, released December 17. <a href="https://apps.apple.com/us/app/remoter-pro-vnc-ssh-rdp/id519768191" rel="noopener">Remoter Pro (VNC, SSH &amp; RDP)</a> from Remoter Labs LLC is still listed.</p>
   <p><strong>Current options:</strong> Remoter Pro, <a href="/alternatives/realvnc/">RealVNC</a>, <a href="/screens-5-alternative/">Screens 5</a> and Traversal (<a href="/control-mac-from-iphone/">control a Mac from an iPhone</a>).</p>
 
-  <h2>Where Traversal fits</h2>
+  <h2 id="where-traversal-fits">Where Traversal fits</h2>
   <p>Traversal: Remote Desktop is our app. It only controls Macs (macOS 14 or later) from an iPhone or iPad, through the free Traversal Host on the Mac. It needs no Traversal account. At home it connects over your Wi-Fi, and away from home it currently uses <a href="/remote-desktop-over-tailscale/">Tailscale</a> on both devices. Planned US pricing is $7.99 a month or $39.99 once. If you need Windows or Linux hosts, an Android client or a team console, one of the other options above will fit better.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Is Back to My Mac still available?</h3>
     <p>No. Apple said Back to My Mac was not available in macOS Mojave, and later that as of July 1, 2019 the service is no longer available. Apple pointed users to iCloud Drive, screen sharing and Apple Remote Desktop instead. Apple's old notice (HT208922) now returns a 404; archived copies are linked above.</p>
@@ -269,6 +290,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

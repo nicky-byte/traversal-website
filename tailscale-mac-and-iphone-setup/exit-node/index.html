@@ -86,8 +86,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -104,17 +106,29 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/tailscale-mac-and-iphone-setup/">Tailscale setup</a> <span aria-hidden="true">/</span> <span aria-current="page">Exit nodes</span></nav>
-  <h1>Do I need a Tailscale exit node to reach my Mac from an iPhone?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-18">18 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/tailscale-mac-and-iphone-setup/">Tailscale setup</a> <span aria-hidden="true">/</span> <span aria-current="page">Exit nodes</span></nav>
+    <h1>Do I need a Tailscale exit node to reach my Mac from an iPhone?</h1>
+    <p class="lede"><strong>No.</strong> If your Mac and iPhone both run Tailscale and can reach each other on the same private network, you can connect to the Mac directly on that network. If your viewer asks for a server address, use the Mac’s Tailscale IP. If you see <a href="https://tailscale.com/docs/features/exit-nodes/use?tab=ios">Exit Node</a>, leave it set to <strong>None</strong>. The option only appears when your network has an available exit node.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-18">18 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede"><strong>No.</strong> If your Mac and iPhone both run Tailscale and can reach each other on the same private network, you can connect to the Mac directly on that network. If your viewer asks for a server address, use the Mac’s Tailscale IP. If you see <a href="https://tailscale.com/docs/features/exit-nodes/use?tab=ios">Exit Node</a>, leave it set to <strong>None</strong>. The option only appears when your network has an available exit node.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#routes">Which of the three routes do I need?</a>
+        <a href="#test-the-connection-before-you-leave">Test the connection before you leave</a>
+        <a href="#my-mac-is-online-but-the-desktop-wont-open">My Mac is online but the desktop won’t open</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="routes">Which of the three routes do I need?</h2>
   <div class="table-wrap" role="region" aria-labelledby="routes" tabindex="0">
     <table>
@@ -127,7 +141,7 @@
     </table>
   </div>
 
-  <h2>Test the connection before you leave</h2>
+  <h2 id="test-the-connection-before-you-leave">Test the connection before you leave</h2>
   <ol>
     <li>Start the remote desktop service on your Mac. Connect from the iPhone over home Wi-Fi first to check the login and permissions.</li>
     <li>Open Tailscale on the iPhone and find the Mac in your device list. If your viewer asks for an address, copy <strong>the Mac’s</strong> Tailscale IP. Don’t use the iPhone’s own address or a local address copied from the Mac’s Wi-Fi settings.</li>
@@ -135,7 +149,7 @@
   </ol>
   <p><strong>Using Traversal?</strong> The public Mac download is Traversal Host 1.0.1. The iPhone app is <a href="/download/#ios">coming soon</a>. With matching preview builds, leave Tailscale on while you pair at home. Scan the QR code in Traversal Host or choose the nearby Mac and type its PIN. Then switch to cellular and open the saved Mac on Home. There’s no manual address field. The preview can also connect directly over the internet, so opening the desktop alone doesn’t tell you which route it took.</p>
 
-  <h2>My Mac is online but the desktop won’t open</h2>
+  <h2 id="my-mac-is-online-but-the-desktop-wont-open">My Mac is online but the desktop won’t open</h2>
   <p>The device list shows whether the Mac is on the network. The Mac still needs to accept connections from your app. For example, an iPad or iPhone client that uses Apple Screen Sharing needs that service enabled and your Mac account allowed. A client with its own helper needs the matching helper running.</p>
   <p>On a managed network, ask the administrator whether your device has permission to reach that service. An exit node won’t grant access. If the desktop opens but feels slow, <a href="/remote-desktop-over-tailscale/">check whether the connection is direct or relayed</a>. A relay can carry traffic between the two devices without changing where the rest of your internet traffic goes.</p>
 
@@ -146,6 +160,8 @@
       <li><a href="/remote-desktop-file-transfer-mac/iphone-files/">Open a Mac folder in Files instead of streaming a screen</a></li>
     </ul>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

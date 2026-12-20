@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Adobe Photoshop shortcuts</span></nav>
-  <h1>Photoshop shortcuts for Mac: layers, brushes and tools</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Adobe Photoshop shortcuts</span></nav>
+    <h1>Photoshop shortcuts for Mac: layers, brushes and tools</h1>
+    <p class="lede">Press <code>Command + J</code> to duplicate a regular pixel layer. If a selection is active, Photoshop copies just the selected pixels to the new layer. Clear the selection with <code>Command + D</code> when you want the whole layer.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede">Press <code>Command + J</code> to duplicate a regular pixel layer. If a selection is active, Photoshop copies just the selected pixels to the new layer. Clear the selection with <code>Command + D</code> when you want the whole layer.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Essential single-key tools</a>
+        <a href="#table-2">Layers, selections and view</a>
+        <a href="#copy-and-resize-one-element">Copy and resize one element</a>
+        <a href="#when-brackets-move-a-layer-instead-of-resizing-a-brush">When brackets move a layer instead of resizing a brush</a>
+        <a href="#source">Source</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">Essential single-key tools</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -157,15 +173,15 @@
     </table>
   </div>
 
-  <h2>Copy and resize one element</h2>
+  <h2 id="copy-and-resize-one-element">Copy and resize one element</h2>
   <p>For a quick layout test, select the pixel layer containing the element. Press <code>M</code> and draw a marquee around the part you want to reuse. Press <code>Command + J</code>, then check that the new layer appears above the source in the Layers panel.</p>
   <p>Press <code>Command + T</code> to transform the copy. Press <code>Return</code> to apply the change or <code>Esc</code> to cancel the transform. If the copy includes only part of the element, inspect the selection and the active layer before trying again.</p>
 
-  <h2>When brackets move a layer instead of resizing a brush</h2>
+  <h2 id="when-brackets-move-a-layer-instead-of-resizing-a-brush">When brackets move a layer instead of resizing a brush</h2>
   <p>Release <code>Command</code> on the iPhone modifier bar or iPad keyboard. Plain <code>[</code> and <code>]</code> change brush size. Adding Command changes layer order. If pressing <code>B</code> types a letter, finish editing the text layer first. For custom assignments, open Edit &gt; Keyboard Shortcuts with <code>Option + Shift + Command + K</code>.</p>
   <p>For thin guides, try <a href="/remote-desktop-for-designers-mac/">HEVC 4:4:4 Sharp Text on your home network</a>. Traversal has no Apple Pencil support. Away from home, Tailscale streams use 4:2:0 at up to 60 fps and 10 Mbps. Check the final proof on a calibrated display.</p>
 
-  <h2>Source</h2>
+  <h2 id="source">Source</h2>
   <ol class="sources-list">
     <li><a href="https://helpx.adobe.com/photoshop/using/default-keyboard-shortcuts.html">Adobe · Default keyboard shortcuts for Photoshop</a> (checked 2026-12-07).</li>
   </ol>
@@ -191,6 +207,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

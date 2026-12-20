@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,18 +100,33 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/problems/">Problems</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac Screen Sharing not working</span></nav>
-  <h1>Why is Screen Sharing on my Mac not working?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/problems/">Problems</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac Screen Sharing not working</span></nav>
+    <h1>Why is Screen Sharing on my Mac not working?</h1>
+    <p class="lede">If you can’t connect to a Mac, start with the symptom below. If you can connect but can’t share a window in a video call, check <a href="/problems/screen-recording-permission-mac/">Screen Recording permission</a> for your browser or meeting app instead.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>5 min read</span></p>
+  </header>
 
-  <p class="lede">If you can’t connect to a Mac, start with the symptom below. If you can connect but can’t share a window in a video call, check <a href="/problems/screen-recording-permission-mac/">Screen Recording permission</a> for your browser or meeting app instead.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#symptom-1-no-window-opens-or-connection-refused-cannot">Symptom 1: No window opens, or "Connection refused / Cannot connect"</a>
+        <a href="#symptom-2-the-connection-opens-then-closes-immediately">Symptom 2: The connection opens, then closes immediately</a>
+        <a href="#symptom-3-you-connect-but-the-screen-is-completely-bla">Symptom 3: You connect, but the screen is completely black (or wallpaper only)</a>
+        <a href="#symptom-4-you-see-the-screen-but-cannot-click-or-type">Symptom 4: You see the screen, but cannot click or type</a>
+        <a href="#symptom-5-trying-to-use-apple-screen-sharing-from-an-i">Symptom 5: Trying to use Apple Screen Sharing from an iPhone</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>Symptom 1: No window opens, or "Connection refused / Cannot connect"</h2>
+    <article class="prose">
+  <h2 id="symptom-1-no-window-opens-or-connection-refused-cannot">Symptom 1: No window opens, or "Connection refused / Cannot connect"</h2>
   <p>Your client tries to reach the Mac and times out or refuses the connection before any screen appears.</p>
   <ol>
     <li><strong>Remote Management is overriding Screen Sharing:</strong> Open <strong>System Settings &gt; General &gt; Sharing</strong>. On macOS, turning on <em>Remote Management</em> (used by Apple Remote Desktop) automatically locks out standard <em>Screen Sharing</em>. On your own Mac, <a href="https://support.apple.com/en-gb/guide/mac-help/mh11848/mac">switch to Screen Sharing</a> if you no longer need Remote Management. On a managed Mac, check with your administrator first.</li>
@@ -119,7 +136,7 @@
     <li><strong>Your Mac went to sleep:</strong> If the Mac entered sleep mode, no screen sharing service responds. See <a href="/problems/mac-going-to-sleep/">how to stop your Mac from sleeping</a>.</li>
   </ol>
 
-  <h2>Symptom 2: The connection opens, then closes immediately</h2>
+  <h2 id="symptom-2-the-connection-opens-then-closes-immediately">Symptom 2: The connection opens, then closes immediately</h2>
   <p>You enter your password or tap the Mac, the window flashes for a second, and drops back to the connection list.</p>
   <ol>
     <li><strong>macOS High Performance vs Standard mode mismatch:</strong> Apple's High Performance Screen Sharing requires an <strong>Apple silicon Mac on macOS 14 Sonoma or later</strong> and a fast network link. On Intel Macs or slower networks, switch your client to Standard mode, or use an app with its own helper like Traversal Host.</li>
@@ -128,7 +145,7 @@
     <li><strong>VPN routing.</strong> A VPN that blocks local network access can interrupt Screen Sharing. Check whether its settings allow access to your local network.</li>
   </ol>
 
-  <h2>Symptom 3: You connect, but the screen is completely black (or wallpaper only)</h2>
+  <h2 id="symptom-3-you-connect-but-the-screen-is-completely-bla">Symptom 3: You connect, but the screen is completely black (or wallpaper only)</h2>
   <p>The session stays alive and may even move the mouse cursor, yet you see solid black or only the empty desktop background with no windows.</p>
   <ol>
     <li><strong>If you use a third-party helper, check its capture permission.</strong> In System Settings &gt; Privacy &amp; Security &gt; Screen &amp; System Audio Recording, enable the helper and reopen it if prompted. See <a href="/problems/screen-recording-permission-mac/">how to check screen capture access</a>.</li>
@@ -137,7 +154,7 @@
     <li><strong>FileVault pre-boot lock screen:</strong> A restart can pause at the FileVault unlock screen. Arrange local access or check <a href="/headless-mac/">recovery options for a headless Mac</a>.</li>
   </ol>
 
-  <h2>Symptom 4: You see the screen, but cannot click or type</h2>
+  <h2 id="symptom-4-you-see-the-screen-but-cannot-click-or-type">Symptom 4: You see the screen, but cannot click or type</h2>
   <p>The video stream looks sharp and updates live, yet tapping, scrolling and typing do nothing on the Mac.</p>
   <ol>
     <li><strong>Accessibility permission missing:</strong> On the Mac, go to <strong>System Settings &gt; Privacy &amp; Security &gt; Accessibility</strong> and make sure your remote helper (such as Traversal Host) is toggled ON. Quit and reopen the helper afterward. Read our <a href="/accessibility-permission-mac/">Accessibility permission fix</a>.</li>
@@ -145,10 +162,10 @@
     <li><strong>macOS Secure Input active:</strong> When a password field or password manager has focus on the Mac, macOS blocks synthetic keystrokes from some background utilities until focus leaves that field.</li>
   </ol>
 
-  <h2>Symptom 5: Trying to use Apple Screen Sharing from an iPhone</h2>
+  <h2 id="symptom-5-trying-to-use-apple-screen-sharing-from-an-i">Symptom 5: Trying to use Apple Screen Sharing from an iPhone</h2>
   <p>Apple Screen Sharing has no official Apple app on iPhone or iPad. To reach your Mac from an iPhone, you either pair macOS Screen Sharing with a third-party VNC/High Performance client (such as Ferry Remote Desktop, Porthole or Screens 5) or use a dedicated Mac remote desktop app with its own helper (such as Traversal, Sill or Remio). Traversal avoids VNC configuration and Screen Sharing password prompts entirely: you install free Traversal Host (macOS 14+), allow Screen Recording and Accessibility once, and pair with a PIN. See <a href="/alternatives/apple-screen-sharing/">Apple Screen Sharing alternatives</a> for a side-by-side table.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Why is Screen Sharing greyed out on my Mac?</h3>
     <p>Check Remote Management under System Settings &gt; General &gt; Sharing. Read <a href="/problems/mac-screen-sharing-not-working/greyed-out/">how to switch services safely</a> before you turn it off, especially if you’re already connected remotely.</p>
@@ -179,6 +196,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

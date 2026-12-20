@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,18 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/problems/">Problems</a> <span aria-hidden="true">/</span> <span aria-current="page">Accessibility permission</span></nav>
-  <h1>Fix Accessibility permission for Mac remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/problems/">Problems</a> <span aria-hidden="true">/</span> <span aria-current="page">Accessibility permission</span></nav>
+    <h1>Fix Accessibility permission for Mac remote desktop</h1>
+    <p class="lede">If you can see your Mac’s desktop but taps and typing do nothing, check <strong>Accessibility</strong> on the Mac. Screen Recording lets Traversal Host share the picture. Accessibility gives it permission to click and type on your behalf.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede">If you can see your Mac’s desktop but taps and typing do nothing, check <strong>Accessibility</strong> on the Mac. Screen Recording lets Traversal Host share the picture. Accessibility gives it permission to click and type on your behalf.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#allow-control-from-a-paired-device">Allow control from a paired device</a>
+        <a href="#if-the-switch-is-on-but-clicks-still-fail">If the switch is on but clicks still fail</a>
+        <a href="#what-this-permission-allows">What this permission allows</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>Allow control from a paired device</h2>
+    <article class="prose">
+  <h2 id="allow-control-from-a-paired-device">Allow control from a paired device</h2>
   <ol>
     <li>On the Mac, open <strong>System Settings &gt; Privacy &amp; Security &gt; Accessibility</strong>.</li>
     <li>Turn on <strong>Traversal Host</strong>. If it is missing, click the add button (+), select Traversal Host in Applications and click Open. Authenticate if macOS asks.</li>
@@ -117,13 +132,13 @@
     <li>Reconnect from the paired iPhone or iPad. Click inside a blank TextEdit document and type a few letters. If that works, the Mac is accepting both pointer and keyboard input.</li>
   </ol>
 
-  <h2>If the switch is on but clicks still fail</h2>
+  <h2 id="if-the-switch-is-on-but-clicks-still-fail">If the switch is on but clicks still fail</h2>
   <p>Make sure the app you approved is the one you’re running. If you have more than one copy, quit the helper and reopen the one in Applications. Check its permission again. With a VNC client, also check whether the session is in <a href="/problems/mac-screen-sharing-not-working/">observe-only mode</a>.</p>
 
-  <h2>What this permission allows</h2>
+  <h2 id="what-this-permission-allows">What this permission allows</h2>
   <p>Grant control only to software you trust. You can turn it off at any time in the same settings. Read <a href="https://support.apple.com/guide/mac-help/mh43185/mac">Apple’s Accessibility permission guide</a> for details. Approve access on the Mac before you leave. Traversal Host cannot enter a FileVault password before macOS starts your user session.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Why can I see my Mac screen on my iPhone but cannot click anything?</h3>
     <p>Screen capture and input use separate permissions. Check Accessibility for the helper on the Mac and reconnect after approving it.</p>
@@ -149,6 +164,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

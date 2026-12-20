@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Figma shortcuts</span></nav>
-  <h1>Figma shortcuts for Mac: zoom, frames and PNGs</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/shortcuts/">Mac app shortcuts</a> <span aria-hidden="true">/</span> <span aria-current="page">Figma shortcuts</span></nav>
+    <h1>Figma shortcuts for Mac: zoom, frames and PNGs</h1>
+    <p class="lede">Select a frame and press <code>Shift + 2</code> to fill the Figma viewport with it. When a large file looks like a grid of thumbnails on your phone, this gets you straight to the design you want to inspect.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede">Select a frame and press <code>Shift + 2</code> to fill the Figma viewport with it. When a large file looks like a grid of thumbnails on your phone, this gets you straight to the design you want to inspect.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Tools and canvas navigation</a>
+        <a href="#table-2">Actions, Auto Layout and components</a>
+        <a href="#send-a-frame-as-an-image">Send a frame as an image</a>
+        <a href="#when-a-tool-key-types-a-letter">When a tool key types a letter</a>
+        <a href="#sources">Sources</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">Tools and canvas navigation</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -151,18 +167,18 @@
     </table>
   </div>
 
-  <h2>Send a frame as an image</h2>
+  <h2 id="send-a-frame-as-an-image">Send a frame as an image</h2>
   <ol>
     <li>Select the frame in the Layers panel. If you have a label or icon selected, use <code>Shift + Return</code> to move up one level. Check the selection outline around the whole frame.</li>
     <li>Press <code>Shift + Command + C</code> to copy the selection as a PNG. Ordinary <code>Command + C</code> is useful when you want editable layers in another Figma file.</li>
     <li>With Traversal’s image clipboard, switch to Messages on your iPhone or iPad and paste the PNG. If the image contains just one button, check the selected layer back on the Mac.</li>
   </ol>
 
-  <h2>When a tool key types a letter</h2>
+  <h2 id="when-a-tool-key-types-a-letter">When a tool key types a letter</h2>
   <p>Press <code>Esc</code> to leave text editing, then try the tool again. You can also use <code>Command + K</code> to find an action by name. Open Help &gt; Keyboard shortcuts to see Figma’s bindings for the selected layout. For desktop menu commands, macOS also offers System Settings &gt; Keyboard &gt; Keyboard Shortcuts &gt; App Shortcuts.</p>
   <p>For one-pixel borders and spacing guides, use 4:4:4 Sharp Text on your home network. Traversal has no Apple Pencil input. Check final colours directly on your Mac display.</p>
 
-  <h2>Sources</h2>
+  <h2 id="sources">Sources</h2>
   <ol class="sources-list">
     <li>Figma’s Keyboard shortcuts panel and <a href="https://help.figma.com/hc/en-us/articles/5665442977431-Select-keyboard-layout">Figma · Select keyboard layout</a> (checked 2026-12-07).</li>
     <li><a href="https://help.figma.com/hc/en-us/articles/35063862380311-Accessibility-at-Figma">Figma · Accessibility and keyboard navigation</a>.</li>
@@ -190,6 +206,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,30 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/alternatives/">Alternatives</a> <span aria-hidden="true">/</span> <span aria-current="page">Apple Screen Sharing alternative</span></nav>
-  <h1>Apple Screen Sharing alternative for Mac remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/alternatives/">Alternatives</a> <span aria-hidden="true">/</span> <span aria-current="page">Apple Screen Sharing alternative</span></nav>
+    <h1>Apple Screen Sharing alternative for Mac remote desktop</h1>
+    <p class="lede">To control one nearby Mac from another, start with Apple’s built-in Screen Sharing. On an iPhone or iPad, use a compatible client to connect to the same Mac service. Consider a separate helper if you need different keyboard controls, sound on an Intel Mac or a simpler way to connect away from home.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
-  <p class="lede">To control one nearby Mac from another, start with Apple’s built-in Screen Sharing. On an iPhone or iPad, use a compatible client to connect to the same Mac service. Consider a separate helper if you need different keyboard controls, sound on an Intel Mac or a simpler way to connect away from home.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">How Apple Screen Sharing compares to dedicated iPhone clients</a>
+        <a href="#mac-screen-sharing-password-vnc-password-vs-macos-acco">Mac Screen Sharing password: VNC password vs macOS account login</a>
+        <a href="#when-to-keep-apple-screen-sharing-vs-switch">When to keep Apple Screen Sharing vs switch</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">How Apple Screen Sharing compares to dedicated iPhone clients</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -169,7 +184,7 @@
   <p class="verified">Checked 2026-12-04. Ferry and Porthole rechecked 2026-12-18.</p>
   <p>Porthole offers Standard and High Performance connections. To use High Performance, sign in with your Mac account on an Apple silicon Mac running macOS 14 or later. A VNC password or SSH tunnel limits you to Standard. On cellular, Porthole defaults to Standard to reduce data use.</p>
 
-  <h2>Mac Screen Sharing password: VNC password vs macOS account login</h2>
+  <h2 id="mac-screen-sharing-password-vnc-password-vs-macos-acco">Mac Screen Sharing password: VNC password vs macOS account login</h2>
   <p>One of the most searched snags in Apple Screen Sharing is its password screen. Inside <strong>System Settings &gt; General &gt; Sharing &gt; Screen Sharing &gt; Info (i) &gt; Computer Settings</strong>, macOS offers a checkbox labelled <em>VNC viewers may control screen with password</em>. Two things trip people up here:</p>
   <ol>
     <li><strong>Legacy VNC password mode is weaker and caps password length:</strong> Standard VNC authentication uses an 8-character password scheme designed decades ago and does not encrypt the video stream by itself. Never expose TCP port 5900 with a VNC password to the public internet.</li>
@@ -177,11 +192,11 @@
   </ol>
   <p>By contrast, Traversal Host does not turn on VNC port 5900 and does not ask for your macOS login password or a separate VNC password. You pair your iPhone once with a short-lived PIN displayed on your Mac screen, establishing Curve25519 keys for every future session.</p>
 
-  <h2>When to keep Apple Screen Sharing vs switch</h2>
+  <h2 id="when-to-keep-apple-screen-sharing-vs-switch">When to keep Apple Screen Sharing vs switch</h2>
   <p>Keep Apple Screen Sharing if you only connect Mac to Mac. If you want to reach your Mac from an iPhone with zero software installed on your Mac, pair macOS Screen Sharing with <strong>Ferry Remote Desktop</strong> (free) or <strong>Screens 5</strong>. Choose <strong>Traversal</strong> ($39.99 once) if you want up to 120 fps, full 4:4:4 Sharp Text on your home network (macOS 14+), Mac sound over cellular and Wi-Fi, your Mac's Dock and app search on Home, and PIN pairing with no VNC configuration.</p>
   <p>Screen sharing is also one of the replacements Apple suggested when it switched off Back to My Mac on July 1, 2019. Our page on <a href="/discontinued-mac-remote-desktop-apps/">discontinued Mac remote desktop apps and what replaced them</a> links Apple's archived notice and the other apps that have gone since.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Why is there no Apple Screen Sharing app for iPhone?</h3>
     <p>Apple built Screen Sharing for Mac-to-Mac access and built Sidecar and iPhone Mirroring for nearby local workflows. As of December 2026, Apple still does not offer an official Screen Sharing client for iOS or iPadOS.</p>
@@ -209,6 +224,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

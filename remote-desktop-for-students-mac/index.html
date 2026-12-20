@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,18 +100,33 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/use-cases/">Use cases</a> <span aria-hidden="true">/</span> <span aria-current="page">Students on a Mac</span></nav>
-  <h1>Remote desktop for students on a Mac: 4-year cost guide</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/use-cases/">Use cases</a> <span aria-hidden="true">/</span> <span aria-current="page">Students on a Mac</span></nav>
+    <h1>Remote desktop for students on a Mac: 4-year cost guide</h1>
+    <p class="lede">If you need to connect from a MacBook to a <strong>university Windows lab</strong>, check your university’s access instructions. Microsoft’s free Windows App can connect to a Windows lab PC or a Windows 365 desktop. If you have a <strong>Mac in your dorm</strong> and want to reach it from an iPad in class, the costs below cover four years of use.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>9 min read</span></p>
+  </header>
 
-  <p class="lede">If you need to connect from a MacBook to a <strong>university Windows lab</strong>, check your university’s access instructions. Microsoft’s free Windows App can connect to a Windows lab PC or a Windows 365 desktop. If you have a <strong>Mac in your dorm</strong> and want to reach it from an iPad in class, the costs below cover four years of use.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#free-options-for-your-dorm-mac">Free options for your dorm Mac</a>
+        <a href="#table-1">What four years of remote access cost</a>
+        <a href="#one-semester-or-the-whole-degree">One semester or the whole degree?</a>
+        <a href="#table-2">What $39.99 buys that the free Mac apps do not combine</a>
+        <a href="#campus-wi-fi-warning-eduroam-dorm-networks-and-tailsca">Campus Wi-Fi warning (eduroam, dorm networks and Tailscale)</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>Free options for your dorm Mac</h2>
+    <article class="prose">
+  <h2 id="free-options-for-your-dorm-mac">Free options for your dorm Mac</h2>
   <p>Try a free app on campus before buying a licence. Test the tasks you actually need for class, such as opening a project and copying an equation into your notes. Traversal has no student discount, free tier or trial for controlling your own Mac.</p>
   <ul>
     <li><strong>Ferry Remote Desktop ($0):</strong> Free on the App Store, zero software installed on your Mac (uses built-in macOS Screen Sharing), no vendor account, no vendor relay and 0 analytics SDKs.</li>
@@ -313,7 +330,7 @@
     <li>TeamViewer (Free personal policed; Remote Access EUR 13.90/mo yearly, checked 2026-12-04): <a href="https://www.teamviewer.com/en-us/pricing/overview/">teamviewer.com/en-us/pricing/overview</a></li>
   </ol>
 
-  <h2>One semester or the whole degree?</h2>
+  <h2 id="one-semester-or-the-whole-degree">One semester or the whole degree?</h2>
   <p>For just one four-month semester, Traversal’s monthly plan would total <strong>$31.96</strong>. Five months cost $39.95, four cents below the one-time price. At six months, $47.94 in monthly charges exceeds the $39.99 one-time price. Four uninterrupted years at $7.99 a month would cost $383.52, compared with $39.99 once.</p>
 
   <h2 id="table-2">What $39.99 buys that the free Mac apps do not combine</h2>
@@ -368,7 +385,7 @@
     </table>
   </div>
 
-  <h2>Campus Wi-Fi warning (eduroam, dorm networks and Tailscale)</h2>
+  <h2 id="campus-wi-fi-warning-eduroam-dorm-networks-and-tailsca">Campus Wi-Fi warning (eduroam, dorm networks and Tailscale)</h2>
   <p>The iPad in your lecture hall and the Mac in your dorm can both say “eduroam” and still be unable to reach each other. Universities may isolate devices or restrict VPNs. Check campus policy first. If allowed, you can use <a href="/remote-desktop-over-tailscale/">Tailscale</a> on both devices when a direct connection fails. Tailscale can relay encrypted traffic, which may add delay.</p>
   <p>You can install Traversal Host 1.0.1 now. The iPad app is coming to the App Store. In the preview builds, pair while you’re beside the Mac on a shared network. If you use Tailscale, leave it connected on both devices during pairing. Scan the QR code in Traversal Host or select the nearby Mac on your iPad and type the six-digit PIN.</p>
   <p>Before class, use cellular data or a phone hotspot and open the saved Mac on Home. Try opening the file you’ll need. Test again on campus Wi-Fi. If the network blocks access, ask campus IT which remote access options it supports.</p>
@@ -378,7 +395,7 @@
     <p>Traversal runs on <strong>macOS 14 Sonoma or later</strong>, controls <strong>Mac hosts only</strong> (no Windows campus labs, no Linux lab servers), has <strong>no Android or Chromebook client</strong>, <strong>no Apple Pencil</strong>, <strong>no wake-from-sleep feature</strong> (keep your dorm Mac plugged in with sleep disabled), <strong>no free tier or free trial</strong> and <strong>no student discount</strong>.</p>
   </div>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Is remote desktop free for Mac?</h3>
     <p>Yes. Apple Screen Sharing is built into macOS for free (Mac to Mac), Microsoft Windows App is free for connecting a Mac to campus Windows labs, and Ferry Remote Desktop, Sill, OpenScreens, RustDesk and Remio Free all let you control a Mac from an iPhone or iPad for $0.</p>
@@ -413,6 +430,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

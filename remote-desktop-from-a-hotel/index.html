@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,29 +100,41 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop from a hotel</span></nav>
-  <h1>Use Mac remote desktop from a hotel room</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop from a hotel</span></nav>
+    <h1>Use Mac remote desktop from a hotel room</h1>
+    <p class="lede">The single most common reason Mac remote desktop fails in a hotel room is a <strong>captive portal</strong>: the hotel Wi-Fi blocks all internet traffic until you tap "Accept" on a web page, and if Tailscale is already switched ON on your iPhone, Tailscale's DNS intercepts that portal so the login screen never loads and your Mac looks offline.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>2 min read</span></p>
+  </header>
 
-  <p class="lede">The single most common reason Mac remote desktop fails in a hotel room is a <strong>captive portal</strong>: the hotel Wi-Fi blocks all internet traffic until you tap "Accept" on a web page, and if Tailscale is already switched ON on your iPhone, Tailscale's DNS intercepts that portal so the login screen never loads and your Mac looks offline.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#the-30-second-hotel-wi-fi-fix">The 30-second hotel Wi-Fi fix</a>
+        <a href="#when-hotel-wi-fi-still-throttles-or-blocks-vpns">When hotel Wi-Fi still throttles or blocks VPNs</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>The 30-second hotel Wi-Fi fix</h2>
+    <article class="prose">
+  <h2 id="the-30-second-hotel-wi-fi-fix">The 30-second hotel Wi-Fi fix</h2>
   <ol>
     <li>Open the <strong>Tailscale</strong> app on your iPhone or iPad and toggle it <strong>OFF</strong> temporarily.</li>
     <li>Connect to the hotel Wi-Fi and open Safari to a plain non-cached URL (such as <code>captive.apple.com</code>) until the hotel's room-number or terms page appears and confirms you are online.</li>
     <li>Switch <strong>Tailscale back ON</strong> and open Traversal. Your Mac appears immediately.</li>
   </ol>
 
-  <h2>When hotel Wi-Fi still throttles or blocks VPNs</h2>
+  <h2 id="when-hotel-wi-fi-still-throttles-or-blocks-vpns">When hotel Wi-Fi still throttles or blocks VPNs</h2>
   <p>Some conference hotels rate-limit every guest room to a few megabits or filter UDP ports. Tailscale can use an encrypted relay if the hotel blocks direct UDP. Some networks also block VPNs or relay traffic, so test before relying on hotel Wi-Fi. If the hotel Wi-Fi is simply too congested in the evening, turning Wi-Fi off and using 5G/LTE cellular on your iPhone is almost always smoother and more private than shared hotel Wi-Fi.</p>
   <p>Before you switch a long work session to mobile data, check what it will cost your plan: the <a href="/tools/remote-desktop-data-calculator/">remote desktop data usage calculator</a> turns your screen, content and hours into Mbps and GB, using measured Traversal rows. Typing and reading use very little; nonstop scrolling and video are what eat a data allowance.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Why does Tailscale stop hotel Wi-Fi login pages from loading?</h3>
     <p>When Tailscale VPN is active before you authenticate to a hotel network, its DNS and routing can block the hotel's local captive portal redirect. Pause Tailscale, sign into the hotel Wi-Fi, then turn Tailscale back on.</p>
@@ -146,6 +160,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

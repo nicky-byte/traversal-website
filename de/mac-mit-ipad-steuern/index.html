@@ -85,8 +85,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
 <header class="top-nav" id="header">
@@ -103,17 +105,31 @@
       <a href="/guides/">English</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Laden</a>
+    <a class="nav-download" href="/download/#notify">Start vormerken</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/de/">Deutsch</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac mit iPad steuern</span></nav>
-  <h1>Den Mac mit dem iPad steuern</h1>
-  <p class="meta-line"><span>Von <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-08">8. Dez. 2026</time></span><span>Aktualisiert <time datetime="2026-12-20">20. Dez. 2026</time></span><span>Anbieterdaten geprüft <time datetime="2026-12-04">4. Dez. 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/de/">Deutsch</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac mit iPad steuern</span></nav>
+    <h1>Den Mac mit dem iPad steuern</h1>
+    <p class="lede">Wenn Sie Ihren Mac von unterwegs bedienen möchten, brauchen Sie eine Remote-Desktop-App. Am Schreibtisch können Sie mit Sidecar den Mac-Bildschirm auf dem iPad spiegeln oder erweitern. Mit der universellen Steuerung nutzen Sie Maus und Tastatur an beiden Geräten, während auf dem iPad die eigenen Apps geöffnet bleiben.</p>
+    <p class="meta-line"><span>Von <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-08">8. Dez. 2026</time></span><span>Aktualisiert <time datetime="2026-12-20">20. Dez. 2026</time></span><span>Anbieterdaten geprüft <time datetime="2026-12-04">4. Dez. 2026</time></span><span>5 Min. Lesezeit</span></p>
+  </header>
 
-  <p class="lede">Wenn Sie Ihren Mac von unterwegs bedienen möchten, brauchen Sie eine Remote-Desktop-App. Am Schreibtisch können Sie mit Sidecar den Mac-Bildschirm auf dem iPad spiegeln oder erweitern. Mit der universellen Steuerung nutzen Sie Maus und Tastatur an beiden Geräten, während auf dem iPad die eigenen Apps geöffnet bleiben.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="Auf dieser Seite">
+      <details>
+        <summary>Auf dieser Seite</summary>
+        <a href="#table-1">Sidecar, Universelle Steuerung und Remote Desktop im Vergleich</a>
+        <a href="#table-2">Beliebte Remote-Desktop-Apps für Mac und iPad (Stand 2026-12-04)</a>
+        <a href="#mac-mini-ohne-monitor-vom-ipad-aus-steuern">Mac mini ohne Monitor vom iPad aus steuern</a>
+        <a href="#magic-keyboard-maus-dateien-app-und-grenzen-auf-dem-ip">Magic Keyboard, Maus, Dateien-App und Grenzen auf dem iPad</a>
+        <a href="#haufig-gestellte-fragen">Häufig gestellte Fragen</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">Sidecar, Universelle Steuerung und Remote Desktop im Vergleich</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -202,7 +218,7 @@
   </div>
   <p class="verified">Herstellerseiten geprüft 2026-12-04.</p>
 
-  <h2>Mac mini ohne Monitor vom iPad aus steuern</h2>
+  <h2 id="mac-mini-ohne-monitor-vom-ipad-aus-steuern">Mac mini ohne Monitor vom iPad aus steuern</h2>
   <p>Wer einen <strong>Mac mini</strong> zu Hause über ein iPad mit Magic Keyboard bedienen möchte, sollte die Verbindung testen, solange der Monitor noch angeschlossen ist. Traversal Host 1.0.1 für den Mac ist bereits erhältlich. Die iPad-App erscheint demnächst im App Store. Die folgenden Schritte zeigen die Vorabversionen.</p>
   <ol>
     <li><strong>Freigaben mit angeschlossenem Monitor setzen:</strong> Installieren Sie Traversal Host (macOS 14 oder neuer) und aktivieren Sie unter <code>Systemeinstellungen &gt; Datenschutz &amp; Sicherheit</code> die Punkte <em>Bildschirm &amp; Aufnahme von Systemaudio</em> sowie <em>Bedienungshilfen</em>.</li>
@@ -211,7 +227,7 @@
     <li><strong>Zugriff von unterwegs testen.</strong> Verbinden Sie das iPad mit dem Hotspot Ihres Handys und öffnen Sie in Traversal den gespeicherten Mac. Lässt sich der Finder bedienen? Falls keine direkte Verbindung zustande kommt, können Sie beide Geräte im selben Tailscale-Netz anmelden. Öffnen Sie den Mac dann einmal im Heimnetz und testen Sie den Zugriff erneut über den Hotspot. Sie brauchen keine IP-Adresse einzugeben. Tailscale kann verschlüsselte Daten über einen Relay-Server weiterleiten.</li>
   </ol>
 
-  <h2>Magic Keyboard, Maus, Dateien-App und Grenzen auf dem iPad</h2>
+  <h2 id="magic-keyboard-maus-dateien-app-und-grenzen-auf-dem-ip">Magic Keyboard, Maus, Dateien-App und Grenzen auf dem iPad</h2>
   <p>Auf dem iPad arbeitet Traversal mit <strong>Magic Keyboard</strong>, Bluetooth-Tastaturen, Bluetooth-Mäusen und Trackpads zusammen, zusätzlich zum Trackpad-Modus und direkter Touch-Steuerung. Im heimischen WLAN laufen bis zu 120 fps und Sharp Text (4:4:4) für gestochen scharfen Code und kleine Menüs. Das für unterwegs getestete Profil verwendete 4:2:0-Farben bei bis zu 60 fps und maximal 10 Mbit/s. Über die iPadOS-Dateien-App greifen Sie ohne gestarteten Stream auf Benutzerordner, Macintosh HD und angeschlossene Laufwerke Ihres Mac zu, und über den selbst installierten Audiotreiber „Traversal Microphone“ dient Ihr iPad bei Bedarf als Mikrofon für Mac-Apps (es nimmt nur auf, solange eine Mac-App zuhört).</p>
   <p><strong>Wichtige Grenzen auf dem iPad:</strong> Traversal bietet keine <strong>Apple-Pencil</strong>-Unterstützung, kann keinen ruhenden Mac aufwecken und macht Ihr iPad nicht zu einem Sidecar-artigen Zweitbildschirm neben Ihrem eigenen Mac-Bildschirm (während Sie am Mac selbst arbeiten). Ein kostenloser Tarif und eine Testversion sind nicht geplant.</p>
 
@@ -223,7 +239,7 @@
     <li>Screens 5 Preise und Versionshinweise: <a href="https://support.edovia.com/en/screens-5/faq/s5-pricing">support.edovia.com/en/screens-5/faq/s5-pricing</a> und <a href="https://help.edovia.com/en/screens-5/faq/release-notes">help.edovia.com/en/screens-5/faq/release-notes</a> (geprüft 2026-12-04)</li>
   </ol>
 
-  <h2>Häufig gestellte Fragen</h2>
+  <h2 id="haufig-gestellte-fragen">Häufig gestellte Fragen</h2>
   <section class="qa">
     <h3>Kann ich mein iPad mit Traversal als zweiten Monitor neben dem Mac verwenden?</h3>
     <p>Traversal Host erstellt ein eigenes virtuelles Display, das genau auf Ihr iPad zugeschnitten ist (während der eigene Bildschirm des Mac diese Anzeige spiegelt), und erlaubt das Anlegen und Wechseln zusätzlicher Schreibtische im Stream. Wenn Sie Ihr iPad als erweiterten Zusatzbildschirm direkt neben dem Mac nutzen möchten, während Sie am Mac selbst weiterarbeiten, leisten Apple Sidecar, OpenDisplay und Duet Display das heute.</p>
@@ -254,6 +270,8 @@
       <a href="/compare/">Mac-Apps vergleichen</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

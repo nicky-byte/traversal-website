@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,16 +100,30 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Free remote desktop for Mac</span></nav>
-  <h1>Which remote desktop apps are free for Mac?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Free remote desktop for Mac</span></nav>
+    <h1>Which remote desktop apps are free for Mac?</h1>
+    <p class="lede">From another Mac on your home Wi-Fi, use Apple Screen Sharing. From an iPhone or iPad, Ferry can connect to that same service for free. For access in a browser, try <a href="/chrome-remote-desktop-on-iphone/">Chrome Remote Desktop</a>.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>5 min read</span></p>
+  </header>
 
-  <p class="lede">From another Mac on your home Wi-Fi, use Apple Screen Sharing. From an iPhone or iPad, Ferry can connect to that same service for free. For access in a browser, try <a href="/chrome-remote-desktop-on-iphone/">Chrome Remote Desktop</a>.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Nine free options and their limits (checked 4 December 2026)</a>
+        <a href="#which-free-mac-tool-should-you-install-first">Which free Mac tool should you install first?</a>
+        <a href="#when-a-paid-mac-app-is-worth-paying-for">When a paid Mac app is worth paying for</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
+
+    <article class="prose">
   <p>We make Traversal, a paid option. The free Mac helper alone won’t give you remote control. The options below all have a way to connect at no charge, with different limits.</p>
 
   <h2 id="table-1">Nine free options and their limits (checked 4 December 2026)</h2>
@@ -201,7 +217,7 @@
   </div>
   <p class="verified">Checked 2026-12-04. Ferry and Remio rechecked 2026-12-18.</p>
 
-  <h2>Which free Mac tool should you install first?</h2>
+  <h2 id="which-free-mac-tool-should-you-install-first">Which free Mac tool should you install first?</h2>
   <h3>If you only connect from another Mac</h3>
   <p>Turn on <strong>Screen Sharing</strong> in <code>System Settings &gt; General &gt; Sharing</code> and open the built-in Screen Sharing app on your second Mac. On macOS 14 Sonoma or later with Apple Silicon, High Performance mode streams smoothly with Mac audio and full resolution on your local network at zero cost.</p>
 
@@ -214,7 +230,7 @@
   <h3>If you are avoiding "commercial use detected" popups</h3>
   <p>TeamViewer, AnyDesk and RealVNC Lite restrict their free tiers to strictly personal, non-commercial use. If you hit automated commercial-use warnings, open-source self-hosted RustDesk or a paid one-time licence avoids those blocks permanently. See <a href="/problems/remote-desktop-without-commercial-use-detection/">remote desktop without commercial use detection</a>.</p>
 
-  <h2>When a paid Mac app is worth paying for</h2>
+  <h2 id="when-a-paid-mac-app-is-worth-paying-for">When a paid Mac app is worth paying for</h2>
   <p>Free tools cover the basics well in 2026. People still pay for a dedicated Mac app for specific combinations: <a href="/jump-desktop-alternative/">Jump Desktop</a> ($14.99 iOS) for cross-platform Fluid sessions and post-quantum key exchange (Mac, Windows, iPhone and iPad per changelog); <a href="/screens-5-alternative/">Screens 5</a> for long-running VNC + Apple High Performance polish across Apple platforms; or <strong>Traversal: Remote Desktop</strong> ($7.99/month or $39.99 once) if you want the specific combination of no vendor account, no vendor relay, always-on Curve25519 + AES-GCM encryption, Mac Dock and App Search, two-way image clipboard, and home-network 120 fps + 4:4:4 Sharp Text in a Mac-only app.</p>
 
   <h3>Sources checked</h3>
@@ -228,7 +244,7 @@
     <li>RealVNC Connect Lite: <a href="https://www.realvnc.com/en/connect/plan/lite/">realvnc.com/en/connect/plan/lite</a> (checked 2026-12-04)</li>
   </ol>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Is Apple Screen Sharing free on Mac?</h3>
     <p>Yes. Screen Sharing is built into macOS at no cost under System Settings &gt; General &gt; Sharing. Apple does not ship an official iPhone or iPad Screen Sharing client, so mobile access requires a third-party app.</p>
@@ -260,6 +276,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

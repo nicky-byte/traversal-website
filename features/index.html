@@ -75,8 +75,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -93,22 +95,35 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Features</span></nav>
-  <h1>Traversal: Remote Desktop features for Mac on iPhone and iPad</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Updated <time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Features</span></nav>
+    <h1>Traversal: Remote Desktop features for Mac on iPhone and iPad</h1>
+    <p class="lede">Every shipped feature in Traversal: Remote Desktop for controlling a Mac (macOS 14 or later) from an iPhone or iPad, along with plain boundaries for what is home-network only and what Traversal does not do.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Updated <time datetime="2026-12-07">7 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
-  <p class="lede">Every shipped feature in Traversal: Remote Desktop for controlling a Mac (macOS 14 or later) from an iPhone or iPad, along with plain boundaries for what is home-network only and what Traversal does not do.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#picture-quality-and-security">Picture quality and security</a>
+        <a href="#mac-native-interface-and-input">Mac-native interface and input</a>
+        <a href="#sound-clipboard-spaces-and-multiple-macs">Sound, clipboard, Spaces and multiple Macs</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <div class="box">
     <p><strong>The combination:</strong> Up to 120 frames a second and full 4:4:4 Sharp Text on your home network, no vendor account, no vendor relay, always-on Curve25519 + AES-GCM encryption, two-way text and image clipboard, Mac system sound, Mac Dock and App Search, an accessory modifier bar plus a full 6-row on-screen Mac keyboard with esc and F1 to F12, Trackpad Mode, and iPhone Duo layout. $7.99/month or $39.99 once (no free tier). Away from home over Tailscale, streams cap at 60 fps, 10 Mbps and standard 4:2:0 colour.</p>
   </div>
 
-  <h2>Picture quality and security</h2>
+  <h2 id="picture-quality-and-security">Picture quality and security</h2>
   <div class="card-grid">
     <a class="card" href="/features/sharp-text/">
       <h3>Sharp Text (4:4:4) and up to 120Hz</h3>
@@ -124,7 +139,7 @@
     </a>
   </div>
 
-  <h2>Mac-native interface and input</h2>
+  <h2 id="mac-native-interface-and-input">Mac-native interface and input</h2>
   <div class="card-grid">
     <a class="card" href="/mac-dock-on-iphone/">
       <h3>Your Mac's Dock on iPhone</h3>
@@ -152,7 +167,7 @@
     </a>
   </div>
 
-  <h2>Sound, clipboard, Spaces and multiple Macs</h2>
+  <h2 id="sound-clipboard-spaces-and-multiple-macs">Sound, clipboard, Spaces and multiple Macs</h2>
   <div class="card-grid">
     <a class="card" href="/copy-paste-between-mac-and-iphone/">
       <h3>Two-way text and image clipboard</h3>
@@ -181,7 +196,7 @@
     <p>Traversal does not support Windows or Linux hosts, has no Android or web browser client, does not turn your iPhone or iPad into a Sidecar-style extra monitor beside the Mac's own screen, does not support Apple Pencil, and cannot wake a sleeping Mac. See <a href="/remote-desktop-file-transfer-mac/">Files app access and file transfer options</a> and <a href="/compare/">the full 22-row comparison</a>.</p>
   </div>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Are 120 fps and 4:4:4 Sharp Text available away from home?</h3>
     <p>No. Up to 120 fps and 4:4:4 Sharp Text (which uses 1.5x the bitrate of 4:2:0) apply on your home network. Away from home over Tailscale, Traversal streams standard 4:2:0 colour at up to 60 fps and at most 10 Mbps.</p>
@@ -214,6 +229,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

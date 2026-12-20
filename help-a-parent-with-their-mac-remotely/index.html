@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,18 +100,32 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/use-cases/">Use cases</a> <span aria-hidden="true">/</span> <span aria-current="page">Help a parent with their Mac</span></nav>
-  <h1>Help a parent with their Mac from your iPhone remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/use-cases/">Use cases</a> <span aria-hidden="true">/</span> <span aria-current="page">Help a parent with their Mac</span></nav>
+    <h1>Help a parent with their Mac from your iPhone remote desktop</h1>
+    <p class="lede">It is 9pm on a Sunday, you are away from your desk with only your iPhone in your pocket, and your mother calls because Apple Mail stopped sending or a Safari popup will not close. Talking her through System Settings over voice takes twenty frustrating minutes because you cannot see what is on her screen. Every other guide on helping a parent remotely assumes you have a MacBook open in front of you. Here is how to handle it cleanly from an iPhone, including the setup you must do once in person and the scam rule every parent should know.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>5 min read</span></p>
+  </header>
 
-  <p class="lede">It is 9pm on a Sunday, you are away from your desk with only your iPhone in your pocket, and your mother calls because Apple Mail stopped sending or a Safari popup will not close. Talking her through System Settings over voice takes twenty frustrating minutes because you cannot see what is on her screen. Every other guide on helping a parent remotely assumes you have a MacBook open in front of you. Here is how to handle it cleanly from an iPhone, including the setup you must do once in person and the scam rule every parent should know.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#first-the-one-time-setup-requirement">First, the one-time setup requirement</a>
+        <a href="#what-the-actual-fix-looks-like-from-your-iphone">What the actual fix looks like from your iPhone</a>
+        <a href="#the-parent-scam-safety-checklist-print-or-text-this-to">The parent scam-safety checklist (print or text this to them)</a>
+        <a href="#helper-checklist-the-four-things-that-can-go-wrong">Helper checklist: the four things that can go wrong</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>First, the one-time setup requirement</h2>
+    <article class="prose">
+  <h2 id="first-the-one-time-setup-requirement">First, the one-time setup requirement</h2>
   <p><strong>Traversal: Remote Desktop is built for Macs you set up once ahead of time, not cold emergency support over the phone.</strong> Next time you visit your parent's house, spend five minutes doing this while standing next to their Mac (macOS 14 Sonoma or later):</p>
   <ol>
     <li>Download and open free <a href="/download/#mac">Traversal Host</a> on their Mac and approve Screen Recording and Accessibility locally. Set Traversal Host to <strong>Open at Login</strong>.</li>
@@ -119,7 +135,7 @@
   </ol>
   <p><strong>When Traversal is the wrong choice:</strong> if your parent lives across the country and you cannot touch their Mac once, or you want one-time session codes with screen drawing built specifically for remote help, look at Apple's built-in Messages Screen Sharing (Mac to Mac), <strong>Pairio</strong>, <strong>Screens Assist</strong> or <strong>TeamViewer QuickSupport</strong> instead. Traversal is not a helpdesk app and has no session-code invite flow.</p>
 
-  <h2>What the actual fix looks like from your iPhone</h2>
+  <h2 id="what-the-actual-fix-looks-like-from-your-iphone">What the actual fix looks like from your iPhone</h2>
   <p>The next time Mail refuses to send or the printer queue jams, your parent sits at their Mac (making sure it is awake) and calls you. You toggle Tailscale ON, open Traversal on your iPhone, tap their Mac card on Home, and see their exact screen live. Away from home the picture runs at up to 60 frames a second in standard colour, which is plenty for reading a settings window. In Trackpad Mode, you open Mail &gt; Settings &gt; Accounts, spot the expired password banner in ten seconds, let them type their own password locally at their keyboard, and close the session. No twenty-minute guessing game over what "the little gear icon" looks like.</p>
 
   <figure>
@@ -127,7 +143,7 @@
     <figcaption>One tap on your parent's Mac card opens their live screen on your iPhone so you can see the exact error instead of guessing over the phone.</figcaption>
   </figure>
 
-  <h2>The parent scam-safety checklist (print or text this to them)</h2>
+  <h2 id="the-parent-scam-safety-checklist-print-or-text-this-to">The parent scam-safety checklist (print or text this to them)</h2>
   <p>Remote access software is one of the primary tools phone scammers use to rob older adults. Setting up remote help for a parent is also the right moment to give them one clear, unbreakable safety rule:</p>
   <div class="box">
     <p class="box-title">For your parent: how to know it is really family</p>
@@ -138,7 +154,7 @@
     </ul>
   </div>
 
-  <h2>Helper checklist: the four things that can go wrong</h2>
+  <h2 id="helper-checklist-the-four-things-that-can-go-wrong">Helper checklist: the four things that can go wrong</h2>
   <ul>
     <li><strong>The parent's Mac is asleep:</strong> <strong>Traversal cannot wake a sleeping Mac.</strong> Ask your parent to tap the spacebar or open the MacBook lid while you are on the phone; as soon as the Mac wakes and reconnects to Wi-Fi, Traversal connects automatically.</li>
     <li><strong>The Mac is shut down or stuck at FileVault login:</strong> Ask your parent to power it on and log into their desktop first.</li>
@@ -146,7 +162,7 @@
     <li><strong>You are on weak 1-bar cellular:</strong> Move near a window or Wi-Fi; Traversal automatically reconnects if cellular drops mid-fix.</li>
   </ul>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Can I help my parent with their Mac using only my iPhone?</h3>
     <p>Yes. Once Traversal Host and free Tailscale are set up on their Mac (macOS 14+) and paired to your iPhone, you can view and control their Mac from your iPhone over Wi-Fi or 5G whenever they need help.</p>
@@ -176,6 +192,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

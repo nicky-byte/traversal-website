@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,18 +100,30 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Control Mac from iPhone Duo</span></nav>
-  <h1>Control your Mac from an iPhone Duo with remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Control Mac from iPhone Duo</span></nav>
+    <h1>Control your Mac from an iPhone Duo with remote desktop</h1>
+    <p class="lede">On a folding <strong>iPhone Duo</strong>, Traversal: Remote Desktop adapts to both postures: <strong>folded</strong>, your Mac sits beside a side panel holding your Mac's Dock and app search; <strong>open</strong>, your Mac's real screen fills the full inner display at up to 120 frames a second with full 4:4:4 Sharp Text on your home network (4:2:0, up to 60 fps and at most 10 Mbps over Tailscale) plus the switchable full 6-row on-screen Mac keyboard.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>3 min read</span></p>
+  </header>
 
-  <p class="lede">On a folding <strong>iPhone Duo</strong>, Traversal: Remote Desktop adapts to both postures: <strong>folded</strong>, your Mac sits beside a side panel holding your Mac's Dock and app search; <strong>open</strong>, your Mac's real screen fills the full inner display at up to 120 frames a second with full 4:4:4 Sharp Text on your home network (4:2:0, up to 60 fps and at most 10 Mbps over Tailscale) plus the switchable full 6-row on-screen Mac keyboard.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#many-apps-now-ship-an-iphone-duo-layout">Many apps now ship an iPhone Duo layout</a>
+        <a href="#what-makes-traversal-stand-out-inside-the-duo-layout">What makes Traversal stand out inside the Duo layout</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>Many apps now ship an iPhone Duo layout</h2>
+    <article class="prose">
+  <h2 id="many-apps-now-ship-an-iphone-duo-layout">Many apps now ship an iPhone Duo layout</h2>
   <p>We do not pretend Traversal is the first or only app built for iPhone Duo, or the only app with a Duo laptop deck. By December 2026, at least eight established and indie remote desktop apps support iPhone Duo:</p>
   <ul>
     <li><strong>Screens 5 (iOS 5.10.8, shipped 2026-12-04):</strong> Adaptive Laptop Mode with a keyboard that doubles as a trackpad or splits into separate keyboard and trackpad zones (<a href="https://apps.apple.com/us/app/screens-5-vnc-remote-desktop/id1663047912" rel="noopener" aria-label="App Store listing for Screens 5">App Store</a>).</li>
@@ -119,7 +133,7 @@
     <li><strong>taco, Scry, Jump Desktop, DualMac, DuoVNC and Remote Duo:</strong> All offer Duo-aware modes (note that taco's footer link <code>taco.click/iphone-duo-laptop-mode</code> returned 404 on 2026-12-04, while its main <code>/iphone-duo</code> page describes its folded deck).</li>
   </ul>
 
-  <h2>What makes Traversal stand out inside the Duo layout</h2>
+  <h2 id="what-makes-traversal-stand-out-inside-the-duo-layout">What makes Traversal stand out inside the Duo layout</h2>
   <p>Because having a Duo layout is now table stakes, the choice comes down to <strong>what runs inside that screen</strong>:</p>
   <ul>
     <li><strong>Up to 120 frames a second and full 4:4:4 Sharp Text:</strong> Small Mac menus, code and dense UI elements stay sharp across the wide unfolded inner display instead of smearing under 4:2:0 compression. Neither Sill, taco, Scry nor OpenScreens claims a 4:4:4 chroma mode.</li>
@@ -133,7 +147,7 @@
     <p>Traversal controls Macs on macOS 14+ only (no Windows or Linux), requires Traversal Host on the Mac and Tailscale for away-from-home connections, has no free tier or free trial and cannot wake a sleeping Mac (Traversal Host creates a virtual display shaped to your device plus extra desktops, and file access works through the iPhone and iPad Files app).</p>
   </div>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>How does Traversal use the folding iPhone Duo screen?</h3>
     <p>Folded, Traversal places your Mac next to a dedicated side panel showing your Mac's Dock apps and app search. Open, your Mac's real screen fills the full inner display at up to 120 fps with 4:4:4 Sharp Text on your home network (4:2:0, up to 60 fps and at most 10 Mbps over Tailscale).</p>
@@ -161,6 +175,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

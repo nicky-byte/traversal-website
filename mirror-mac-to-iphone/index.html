@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mirror Mac to iPhone</span></nav>
-  <h1>Mirror your Mac to your iPhone with remote desktop control</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mirror Mac to iPhone</span></nav>
+    <h1>Mirror your Mac to your iPhone with remote desktop control</h1>
+    <p class="lede"><strong>Direction check: this page is Mac to iPhone</strong> (putting your Mac's screen onto your iPhone), the exact reverse of Apple's built-in iPhone Mirroring. Apple has no built-in way to mirror a Mac onto an iPhone. <strong>Traversal: Remote Desktop</strong> streams your Mac desktop to your iPhone on a virtual display shaped to your device (while your Mac's own screen mirrors it) and sends taps, Trackpad Mode clicks and full Mac keystrokes back, giving you interactive control at up to 120 fps and full 4:4:4 colour on your home network (4:2:0, up to 60 fps and at most 10 Mbps over Tailscale) plus Mac sound.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>4 min read</span></p>
+  </header>
 
-  <p class="lede"><strong>Direction check: this page is Mac to iPhone</strong> (putting your Mac's screen onto your iPhone), the exact reverse of Apple's built-in iPhone Mirroring. Apple has no built-in way to mirror a Mac onto an iPhone. <strong>Traversal: Remote Desktop</strong> streams your Mac desktop to your iPhone on a virtual display shaped to your device (while your Mac's own screen mirrors it) and sends taps, Trackpad Mode clicks and full Mac keystrokes back, giving you interactive control at up to 120 fps and full 4:4:4 colour on your home network (4:2:0, up to 60 fps and at most 10 Mbps over Tailscale) plus Mac sound.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#table-1">Apple direction table: which feature goes which way</a>
+        <a href="#table-2">Published specs compared: Traversal vs Poket PC</a>
+        <a href="#why-4-4-4-matters-when-mirroring-a-mac-to-a-small-ipho">Why 4:4:4 matters when mirroring a Mac to a small iPhone screen</a>
+        <a href="#limits-of-mirroring-with-traversal">Limits of mirroring with Traversal</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="table-1">Apple direction table: which feature goes which way</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -201,16 +217,16 @@
   </div>
   <p class="verified">Checked 2026-12-04. The <a href="/mac-remote-desktop-latency/">Traversal simulator test</a> excludes network delay and the time it takes the phone’s display to show each frame.</p>
 
-  <h2>Why 4:4:4 matters when mirroring a Mac to a small iPhone screen</h2>
+  <h2 id="why-4-4-4-matters-when-mirroring-a-mac-to-a-small-ipho">Why 4:4:4 matters when mirroring a Mac to a small iPhone screen</h2>
   <p>Standard 4:2:0 video codecs keep brightness sharp while discarding 75% of colour resolution, turning small coloured Mac text and thin UI borders muddy. Traversal's Sharp Text sends full 4:4:4 colour so small fonts stay readable when you zoom into your mirrored Mac desktop. Try our <a href="/problems/blurry-text-remote-desktop/">15-second 4:4:4 test card</a> to verify on your own screen.</p>
 
-  <h2>Limits of mirroring with Traversal</h2>
+  <h2 id="limits-of-mirroring-with-traversal">Limits of mirroring with Traversal</h2>
   <div class="limits-box">
     <p class="box-title">Device-shaped virtual display, not a Sidecar-style extra monitor beside your Mac</p>
     <p>Traversal Host creates its own virtual display shaped to your iPhone or iPad (plus extra desktops you switch between in the stream), while the Mac's own screen mirrors that display. It does not turn your iPhone into an extra monitor beside your Mac while you keep working on the Mac itself. Traversal also has no wake feature, supports Mac hosts (macOS 14+) only (file access works through the iPhone and iPad Files app), and costs $7.99/month or $39.99 once (no free tier or free trial; Mac helper is free). If you meant the opposite direction (viewing your iPhone on your Mac), see Apple's official guide at <a href="https://support.apple.com/en-us/120421" rel="noopener">support.apple.com/en-us/120421</a>.</p>
   </div>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Can I view and control my MacBook from my iPhone?</h3>
     <p>Yes. Install Traversal Host on your MacBook (macOS 14+), pair with the PIN on your iPhone, and you see and control your MacBook's live screen over home Wi-Fi or anywhere with Tailscale.</p>
@@ -240,6 +256,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

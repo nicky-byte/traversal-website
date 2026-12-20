@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,18 +100,32 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/problems/">Problems</a> <span aria-hidden="true">/</span> <span aria-current="page">Blurry text</span></nav>
-  <h1>Remote desktop blurry text on a Mac: the real cause</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/problems/">Problems</a> <span aria-hidden="true">/</span> <span aria-current="page">Blurry text</span></nav>
+    <h1>Remote desktop blurry text on a Mac: the real cause</h1>
+    <p class="lede">Small menu labels, code editors, spreadsheets and thin coloured lines turn fuzzy, grey or fringed in most remote desktop apps even on fast home Wi-Fi. Changing resolution rarely fixes it because the primary culprit is <strong>4:2:0 chroma subsampling</strong> inside the video encoder, not your internet speed.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>5 min read</span></p>
+  </header>
 
-  <p class="lede">Small menu labels, code editors, spreadsheets and thin coloured lines turn fuzzy, grey or fringed in most remote desktop apps even on fast home Wi-Fi. Changing resolution rarely fixes it because the primary culprit is <strong>4:2:0 chroma subsampling</strong> inside the video encoder, not your internet speed.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#the-15-second-blurry-text-test-card">The 15-second blurry text test card</a>
+        <a href="#chroma-subsampling-explained-without-maths-4-4-4-vs-4">Chroma subsampling explained without maths (4:4:4 vs 4:2:0)</a>
+        <a href="#the-other-four-causes-of-blurry-or-low-resolution-remo">The other four causes of blurry or low-resolution remote desktop</a>
+        <a href="#what-traversal-does-about-blurry-text-and-what-it-does">What Traversal does about blurry text (and what it does not)</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>The 15-second blurry text test card</h2>
+    <article class="prose">
+  <h2 id="the-15-second-blurry-text-test-card">The 15-second blurry text test card</h2>
   <p>You do not have to guess whether your current remote desktop app is blurring text with 4:2:0 compression or simply downscaling your Retina screen. Open <strong>this exact page on your Mac</strong>, then look at the black box below <strong>through your remote desktop app on your iPhone or iPad</strong> at 100% zoom:</p>
 
   <div class="test-card" aria-label="15-second 4:4:4 chroma subsampling and scaling test card">
@@ -126,12 +142,12 @@
     <li><strong>If everything turns blocky only while scrolling or moving windows:</strong> your connection or bitrate ceiling is starving the encoder.</li>
   </ul>
 
-  <h2>Chroma subsampling explained without maths (4:4:4 vs 4:2:0)</h2>
+  <h2 id="chroma-subsampling-explained-without-maths-4-4-4-vs-4">Chroma subsampling explained without maths (4:4:4 vs 4:2:0)</h2>
   <p>Video codecs such as H.264 and HEVC were invented for movies and television, where human eyes notice brightness (luma) far more than colour (chroma). To cut bandwidth in half, standard <strong>4:2:0 video</strong> keeps full sharpness for brightness but throws away <strong>75% of the colour detail</strong>, averaging colour across every 2x2 block of four pixels.</p>
   <p>In a movie, nobody notices. On a Mac screen, crisp 1-pixel-wide syntax highlighting, red notification badges, blue hyperlinks and subpixel-antialiased text rely on sharp colour transitions between adjacent pixels. Averaging colour across four pixels smears red-on-black and blue-on-black text into illegible mush.</p>
   <p><strong>Full 4:4:4 colour</strong> keeps one full colour sample for every single pixel, matching the brightness grid 1-to-1. Thin coloured text and 1px interface borders survive intact. Read our feature page on <a href="/features/sharp-text/">Sharp Text (4:4:4) and 120Hz remote desktop</a> for the technical detail.</p>
 
-  <h2>The other four causes of blurry or low-resolution remote desktop</h2>
+  <h2 id="the-other-four-causes-of-blurry-or-low-resolution-remo">The other four causes of blurry or low-resolution remote desktop</h2>
   <ol>
     <li><strong>Retina scaling and low-resolution caps:</strong> A 5K iMac or Retina MacBook Pro renders at 2x HiDPI. If a remote app caps its stream at 1080p or 1600px on the long edge (as some lightweight apps do), fine Mac UI text is blurred before compression even begins.</li>
     <li><strong>Non-integer zoom on an iPhone screen:</strong> Squeezing a 2560x1440 Mac display onto a 390pt-wide iPhone screen without zooming forces tiny text below one physical pixel. Pinch to zoom in to 1:1 when reading dense code or spreadsheets.</li>
@@ -139,11 +155,11 @@
     <li><strong>Congested 2.4 GHz Wi-Fi or throttled cellular:</strong> When packet loss spikes, encoders drop bitrate automatically, softening every frame until the network stabilises. See <a href="/remote-desktop-lag-on-wifi/">fixing remote desktop lag on Wi-Fi</a>.</li>
   </ol>
 
-  <h2>What Traversal does about blurry text (and what it does not)</h2>
+  <h2 id="what-traversal-does-about-blurry-text-and-what-it-does">What Traversal does about blurry text (and what it does not)</h2>
   <p>Traversal includes <strong>Sharp Text (full 4:4:4 colour)</strong> alongside up to 120 frames a second on devices that support it, attacking the real cause of coloured text smear directly. We are not the only app claiming 4:4:4: Jump Desktop, RustDesk, Apple's own High Performance Screen Sharing (Mac to Mac), Moonlight and Remio (where hardware supports it) also claim 4:4:4, while Splashtop and Parsec put 4:4:4 on paid tiers. Sill, taco, Scry, Porthole, Poket PC and OpenScreens do not claim a 4:4:4 chroma mode on their pages.</p>
   <p><strong>What 4:4:4 cannot fix:</strong> full 4:4:4 needs more bandwidth (Traversal gives a 4:4:4 stream 1.5 times the bitrate of 4:2:0), so Traversal uses Sharp Text (4:4:4) and up to 120 frames a second on your home network only. Away from home over Tailscale the stream switches to standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps, and on weak signal, high packet loss or carrier throttling it will still soften or drop frames until you reach stronger 5G or 5 GHz Wi-Fi. See our <a href="/remote-desktop-for-designers-mac/">measured Apple M4 Max 4:4:4 vs 4:2:0 encoder test</a> for PSNR numbers and 8x zooms.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Why is red or blue text especially blurry over remote desktop?</h3>
     <p>Because standard 4:2:0 video compression keeps full brightness resolution (so white-on-black text looks okay) while discarding 75% of colour resolution, smearing thin coloured text and 1px coloured lines.</p>
@@ -174,6 +190,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

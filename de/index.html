@@ -74,8 +74,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
 <header class="top-nav" id="header">
@@ -92,22 +94,34 @@
       <a href="/guides/">English</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Laden</a>
+    <a class="nav-download" href="/download/#notify">Start vormerken</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">Deutsch</span></nav>
-  <h1>Traversal: Mac Remote Desktop und Fernzugriff auf Deutsch</h1>
-  <p class="meta-line"><span>Von <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Aktualisiert <time datetime="2026-12-18">18. Dez. 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">Deutsch</span></nav>
+    <h1>Traversal: Mac Remote Desktop und Fernzugriff auf Deutsch</h1>
+    <p class="lede">Hier finden Sie deutschsprachige Anleitungen für den Fernzugriff auf Ihren Mac (macOS 14 oder neuer) vom iPhone und iPad aus: direkt im heimischen WLAN oder unterwegs über Tailscale. Ein Traversal-Konto ist nicht erforderlich.</p>
+    <p class="meta-line"><span>Von <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Aktualisiert <time datetime="2026-12-18">18. Dez. 2026</time></span><span>3 Min. Lesezeit</span></p>
+  </header>
 
-  <p class="lede">Hier finden Sie deutschsprachige Anleitungen für den Fernzugriff auf Ihren Mac (macOS 14 oder neuer) vom iPhone und iPad aus: direkt im heimischen WLAN oder unterwegs über Tailscale. Ein Traversal-Konto ist nicht erforderlich.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="Auf dieser Seite">
+      <details>
+        <summary>Auf dieser Seite</summary>
+        <a href="#anleitungen-fur-mac-remote-desktop-auf-deutsch">Anleitungen für Mac Remote Desktop auf Deutsch</a>
+        <a href="#was-traversal-heute-bietet-und-wo-die-grenzen-liegen">Was Traversal heute bietet und wo die Grenzen liegen</a>
+        <a href="#haufig-gestellte-fragen">Häufig gestellte Fragen</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <div class="box">
     <p><strong>Kurzüberblick:</strong> Traversal: Remote Desktop verbindet iPhone, iPad oder iPhone Duo mit Ihrem Mac (Apple Silicon oder Intel, macOS 14 Sonoma oder neuer). In den USA sind für die App <strong>7,99 $ pro Monat oder 39,99 $ einmalig</strong> geplant (kein kostenloser Tarif, keine Testversion; Traversal Host für den Mac ist kostenlos; Erstattungsrichtlinien im App Store liegen bei Apple). Im heimischen WLAN überträgt Traversal bis zu 120 fps und Sharp Text mit vollem 4:4:4-Farbsampling; unterwegs über Tailscale nutzt der Stream Standard-4:2:0-Farben bei bis zu 60 fps und maximal 10 Mbit/s.</p>
   </div>
 
-  <h2>Anleitungen für Mac Remote Desktop auf Deutsch</h2>
+  <h2 id="anleitungen-fur-mac-remote-desktop-auf-deutsch">Anleitungen für Mac Remote Desktop auf Deutsch</h2>
   <div class="card-grid">
     <a class="card" href="/de/remote-desktop-ohne-anmeldung/">
       <h3>Remote Desktop ohne Anmeldung für Mac</h3>
@@ -123,7 +137,7 @@
     </a>
   </div>
 
-  <h2>Was Traversal heute bietet und wo die Grenzen liegen</h2>
+  <h2 id="was-traversal-heute-bietet-und-wo-die-grenzen-liegen">Was Traversal heute bietet und wo die Grenzen liegen</h2>
   <ul>
     <li><strong>Virtuelles Display und zusätzliche Schreibtische:</strong> Traversal Host erstellt ein eigenes virtuelles Display, das genau an Ihr iPhone oder iPad angepasst ist. Menüleiste, Dock und Fenster passen auf Ihren Bildschirm, und ein Mac mini ohne Monitor benötigt keinen HDMI-Dummy-Stecker. Während der Sitzung spiegelt der eigene Bildschirm des Mac diese Anzeige. Über „Schreibtisch hinzufügen“ (Add Desktop) legen Sie weitere Schreibtische an und wechseln direkt im Stream dazwischen.</li>
     <li><strong>Ihr Mac in der Dateien-App:</strong> Traversal bindet den gekoppelten Mac als iOS-Dateianbieter in die iPhone- und iPad-Dateien-App ein. Benutzerordner, Macintosh HD und angeschlossene Laufwerke erscheinen dort, sodass Sie Dateien öffnen, sichern oder verschieben können, ohne einen Stream zu starten.</li>
@@ -131,7 +145,7 @@
     <li><strong>Klare Grenzen:</strong> Traversal steuert keine Windows- oder Linux-Rechner, bietet keine Android- oder Browser-App, unterstützt keinen Apple Pencil, kann keinen ruhenden Mac aufwecken und erweitert den Mac nicht als Sidecar-artigen Zweitbildschirm, während Sie am eigenen Mac-Bildschirm weiterarbeiten.</li>
   </ul>
 
-  <h2>Häufig gestellte Fragen</h2>
+  <h2 id="haufig-gestellte-fragen">Häufig gestellte Fragen</h2>
   <section class="qa">
     <h3>Hat Traversal einen kostenlosen Tarif oder eine Testversion?</h3>
     <p>Nein. Für Traversal sind in den USA 7,99 $ pro Monat oder 39,99 $ einmalig geplant, ohne kostenlosen Tarif und ohne Testversion. Die Mac-Begleit-App Traversal Host für macOS 14 oder neuer ist kostenlos, und für Erstattungen gelten die Richtlinien von Apple. Wenn Sie zuerst eine kostenlose Lösung ausprobieren möchten, prüfen Sie Sill, Ferry Remote Desktop oder Remio Free.</p>
@@ -160,6 +174,8 @@
       <a href="/compare/">Mac-Apps vergleichen</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

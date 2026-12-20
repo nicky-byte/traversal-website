@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,18 +100,33 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ipad/">iPad remote desktop</a> <span aria-hidden="true">/</span> <span aria-current="page">iPad remote desktop to Mac</span></nav>
-  <h1>How do I set up remote desktop on my iPad for a Mac?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ipad/">iPad remote desktop</a> <span aria-hidden="true">/</span> <span aria-current="page">iPad remote desktop to Mac</span></nav>
+    <h1>How do I set up remote desktop on my iPad for a Mac?</h1>
+    <p class="lede">For remote access, leave the Mac awake, connect from the iPad on home Wi-Fi, then repeat the test on another network. Start with the Mac in front of you so you can approve permissions and see what happens if the connection fails.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>5 min read</span></p>
+  </header>
 
-  <p class="lede">For remote access, leave the Mac awake, connect from the iPad on home Wi-Fi, then repeat the test on another network. Start with the Mac in front of you so you can approve permissions and see what happens if the connection fails.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#choose-how-to-connect">Choose how to connect</a>
+        <a href="#set-up-traversal-host-on-your-mac">Set up Traversal Host on your Mac</a>
+        <a href="#using-a-magic-keyboard-mouse-and-shortcuts-on-ipados">Using a Magic Keyboard, mouse and shortcuts on iPadOS</a>
+        <a href="#home-wi-fi-vs-away-from-home-over-tailscale">Home Wi-Fi vs away from home over Tailscale</a>
+        <a href="#table-1">iPad-to-Mac remote desktop apps compared (checked 2026-12-04)</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
-  <h2>Choose how to connect</h2>
+    <article class="prose">
+  <h2 id="choose-how-to-connect">Choose how to connect</h2>
   <p>If you can’t install a helper on the Mac, <a href="/ipad/as-remote-control-for-mac/#desktop">use the Screen Sharing service built into macOS</a>. A helper such as Traversal Host has its own permission and pairing steps. The Traversal mobile app is <a href="/download/#ios">coming soon</a>.</p>
   <ul>
     <li><strong>Sidecar:</strong> Turns a nearby iPad into an extended second monitor for your Mac. Works only near the Mac and cannot be used from a hotel or coffee shop.</li>
@@ -117,7 +134,7 @@
     <li><strong>Remote desktop:</strong> Streams your Mac's real desktop onto your iPad over home Wi-Fi or over the internet, letting you run full macOS apps (Xcode, Final Cut Pro, desktop browsers, Terminal) on the iPad screen.</li>
   </ul>
 
-  <h2>Set up Traversal Host on your Mac</h2>
+  <h2 id="set-up-traversal-host-on-your-mac">Set up Traversal Host on your Mac</h2>
   <p>Keep the Mac unlocked while you do the following.</p>
   <ol>
     <li><strong>Check macOS version:</strong> Traversal Host requires <strong>macOS 14 Sonoma or later</strong> (Apple Silicon or Intel). Apps like taco require macOS 26.</li>
@@ -127,10 +144,10 @@
     <li><strong>Pair your iPad by PIN:</strong> Open Traversal: Remote Desktop on your iPad on the same Wi-Fi, tap your Mac and type the PIN shown on screen.</li>
   </ol>
 
-  <h2>Using a Magic Keyboard, mouse and shortcuts on iPadOS</h2>
+  <h2 id="using-a-magic-keyboard-mouse-and-shortcuts-on-ipados">Using a Magic Keyboard, mouse and shortcuts on iPadOS</h2>
   <p>With a hardware keyboard attached to your iPad, Traversal sends real Mac shortcuts (Command, Option, Control, Shift, Esc and F1 to F12) to macOS. For touch-only sessions, Traversal includes Trackpad Mode (relative cursor, tap to click, two-finger scroll and right click) alongside direct touch and an on-screen Mac keyboard. Note that Traversal does not support Apple Pencil input; if you need Apple Pencil pressure or hover, look at Sill, Remio, Mirage or Astropad.</p>
 
-  <h2>Home Wi-Fi vs away from home over Tailscale</h2>
+  <h2 id="home-wi-fi-vs-away-from-home-over-tailscale">Home Wi-Fi vs away from home over Tailscale</h2>
   <p>On your home network, Traversal streams directly over local Wi-Fi at up to 120 frames a second with optional 4:4:4 Sharp Text (which uses 1.5x the bitrate of standard 4:2:0 to keep small UI text and code crisp). Away from home, Traversal connects over your own free <a href="/tailscale-mac-and-iphone-setup/">Tailscale</a> tailnet and Tailscale can relay encrypted traffic. Those sessions run at up to 60 fps, 10 Mbps and standard 4:2:0 colour.</p>
 
   <h2 id="table-1">iPad-to-Mac remote desktop apps compared (checked 2026-12-04)</h2>
@@ -209,7 +226,7 @@
     <li>Screens 5 pricing and v5.10 notes: <a href="https://support.edovia.com/en/screens-5/faq/s5-pricing">support.edovia.com/en/screens-5/faq/s5-pricing</a> and <a href="https://help.edovia.com/en/screens-5/faq/release-notes">help.edovia.com/en/screens-5/faq/release-notes</a> (checked 2026-12-04)</li>
   </ol>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Does iPad remote desktop work without being on the same Wi-Fi as my Mac?</h3>
     <p>Yes. With Traversal, Sill or OpenScreens, install free Tailscale on both your Mac and iPad to connect over cellular or away-from-home Wi-Fi with no port forwarding. Jump Desktop, Screens 5, Remio, taco and Scry also offer built-in internet relays.</p>
@@ -241,6 +258,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">
