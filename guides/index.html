@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mac remote desktop guides across 17 topics | December 2026</title>
 <meta name="author" content="Calotă Cristiana">
-<meta name="description" content="Every Mac remote desktop guide on Traversal: setup, comparisons, one-time pricing, Tailscale, troubleshooting, Apple tools and daily workflows.">
+<meta name="description" content="Set up remote access to your Mac, find a file from your iPhone, or fix a connection. Browse illustrated tutorials, short videos and app comparisons.">
 <link rel="canonical" href="https://usetraversal.app/guides/">
 <link rel="alternate" hreflang="en" href="https://usetraversal.app/guides/">
 <link rel="alternate" hreflang="es" href="https://usetraversal.app/es/">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
 <meta property="og:title" content="Mac remote desktop guides across 17 topics | December 2026">
-<meta property="og:description" content="Every Mac remote desktop guide on Traversal: setup, comparisons, one-time pricing, Tailscale, troubleshooting, Apple tools and daily workflows.">
+<meta property="og:description" content="Set up remote access to your Mac, find a file from your iPhone, or fix a connection. Browse illustrated tutorials, short videos and app comparisons.">
 <meta property="og:url" content="https://usetraversal.app/guides/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,26 +26,8 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/v5d/site.css?v=6">
-<style>
-  #main [hidden] { display: none; }
-  .guide-search { margin: 24px 0 0; }
-  .guide-search label { display: block; font-weight: 600; }
-  .guide-search input {
-    display: block;
-    width: 100%;
-    margin: 6px 0;
-    padding: 12px 14px;
-    border: 1px solid #838c98;
-    border-radius: 9px;
-    font: inherit;
-    font-size: 1.0625rem;
-    background: white;
-    color: var(--ink);
-  }
-  .guide-search input::placeholder { color: #606976; }
-  .guide-search input:focus { outline: 2px solid var(--reading-link); outline-offset: 2px; }
-  .guide-search output { color: var(--ink-soft); font-size: .9375rem; }
-</style>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,9 +52,9 @@
     {
       "@type": "CollectionPage",
       "name": "Mac remote desktop guides for iPhone and iPad",
-      "description": "Every Mac remote desktop guide on Traversal: setup, comparisons, one-time pricing, Tailscale, troubleshooting, Apple tools and daily workflows.",
+      "description": "Set up remote access to your Mac, find a file from your iPhone, or fix a connection. Browse illustrated tutorials, short videos and app comparisons.",
       "url": "https://usetraversal.app/guides/",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "publisher": {
         "@type": "Organization",
         "@id": "https://usetraversal.app/#org",
@@ -95,7 +77,7 @@
 }
 </script>
 </head>
-<body class="article-page">
+<body class="article-page library">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -112,22 +94,53 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">Guides</span></nav>
-  <h1>Mac remote desktop guides for iPhone and iPad</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
-
-  <p class="lede">Start with the <a href="/control-mac-from-iphone/">iPhone</a> or <a href="/control-mac-from-ipad/">iPad</a> guide. If you already have a connection, jump to <a href="#troubleshooting">troubleshooting</a> or <a href="#controls">controls and features</a>.</p>
-  <div class="guide-search" role="search" hidden>
-    <label for="filter">Search guides</label>
-    <input id="filter" type="search" placeholder="Try Mac mini or Tailscale" autocomplete="off" spellcheck="false">
-    <output for="filter" aria-live="polite"></output>
+  <nav class="crumbs visually-hidden" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">Guides</span></nav>
+  <div class="shelf-head">
+    <div>
+      <h1>Guides</h1>
+      <p>Use your Mac from an iPhone or iPad.</p>
+    </div>
+    <div class="guide-search" role="search" hidden>
+      <label for="filter" class="visually-hidden">Search guides</label>
+      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="filter" type="search" placeholder="Search guides" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
   </div>
-  <details class="contents" open>
+  <output for="filter" aria-live="polite"></output>
+
+  <div class="highlights">
+    <a class="spotlight" href="/getting-started/">
+      <img class="cover-icon" src="/assets/icon.png" width="52" height="52" alt="">
+      <h2>Getting started with Traversal</h2>
+      <span class="read-guide">Read the guide <span aria-hidden="true">→</span></span>
+      <img class="cover-phone" src="/assets/media/guides/traversal-iphone-home-connected.jpg" width="720" height="1048" alt="">
+    </a>
+    <a class="short-film" href="/guides/external-drive-on-iphone/">
+      <span class="film-still"><img src="/assets/v5d/moments/m1-cafe.webp" alt="" width="600" height="750"></span>
+      <div>
+        <span class="film-label">Video guide · 0:16</span>
+        <h2>Find a file on a drive plugged into your Mac</h2>
+        <p>Browse the drive in Files on your iPhone.</p>
+      </div>
+    </a>
+    <a class="short-film" href="/mac-dock-on-iphone/">
+      <span class="film-still"><img src="/assets/v5d/moments/m4-street.webp" alt="" width="600" height="750"></span>
+      <div>
+        <span class="film-label">Video guide · 0:15</span>
+        <h2>Pick the right Mac window from your iPhone</h2>
+        <p>Hold an app in the Dock to see its windows.</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="catalog">
+  <details class="contents">
     <summary>Browse by topic</summary>
     <nav aria-label="Browse by topic">
       <ul>
@@ -152,6 +165,7 @@
     </nav>
   </details>
 
+  <div class="shelves">
   <h2 id="start">Start here</h2>
   <div class="card-grid">
     <a class="card" href="/control-mac-from-iphone/">
@@ -161,6 +175,14 @@
     <a class="card" href="/control-mac-from-ipad/">
       <h3>Control a Mac from an iPad</h3>
       <p>Choose between Sidecar, Universal Control and remote desktop, then set up a keyboard and mouse.</p>
+    </a>
+    <a class="card" href="/getting-started/">
+      <h3>Getting started with Traversal</h3>
+      <p>Pair your first Mac and check that you can click from your phone.</p>
+    </a>
+    <a class="card" href="/access-mac-remotely/">
+      <h3>How to access your Mac from anywhere</h3>
+      <p>Choose a connection and test it over cellular before leaving home.</p>
     </a>
     <a class="card" href="/remote-desktop-for-mac/">
       <h3>Remote desktop for Mac</h3>
@@ -172,7 +194,7 @@
     </a>
     <a class="card" href="/alternatives/">
       <h3>Mac remote desktop alternatives</h3>
-      <p>Find an alternative to your current app, including Jump Desktop, Screens 5 and TeamViewer.</p>
+      <p>Find your current app, from Jump Desktop to TeamViewer, and see what you’d gain or lose by switching.</p>
     </a>
     <a class="card" href="/problems/">
       <h3>Mac remote desktop troubleshooting</h3>
@@ -188,7 +210,7 @@
     </a>
     <a class="card" href="/chrome-remote-desktop-on-iphone/computer-offline/">
       <h3>Why is my computer offline in Chrome Remote Desktop on iPhone?</h3>
-      <p>Check the computer’s power, account, remote access settings and network.</p>
+      <p>Check which Google account you’re using and whether the computer is awake and set up for remote access.</p>
     </a>
     <a class="card" href="/ipad/mac-mini-remote-access/first-setup/">
       <h3>Can I set up a new Mac mini with only an iPad?</h3>
@@ -204,7 +226,7 @@
     </a>
     <a class="card" href="/tailscale-mac-and-iphone-setup/exit-node/">
       <h3>Do I need a Tailscale exit node to reach my Mac from an iPhone?</h3>
-      <p>Use the Mac’s Tailscale address when both devices are on your private network.</p>
+      <p>No. Try your Mac’s Tailscale address first, then check the connection over cellular.</p>
     </a>
     <a class="card" href="/remote-desktop-data-usage/1gb-on-iphone/">
       <h3>How long will 1 GB last for remote desktop on an iPhone?</h3>
@@ -216,7 +238,7 @@
     </a>
     <a class="card" href="/remote-desktop-data-usage/5-mbps-upload/">
       <h3>Is 5 Mbps upload enough for remote desktop from a Mac?</h3>
-      <p>Typing fit comfortably in our test. Video exceeded the upload limit.</p>
+      <p>In our test, typing stayed under 5 Mbps. Video needed more bandwidth.</p>
     </a>
     <a class="card" href="/blog/remote-desktop-microphone-mac/">
       <h3>Can you use your iPhone as a microphone for a remote Mac?</h3>
@@ -232,27 +254,27 @@
     </a>
     <a class="card" href="/remote-desktop-one-time-purchase/">
       <h3>Remote desktop one-time purchase</h3>
-      <p>Compare one-time prices, trial periods and which apps charge separately for the Mac client.</p>
+      <p>Compare one-time prices and trial periods. Check whether you’ll also need to pay for a Mac app.</p>
     </a>
     <a class="card" href="/remote-desktop-no-subscription/">
       <h3>Remote desktop with no subscription</h3>
-      <p>Separating free tools from one-time paid licences, with 3-year cost totals and real trade-offs.</p>
+      <p>See what you’d spend over three years if you used a free app, paid once or subscribed only when travelling.</p>
     </a>
     <a class="card" href="/remote-desktop-lifetime-license/">
       <h3>Remote desktop lifetime licence</h3>
-      <p>What happens to a lifetime purchase if you switch devices or the app stops receiving updates.</p>
+      <p>Find out how to restore a purchase on a new device and what happens if updates stop.</p>
     </a>
     <a class="card" href="/iphone-remote-desktop-app/">
       <h3>Best remote desktop app for iPhone</h3>
-      <p>Sorted by host OS first (Mac vs Windows), with prices, limits and why Windows App cannot reach a Mac.</p>
+      <p>Check which apps can reach your Mac or Windows PC and try a connection on a small screen before paying.</p>
     </a>
     <a class="card" href="/best-remote-desktop-app-for-ipad/">
       <h3>Best remote desktop app for iPad (Mac host)</h3>
-      <p>Three-year costs, Mac host setup friction, hardware keyboard support and what each app cannot do.</p>
+      <p>Find out which apps need software on your Mac, how they handle a keyboard and what three years cost.</p>
     </a>
     <a class="card" href="/mac-remote-desktop-app/">
       <h3>Mac remote desktop apps: 3 jobs compared</h3>
-      <p>Reaching Windows from Mac, managing Macs from Mac, or reaching a Mac from iPhone and iPad.</p>
+      <p>Choose an app to reach a Windows PC from a Mac, manage other Macs or connect from your phone.</p>
     </a>
   </div>
 
@@ -260,47 +282,47 @@
   <div class="card-grid">
     <a class="card" href="/discontinued-mac-remote-desktop-apps/">
       <h3>Discontinued Mac remote desktop apps</h3>
-      <p>Back to My Mac, Parallels Access, Remotix, the Chrome Remote Desktop iPhone app and more: dates, official notices and current options.</p>
+      <p>What happened to Back to My Mac, Parallels Access and Remotix? Find the shutdown dates and replacement options.</p>
     </a>
     <a class="card" href="/jump-desktop-alternative/">
       <h3>Jump Desktop alternative for Mac</h3>
-      <p>Fluid 480 fps, post-quantum key exchange (Mac, Windows, iPhone and iPad) and cross-platform reach vs Traversal's Mac focus and lack of an app vendor relay.</p>
+      <p>See when Jump Desktop’s Fluid protocol and Windows support matter, and what you can use for free on a Mac.</p>
     </a>
     <a class="card" href="/screens-5-alternative/">
       <h3>Screens 5 alternative for Mac</h3>
-      <p>Compare three US price plans, check Mac audio support and explore alternatives.</p>
+      <p>Compare three US price plans and check whether your Mac supports sound and a private display.</p>
     </a>
     <a class="card" href="/scry-alternative/">
       <h3>Scry alternative for Mac</h3>
-      <p>Cross-platform browser viewer and mandatory accounts vs Traversal ($39.99 once, no account, home 4:4:4 colour). </p>
+      <p>Weigh the convenience of opening your desktop in a browser against the cost of a Scry account.</p>
     </a>
     <a class="card" href="/vs/taco/">
       <h3>Traversal vs taco</h3>
-      <p>macOS 14+ and Tailscale vs macOS 26, built-in Cloudflare fallback and wake. </p>
+      <p>Check whether your Mac can use taco’s remote wake and how each app connects away from home.</p>
     </a>
     <a class="card" href="/traversal-vs-macky/">
       <h3>Traversal vs Macky</h3>
-      <p>Full Mac remote desktop screen vs terminal-first coding-agent client, with links to the product documentation.</p>
+      <p>Decide whether you need a mobile terminal for Claude Code or Codex, or a view of your whole Mac desktop.</p>
     </a>
     <a class="card" href="/vs/mighty-mouse/">
       <h3>Traversal vs MightyMouse</h3>
-      <p>Native iOS remote desktop app vs browser screen stream inside a dictation and AI agent workspace.</p>
+      <p>See how MightyMouse handles dictation and coding agents, and when you might want a dedicated desktop app.</p>
     </a>
     <a class="card" href="/alternatives/splashtop/">
       <h3>Splashtop alternative for Mac and iPhone</h3>
-      <p>For one Mac and one iPhone, conceding IT fleets and Windows support up front.</p>
+      <p>Compare costs for one Mac and one iPhone, and see when it makes sense to keep Splashtop for a team.</p>
     </a>
     <a class="card" href="/alternatives/apple-screen-sharing/">
       <h3>Apple Screen Sharing alternative</h3>
-      <p>Built-in VNC limits, screen sharing password behaviour, audio gaps and iPhone clients.</p>
+      <p>Find out when to use a VNC password or your Mac login, and which iPhone apps can play Mac audio.</p>
     </a>
     <a class="card" href="/alternatives/teamviewer/">
       <h3>TeamViewer alternative for Mac</h3>
-      <p>Personal Mac access without commercial-use flags, annual auto-renewals or mandatory accounts.</p>
+      <p>Check the limits on personal use and compare ways to reach your Mac without a TeamViewer account.</p>
     </a>
     <a class="card" href="/alternatives/sidecar/">
       <h3>Sidecar alternative for iPad</h3>
-      <p>Extended nearby display vs controlling your Mac from anywhere over Wi-Fi or Tailscale.</p>
+      <p>Choose an app to extend your display at your desk or reach your Mac over Tailscale when you’re away.</p>
     </a>
     <a class="card" href="/chrome-remote-desktop-on-iphone/">
       <h3>Chrome Remote Desktop on iPhone</h3>
@@ -316,35 +338,35 @@
     </a>
     <a class="card" href="/macbook-lid-closed-remote-desktop/">
       <h3>Use a MacBook with the lid closed</h3>
-      <p>Clamshell mode rules: power adapter plus external display, and why Traversal cannot wake a sleeping Mac.</p>
+      <p>Check what you need for clamshell mode and what happens when you unplug the external display.</p>
     </a>
     <a class="card" href="/control-mac-from-iphone-duo/">
       <h3>Control your Mac from iPhone Duo</h3>
-      <p>Folded Dock/search panel and unfolded full screen, 120 fps and 4:4:4 against Screens 5.10.8, OpenScreens and Remio.</p>
+      <p>Find the Dock and app search on the cover screen and see what changes when you unfold the phone.</p>
     </a>
     <a class="card" href="/mac-mini-remote-desktop/">
       <h3>Mac mini remote desktop</h3>
-      <p>Always-on Mac mini setup, power settings, permissions and Tailscale access.</p>
+      <p>Set up your Mac mini for remote access and check that you can reconnect after a restart or macOS update.</p>
     </a>
     <a class="card" href="/headless-mac/">
       <h3>Run a Mac headless</h3>
-      <p>Headless Mac setup, Screen Recording without a monitor, Energy Saver and FileVault.</p>
+      <p>Before you unplug the monitor, test Screen Recording, sleep settings and a restart with FileVault.</p>
     </a>
     <a class="card" href="/mac-mini-ai-agent-server/">
       <h3>Mac mini AI agent server from iPhone</h3>
-      <p>Reaching an always-on Mac mini running local tools or coding agents when a window needs human input.</p>
+      <p>Check a Claude Code or Codex session over SSH and decide when you need to see the Mac mini’s desktop.</p>
     </a>
     <a class="card" href="/remote-desktop-for-mac-studio/">
       <h3>Remote desktop for Mac Studio</h3>
-      <p>Ethernet stability, Energy Saver settings, headless caveats and macOS 14+ compatibility.</p>
+      <p>Set up Ethernet and Energy Saver for long jobs, with or without a Studio Display attached.</p>
     </a>
     <a class="card" href="/macos-version-and-mac-requirements/">
       <h3>Which Macs and macOS versions work</h3>
-      <p>macOS 14 Sonoma+ requirement, Apple silicon and Intel Macs, and how macOS 26-only rivals compare.</p>
+      <p>Check your macOS version and see which apps work on Intel Macs and Apple silicon.</p>
     </a>
     <a class="card" href="/several-macs-one-app/">
       <h3>Several Macs in one app</h3>
-      <p>Pairing and swiping between multiple Macs on Home, clearly separated from multi-monitor streaming.</p>
+      <p>Swipe between paired Macs on Home and troubleshoot a missing Mac without removing the others.</p>
     </a>
   </div>
 
@@ -352,23 +374,23 @@
   <div class="card-grid">
     <a class="card" href="/remote-desktop-over-tailscale/">
       <h3>Remote desktop over Tailscale</h3>
-      <p>Mac-specific Tailscale walkthrough, CGNAT, VPN options and the four things that break remote access.</p>
+      <p>Find out if Tailscale connects directly or through a relay, and where to look if the session feels slow.</p>
     </a>
     <a class="card" href="/tailscale-mac-and-iphone-setup/">
-      <h3>Tailscale on Mac and iPhone setup</h3>
-      <p>Step-by-step installation, account matching, verifying device status and troubleshooting common snags.</p>
+      <h3>Set up Tailscale on your Mac and iPhone</h3>
+      <p>Check that your phone can reach your Mac on a different network.</p>
     </a>
     <a class="card" href="/remote-desktop-without-port-forwarding/">
       <h3>Remote desktop without port forwarding</h3>
-      <p>Why router port forwarding fails behind CGNAT, comparing mesh VPN, relay and self-hosted tunnels.</p>
+      <p>If your provider uses CGNAT, compare a mesh VPN, a relay and a tunnel you host yourself.</p>
     </a>
     <a class="card" href="/remote-desktop-without-account/">
       <h3>Remote desktop without an account or login</h3>
-      <p>What accounts cost in privacy, side-by-side comparison of no-account apps and what you trade away.</p>
+      <p>Find apps you can use without signing up and check whether you’ll need a separate account away from home.</p>
     </a>
     <a class="card" href="/remote-desktop-on-cellular/">
       <h3>Remote desktop on cellular data</h3>
-      <p>4G and 5G over Tailscale, carrier-grade NAT, hotspot throttling, Wi-Fi handoff and sleep planning.</p>
+      <p>Test over 5G or LTE before you leave Wi-Fi and see what happens when a carrier slows your hotspot.</p>
     </a>
     <a class="card" href="/remote-desktop-data-usage/">
       <h3>Remote desktop data usage</h3>
@@ -384,15 +406,15 @@
     </a>
     <a class="card" href="/remote-desktop-while-travelling/">
       <h3>Remote desktop while travelling</h3>
-      <p>Pre-trip Mac checklist, hotel Wi-Fi captive portals, roaming and what to do if your Mac sleeps abroad.</p>
+      <p>Check your Mac’s sleep settings and permissions while you’re still home, then plan for hotel Wi-Fi and roaming.</p>
     </a>
     <a class="card" href="/remote-desktop-from-a-hotel/">
       <h3>Use your Mac from a hotel room</h3>
-      <p>Client isolation, captive portals that block Tailscale and practical workarounds.</p>
+      <p>Get past the hotel Wi-Fi sign-in page and check what to do if the network blocks Tailscale.</p>
     </a>
     <a class="card" href="/control-mac-from-another-room/">
       <h3>Control your Mac from another room</h3>
-      <p>Direct local Wi-Fi from the sofa or kitchen with zero VPN setup, 120 fps and Mac sound.</p>
+      <p>Connect over your home Wi-Fi and listen to your Mac from the sofa without setting up a VPN.</p>
     </a>
   </div>
 
@@ -400,19 +422,19 @@
   <div class="card-grid">
     <a class="card" href="/sidecar-for-iphone/">
       <h3>Sidecar for iPhone: what to use instead</h3>
-      <p>Sidecar is iPad-only. Remote desktop with a device-shaped virtual display vs a Sidecar-style extra monitor explained plainly.</p>
+      <p>Do you want an extra screen for one Mac window or a way to control the whole desktop from your phone?</p>
     </a>
     <a class="card" href="/iphone-mirroring-vs-remote-desktop/">
       <h3>iPhone Mirroring vs remote desktop</h3>
-      <p>Direction, proximity, EU availability limits, price and why Traversal is not a second monitor.</p>
+      <p>Apple’s tool puts your phone on your Mac. Find out how to go the other way and what works away from home.</p>
     </a>
     <a class="card" href="/mirror-mac-to-iphone/">
       <h3>Mirror a Mac to an iPhone</h3>
-      <p>The reverse of Apple iPhone Mirroring: live mirroring plus control at 120 fps and 4:4:4 colour.</p>
+      <p>See your Mac’s screen on your phone and choose an app that lets you click and type, too.</p>
     </a>
     <a class="card" href="/airplay-mac-to-iphone/">
       <h3>Can you AirPlay a Mac to an iPhone?</h3>
-      <p>Why AirPlay Receiver does not target iPhones, and how interactive remote desktop solves it.</p>
+      <p>An iPhone can’t act as an AirPlay Receiver. Here’s how to see your Mac on it instead.</p>
     </a>
   </div>
 
@@ -423,48 +445,52 @@
       <p>Send text and shortcuts from your iPhone and find out when you still need a physical keyboard.</p>
     </a>
     <a class="card" href="/use-iphone-as-mouse-for-mac/">
-      <h3>Use your iPhone as a mouse and trackpad</h3>
-      <p>Blind pointer apps vs Trackpad Mode over a live Mac screen, complete gesture table and right click.</p>
+      <h3>Use your iPhone as a Mac trackpad</h3>
+      <p>Move the pointer, scroll and right-click from your phone.</p>
     </a>
     <a class="card" href="/mac-keyboard-shortcuts-on-iphone/">
-      <h3>Mac keyboard shortcuts from iPhone</h3>
-      <p>Modifier combos, function keys and arrow keys on iOS without wrestling software keyboards.</p>
+      <h3>Mac keyboard shortcuts from your iPhone</h3>
+      <p>Send a Command shortcut, press Escape or use the arrow keys.</p>
     </a>
     <a class="card" href="/use-a-hardware-keyboard-with-your-ipad/">
       <h3>Hardware keyboard with iPad remote desktop</h3>
-      <p>Driving macOS apps with an iPad Magic Keyboard or Bluetooth keyboard.</p>
+      <p>Use a Magic Keyboard or Bluetooth keyboard to type into Mac apps and send shortcuts from your iPad.</p>
     </a>
     <a class="card" href="/use-a-mouse-with-your-ipad/">
       <h3>Hardware mouse with iPad remote desktop</h3>
-      <p>iPadOS pointer behaviour, right click, scrolling and precision work on your Mac.</p>
+      <p>Use a mouse or trackpad to right-click, scroll and select small targets on your Mac from iPadOS.</p>
     </a>
     <a class="card" href="/mac-dock-on-iphone/">
-      <h3>Your Mac's Dock on your iPhone</h3>
-      <p>Launching Dock apps straight from Traversal Home without pinching into tiny macOS icons.</p>
+      <h3>Choose a Mac window from the Dock on your iPhone</h3>
+      <p>Switch to the right document when one app has several windows open.</p>
     </a>
     <a class="card" href="/mac-app-search-from-iphone/">
       <h3>Search Mac apps from your iPhone</h3>
-      <p>Finding and launching any installed Mac app from Traversal Home or the controls menu.</p>
+      <p>Open Activity Monitor even when it’s missing from your Dock.</p>
     </a>
     <a class="card" href="/mac-spaces-from-iphone/">
       <h3>Switch Mac desktops (Spaces) from iPhone</h3>
-      <p>Navigating macOS extra desktops cleanly, distinct from multiple physical monitors.</p>
+      <p>Switch Spaces with the arrow keys or add a new desktop when you need more room.</p>
     </a>
     <a class="card" href="/copy-paste-between-mac-and-iphone/">
       <h3>Copy and paste between Mac and iPhone</h3>
-      <p>Two-way text and image clipboard sharing alongside Your Mac in the Files app.</p>
+      <p>Paste a link from your phone into a Mac app or send a screenshot back with the shared clipboard.</p>
     </a>
     <a class="card" href="/hear-mac-sound-on-iphone/">
-      <h3>Hear your Mac's sound on your iPhone</h3>
-      <p>Streaming Mac audio to iPhone and iPad, Bluetooth routing and checking audio settings.</p>
+      <h3>Hear your Mac’s sound on your iPhone</h3>
+      <p>Choose where audio plays and check the output when your headphones are silent.</p>
     </a>
     <a class="card" href="/features/sharp-text/">
-      <h3>Sharp Text (4:4:4) and 120Hz remote desktop</h3>
-      <p>Full chroma subsampling and 120 frames a second explained plainly, with sourced competitor context.</p>
+      <h3>Read small text on your Mac screen</h3>
+      <p>See how fine coloured edges change with 4:4:4 colour and when to use Sharp Text.</p>
     </a>
     <a class="card" href="/end-to-end-encrypted-remote-desktop/">
       <h3>End-to-end encrypted remote desktop</h3>
-      <p>Trust architecture: what E2EE covers, metadata, relay vs direct models and classical vs post-quantum crypto.</p>
+      <p>Learn what end-to-end encryption (E2EE) protects and which details a relay can still see.</p>
+    </a>
+    <a class="card" href="/guides/external-drive-on-iphone/">
+      <h3>Open a Mac external drive on your iPhone</h3>
+      <p>Find a USB drive in Files, save a copy and check it offline.</p>
     </a>
     <a class="card" href="/remote-desktop-file-transfer-mac/">
       <h3>Mac remote desktop file transfer options</h3>
@@ -476,27 +502,27 @@
   <div class="card-grid">
     <a class="card" href="/problems/mac-going-to-sleep/">
       <h3>Mac goes to sleep and connection drops</h3>
-      <p>Why Traversal cannot wake a sleeping Mac (while taco and OpenScreens support wake/Wake-on-LAN), plus exact macOS Battery and Energy Saver paths, pmset and Wake on LAN.</p>
+      <p>Check Battery or Energy Saver, inspect sleep settings with pmset and see when Wake on LAN can help.</p>
     </a>
     <a class="card" href="/problems/mac-screen-sharing-not-working/">
       <h3>Mac Screen Sharing not working</h3>
-      <p>Remote access vs video-call disambiguation, symptom-first fixes for blank windows, black screens and permissions.</p>
+      <p>Choose the fix for a refused connection, a black screen or trouble sharing your screen on a video call.</p>
     </a>
     <a class="card" href="/problems/blurry-text-remote-desktop/">
       <h3>Blurry text in remote desktop</h3>
-      <p>Live 15-second 4:4:4 test card, chroma subsampling without maths, Retina scaling and network limits.</p>
+      <p>Try a 15-second test to see if colour compression is blurring small text, then check Retina scaling.</p>
     </a>
     <a class="card" href="/problems/screen-recording-permission-mac/">
       <h3>Screen Recording permission on Mac</h3>
-      <p>Fixing blank captures and macOS permission toggles for Traversal Host and remote apps.</p>
+      <p>Restore a blank picture and check why macOS keeps asking for permission after an update.</p>
     </a>
     <a class="card" href="/accessibility-permission-mac/">
       <h3>Accessibility permission on Mac</h3>
-      <p>Fixing sessions where you can see the Mac screen but taps and keystrokes do nothing.</p>
+      <p>If you can see your Mac but clicks and keystrokes do nothing, check which app has permission to control it.</p>
     </a>
     <a class="card" href="/problems/mac-remote-desktop-cant-connect/">
       <h3>Mac remote desktop cannot connect</h3>
-      <p>Symptom-by-symptom diagnosis for local Wi-Fi, Tailscale, macOS Firewall and sleeping hosts.</p>
+      <p>Start with where the connection fails, then check home Wi-Fi, Tailscale or the macOS firewall.</p>
     </a>
     <a class="card" href="/remote-desktop-lag-on-wifi/">
       <h3>Remote desktop lag on Wi-Fi</h3>
@@ -512,63 +538,59 @@
   <div class="card-grid">
     <a class="card" href="/use-cases/">
       <h3>All Mac remote desktop use cases</h3>
-      <p>Specific real-world jobs where reaching your Mac from an iPhone or iPad makes sense.</p>
+      <p>Check a render, fix a build or help a family member from your iPhone or iPad.</p>
     </a>
     <a class="card" href="/help-a-parent-with-their-mac-remotely/">
       <h3>Help a parent with their Mac from iPhone</h3>
-      <p>Walkthrough for an iPhone-only helper, parent scam-verification checklist and limits.</p>
+      <p>Prepare the Mac together and agree on a way to verify who’s asking for access before a support call.</p>
     </a>
     <a class="card" href="/remote-desktop-for-developers-mac/">
       <h3>Remote desktop for developers on Mac</h3>
-      <p>Why SSH wins for shells, and when you need a 4:4:4 Mac GUI for Xcode, simulators and GUI builds.</p>
+      <p>Decide when SSH is enough and when you need to open Xcode or check a build in iOS Simulator.</p>
     </a>
     <a class="card" href="/remote-desktop-for-students-mac/">
       <h3>Remote desktop for students on a Mac</h3>
-      <p>Campus Windows labs vs reaching your own dorm Mac from an iPad, with a verified 4-year degree cost table.</p>
+      <p>Connect to your dorm Mac or a Windows lab PC and compare what remote access costs over four years.</p>
+    </a>
+    <a class="card" href="/guides/claude-code-on-iphone/">
+      <h3>Continue a Claude Code session on your iPhone</h3>
+      <p>Pick up the conversation you started on your Mac or check a running app on its desktop.</p>
     </a>
     <a class="card" href="/use-cases/code-on-a-mac-from-an-ipad/">
       <h3>Code on a Mac from an iPad</h3>
-      <p>iPad plus Magic Keyboard into your Mac for builds, editors and simulator checks.</p>
+      <p>Use a Magic Keyboard with your iPad to edit code, run a build and check Simulator on your Mac.</p>
     </a>
     <a class="card" href="/use-cases/check-a-render-from-your-phone/">
       <h3>Check a render or export from your phone</h3>
-      <p>Monitoring long video exports, builds and downloads without walking back to your desk.</p>
+      <p>Check a DaVinci Resolve export or a Blender render from your iPhone while you’re away from your desk.</p>
     </a>
     <a class="card" href="/remote-desktop-for-designers-mac/">
       <h3>Remote desktop for designers on Mac</h3>
-      <p>Measured Apple M4 Max HEVC 4:4:4 vs 4:2:0 colour test (PSNR, 8x zooms), home vs Tailscale limits and rival table.</p>
+      <p>Zoom in on our HEVC test images to see how 4:4:4 and 4:2:0 colour affect fine lines and small labels.</p>
     </a>
     <a class="card" href="/remote-desktop-for-photo-and-video-work/">
       <h3>Remote desktop for photo and video work</h3>
-      <p>Where 4:4:4 Sharp Text and 120 fps help review timelines, and limits on HDR and colour grading.</p>
+      <p>Review a rough cut and check audio sync remotely, then do final colour grading on a calibrated display.</p>
     </a>
     <a class="card" href="/use-cases/present-from-your-mac/">
       <h3>Present from your Mac on your iPhone</h3>
-      <p>Seeing the live slide and advancing Keynote, PowerPoint or Slides, and when Keynote Remote is better.</p>
+      <p>Advance slides in Keynote, PowerPoint or Google Slides and see when Apple’s Keynote Remote is enough.</p>
     </a>
   </div>
 
   <h2 id="setup">Setup and recent changes</h2>
   <div class="card-grid">
-    <a class="card" href="/getting-started/">
-      <h3>Getting started with Traversal</h3>
-      <p>Install the Mac helper, grant permissions, pair with a PIN and keep your Mac awake.</p>
-    </a>
     <a class="card" href="/traversal-setup/">
-      <h3>Traversal setup walkthrough</h3>
-      <p>Step-by-step first-run setup for Traversal Host (macOS 14+) and iPhone or iPad.</p>
+      <h3>Install Traversal Host on your Mac</h3>
+      <p>Check screen and control permissions and keep your Mac awake.</p>
     </a>
     <a class="card" href="/best-remote-desktop-app-for-mac/">
       <h3>Best remote desktop app for Mac</h3>
-      <p>Decision-tree breakdown by client device, host OS, free options and one-time licences.</p>
+      <p>Start with the device in your hand and compare free apps and one-time purchases that fit your setup.</p>
     </a>
     <a class="card" href="/free-remote-desktop-for-mac/">
       <h3>Free remote desktop for Mac</h3>
-      <p>Nine free options for Mac and the limits of each plan.</p>
-    </a>
-    <a class="card" href="/access-mac-remotely/">
-      <h3>Access a Mac remotely: every route</h3>
-      <p>Compare six ways to reach your Mac by setup time and network needs.</p>
+      <p>Compare nine free options and check which ones restrict you to home Wi-Fi or personal use.</p>
     </a>
     <a class="card" href="/features/">
       <h3>Traversal features</h3>
@@ -584,19 +606,19 @@
   <div class="card-grid">
     <a class="card" href="/ipad/">
       <h3>iPad remote desktop to Mac</h3>
-      <p>All iPad-to-Mac guides in one place: setup, Screen Sharing, remote control and Mac mini.</p>
+      <p>Find the guide for your iPad, from sharing a Mac screen to connecting to a Mac mini without a monitor.</p>
     </a>
     <a class="card" href="/ipad/remote-desktop-to-mac/">
       <h3>iPad remote desktop to Mac</h3>
-      <p>Complete Mac host setup, permissions, Magic Keyboard, Tailscale and app comparison on iPad.</p>
+      <p>Set up your Mac, connect a Magic Keyboard and test access away from home with Tailscale.</p>
     </a>
     <a class="card" href="/ipad/screen-sharing-with-mac/">
       <h3>Screen sharing Mac with iPad</h3>
-      <p>macOS Screen Sharing limits on iPad, zero-install VNC clients vs Mac-helper apps.</p>
+      <p>Use a VNC app with the Screen Sharing service built into macOS or install a helper on your Mac.</p>
     </a>
     <a class="card" href="/ipad/as-remote-control-for-mac/">
       <h3>iPad as a remote control for Mac</h3>
-      <p>Live desktop control, Trackpad Mode, Mac Dock, App Search and system sound from iPad.</p>
+      <p>Pause music from the couch, use your iPad as a trackpad or open the full desktop to dismiss a dialog.</p>
     </a>
     <a class="card" href="/ipad/mac-mini-remote-access/">
       <h3>Mac mini remote access from iPad</h3>
@@ -608,51 +630,51 @@
   <div class="card-grid">
     <a class="card" href="/vs/">
       <h3>Head-to-head comparisons</h3>
-      <p>Direct sourced comparisons against taco, Remolo, Sill, Remio, Mirage, Macky and MightyMouse.</p>
+      <p>Compare Traversal with taco, Remolo, Sill, Remio, Mirage, Macky and MightyMouse, one app at a time.</p>
     </a>
     <a class="card" href="/vs/remolo/">
       <h3>Traversal vs Remolo</h3>
-      <p>Two-year cost math, free tier vs paid app and home 120 fps / 4:4:4 vs 60 fps cap.</p>
+      <p>See what Remolo offers for free, how the frame rates compare and what you’d pay over two years.</p>
     </a>
     <a class="card" href="/vs/sill/">
       <h3>Traversal vs Sill</h3>
-      <p>Free Apache-2.0 open-source Sill vs Traversal home 4:4:4 Sharp Text and image clipboard.</p>
+      <p>Compare open-source Sill’s Apple Pencil support with Traversal’s Sharp Text and image clipboard.</p>
     </a>
     <a class="card" href="/vs/remio/">
       <h3>Traversal vs Remio Remote Desktop</h3>
-      <p>Remio Free 10-platform spec sheet vs Traversal’s Mac focus and $39.99 once.</p>
+      <p>Check whether Remio Free covers your Apple Pencil work and what you’d need to bring files back from the Mac.</p>
     </a>
     <a class="card" href="/vs/mirage/">
       <h3>Traversal vs Mirage</h3>
-      <p>Per-window Vision Pro and Apple Pencil streaming vs full-desktop Mac control (Traversal, $39.99 once). </p>
+      <p>Decide whether to stream individual windows to Vision Pro, use Apple Pencil or work with the full desktop.</p>
     </a>
     <a class="card" href="/jump-desktop-vs-screens-5/">
       <h3>Jump Desktop vs Screens 5</h3>
-      <p>Neutral comparison of Fluid vs VNC/High Performance, account models and sourced multi-year costs.</p>
+      <p>Compare Fluid and VNC picture quality and add up the cost of connecting from both a Mac and an iPhone.</p>
     </a>
     <a class="card" href="/alternatives/anydesk/">
       <h3>AnyDesk alternative for Mac</h3>
-      <p>Mac + iPhone remote desktop without AnyDesk accounts, relays or commercial-use alerts.</p>
+      <p>If AnyDesk flags your personal use as commercial, compare other ways to reach your own Mac.</p>
     </a>
     <a class="card" href="/alternatives/rustdesk/">
       <h3>RustDesk alternative for Mac</h3>
-      <p>When to keep free self-hosted RustDesk vs when a Mac-native iOS client fits better.</p>
+      <p>Decide whether to run your own RustDesk server or use an app built for Mac and iPhone.</p>
     </a>
     <a class="card" href="/alternatives/chrome-remote-desktop/">
       <h3>Chrome Remote Desktop alternative</h3>
-      <p>Native Mac and iOS options after Google retired the Chrome Remote Desktop iPhone app.</p>
+      <p>Choose between using Chrome Remote Desktop in Safari and switching to a native iPhone app.</p>
     </a>
     <a class="card" href="/alternatives/realvnc/">
       <h3>RealVNC alternative for Mac</h3>
-      <p>RealVNC Connect Lite and paid plans vs hardware HEVC Mac apps with no cloud broker. </p>
+      <p>Check the device and connection limits on RealVNC Connect Lite before paying for a plan or switching apps.</p>
     </a>
     <a class="card" href="/alternatives/parsec/">
       <h3>Parsec alternative for Mac and iPhone</h3>
-      <p>Parsec has no iPhone or iPad app. Compare 120 fps and 4:4:4 Mac remote desktop options.</p>
+      <p>Find iPhone and iPad options for streaming games or working in Mac apps when Parsec isn’t available.</p>
     </a>
     <a class="card" href="/alternatives/astropad-workbench/">
       <h3>Astropad Workbench alternative</h3>
-      <p>Annual subscription on macOS 15+ with terminal focus vs Traversal ($39.99 once on macOS 14+). </p>
+      <p>Compare terminal access, free session time and the cost of checking a coding agent on your Mac mini.</p>
     </a>
   </div>
 
@@ -660,20 +682,20 @@
   <div class="card-grid">
     <a class="card" href="/shortcuts/">
       <h3>All 12 Mac app shortcut guides</h3>
-      <p>Verified macOS shortcuts sourced from official documentation for Traversal's on-screen Mac keyboard.</p>
+      <p>Look up Mac keys by app and see what to do when a shortcut runs on your iPad instead.</p>
     </a>
-    <a class="card" href="/shortcuts/xcode/"><h3>Xcode shortcuts</h3><p>Build, Run, Stop, Clean and Open Quickly from iPhone or iPad.</p></a>
-    <a class="card" href="/shortcuts/photoshop/"><h3>Photoshop shortcuts</h3><p>Single-key tools, Free Transform, layers and brush sizes.</p></a>
-    <a class="card" href="/shortcuts/final-cut-pro/"><h3>Final Cut Pro shortcuts</h3><p>J/K/L shuttle, Blade, Append/Insert/Connect and timeline zoom.</p></a>
-    <a class="card" href="/shortcuts/blender/"><h3>Blender shortcuts</h3><p>G/R/S transforms, Edit Mode, F3 search, F12 render and Mac mouse emulation.</p></a>
-    <a class="card" href="/shortcuts/vscode/"><h3>VS Code shortcuts</h3><p>Command Palette, Quick Open, multi-cursor, Go to Definition and formatting.</p></a>
-    <a class="card" href="/shortcuts/figma/"><h3>Figma shortcuts</h3><p>Quick Actions, Auto Layout, components, Copy as PNG and canvas zoom.</p></a>
-    <a class="card" href="/shortcuts/logic-pro/"><h3>Logic Pro shortcuts</h3><p>Transport, Record, Cycle, Mixer, Piano Roll and split regions with Mac sound.</p></a>
-    <a class="card" href="/shortcuts/lightroom/"><h3>Lightroom Classic shortcuts</h3><p>Pick/Reject culling, star ratings, Develop tools and Export.</p></a>
-    <a class="card" href="/shortcuts/davinci-resolve/"><h3>DaVinci Resolve shortcuts</h3><p>J/K/L playback, Blade, F9-F12 edits and Color page nodes.</p></a>
-    <a class="card" href="/shortcuts/terminal/"><h3>Terminal shortcuts</h3><p>Control+C, split panes, line editing and tab switching.</p></a>
-    <a class="card" href="/shortcuts/finder/"><h3>Finder shortcuts</h3><p>Quick Look, Go to Folder, Get Info and folder jumps.</p></a>
-    <a class="card" href="/shortcuts/safari/"><h3>Safari shortcuts</h3><p>Tabs, Smart Search URL bar, Reader view and zoom.</p></a>
+    <a class="card" href="/shortcuts/xcode/"><h3>Xcode shortcuts</h3><p>Build the active scheme, run its tests and jump to a Swift error from your phone.</p></a>
+    <a class="card" href="/shortcuts/photoshop/"><h3>Photoshop shortcuts</h3><p>Copy a selection to a new layer, resize it with Free Transform and adjust brush size.</p></a>
+    <a class="card" href="/shortcuts/final-cut-pro/"><h3>Final Cut Pro shortcuts</h3><p>Use J, K and L to find a line of dialogue and make a cut at the right frame.</p></a>
+    <a class="card" href="/shortcuts/blender/"><h3>Blender shortcuts</h3><p>Move an object along one axis and check the last render without starting another.</p></a>
+    <a class="card" href="/shortcuts/vscode/"><h3>VS Code shortcuts</h3><p>Jump from a build error to the source file and use the Command Palette without a function key.</p></a>
+    <a class="card" href="/shortcuts/figma/"><h3>Figma shortcuts</h3><p>Zoom straight to a selected frame and copy it as a PNG to share.</p></a>
+    <a class="card" href="/shortcuts/logic-pro/"><h3>Logic Pro shortcuts</h3><p>Loop a short passage with Cycle and check which track is ready to record.</p></a>
+    <a class="card" href="/shortcuts/lightroom/"><h3>Lightroom Classic shortcuts</h3><p>Compare similar photos, flag your picks and see why a rejected shot can still have stars.</p></a>
+    <a class="card" href="/shortcuts/davinci-resolve/"><h3>DaVinci Resolve shortcuts</h3><p>Leave a review note on the timeline or attach it to a clip so it follows the edit.</p></a>
+    <a class="card" href="/shortcuts/terminal/"><h3>Terminal shortcuts</h3><p>Use Control + C to interrupt a command and split the pane to compare an error with the latest output.</p></a>
+    <a class="card" href="/shortcuts/finder/"><h3>Finder shortcuts</h3><p>Preview a download with Quick Look and move the right file to another folder.</p></a>
+    <a class="card" href="/shortcuts/safari/"><h3>Safari shortcuts</h3><p>Open a URL in a new tab and check a development server running on your Mac.</p></a>
   </div>
 
   <h2 id="spanish">Gu&iacute;as en espa&ntilde;ol (Spanish)</h2>
@@ -741,15 +763,9 @@
   </div>
 
 
-  <section class="cta">
-    <h2>Leave your Mac at home. Use it anyway.</h2>
-    <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
-    <div class="actions">
-      <a class="btn" href="/download/#notify">Get notified at launch</a>
-      <a href="/download/#mac">Get the Mac helper</a>
-      <a href="/compare/">Compare Mac remote desktop apps</a>
-    </div>
-  </section>
+  </div>
+  </div>
+  <div class="library-credit"><p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p><a href="#main">Back to top ↑</a></div>
 </main>
 
 <footer class="site-footer">
@@ -789,54 +805,5 @@
     <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
   </div>
 </footer>
-<script>
-  const search = document.querySelector('.guide-search');
-  const field = search.querySelector('input');
-  const count = search.querySelector('output');
-  const contents = document.querySelector('.contents');
-
-  // Keep the entire linked directory usable without JavaScript.
-  const normalize = text => text.toLowerCase().normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-  const groups = Array.from(document.querySelectorAll('.card-grid'), grid => {
-    const heading = grid.previousElementSibling;
-    const entries = Array.from(grid.querySelectorAll('.card'), card => {
-      const words = normalize(card.textContent + ' ' + heading.textContent);
-      return { card, words, joined: words.replace(/ /g, '') };
-    });
-    return { grid, heading, entries };
-  });
-
-  function filterGuides() {
-    const terms = normalize(field.value).split(' ').filter(Boolean);
-    let total = 0;
-    for (const { grid, heading, entries } of groups) {
-      let matches = 0;
-      for (const { card, words, joined } of entries) {
-        card.hidden = !terms.every(term => words.includes(term) ||
-          (term.length >= 3 && joined.includes(term)));
-        if (!card.hidden) matches++;
-      }
-      grid.hidden = heading.hidden = matches === 0;
-      total += matches;
-    }
-    contents.hidden = terms.length > 0;
-    count.textContent = total === 0 ? 'No guides found. Try fewer words or clear the search.'
-      : total === 1 ? '1 guide' : total + ' guides';
-  }
-
-  field.addEventListener('input', filterGuides);
-  window.addEventListener('pageshow', filterGuides);
-  window.addEventListener('hashchange', () => {
-    const target = document.getElementById(location.hash.slice(1));
-    if (target && target.hidden) {
-      field.value = '';
-      filterGuides();
-      target.scrollIntoView();
-    }
-  });
-  filterGuides();
-  search.hidden = false;
-</script>
 </body>
 </html>

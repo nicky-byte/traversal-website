@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://usetraversal.app/mac-mini-ai-agent-server/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-20">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -57,7 +57,7 @@
       "description": "Running an AI agent on a Mac mini you never see? How to reach its real macOS screen from your iPhone when a prompt or app breaks.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-20",
       "mainEntityOfPage": "https://usetraversal.app/mac-mini-ai-agent-server/",
       "author": {
         "@type": "Person",
@@ -105,12 +105,13 @@
 <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac mini AI agent server</span></nav>
   <h1>Mac mini AI agent server: reach it with remote desktop on iPhone</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span></p>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
 
   <p class="lede">Many developers run an always-on M4 or M2 Mac mini in a closet for local models, background builds or coding agents such as Claude Code and Codex. Most of the time, SSH and tmux are faster and lighter than any screen stream. This page is for the moments SSH cannot fix: a macOS permission dialog pops up, Xcode or iOS Simulator stalls, OAuth needs a real Safari click, or a desktop app hangs and you only have your iPhone.</p>
 
-  <h2>Be clear on what Traversal is (and is not)</h2>
-  <p>Traversal: Remote Desktop does <strong>not</strong> include a built-in terminal, chat wrapper or AI agent dashboard. If you want a mobile terminal built around Claude Code or Codex, use SSH (Termius, Blink, Prompt) or terminal-first apps like <a href="/traversal-vs-macky/">Macky</a> or Astropad Workbench. Traversal's job is simpler: give you the Mac mini's <strong>real graphical screen</strong> at up to 120 fps with full 4:4:4 Sharp Text so tiny terminal logs, browser OAuth popups and Xcode error panes are actually legible on your phone, with no vendor account or vendor relay.</p>
+  <h2>Do you need the desktop or just the conversation?</h2>
+  <p>If you left Claude Code running in Terminal, you can <a href="/guides/claude-code-on-iphone/">pick up that session from the Claude app</a>. For a failed UI test, you may also want to look at the Simulator window on the Mac.</p>
+  <p>Traversal: Remote Desktop does <strong>not</strong> include a built-in terminal, chat wrapper or AI agent dashboard. If you want a mobile terminal built around Claude Code or Codex, use SSH (Termius, Blink, Prompt) or terminal-first apps like <a href="/traversal-vs-macky/">Macky</a> or Astropad Workbench. The Traversal preview shows the Mac mini’s desktop, including Safari and Xcode, without a Traversal account or relay. On your home network you can use up to 120 fps and full 4:4:4 Sharp Text.</p>
 
   <h2>The reliable headless Mac mini setup for remote check-ins</h2>
   <ol>
