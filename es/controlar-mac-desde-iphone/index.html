@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://usetraversal.app/es/controlar-mac-desde-iphone/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-20">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -62,7 +62,7 @@
       "description": "Guía práctica para controlar un Mac desde iPhone por Wi-Fi o fuera de casa con Tailscale: opciones gratis, pasos de instalación y límites reales.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-20",
       "inLanguage": "es",
       "mainEntityOfPage": "https://usetraversal.app/es/controlar-mac-desde-iphone/",
       "author": {
@@ -110,7 +110,7 @@
 <main id="main" class="wide">
   <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/es/">Español</a> <span aria-hidden="true">/</span> <span aria-current="page">Controlar Mac desde iPhone</span></nav>
   <h1>Cómo controlar un Mac desde iPhone con escritorio remoto</h1>
-  <p class="meta-line"><span>Por <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 dic 2026</time></span><span>Datos de terceros revisados <time datetime="2026-12-04">4 dic 2026</time></span></p>
+  <p class="meta-line"><span>Por <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 dic 2026</time></span><span>Actualizado <time datetime="2026-12-20">20 dic 2026</time></span><span>Datos de terceros revisados <time datetime="2026-12-04">4 dic 2026</time></span></p>
 
   <div class="box">
     <p><strong>Respuesta rápida:</strong> Existen tres formas de controlar un Mac de Apple desde un iPhone: las funciones de accesibilidad de Apple (solo de cerca, sin ver la pantalla completa), el servidor Compartir pantalla de macOS con una app VNC en iPhone, o una app dedicada de escritorio remoto para Mac. Aclaración útil: <strong>Duplicación del iPhone</strong> de Apple hace lo contrario (muestra el iPhone en el Mac); esta guía trata de controlar tu Mac desde el iPhone.</p>
@@ -146,7 +146,7 @@
         <tr>
           <td><strong>App dedicada con auxiliar en Mac (Traversal, Sill, Remio, Jump Desktop)</strong></td>
           <td>App auxiliar gratuita + permisos de pantalla y accesibilidad</td>
-          <td>Tailscale (Traversal, Sill) o retransmisión cifrada (Remio, Jump)</td>
+          <td>Conexión directa o Tailscale (Traversal), Tailscale (Sill) o retransmisión cifrada (Remio, Jump)</td>
           <td>Audio del Mac; hasta 120 fps en red local (Traversal añade 4:4:4 Sharp Text en Wi-Fi)</td>
           <td>Gratis (Sill, Remio Free) o de pago ($14.99 a $39.99 USD)</td>
         </tr>
@@ -157,19 +157,21 @@
 
   <h2>¿Puedo controlar mi Mac desde iPhone gratis?</h2>
   <p>Sí. Si buscas opciones gratuitas reales hoy, <strong>Sill</strong> (código abierto Apache 2.0, sin cuenta ni servidor, hasta 120 fps, pantalla virtual y Apple Pencil), <strong>Ferry Remote Desktop</strong> (gratis, sin instalar nada en el Mac) y <strong>Remio Free</strong> (6K a 120 fps, HDR, 4:4:4 donde el hardware lo admite y envío de archivos sin límite de tiempo) funcionan sin pagar suscripción.</p>
-  <p><strong>Traversal: Remote Desktop</strong> no tiene plan gratuito ni prueba gratuita: cuesta <strong>$7.99 USD al mes o $39.99 USD en un solo pago</strong> (Traversal Host en el Mac es gratuito). Se enfoca en quienes buscan en una sola app para Mac la combinación de sin cuenta ni servidor de retransmisión de Traversal, cifrado de extremo a extremo siempre activo, modo Sharp Text 4:4:4 y hasta 120 fps en Wi-Fi local, portapapeles bidireccional de texto e imágenes, Dock del Mac y buscador de apps.</p>
+  <p><strong>Traversal: Remote Desktop</strong> aún no está en el App Store. Los precios previstos en EE. UU. son <strong>7,99 USD al mes o 39,99 USD en un solo pago</strong>. No está previsto ofrecer un plan gratuito ni un periodo de prueba. Traversal Host para Mac es gratis.</p>
+  <p>En la versión preliminar puedes abrir el Dock del Mac, buscar apps y copiar texto e imágenes en ambos sentidos. La conexión está cifrada de extremo a extremo y no necesitas una cuenta de Traversal. En la red Wi-Fi de casa puedes usar Sharp Text 4:4:4 y alcanzar hasta 120 fps.</p>
 
   <h2>Cómo configurarlo en tres pasos con Traversal</h2>
   <ol>
-    <li><strong>Instala Traversal Host en tu Mac (macOS 14 o posterior):</strong> descárgalo desde <a href="/download/#mac">la página oficial</a> y ábrelo desde Aplicaciones.</li>
+    <li><strong>Instala Traversal Host.</strong> En <a href="/download/#mac">la página oficial</a> tienes la versión 1.0.1 para macOS 14 o posterior. Ábrela desde Aplicaciones. La opción de vincular por QR corresponde a las versiones preliminares.</li>
     <li><strong>Concede dos permisos de macOS:</strong> en <code>Ajustes del Sistema &gt; Privacidad y seguridad</code>, activa Traversal Host en <em>Grabación de pantalla y del audio del sistema</em> y en <em>Accesibilidad</em>.</li>
-    <li><strong>Vincula tu iPhone con el PIN:</strong> con ambos dispositivos en la misma red Wi-Fi, abre Traversal en el iPhone, selecciona tu Mac e introduce el código PIN que aparece en el Mac.</li>
+    <li><strong>Vincula el iPhone.</strong> Conéctalo a tu red doméstica y abre Traversal. Escanea el código QR de Traversal Host. Si el Mac solo muestra un PIN, elígelo en la lista de equipos cercanos e introduce los seis dígitos.</li>
   </ol>
 
   <h2>Cómo controlar tu Mac desde iPhone fuera de casa</h2>
-  <p>Traversal no utiliza servidores de retransmisión propios ni pide abrir puertos en el router. Para conectarte desde otra ciudad o con datos 4G/5G, instala <strong>Tailscale</strong> (plan personal gratuito) en tu Mac y en tu iPhone con la misma cuenta de Tailscale. En Traversal, elige <strong>Connect by Address</strong> e introduce la dirección de Tailscale del Mac que aparece en Traversal Host. Prueba la conexión con datos móviles antes de salir. Ten en cuenta dos puntos importantes:</p>
+  <p>Antes de salir de casa, desactiva el Wi-Fi del iPhone y abre el Mac guardado en Traversal con los datos móviles. Si puedes abrir una carpeta del Finder, ya sabes que puedes entrar desde otra red.</p>
+  <p>Si falla la conexión directa por internet, puedes añadir el Mac y el iPhone a la misma red de <strong>Tailscale</strong> con el plan personal gratuito. Abre el Mac desde la red de casa para que el iPhone guarde la nueva dirección y repite la prueba con datos móviles. No hace falta escribir la dirección IP ni abrir puertos en el router. Traversal no usa servidores de retransmisión propios. Tailscale puede retransmitir los datos cifrados.</p>
   <ul>
-    <li><strong>Calidad fuera de casa:</strong> a través de Tailscale, Traversal limita la transmisión a 60 fps, un máximo de 10 Mbps y color estándar 4:2:0. Los 120 fps y el modo Sharp Text 4:4:4 funcionan únicamente en tu red Wi-Fi local.</li>
+    <li><strong>Calidad fuera de casa.</strong> El perfil que probamos usaba hasta 60 fps, un límite de 10 Mbps y color estándar 4:2:0. En tu red Wi-Fi local puedes usar hasta 120 fps y el modo Sharp Text 4:4:4.</li>
     <li><strong>El Mac debe permanecer despierto:</strong> Traversal no puede despertar un Mac en reposo. En un MacBook, abre <code>Ajustes del Sistema &gt; Batería &gt; Opciones</code> (con el cargador conectado) para evitar el reposo automático cuando se apaga la pantalla. En un Mac mini, iMac o Mac Studio, configúralo en <code>Ajustes del Sistema &gt; Ahorro de energía</code>.</li>
   </ul>
 
@@ -187,9 +189,9 @@
   <h2>Preguntas frecuentes</h2>
   <section class="qa">
     <h3>¿Necesito estar en el mismo Wi-Fi para controlar mi Mac desde iPhone?</h3>
-    <p>En casa, Traversal funciona directamente en el mismo Wi-Fi sin crear cuenta. Fuera de casa, conecta tu Mac y tu iPhone con Tailscale (gratuito) sin abrir puertos en el router.</p>
+    <p>En casa, Traversal funciona a través de tu red Wi-Fi sin crear una cuenta. Fuera de casa, la versión preliminar puede conectarse directamente por internet si la red lo permite. También puedes usar Tailscale. No necesitas abrir puertos en el router.</p>
     <h3>¿Es seguro controlar un Mac desde el iPhone?</h3>
-    <p>En Traversal todas las sesiones están cifradas de extremo a extremo con Curve25519, HKDF y AES-GCM, sin cuenta de Traversal. Tailscale puede retransmitir los paquetes cifrados. El emparejamiento inicial se confirma con un PIN visible en tu Mac.</p>
+    <p>En Traversal todas las sesiones están cifradas de extremo a extremo con Curve25519, HKDF y AES-GCM, sin cuenta de Traversal. Tailscale puede retransmitir los paquetes cifrados. Para vincular los dispositivos en la versión preliminar, escanea el código QR o elige el Mac cercano e introduce su PIN.</p>
     <h3>¿Funciona si cierro la tapa de mi MacBook?</h3>
     <p>Si cierras la tapa de un MacBook sin monitor externo conectado, macOS suele ponerlo en reposo y Traversal no puede despertarlo. Déjalo conectado a la corriente con la pantalla apagada pero el reposo automático desactivado en Ajustes del Sistema &gt; Batería &gt; Opciones.</p>
     <h3>¿Puedo pasar archivos entre el Mac y el iPhone con Traversal?</h3>

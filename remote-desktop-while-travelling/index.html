@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://usetraversal.app/remote-desktop-while-travelling/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-20">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -57,7 +57,7 @@
       "description": "What to set up on your Mac before leaving home, what breaks on hotel Wi-Fi, and how to reach your Mac from an iPhone anywhere.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "mainEntityOfPage": "https://usetraversal.app/remote-desktop-while-travelling/",
       "author": {
         "@type": "Person",
@@ -105,21 +105,23 @@
 <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop while travelling</span></nav>
   <h1>Remote desktop while travelling: Mac to iPhone checklist</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
 
-  <p class="lede">Using remote desktop while travelling is a <strong>preparation problem</strong>, not a software problem. Once you are at the airport or in another time zone, you cannot walk over to your Mac to click a macOS permission popup, wake a sleeping MacBook or reboot a frozen router. Run this five-minute Mac-and-iPhone checklist before you pack your bag.</p>
+  <p class="lede">Before you pack, turn off Wi-Fi on your iPhone and try opening a folder on your Mac. You’ll find out whether you can get in from another network while you’re still close enough to approve a permission, wake the Mac or check the router.</p>
+  <p>The Mac checks below work with the public Traversal Host 1.0.1 download. The iPhone and iPad app is coming to the App Store. The pairing and cellular test show the preview builds.</p>
 
   <h2>1. The 5-minute pre-trip checklist on your Mac</h2>
   <ol>
-    <li><strong>Permissions checked locally:</strong> Open Traversal Host (macOS 14+) and confirm both <a href="/problems/screen-recording-permission-mac/">Screen Recording</a> and <a href="/accessibility-permission-mac/">Accessibility</a> work right now. Set Traversal Host and Tailscale to <strong>Open at Login</strong>.</li>
+    <li><strong>Permissions checked locally:</strong> Open Traversal Host (macOS 14+) and confirm both <a href="/problems/screen-recording-permission-mac/">Screen Recording</a> and <a href="/accessibility-permission-mac/">Accessibility</a> work right now. Set Traversal Host to <strong>Open at Login</strong>. Do the same for Tailscale if you use it.</li>
     <li><strong>Sleep disabled on power:</strong> On a MacBook, go to <strong>System Settings &gt; Battery &gt; Options</strong> and enable <em>Prevent automatic sleeping on power adapter when the display is off</em>, leave the charger plugged in, and leave the lid open (unless docked in clamshell mode). On a Mac mini, Mac Studio or iMac, open <strong>System Settings &gt; Energy Saver</strong> and enable both <em>Prevent automatic sleeping</em> and <em>Start up automatically after a power failure</em>.</li>
-    <li><strong>Tailscale verified on both devices:</strong> Sign into the same free Tailscale account on both Mac and iPhone/iPad. Check both devices in the Tailscale admin console and <a href="https://tailscale.com/docs/features/access-control/key-expiry">reauthenticate</a> before you leave if either key expires during the trip.</li>
-    <li><strong>Run the cellular test before locking the front door:</strong> Turn Wi-Fi OFF on your iPhone so it runs on 5G/LTE, activate Tailscale and choose <strong>Connect by Address</strong> in Traversal. Enter the Mac’s Tailscale address shown in Traversal Host. If it connects and clicks cleanly, you are ready to travel.</li>
+    <li><strong>Check Tailscale if you use it.</strong> Sign in to the same private network on both devices. Check the Tailscale admin console and <a href="https://tailscale.com/docs/features/access-control/key-expiry">reauthenticate</a> before you leave if either key expires during the trip.</li>
+    <li><strong>Pair at home.</strong> On your home network, scan the QR code in Traversal Host or pick the nearby Mac on your phone and enter the six-digit PIN shown on the Mac. If you already have a saved Mac, just open it on Home.</li>
+    <li><strong>Run the cellular test.</strong> Turn Wi-Fi off on the iPhone. When you see 5G or LTE, reopen the saved Mac in Traversal. Click a folder in Finder. If you add Tailscale after pairing, open the desktop once on home Wi-Fi with Tailscale connected on both devices. Then try cellular again. The preview tries saved addresses automatically.</li>
     <li><strong>Headless Mac mini or Mac Studio?</strong> Test connecting once before leaving home so you know permissions and display settings are working.</li>
   </ol>
 
   <h2>2. What breaks on hotel Wi-Fi (and how to fix it)</h2>
-  <p>Hotel, airport and cafe Wi-Fi networks cause two classic remote desktop failures: <strong>captive portals</strong> (the browser sign-in page intercepts VPN packets until you click Accept) and <strong>strict UDP/port filtering</strong>. Pause Tailscale on your iPhone first, open Safari to complete the hotel login page, then toggle Tailscale back ON. If the hotel still blocks VPN traffic or throttles bandwidth to a crawl, switch your iPhone to 5G/LTE roaming or an eSIM data plan. See <a href="/remote-desktop-from-a-hotel/">using your Mac from a hotel room</a>.</p>
+  <p>Hotel, airport and cafe Wi-Fi may require a browser sign-in before other apps can connect. Open Safari and complete that step. If you use Tailscale, check that it reconnects. Some networks also restrict VPNs or filter UDP traffic. If you still can’t reach the Mac, check roaming costs before trying 5G, LTE or a travel eSIM. See <a href="/remote-desktop-from-a-hotel/">using your Mac from a hotel room</a>.</p>
 
   <h2>3. Can you use remote desktop from far away?</h2>
   <p>Yes. Distance does not stop remote desktop, though round-trip latency increases slightly across continents because light takes time through undersea fibre. Typing, checking builds, reviewing documents, sending forgotten files via iCloud and restarting stuck Mac apps all remain practical across thousands of kilometres on a clean Tailscale or relay link. High-speed video editing or rhythm games are not realistic over transoceanic cellular roaming.</p>
@@ -135,16 +137,16 @@
 
   <h2>Comparing away-from-home travel routes (free and paid)</h2>
   <ul>
-    <li><strong>Tailscale + direct app (no vendor relay):</strong> Traversal ($39.99 once or $7.99/mo), Ferry Remote Desktop (free), Sill (free, Apache-2.0) or OpenScreens (free, MIT, Xcode build).</li>
+    <li><strong>Tailscale + direct app (no vendor relay):</strong> Traversal (planned at $39.99 once or $7.99/mo), Ferry Remote Desktop (free), Sill (free, Apache-2.0) or OpenScreens (free, MIT, Xcode build).</li>
     <li><strong>Built-in encrypted vendor relay (no VPN step):</strong> Remio Free ($0 core), taco ($39/yr, macOS 26+), Jump Desktop ($14.99 iOS), Screens 5 ($29.99/yr) or Scry ($9.99/mo).</li>
   </ul>
 
   <h2>Frequently asked questions</h2>
   <section class="qa">
     <h3>What should I set on my Mac before travelling so remote desktop works?</h3>
-    <p>Plug your Mac into power, disable automatic sleep (Battery Options on MacBook, Energy Saver on desktop), verify Screen Recording and Accessibility permissions, sign both Mac and iPhone into Tailscale, and test once on cellular before leaving home.</p>
+    <p>Plug your Mac into power, disable automatic sleep in Battery Options on MacBook or Energy Saver on desktop, and verify Screen Recording and Accessibility permissions. Test from cellular before leaving home. If you use Tailscale, check both devices are connected.</p>
     <h3>Does remote desktop work abroad over international roaming or hotel Wi-Fi?</h3>
-    <p>Yes. Access depends on the local network and whether VPN use is allowed. Complete any hotel sign-in in Safari before connecting Tailscale. If the hotel connection is slow, try your mobile data plan and check roaming costs first.</p>
+    <p>Yes, if the local network allows it. Complete any hotel sign-in in Safari. If you use Tailscale, check whether the hotel allows VPNs. If the connection is slow, check roaming costs before trying your mobile data plan.</p>
     <h3>What happens if my home power goes out while I am travelling?</h3>
     <p>Enable Start up automatically after a power failure on desktop Macs. FileVault can still require an unlock after a cold restart. Test your recovery plan before travelling.</p>
   </section>

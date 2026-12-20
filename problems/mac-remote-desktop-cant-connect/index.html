@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://usetraversal.app/problems/mac-remote-desktop-cant-connect/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-20">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -57,7 +57,7 @@
       "description": "Cannot connect to your Mac from iPhone or iPad? Diagnose Wi-Fi, Tailscale, iOS Local Network permission, Firewall and Mac sleep.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "mainEntityOfPage": "https://usetraversal.app/problems/mac-remote-desktop-cant-connect/",
       "author": {
         "@type": "Person",
@@ -105,15 +105,16 @@
 <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/problems/">Problems</a> <span aria-hidden="true">/</span> <span aria-current="page">Cannot connect</span></nav>
   <h1>Mac remote desktop cannot connect: step-by-step fixes</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
 
-  <p class="lede">When remote desktop cannot connect to your Mac from an iPhone or iPad, the cause almost always falls into one of five buckets: <strong>the Mac went to sleep</strong>, <strong>iOS Local Network permission is off</strong>, <strong>Tailscale is disconnected on one end</strong>, <strong>macOS Firewall is blocking incoming traffic</strong>, or <strong>both devices are on isolated Wi-Fi networks</strong>. Pick your scenario below instead of guessing.</p>
+  <p class="lede">Can you reach your Mac on home Wi-Fi? Try that first. If you can, leave the pairing alone and test cellular. If the Mac never appears, check whether it’s awake, then look at Local Network permission, Wi-Fi isolation and the Mac firewall.</p>
+  <p>You can check the Mac settings now with Traversal Host 1.0.1. The iPhone and iPad app is coming soon. The mobile steps below show the preview builds.</p>
 
   <h2>Case 1: Works at home, fails away from home (cellular or another Wi-Fi)</h2>
   <ol>
-    <li><strong>Check whether your Mac fell asleep:</strong> This is the #1 cause. If the Mac is asleep, you may need someone there to wake it. Before your next trip, turn on <strong>Keep Mac awake for remote access</strong> in Traversal Host. See <a href="/problems/mac-going-to-sleep/">Mac sleep settings</a>.</li>
-    <li><strong>Check Tailscale on both devices:</strong> Open the Tailscale app on your iPhone and verify the toggle is Connected and your Mac appears online in your tailnet. If your Mac shows "Last seen" hours ago, either the Mac slept, lost home internet, or Tailscale was quit on the Mac.</li>
-    <li><strong>Check the address.</strong> Sign in to the same Tailscale account on both devices. In Traversal select <strong>Connect by Address</strong> and enter the Mac’s Tailscale address listed under <strong>Address</strong> in Traversal Host. Your home Wi-Fi address will usually be unreachable from another network.</li>
+    <li><strong>Check whether your Mac fell asleep.</strong> You may need someone there to wake it. Before your next trip, turn on <strong>Keep Mac awake for remote access</strong> in Traversal Host. See <a href="/problems/mac-going-to-sleep/">Mac sleep settings</a>.</li>
+    <li><strong>Try the saved Mac on cellular.</strong> Turn off Wi-Fi on the phone and tap the Mac on Home. If it opens on cellular but fails on hotel Wi-Fi, check the hotel network. The preview can connect directly over the internet when a route is available. It has no manual address field.</li>
+    <li><strong>If you use Tailscale, check both devices.</strong> On your iPhone, make sure Tailscale is connected and lists your Mac as online in the same private network. If the Mac was last seen hours ago, it may be asleep, offline or signed out. If you added Tailscale after pairing, open the Mac from your home network once so the phone can save its Tailscale address. Then try cellular again.</li>
     <li><strong>Check hotel or corporate Wi-Fi captive portals:</strong> Public Wi-Fi networks often intercept traffic until you complete a browser login page, or block UDP VPN tunnels. Switch your iPhone to 5G/LTE to test immediately. See <a href="/remote-desktop-from-a-hotel/">hotel Wi-Fi workarounds</a>.</li>
   </ol>
 
@@ -122,7 +123,7 @@
     <li><strong>iOS Local Network permission is off:</strong> On your iPhone or iPad, open <strong>Settings &gt; Privacy &amp; Security &gt; Local Network</strong> and verify <strong>Traversal</strong> (or your client app) is toggled ON. Without this switch, iOS silently drops every Bonjour and LAN discovery packet.</li>
     <li><strong>Guest Wi-Fi or AP isolation:</strong> If your iPhone is on your router's "Guest" SSID while your Mac is on the main network (or wired to Ethernet), router client isolation blocks devices from talking directly.</li>
     <li><strong>Commercial VPN active on one device:</strong> If a privacy VPN is running on your iPhone or Mac without "Allow local network discovery", local Wi-Fi packets get routed into the VPN tunnel instead of your router.</li>
-    <li><strong>Traversal Host is not running:</strong> Open Traversal Host from Applications. It has no menu bar icon. If the Mac is missing from the list, tap <strong>Connect by Address</strong> and enter the Mac’s local address shown in the Host window.</li>
+    <li><strong>Check Traversal Host.</strong> Open it from Applications. If this is your first pairing and you don’t see the Mac on the phone, try scanning the QR code in the preview. If the Mac shows only a PIN, check Local Network access and make sure both devices are on the same home network. Choose the Mac from the nearby list and enter its six digits.</li>
     <li><strong>macOS Firewall blocking incoming connections:</strong> Open <strong>System Settings &gt; Network &gt; Firewall</strong>. If Firewall is on, click Options and confirm <em>Block all incoming connections</em> is OFF and Traversal Host is set to <em>Allow incoming connections</em>.</li>
   </ol>
 
@@ -134,9 +135,9 @@
     <h3>Why does my iPhone not see my Mac on the same Wi-Fi?</h3>
     <p>Check iPhone Settings > Privacy & Security > Local Network and make sure the remote desktop app is turned ON. Also confirm neither device is on a Guest Wi-Fi network or commercial VPN blocking LAN traffic.</p>
     <h3>Why did remote desktop stop working after I left home?</h3>
-    <p>Make sure the Mac is awake and both devices are signed in to Tailscale. In Traversal use Connect by Address with the Mac’s Tailscale address. If that still fails, check whether the network permits VPN traffic.</p>
+    <p>The Mac may be asleep or unreachable from the new network. Try the saved Mac over cellular. If you use Tailscale, check that both devices are connected to the same private network and that the network permits VPN traffic.</p>
     <h3>Do I need to open ports on my home router?</h3>
-    <p>No. Traversal never requires router port forwarding. At home it uses local Wi-Fi, and away from home it uses Tailscale, which works even behind carrier-grade NAT (CGNAT).</p>
+    <p>No. Traversal can connect locally or directly over the internet when the network allows it. If your home provider uses carrier-grade NAT (CGNAT), Tailscale can offer another route, including an encrypted relay when needed.</p>
   </section>
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>

@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://usetraversal.app/de/mac-mit-ipad-steuern/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-08">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-20">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -62,7 +62,7 @@
       "description": "Mac mit dem iPad steuern: Sidecar, Universelle Steuerung und Remote Desktop für Mac im Vergleich, Magic Keyboard, Mac mini ohne Monitor und Grenzen.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-08",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "inLanguage": "de",
       "mainEntityOfPage": "https://usetraversal.app/de/mac-mit-ipad-steuern/",
       "author": {
@@ -110,7 +110,7 @@
 <main id="main" class="wide">
   <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/de/">Deutsch</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac mit iPad steuern</span></nav>
   <h1>Den Mac mit dem iPad steuern</h1>
-  <p class="meta-line"><span>Von <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-08">8. Dez. 2026</time></span><span>Aktualisiert <time datetime="2026-12-18">18. Dez. 2026</time></span><span>Anbieterdaten geprüft <time datetime="2026-12-04">4. Dez. 2026</time></span></p>
+  <p class="meta-line"><span>Von <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-08">8. Dez. 2026</time></span><span>Aktualisiert <time datetime="2026-12-20">20. Dez. 2026</time></span><span>Anbieterdaten geprüft <time datetime="2026-12-04">4. Dez. 2026</time></span></p>
 
   <p class="lede">Wenn Sie Ihren Mac von unterwegs bedienen möchten, brauchen Sie eine Remote-Desktop-App. Am Schreibtisch können Sie mit Sidecar den Mac-Bildschirm auf dem iPad spiegeln oder erweitern. Mit der universellen Steuerung nutzen Sie Maus und Tastatur an beiden Geräten, während auf dem iPad die eigenen Apps geöffnet bleiben.</p>
 
@@ -141,7 +141,7 @@
         <tr>
           <td><strong>Remote Desktop (Traversal, Sill, Screens 5, Jump Desktop)</strong></td>
           <td>Vollständige Fernsteuerung von macOS auf dem iPad</td>
-          <td>Im heimischen WLAN oder weltweit über Tailscale bzw. Internet</td>
+          <td>Im heimischen WLAN oder über das Internet, auf Wunsch mit Tailscale</td>
           <td>Ja (nach einmaliger Einrichtung von Freigaben und Energie sparen)</td>
         </tr>
       </tbody>
@@ -164,8 +164,8 @@
       <tbody>
         <tr>
           <td><strong>Traversal: Remote Desktop</strong></td>
-          <td>7,99 $/Monat oder 39,99 $ einmalig (kein Gratistarif)</td>
-          <td>Kein Konto oder Relay des App-Anbieters (WLAN oder Tailscale)</td>
+          <td>Geplant sind 7,99 $/Monat oder 39,99 $ einmalig (kein Gratistarif)</td>
+          <td>Kein Konto oder Relay des App-Anbieters (Tailscale optional)</td>
           <td>Ja, angepasst an Ihr Gerät (plus zusätzliche Schreibtische)</td>
           <td>Nein</td>
         </tr>
@@ -203,16 +203,17 @@
   <p class="verified">Herstellerseiten geprüft 2026-12-04.</p>
 
   <h2>Mac mini ohne Monitor vom iPad aus steuern</h2>
-  <p>Ein dauerhaft eingeschalteter <strong>Mac mini</strong> zu Hause in Kombination mit einem iPad und Magic Keyboard ist ein typischer Einsatzfall für Mac Remote Desktop. Vor dem Abziehen des Monitors reichen drei Schritte:</p>
+  <p>Wer einen <strong>Mac mini</strong> zu Hause über ein iPad mit Magic Keyboard bedienen möchte, sollte die Verbindung testen, solange der Monitor noch angeschlossen ist. Traversal Host 1.0.1 für den Mac ist bereits erhältlich. Die iPad-App erscheint demnächst im App Store. Die folgenden Schritte zeigen die Vorabversionen.</p>
   <ol>
     <li><strong>Freigaben mit angeschlossenem Monitor setzen:</strong> Installieren Sie Traversal Host (macOS 14 oder neuer) und aktivieren Sie unter <code>Systemeinstellungen &gt; Datenschutz &amp; Sicherheit</code> die Punkte <em>Bildschirm &amp; Aufnahme von Systemaudio</em> sowie <em>Bedienungshilfen</em>.</li>
     <li><strong>Energie sparen und Ethernet einrichten:</strong> Verbinden Sie den Mac mini möglichst per Ethernet-Kabel und deaktivieren Sie unter <code>Systemeinstellungen &gt; Energie sparen</code> den automatischen Ruhezustand bei ausgeschaltetem Display. Da Traversal Host ein eigenes virtuelles Display passend für Ihr iPad erstellt, benötigt der Mac mini keinen HDMI-Dummy-Stecker.</li>
-    <li><strong>Tailscale für unterwegs installieren:</strong> Melden Sie sich auf Mac mini und iPad mit demselben Tailscale-Konto an. Wählen Sie in Traversal <strong>Connect by Address</strong> und geben Sie die Tailscale-Adresse des Mac aus Traversal Host ein. Tailscale kann verschlüsselte Daten über einen Relay-Server weiterleiten.</li>
+    <li><strong>iPad koppeln.</strong> Verbinden Sie das iPad mit dem Heimnetz und scannen Sie in Traversal den QR-Code aus Traversal Host. Zeigt der Mac nur eine PIN an, wählen Sie ihn in der Liste der Macs in der Nähe und geben Sie die sechs Ziffern ein.</li>
+    <li><strong>Zugriff von unterwegs testen.</strong> Verbinden Sie das iPad mit dem Hotspot Ihres Handys und öffnen Sie in Traversal den gespeicherten Mac. Lässt sich der Finder bedienen? Falls keine direkte Verbindung zustande kommt, können Sie beide Geräte im selben Tailscale-Netz anmelden. Öffnen Sie den Mac dann einmal im Heimnetz und testen Sie den Zugriff erneut über den Hotspot. Sie brauchen keine IP-Adresse einzugeben. Tailscale kann verschlüsselte Daten über einen Relay-Server weiterleiten.</li>
   </ol>
 
   <h2>Magic Keyboard, Maus, Dateien-App und Grenzen auf dem iPad</h2>
-  <p>Auf dem iPad arbeitet Traversal mit <strong>Magic Keyboard</strong>, Bluetooth-Tastaturen, Bluetooth-Mäusen und Trackpads zusammen, zusätzlich zum Trackpad-Modus und direkter Touch-Steuerung. Im heimischen WLAN laufen bis zu 120 fps und Sharp Text (4:4:4) für gestochen scharfen Code und kleine Menüs; unterwegs über Tailscale nutzt der Stream Standard-4:2:0-Farben bei bis zu 60 fps und maximal 10 Mbit/s. Über die iPadOS-Dateien-App greifen Sie ohne gestarteten Stream auf Benutzerordner, Macintosh HD und angeschlossene Laufwerke Ihres Mac zu, und über den selbst installierten Audiotreiber „Traversal Microphone“ dient Ihr iPad bei Bedarf als Mikrofon für Mac-Apps (es nimmt nur auf, solange eine Mac-App zuhört).</p>
-  <p><strong>Wichtige Grenzen auf dem iPad:</strong> Traversal bietet keine <strong>Apple-Pencil</strong>-Unterstützung, kann keinen ruhenden Mac aufwecken und macht Ihr iPad nicht zu einem Sidecar-artigen Zweitbildschirm neben Ihrem eigenen Mac-Bildschirm (während Sie am Mac selbst arbeiten). Außerdem gibt es keinen kostenlosen Tarif und keine Testversion (7,99 $ pro Monat oder 39,99 $ einmalig für iPhone und iPad zusammen).</p>
+  <p>Auf dem iPad arbeitet Traversal mit <strong>Magic Keyboard</strong>, Bluetooth-Tastaturen, Bluetooth-Mäusen und Trackpads zusammen, zusätzlich zum Trackpad-Modus und direkter Touch-Steuerung. Im heimischen WLAN laufen bis zu 120 fps und Sharp Text (4:4:4) für gestochen scharfen Code und kleine Menüs. Das für unterwegs getestete Profil verwendete 4:2:0-Farben bei bis zu 60 fps und maximal 10 Mbit/s. Über die iPadOS-Dateien-App greifen Sie ohne gestarteten Stream auf Benutzerordner, Macintosh HD und angeschlossene Laufwerke Ihres Mac zu, und über den selbst installierten Audiotreiber „Traversal Microphone“ dient Ihr iPad bei Bedarf als Mikrofon für Mac-Apps (es nimmt nur auf, solange eine Mac-App zuhört).</p>
+  <p><strong>Wichtige Grenzen auf dem iPad:</strong> Traversal bietet keine <strong>Apple-Pencil</strong>-Unterstützung, kann keinen ruhenden Mac aufwecken und macht Ihr iPad nicht zu einem Sidecar-artigen Zweitbildschirm neben Ihrem eigenen Mac-Bildschirm (während Sie am Mac selbst arbeiten). Ein kostenloser Tarif und eine Testversion sind nicht geplant.</p>
 
   <h3>Geprüfte Quellen</h3>
   <ol class="sources-list">
@@ -229,7 +230,7 @@
     <h3>Unterstützt Traversal den Apple Pencil auf dem iPad?</h3>
     <p>Nein. Traversal unterstützt Magic Keyboard, Bluetooth-Tastaturen, Mäuse, Trackpads und Touch-Steuerung, bietet jedoch keine Apple-Pencil-Eingabe mit Druck- oder Neigungserkennung. Für Apple Pencil mit Druck und Neigung eignen sich lokal Apple Sidecar oder aus der Ferne Mirage bzw. Astropad (Sill nutzt den Pencil als Zeiger mit Hover, Jump Desktop als Mauszeiger ohne Druck oder Neigung).</p>
     <h3>Muss ich Traversal für iPhone und iPad zweimal kaufen?</h3>
-    <p>Nein. Ein Kauf im App Store (7,99 $ pro Monat oder 39,99 $ einmalig) deckt Ihr iPhone und Ihr iPad gemeinsam ab; Traversal Host für den Mac ist kostenlos.</p>
+    <p>Nein. Ein Kauf soll für iPhone und iPad gelten. Geplant sind in den USA 7,99 US-Dollar pro Monat oder einmalig 39,99 US-Dollar. Traversal Host für den Mac ist kostenlos.</p>
     <h3>Braucht ein Mac mini ohne Monitor für Traversal einen HDMI-Dummy-Stecker?</h3>
     <p>Nein. Traversal Host erstellt ein eigenes virtuelles Display, das genau an Ihr iPad angepasst ist. Richten Sie Traversal Host, die macOS-Freigaben und die Einstellungen unter Energie sparen einmalig mit angeschlossenem Monitor ein; danach läuft Ihr Mac mini auch ohne Monitor und ohne Dummy-Stecker.</p>
   </section>

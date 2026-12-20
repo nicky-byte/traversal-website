@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://usetraversal.app/headless-mac/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-20">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -57,7 +57,7 @@
       "description": "Set up a headless Mac mini or Mac Studio with no monitor: display setup, FileVault, auto-login, Energy Saver and permissions.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "mainEntityOfPage": "https://usetraversal.app/headless-mac/",
       "author": {
         "@type": "Person",
@@ -105,7 +105,7 @@
 <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Headless Mac</span></nav>
   <h1>How do I access a Mac without a monitor?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
 
   <p class="lede">Set up remote access with a display still attached, then unplug it and try to reconnect. If you can see Finder and type in a document from your phone or tablet, the Mac can run without a monitor. Before you leave it unattended, check what happens after sleep and a restart.</p>
 
@@ -117,12 +117,12 @@
   </ul>
 
   <h2>2. Approve permissions at the Mac</h2>
-  <p>Approve privacy settings at the Mac while you still have a monitor and keyboard attached. With Traversal, you can do the first two steps now. Pairing and remote access require the <a href="/download/#ios">upcoming iPhone or iPad app</a>.</p>
+  <p>Approve privacy settings at the Mac while you still have a monitor and keyboard attached. You can do the first two steps now with Traversal Host 1.0.1. The rest of the checklist shows the preview builds. Pairing and remote access require the <a href="/download/#ios">upcoming iPhone or iPad app</a>.</p>
   <ol>
     <li>Install Traversal Host (macOS 14+) locally.</li>
     <li>Approve <strong>Screen &amp; System Audio Recording</strong> and <strong>Accessibility</strong> in System Settings &gt; Privacy &amp; Security, then quit and reopen Traversal Host.</li>
-    <li>Pair your iPhone or iPad with the PIN and verify you can see the desktop, click, scroll and type.</li>
-    <li>Sign in to Tailscale on both devices, turn off Wi-Fi on your iPhone and use <strong>Connect by Address</strong> with the Mac’s Tailscale address from Traversal Host. Open the desktop and verify that clicks work.</li>
+    <li>Put your iPhone or iPad on the same home network. Scan the QR code in Traversal Host. If the Mac shows only a PIN, select it from the nearby list and type the six digits. Open the desktop, scroll a Finder window and type in the search box.</li>
+    <li>Turn off Wi-Fi on your iPhone or connect your iPad to a phone hotspot. Reopen the saved Mac and try Finder again. If the direct connection fails, try signing in to Tailscale on both devices. Open the Mac once over home Wi-Fi, then repeat the test on the other network. Leave the monitor attached until you can connect and control the Mac from the other network.</li>
   </ol>
 
   <h2>3. Test a restart with FileVault</h2>
@@ -138,7 +138,7 @@
   <h2>Frequently asked questions</h2>
   <section class="qa">
     <h3>What must I set up on a headless Mac mini before unplugging the monitor?</h3>
-    <p>Install Traversal Host, approve Screen Recording and Accessibility permissions while a display is attached, disable automatic sleep in Energy Saver, and test connecting from your iPhone or iPad before unplugging the monitor.</p>
+    <p>Install Traversal Host and approve Screen Recording and Accessibility while a display is attached. Disable automatic sleep in Energy Saver. Once you have the mobile app, test access from your iPhone or iPad before unplugging the monitor.</p>
     <h3>Can I unlock FileVault remotely from my iPhone with Traversal?</h3>
     <p>No. FileVault pre-boot decryption happens before macOS loads user launch agents such as Traversal Host or Tailscale. Plan to unlock it at the Mac unless you have already set up and tested Apple’s separate SSH option on a supported Mac.</p>
     <h3>What happens if my headless Mac loses power while I am away?</h3>

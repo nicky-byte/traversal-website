@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://usetraversal.app/control-mac-from-ipad/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-20">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -62,7 +62,7 @@
       "description": "Compare Sidecar, Universal Control and remote desktop. Connect to your Mac from an iPad, use the keyboard and trackpad, and test access away from home.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "mainEntityOfPage": "https://usetraversal.app/control-mac-from-ipad/",
       "author": {
         "@type": "Person",
@@ -110,7 +110,7 @@
 <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Control a Mac from an iPad</span></nav>
   <h1>How do I control my Mac from an iPad?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
 
   <p class="lede">To use Mac apps on your iPad from another room or while travelling, connect with a remote desktop app. If you’re beside the Mac, try Sidecar first. It can show the same desktop or give you space for a second window.</p>
   <details class="contents">
@@ -148,7 +148,7 @@
           <td>Distance limit</td>
           <td>Same room (~10m) or USB cable</td>
           <td>Same desk (~10m)</td>
-          <td><strong>Anywhere</strong> (home Wi-Fi or cellular/hotel Wi-Fi via Tailscale/relay)</td>
+          <td><strong>Home or away</strong> (local Wi-Fi or internet, with optional Tailscale)</td>
         </tr>
         <tr>
           <td>Where do the apps run?</td>
@@ -177,11 +177,13 @@
   </ul>
 
   <h2 id="setup">Setting up your iPad to control your Mac in three steps</h2>
+  <p>You can install Traversal Host 1.0.1 on your Mac now. The iPad app is coming to the App Store. These steps show the preview builds. If your Mac shows only a PIN, skip the camera and select the Mac by name.</p>
   <ol>
     <li><strong>Install free Traversal Host on your Mac (macOS 14+):</strong> Approve <a href="/problems/screen-recording-permission-mac/">Screen Recording</a> and <a href="/accessibility-permission-mac/">Accessibility</a> when macOS prompts you, then disable automatic sleep on power (<a href="/problems/mac-going-to-sleep/">sleep settings guide</a>).</li>
-    <li><strong>Pair once with a PIN:</strong> Open Traversal on your iPad on the same Wi-Fi network, tap your Mac and enter the PIN displayed on your Mac. No vendor account required.</li>
-    <li><strong>Use at home or anywhere with Tailscale:</strong> At home Traversal connects straight over Wi-Fi at up to 120 fps with full 4:4:4 Sharp Text and Mac sound. Away from home, sign in to <a href="/remote-desktop-over-tailscale/">Tailscale</a> on both devices. In Traversal, choose <strong>Connect by Address</strong> and enter the Mac’s Tailscale address shown in Traversal Host. The stream then runs at up to 60 fps and at most 10 Mbps in standard 4:2:0 colour to fit the connection.</li>
+    <li><strong>Pair on your home network.</strong> In Traversal on your iPad, allow Local Network access. Scan the QR code in Traversal Host or choose your Mac from the nearby list and enter its six-digit PIN. You don’t need a Traversal account.</li>
+    <li><strong>Try a second network.</strong> First open Finder from the iPad over Wi-Fi. Then connect the iPad to a phone hotspot or use cellular data. Open the saved Mac in Traversal and try Finder again. If a direct internet connection fails, you can also sign in to <a href="/remote-desktop-over-tailscale/">Tailscale</a> on both devices. Reopen the Mac on home Wi-Fi so the iPad can save its new address, then retry from the hotspot. There’s no address to enter.</li>
   </ol>
+  <p>At home, the stream supports Mac sound, up to 120 fps and Sharp Text with full 4:4:4 colour. The remote profile we tested used standard 4:2:0 colour, up to 60 fps and a 10 Mbps limit.</p>
 
   <h2 id="screen-sharing">Apple Remote Desktop and Mac Screen Sharing on iPad</h2>
   <p>Apple Remote Desktop is not the tool for this. It is Apple's $79.99 Mac App Store app for IT teams managing fleets of Macs, and it has no iPhone or iPad version. Screen Sharing is free and built into every Mac, but Apple makes no official Screen Sharing client for iPad either.</p>
@@ -203,8 +205,8 @@
       <tbody>
         <tr>
           <td><strong>Traversal</strong></td>
-          <td>$7.99/mo or $39.99 once</td>
-          <td>No / No (Tailscale)</td>
+          <td>Planned at $7.99/mo or $39.99 once</td>
+          <td>No / No (Tailscale optional)</td>
           <td>Up to 120 fps, 4:4:4</td>
           <td>No</td>
           <td>Traversal Host</td>
@@ -257,7 +259,7 @@
   <h2>Frequently asked questions</h2>
   <section class="qa">
     <h3>Can I control my Mac from my iPad when I am away from home?</h3>
-    <p>Yes. For remote access, sign in to Tailscale on your Mac and iPad and keep your Mac awake. Tailscale may use an encrypted relay when a direct connection is unavailable.</p>
+    <p>Yes, if your Mac is awake and reachable. Try the saved Mac over cellular data or a phone hotspot. If you use Tailscale, leave it connected on both devices. Tailscale can relay encrypted traffic when the devices can’t connect directly.</p>
     <h3>Does an iPad Magic Keyboard work for controlling a Mac remotely?</h3>
     <p>Yes. Typing, trackpad pointing and most Mac shortcuts pass through cleanly in Traversal, and the on-screen Mac keyboard covers keys like esc, F1 to F12 and system combos that iPadOS intercepts.</p>
     <h3>Can an iPad replace a MacBook when connected via remote desktop?</h3>
