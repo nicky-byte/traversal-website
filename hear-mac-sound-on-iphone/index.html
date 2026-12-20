@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hear your Mac's sound on iPhone remote desktop</title>
+<title>How to hear your Mac’s sound on your iPhone</title>
 <meta name="author" content="Calotă Cristiana">
-<meta name="description" content="Stream your Mac's system audio to your iPhone or iPad with Traversal Remote Desktop, plus Bluetooth and volume troubleshooting.">
+<meta name="description" content="Choose where Mac audio plays in Traversal, fix a silent stream on iPhone or iPad and learn when a Mac microphone driver is needed.">
 <link rel="canonical" href="https://usetraversal.app/hear-mac-sound-on-iphone/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Hear your Mac's sound on iPhone remote desktop">
-<meta property="og:description" content="Stream your Mac's system audio to your iPhone or iPad with Traversal Remote Desktop, plus Bluetooth and volume troubleshooting.">
+<meta property="og:title" content="How to hear your Mac’s sound on your iPhone">
+<meta property="og:description" content="Choose where Mac audio plays in Traversal, fix a silent stream on iPhone or iPad and learn when a Mac microphone driver is needed.">
 <meta property="og:url" content="https://usetraversal.app/hear-mac-sound-on-iphone/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-20">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -53,11 +53,11 @@
     },
     {
       "@type": "Article",
-      "headline": "Hear your Mac's sound on your iPhone over remote desktop",
-      "description": "Stream your Mac's system audio to your iPhone or iPad with Traversal Remote Desktop, plus Bluetooth and volume troubleshooting.",
-      "image": "https://usetraversal.app/assets/media/og-hero.jpg",
+      "headline": "How to hear your Mac’s sound on your iPhone",
+      "description": "Choose where Mac audio plays in Traversal, fix a silent stream on iPhone or iPad and learn when a Mac microphone driver is needed.",
+      "image": "https://usetraversal.app/assets/media/guides/traversal-sound-settings.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "mainEntityOfPage": "https://usetraversal.app/hear-mac-sound-on-iphone/",
       "author": {
         "@type": "Person",
@@ -104,48 +104,88 @@
 
 <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac sound on iPhone</span></nav>
-  <h1>Hear your Mac's sound on your iPhone over remote desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <h1>How to hear your Mac’s sound on your iPhone</h1>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
 
-  <p class="lede">Standard VNC clients and lightweight screen viewers drop sound completely, leaving you staring at a silent video timeline, webinar or notification alert. <strong>Traversal: Remote Desktop streams your Mac's system audio directly to your iPhone or iPad</strong> both on home Wi-Fi (alongside up to 120 frames a second video and 4:4:4 Sharp Text) and away from home over Tailscale (alongside up to 60 frames a second, at most 10 Mbps, in standard 4:2:0 colour).</p>
+  <p class="lede">If you can see a video playing in the small Mac preview on Traversal’s Home screen, tap the picture first. That preview is silent. With playback set to the phone, sound fades in when you open the desktop full screen.</p>
 
-  <h2>Why sound is often missing in other Mac remote apps</h2>
-  <ul>
-    <li><strong>Check the connection mode.</strong> Standard VNC carries the picture without sound. <a href="https://getporthole.app/support">Porthole</a> offers a High Performance mode, but defaults to Standard on cellular, on a Personal Hotspot and in Low Data Mode. Its help page does not specify whether you’ll hear Mac audio on your iPhone.</li>
-    <li><strong>Check the network and Mac model.</strong> <a href="https://ferryremote.com/en/">Ferry</a> documents local network audio on an Apple silicon Mac running macOS 14 or later. Test on your home Wi-Fi first, then check the same clip over cellular before relying on it away from home.</li>
-    <li><strong>Audio on Traversal:</strong> Because Traversal Host runs directly on macOS 14+ (Apple silicon and Intel), system audio streams inside the same end-to-end encrypted session as video.</li>
-  </ul>
+  <p>This guide shows the iPhone and iPad preview of Traversal, coming soon to the App Store. If you already use another app, <a href="#other-apps">check whether your connection supports sound</a>.</p>
 
-  <h2>What to check if you do not hear Mac sound on your iPhone</h2>
+  <h2 id="listen">Listen on your phone</h2>
+  <p>Start with a short clip you recorded yourself. Play it on the Mac and make sure you can hear it there. That gives you a familiar sound to listen for when you switch devices.</p>
+
   <ol>
-    <li><strong>Check capture permissions.</strong> In System Settings &gt; Privacy &amp; Security &gt; Screen &amp; System Audio Recording, allow Traversal Host to capture both the screen and audio. See the <a href="/problems/screen-recording-permission-mac/">permission guide</a> if it is missing.</li>
-    <li><strong>Check iPhone media volume and Bluetooth output:</strong> Raise the iPhone side volume buttons and check Control Center's AirPlay/audio picker in case your iPhone is sending audio to AirPods or a speaker in another room.</li>
-    <li><strong>Check your iPhone mute / Ring switch:</strong> Some iOS audio sessions respect the physical Silent/Ring switch; if audio is muted, flip Silent off to test (we do not claim silent-switch override behaviour without a dedicated hardware check).</li>
-    <li><strong>Check the Mac's own app volume:</strong> Confirm the Mac app playing audio (Safari tab, QuickTime, Logic, Final Cut) is not muted individually.</li>
+    <li>Open your <a href="/getting-started/">paired Mac</a> full screen in Traversal.</li>
+    <li>Tap the three dots and open <strong>Sound</strong>.</li>
+    <li>Under <strong>Play On</strong>, choose <strong>This iPhone</strong> or <strong>This iPad</strong>.</li>
+    <li>Play the same clip again. While it’s playing, use the phone’s volume buttons to adjust the level.</li>
   </ol>
 
-  <h2>Using your iPhone or iPad as your Mac's microphone</h2>
-  <p>Mac apps can also use your iPhone or iPad as a microphone through the <strong>Traversal Microphone</strong> audio driver, which you install yourself from Traversal Host on your Mac. Once selected as the input device on macOS, your iPhone or iPad records only while a Mac app is actually listening to it. Few other apps send an iPhone or iPad microphone to a Mac at all; our <a href="/blog/remote-desktop-microphone-mac/">remote desktop microphone</a> check compares five of them.</p>
+  <figure class="walkthrough phone">
+    <img src="/assets/media/guides/traversal-iphone-stream-menu.jpg" width="720" height="1565" alt="The three-dot menu in Traversal, with Sound between Display and Gestures." loading="lazy" decoding="async">
+    <figcaption>Choose Sound here to change where the clip plays without leaving the desktop.</figcaption>
+  </figure>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="switch">Keep the sound on your Mac</h2>
+  <p>Suppose you’re playing music for everyone in the room. You’d like to skip a track from the sofa without moving the music to your phone. Open <strong>Sound</strong> again and choose <strong>Mac</strong>. The phone still controls playback.</p>
+  <p>Traversal remembers that choice. Before your next session, you can change it from Home. Tap the gear, open <strong>Sound &amp; Microphone</strong> and look at the first switch.</p>
+
+  <figure class="walkthrough">
+    <img src="/assets/media/guides/traversal-sound-settings.jpg" width="800" height="582" alt="Sound settings with Play Sound on Mac turned off and a separate Use as Mac Microphone switch below." loading="lazy" decoding="async">
+    <figcaption>With Play Sound on Mac off, you’ll hear the clip on your mobile device. Turn it on to leave playback on the Mac.</figcaption>
+  </figure>
+
+  <h2 id="silent">Still getting a picture without sound?</h2>
   <section class="qa">
-    <h3>Does Traversal stream Mac audio when I am away from home on 5G?</h3>
-    <p>Yes. Mac system audio travels inside the same encrypted Traversal session over both home Wi-Fi and Tailscale away from home.</p>
-    <h3>Can I use my iPhone microphone as a microphone for my Mac in Traversal?</h3>
-    <p>Yes. Mac apps can use your iPhone or iPad as a microphone through the Traversal Microphone audio driver, which you install yourself from Traversal Host on the Mac. Your device records only while a Mac app is actually listening to it.</p>
+    <h3>The sound stops when I switch apps</h3>
+    <p>Keep the Mac desktop open on your phone. Traversal stops playing audio in the background and mutes the preview when you return to Home.</p>
+
+    <h3>The Mac went quiet as soon as I connected</h3>
+    <p>That’s expected when sound moves to the phone. Try switching <strong>Play On</strong> back to <strong>Mac</strong>. If you hear the clip there, you’ve ruled out a muted player. Switch back to the phone and check its audio output next.</p>
+
+    <h3>My phone is silent even with the volume up</h3>
+    <p>Open Control Center while the clip is playing. Check the <a href="https://support.apple.com/guide/iphone/iph01b6ea9a3/ios">playback destination</a>. A pair of headphones in your bag or a Bluetooth speaker in another room may still be connected. Choose the iPhone itself and try again.</p>
+
+    <h3>Other sounds work, but one app is silent</h3>
+    <p>Check that app’s volume slider and mute button. If it’s a website, check the browser tab as well as the player on the page. A working local clip tells you that the Mac can send audio to the phone.</p>
+
+    <h3>Sound is missing from the menu</h3>
+    <p>The choices depend on what the connected Mac supports. Check that you have compatible versions of the mobile app and <a href="/download/#mac">Traversal Host</a>. A microphone setting on its own won’t turn on playback.</p>
+
+    <h3>The screen is black too</h3>
+    <p>On the Mac, open <strong>System Settings</strong> and choose <strong>Privacy &amp; Security</strong>. Check <a href="https://support.apple.com/guide/mac-help/control-access-screen-system-audio-recording-mchld6aa7d23/mac">Screen &amp; System Audio Recording</a> for Traversal Host. If you need to change it, follow the <a href="/problems/screen-recording-permission-mac/">Screen Recording steps</a> and reconnect.</p>
   </section>
+
+  <h2 id="microphone">Can I also speak into the iPhone?</h2>
+  <p>Yes. Listening to the Mac needs no microphone driver. Sending your voice back to a Mac app takes a separate setup.</p>
+  <ol>
+    <li>On the Mac, open <strong>Settings</strong> in Traversal Host. If <strong>Traversal Microphone</strong> offers <strong>Install</strong>, save any audio work first. Installation briefly interrupts Mac sound.</li>
+    <li>Click <strong>Install</strong> and follow the macOS prompts. If the driver is already installed, skip this step.</li>
+    <li>On your iPhone, check <strong>Use as Mac Microphone</strong> in <strong>Sound &amp; Microphone</strong>. Turn it on if needed.</li>
+    <li>In the Mac app you’re using, choose <strong>Traversal Microphone</strong> as the input. Allow microphone access on the phone when prompted.</li>
+  </ol>
+  <p>The switch allows sharing. Recording starts only when a Mac app listens to that input. Turn off <strong>Use as Mac Microphone</strong> to stop sharing. See <a href="/blog/remote-desktop-microphone-mac/">how remote desktop apps handle microphones</a> for more detail.</p>
+
+  <h2 id="other-apps">Why does sound work at home but disappear on cellular?</h2>
+  <p>Some remote desktop apps change how they connect when Wi-Fi drops. Play the same clip from your Mac’s drive on both networks so you can tell whether the problem follows the connection.</p>
+  <ul>
+    <li><a href="https://ferryremote.com/en/">Ferry</a> documents local network audio on an Apple silicon Mac running macOS 14 or later.</li>
+    <li><a href="https://getporthole.app/support">Porthole</a> normally switches to Standard on cellular, a Personal Hotspot or in Low Data Mode. Check the screen sharing mode before comparing two sessions. Its support page doesn’t promise phone audio in either mode.</li>
+    <li>Traversal carries system sound in the same session as the picture. If the entire session drops when you leave Wi-Fi, check <a href="/tailscale-mac-and-iphone-setup/">remote access over Tailscale</a> before changing audio settings.</li>
+  </ul>
+
   <section class="related">
-    <h2>Related Mac remote desktop guides</h2>
+    <h2>More ways to use the connection</h2>
     <ul>
-      <li><a href="/problems/screen-recording-permission-mac/">Screen Recording permission on Mac</a></li>
-      <li><a href="/remote-desktop-for-photo-and-video-work/">Remote desktop for photo and video work</a></li>
-      <li><a href="/control-mac-from-iphone/">Control a Mac from an iPhone</a></li>
+      <li><a href="/remote-desktop-for-photo-and-video-work/">Check a video project from your phone</a></li>
+      <li><a href="/control-mac-from-iphone/">Control your Mac from an iPhone</a></li>
+      <li><a href="/use-iphone-as-mouse-for-mac/">Use your iPhone as a trackpad</a></li>
     </ul>
   </section>
 
   <section class="cta">
-    <h2>Leave your Mac at home. Use it anyway.</h2>
-    <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
+    <h2>Hear about the iPhone and iPad launch</h2>
+    <p>You can install Traversal Host for Mac now. The mobile app is coming soon.</p>
     <div class="actions">
       <a class="btn" href="/download/#notify">Get notified at launch</a>
       <a href="/download/#mac">Get the Mac helper</a>

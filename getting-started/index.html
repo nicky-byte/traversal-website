@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Getting started with Traversal: Remote Desktop</title>
+<title>Getting started with Traversal</title>
 <meta name="author" content="Calotă Cristiana">
-<meta name="description" content="Set up Traversal: Remote Desktop on your Mac, iPhone and iPad. Permissions, PIN pairing, Tailscale away-from-home setup and troubleshooting.">
+<meta name="description" content="Set up Traversal Host on your Mac, pair your iPhone or iPad by QR code or PIN and check whether your first click reaches the Mac.">
 <link rel="canonical" href="https://usetraversal.app/getting-started/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Getting started with Traversal: Remote Desktop">
-<meta property="og:description" content="Set up Traversal: Remote Desktop on your Mac, iPhone and iPad. Permissions, PIN pairing, Tailscale away-from-home setup and troubleshooting.">
+<meta property="og:title" content="Getting started with Traversal">
+<meta property="og:description" content="Set up Traversal Host on your Mac, pair your iPhone or iPad by QR code or PIN and check whether your first click reaches the Mac.">
 <meta property="og:url" content="https://usetraversal.app/getting-started/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-20">
+<meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
@@ -49,11 +52,19 @@
       ]
     },
     {
-      "@type": "CollectionPage",
-      "name": "Getting started with Traversal: Remote Desktop",
-      "description": "Set up Traversal: Remote Desktop on your Mac, iPhone and iPad. Permissions, PIN pairing, Tailscale away-from-home setup and troubleshooting.",
-      "url": "https://usetraversal.app/getting-started/",
-      "inLanguage": "en",
+      "@type": "Article",
+      "headline": "Getting started with Traversal",
+      "description": "Set up Traversal Host on your Mac, pair your iPhone or iPad by QR code or PIN and check whether your first click reaches the Mac.",
+      "image": "https://usetraversal.app/assets/media/guides/traversal-host-and-iphone-stream.jpg",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-20",
+      "mainEntityOfPage": "https://usetraversal.app/getting-started/",
+      "author": {
+        "@type": "Person",
+        "@id": "https://usetraversal.app/author/calota-cristiana/#person",
+        "name": "Calotă Cristiana",
+        "url": "https://usetraversal.app/author/calota-cristiana/"
+      },
       "publisher": {
         "@type": "Organization",
         "@id": "https://usetraversal.app/#org",
@@ -64,13 +75,7 @@
           "url": "https://usetraversal.app/assets/logo-512.png"
         }
       },
-      "dateModified": "2026-12-18",
-      "author": {
-        "@type": "Person",
-        "@id": "https://usetraversal.app/author/calota-cristiana/#person",
-        "name": "Calotă Cristiana",
-        "url": "https://usetraversal.app/author/calota-cristiana/"
-      }
+      "inLanguage": "en"
     }
   ]
 }
@@ -97,80 +102,94 @@
   </div>
 </header>
 
-<main id="main" class="wide">
+<main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Getting started</span></nav>
-  <h1>Getting started with Traversal: Remote Desktop</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <h1>Getting started with Traversal</h1>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
 
-  <p class="lede">Everything you need to install Traversal Host on your Mac, grant the two macOS permissions, pair your iPhone or iPad with a PIN, and optionally connect away from home over Tailscale.</p>
+  <p class="lede">For your first connection, sit beside your Mac with your iPhone or iPad. By the time you stand up, you’ll have opened the Mac’s Apple menu with your thumb. That one click checks both the picture and the controls.</p>
 
-  <div class="box">
-    <p>You need a Mac running <strong>macOS 14 Sonoma or later</strong> and an iPhone or iPad running <strong>iOS 17 or iPadOS 17 or later</strong>. The Mac helper is free. Live access requires the mobile app and a purchase. Check <a href="/download/">app availability</a> and <a href="/pricing/">planned pricing</a> before starting.</p>
-  </div>
+  <p>You can <a href="/download/">install Traversal Host</a> on your Mac today. The iPhone and iPad app is coming soon to the App Store. The pairing steps below show a preview build, so your copy of the Mac helper may show a PIN instead of a QR code.</p>
 
-  <h2>Step-by-step setup guides</h2>
-  <div class="card-grid">
-    <a class="card" href="/traversal-setup/">
-      <h3>Full Traversal setup walkthrough</h3>
-      <p>Download Traversal Host, approve Screen Recording and Accessibility, pair by PIN and verify audio and input in a few steps.</p>
-    </a>
-    <a class="card" href="/problems/screen-recording-permission-mac/">
-      <h3>Screen Recording permission on Mac</h3>
-      <p>Exact macOS 14+ steps when you see a blank wallpaper or macOS re-prompts after an update.</p>
-    </a>
-    <a class="card" href="/accessibility-permission-mac/">
-      <h3>Accessibility permission on Mac</h3>
-      <p>Fix taps, clicks and keyboard shortcuts not registering on the Mac desktop.</p>
-    </a>
-    <a class="card" href="/tailscale-mac-and-iphone-setup/">
-      <h3>Tailscale Mac and iPhone setup</h3>
-      <p>Sign in on both devices, use Connect by Address with the Mac’s Tailscale address, and test over cellular before leaving home.</p>
-    </a>
-    <a class="card" href="/macos-version-and-mac-requirements/">
-      <h3>Mac and macOS version requirements</h3>
-      <p>Check macOS 14+ compatibility on Apple Silicon and Intel Macs, plus iPhone, iPad and iPhone Duo support.</p>
-    </a>
-    <a class="card" href="/problems/mac-going-to-sleep/">
-      <h3>Preventing Mac sleep</h3>
-      <p>Traversal cannot wake a sleeping Mac. Configure Battery Options (MacBook) or Energy Saver (desktop Mac) before you leave.</p>
-    </a>
-  </div>
+  <figure class="walkthrough">
+    <img src="/assets/media/guides/traversal-host-and-iphone-stream.jpg" width="1600" height="1040" alt="The Connect tab of Traversal Host beside an iPhone showing a Mac desktop with two open windows." decoding="async">
+    <figcaption>Traversal Host runs on the Mac. The phone shows the desktop you’ll control. These screenshots show a test Mac. The QR symbol in this picture won’t pair a device.</figcaption>
+  </figure>
 
-  <h2>Why Traversal needs a free Mac helper</h2>
-  <p>Some iOS VNC clients connect directly to macOS's built-in Screen Sharing with zero install on the Mac (for example Ferry Remote Desktop and Porthole). Traversal installs the free <strong>Traversal Host</strong> helper on your Mac instead so it can encode your screen with hardware HEVC (supporting up to 120 fps and 4:4:4 Sharp Text on your home network), stream Mac system audio, sync a two-way text and image clipboard, and display your Mac's Dock and App Search directly inside the iOS app.</p>
-
-  <h2>Quick first-run checklist</h2>
+  <h2 id="mac">Get your Mac ready</h2>
+  <p>You’ll approve two permissions on the Mac itself. Screen Recording lets you see the desktop. Accessibility lets your taps and typing reach the Mac.</p>
   <ol>
-    <li>Install Traversal Host from <a href="/download/#mac">the official download page</a> and drag it to Applications.</li>
-    <li>Open Traversal Host and grant <strong>Screen Recording</strong> and <strong>Accessibility</strong> in <code>System Settings &gt; Privacy &amp; Security</code>.</li>
-    <li>Open Traversal on your iPhone or iPad while connected to the same Wi-Fi network as your Mac.</li>
-    <li>Select your Mac in Traversal and type the pairing PIN displayed on the Mac screen.</li>
-    <li>If you plan to connect away from home, follow the <a href="/tailscale-mac-and-iphone-setup/">Tailscale setup guide</a> and verify over cellular before leaving.</li>
+    <li>Choose <strong>About This Mac</strong> in the Apple menu. You need <a href="/macos-version-and-mac-requirements/">macOS Sonoma 14 or later</a>. Intel and Apple silicon Macs both work.</li>
+    <li><a href="/download/#mac">Download the free Mac helper</a>. Open the disk image and drag <strong>Traversal Host</strong> into <strong>Applications</strong>. Open the copy in Applications.</li>
+    <li>Click <strong>Allow</strong> next to <strong>Screen Recording</strong>. In System Settings, turn on Traversal Host. If macOS asks you to quit and reopen the app, do that now.</li>
+    <li>Return to Traversal Host and do the same for <strong>Accessibility</strong>. If you see <strong>Local Network</strong>, allow it so your phone can find the Mac on Wi-Fi.</li>
   </ol>
 
-  <h2>Frequently asked questions</h2>
+  <figure class="walkthrough phone">
+    <img src="/assets/media/guides/traversal-host-permissions.jpg" width="700" height="1160" alt="Traversal Host with Allow buttons for Screen Recording, Accessibility and Local Network." loading="lazy" decoding="async">
+    <figcaption>This Mac needs all three permissions. If you see only two, there’s no need to go looking for the third.</figcaption>
+  </figure>
+
+  <p>You can leave macOS Screen Sharing off. Traversal Host handles the video, sound and controls. It also lets you <a href="/mac-app-search-from-iphone/">search for Mac apps</a> and <a href="/copy-paste-between-mac-and-iphone/">copy and paste between devices</a>.</p>
+
+  <h2 id="pair">Pair your iPhone or iPad</h2>
+  <p>You’ll need the mobile app on iOS 17 or iPadOS 17 or later. Put both devices on the same home network. Open Traversal and allow Local Network access when asked. You don’t need a Traversal account.</p>
+
+  <figure class="walkthrough phone">
+    <img src="/assets/media/guides/traversal-iphone-pair-scan-qr.jpg" width="720" height="707" alt="Pair screen on iPhone with a Scan QR code button and a list of nearby Macs below it." loading="lazy" decoding="async">
+    <figcaption>You can start scanning while the phone is still looking for nearby Macs.</figcaption>
+  </figure>
+
+  <h3>If the Mac shows a QR code</h3>
+  <p>In Traversal Host, open <strong>Connect</strong> and look for <strong>Pair with QR Code</strong>. On your phone, tap <strong>Scan QR code</strong>, allow camera access and aim at the code on your Mac. The code works once and refreshes every two minutes. If it expires, scan the new one.</p>
+
+  <h3>If you see only a PIN or want to skip the camera</h3>
+  <p>Choose your Mac from the nearby list on your phone. If the scanner opens, tap <strong>Enter code</strong>. Type the six digits shown in Traversal Host and tap <strong>Pair</strong>. If you started with the scan button and can’t find Enter code, close the scanner and select your Mac by name first.</p>
+
+  <h2 id="first-click">Make your first click</h2>
+  <p>When you see <strong>Connected</strong>, tap the picture of your Mac on Home. The desktop opens full screen.</p>
+
+  <figure class="walkthrough phone">
+    <img src="/assets/media/guides/traversal-iphone-home-connected.jpg" width="720" height="1048" alt="MacBook Pro marked Connected, with a large preview of its desktop in the middle of Traversal Home." loading="lazy" decoding="async">
+    <figcaption>Tap the picture in the middle. The Mac’s name at the top opens the Mac chooser.</figcaption>
+  </figure>
+
+  <ol>
+    <li>Start near the middle of the picture. Slide your thumb up and left to move the pointer toward the Apple logo in the Mac menu bar.</li>
+    <li>Run out of room? Lift your thumb, put it back in the middle and keep sliding. The pointer stays where you left it.</li>
+    <li>Once the pointer reaches the Apple logo, tap once in the middle of the picture. The Apple menu should open. Move the pointer off the menu and tap to close it.</li>
+  </ol>
+  <p>That’s <a href="/use-iphone-as-mouse-for-mac/">Trackpad Mode</a>. Your thumb can stay within easy reach, even when the button you want is at the far edge of the screen.</p>
+
+  <h2 id="reconnect">Try a second connection</h2>
+  <p>Open the three-dot menu in Traversal and choose <strong>Disconnect</strong>. If your layout has a separate power button beside the menu, use that button. Tap your saved Mac on Home to reconnect. You can close the Host window on the Mac, but leave the app running. Quitting the app stops new connections.</p>
+  <p>Before you leave home, <a href="/problems/mac-going-to-sleep/">make sure the Mac stays awake</a>. If you have cellular data, turn off Wi-Fi on your iPhone and try the Apple menu again. If the Mac is unreachable, go back to Wi-Fi and check your <a href="/tailscale-mac-and-iphone-setup/">Tailscale setup for remote access</a> while you’re still beside the Mac.</p>
+
+  <h2 id="checks">Where did the test stop?</h2>
   <section class="qa">
-    <h3>Does Traversal need an account to get started?</h3>
-    <p>No. Traversal requires no Traversal account, email address or Traversal relay. Pairing happens directly over your local Wi-Fi with an on-screen PIN and end-to-end encryption.</p>
-    <h3>Is Traversal Host free on Mac?</h3>
-    <p>Yes. Traversal Host for macOS 14 or later is free to download and install on as many of your own Macs as you want. Planned US pricing for the mobile app is $7.99 a month or $39.99 once.</p>
-    <h3>What if my Mac is not showing up in Traversal?</h3>
-    <p>Open Traversal Host from Applications. Check that both devices are on the same local network and that Traversal has Local Network permission on iOS. If the Mac is missing, choose Connect by Address and enter the local address shown in the Host window.</p>
+    <h3>My Mac never appeared on the phone</h3>
+    <p>Check that Traversal Host is running and both devices are on your home network. On your iPhone, open <strong>Settings</strong> and look under <strong>Privacy &amp; Security</strong> for <a href="https://support.apple.com/en-us/102229">Local Network</a>. Make sure Traversal is on. Then try the <a href="/problems/mac-remote-desktop-cant-connect/">connection checks</a>.</p>
+    <h3>I connected, but the picture is black</h3>
+    <p>Check <a href="/problems/screen-recording-permission-mac/">Screen Recording permission</a> for Traversal Host. Quit and reopen the helper if you just enabled it.</p>
+    <h3>I can see the menu bar, but the Mac ignores clicks</h3>
+    <p>First tap the preview to open the desktop. If you’re already full screen, check <a href="/accessibility-permission-mac/">Accessibility permission</a> on the Mac. Screen Recording alone can give you a picture without control.</p>
+    <h3>What does it cost?</h3>
+    <p>Traversal Host is free. Live access requires a purchase in the mobile app. The <a href="/pricing/">planned US prices</a> are $7.99 a month or $39.99 once.</p>
   </section>
 
   <section class="related">
-    <h2>Related Mac remote desktop guides</h2>
+    <h2>Next steps</h2>
     <ul>
-      <li><a href="/traversal-setup/">Step-by-step Traversal setup</a></li>
+      <li><a href="/traversal-setup/">Check your setup step by step</a></li>
       <li><a href="/control-mac-from-iphone/">Control your Mac from an iPhone</a></li>
       <li><a href="/control-mac-from-ipad/">Control your Mac from an iPad</a></li>
-      <li><a href="/problems/mac-remote-desktop-cant-connect/">Mac remote desktop cannot connect fixes</a></li>
+      <li><a href="/hear-mac-sound-on-iphone/">Hear your Mac on the phone</a></li>
     </ul>
   </section>
 
   <section class="cta">
-    <h2>Leave your Mac at home. Use it anyway.</h2>
-    <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
+    <h2>Get ready for the mobile app</h2>
+    <p>The Mac helper is available now. You can sign up for an email when Traversal launches on iPhone and iPad.</p>
     <div class="actions">
       <a class="btn" href="/download/#notify">Get notified at launch</a>
       <a href="/download/#mac">Get the Mac helper</a>
