@@ -133,6 +133,32 @@ def check_schema(path, doc, lastmod):
     return nodes
 
 
+def check_reader(path, doc, nodes):
+    if "reader" in doc.body.get("class", []):
+        links = [a.get("href") for a in doc.select(".chapter-nav a")]
+        chapters = [h.get("id") for h in doc.select(".prose > h2")]
+        check(links and len(set(links)) == len(links)
+              and all(key and "#" + key in links for key in chapters),
+              path, "article outline is incomplete or duplicated")
+        check(doc.select_one('.nav-download[href="/download/#notify"]'),
+              path, "missing launch notification link")
+    for figure in doc.select("figure.walkthrough, figure.lesson"):
+        caption = figure.find("figcaption")
+        check(caption and caption.get_text(strip=True), path, "missing tutorial caption")
+        for image in figure.select("img"):
+            check(image.get("alt", "").strip() and image.get("width") and image.get("height"),
+                  path, "tutorial image needs alternative text and dimensions")
+    for video in doc.select("figure.lesson video"):
+        check(video.has_attr("controls") and video.has_attr("playsinline")
+              and not video.has_attr("autoplay") and video.get("poster")
+              and video.get("aria-label") and video.get("src"), path, "check video controls and poster")
+        metadata = [n.get("video") for n in nodes if n["@type"] == "Article"]
+        check(any(isinstance(v, dict) and v.get("@type") == "VideoObject"
+                  and v.get("contentUrl") == SITE + video.get("src", "")
+                  and v.get("thumbnailUrl") == SITE + video.get("poster", "")
+                  for v in metadata), path, "article video differs from structured data")
+
+
 def check_measurements(pages):
     """Keep the downloadable data, article tables and calculator in agreement."""
     data = ROOT / "assets/data/traversal-data-usage.csv"
@@ -305,6 +331,7 @@ def main():
         languages[path] = {t["hreflang"]: t.get("href") for t in alternates}
         check(len(languages[path]) == len(alternates), path, "duplicate hreflang")
         nodes = check_schema(path, doc, lastmod.get(canonical))
+        check_reader(path, doc, nodes)
         if path == "/download/":
             host_downloads = {n.get("downloadUrl") for n in nodes if n.get("name") == "Traversal Host"}
             check(host_downloads == {SITE + d for d in links[path] if d.endswith(".dmg")},

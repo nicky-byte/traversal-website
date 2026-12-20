@@ -170,7 +170,7 @@
     };
   }
 
-  // Control deck: Dock 0–30%, held-app menu 30–64%, Files 64–100%.
+  // Show the Dock up to 30%, the app menu up to 64%, then Files.
   var DECK_STOPS = { dock: [0, 0.3], menu: [0.3, 0.64], keys: [0.64, 1] };
 
   function initDeck() {
