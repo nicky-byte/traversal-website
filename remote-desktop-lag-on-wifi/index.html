@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Remote desktop lag on Wi-Fi? 4 checks for Mac | December 2026</title>
+<title>Remote desktop lag on Wi-Fi: fixes for Mac &amp; iPhone</title>
 <meta name="author" content="Calotă Cristiana">
 <meta name="description" content="Fast Wi-Fi but slow remote desktop? Isolate the delay with four checks for your Mac and iPhone, from testing Ethernet to spotting a relay.">
 <link rel="canonical" href="https://usetraversal.app/remote-desktop-lag-on-wifi/">
@@ -11,12 +11,12 @@
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Remote desktop lag on Wi-Fi? 4 checks for Mac | December 2026">
+<meta property="og:title" content="Remote desktop lag on Wi-Fi: fixes for Mac &amp; iPhone">
 <meta property="og:description" content="Fast Wi-Fi but slow remote desktop? Isolate the delay with four checks for your Mac and iPhone, from testing Ethernet to spotting a relay.">
 <meta property="og:url" content="https://usetraversal.app/remote-desktop-lag-on-wifi/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-20">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -57,7 +57,7 @@
       "description": "Fast Wi-Fi but slow remote desktop? Isolate the delay with four checks for your Mac and iPhone, from testing Ethernet to spotting a relay.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "mainEntityOfPage": "https://usetraversal.app/remote-desktop-lag-on-wifi/",
       "author": {
         "@type": "Person",
@@ -76,6 +76,35 @@
         }
       },
       "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does plugging my Mac into Ethernet reduce iPhone remote desktop lag?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often, yes. Wiring the Mac removes one Wi-Fi hop, which can reduce jitter and dropped frames when other devices on your home Wi-Fi are streaming or uploading. Run the same task before and after to see the difference on your network."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is VNC slow on a Mac even on gigabit Wi-Fi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard VNC was not designed for high frame rate Retina video. Apps that use hardware video encoding, such as Apple’s High Performance Screen Sharing or Traversal (up to 120 fps on home Wi-Fi), avoid most of that protocol stutter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can background Mac uploads cause remote desktop stutter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Large iCloud Drive syncs, cloud backups or other big uploads compete for Wi-Fi airtime and router buffers, which can cause sudden delay spikes in an interactive screen stream."
+          }
+        }
+      ]
     }
   ]
 }
@@ -105,9 +134,18 @@
 <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/problems/">Problems</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop lag on Wi-Fi</span></nav>
   <h1>Why does remote desktop lag on fast Wi-Fi?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
 
   <p class="lede">A fast internet plan tells you little about a session that stays inside your home. Try the same scroll twice, once beside your router and once from the room where you notice the lag. If the delay follows the room, start with Wi-Fi. If it follows the app, check the connection and display settings.</p>
+
+  <h2 id="causes">Four causes of Wi-Fi remote desktop lag</h2>
+  <p>Lag on your own home Wi-Fi usually comes from one of four bottlenecks. Fix the network path first before blaming your Mac or iPhone.</p>
+  <ol>
+    <li><strong>Two wireless hops:</strong> when the Mac and the iPhone are both on Wi-Fi, every frame travels from the Mac to the router over Wi-Fi, then from the router to the phone over Wi-Fi. Plugging a Mac mini, Mac Studio, iMac or docked MacBook into the router with an Ethernet cable removes one of those wireless hops.</li>
+    <li><strong>2.4 GHz Wi-Fi congestion:</strong> 2.4 GHz travels farther through walls but has narrow channels shared with neighbours, Bluetooth and microwaves. Move the phone (and the Mac, if it is wireless) onto a 5 GHz or 6 GHz network. On the Mac, Option-click the Wi-Fi icon in the menu bar to see the active band and signal strength (RSSI).</li>
+    <li><strong>Legacy VNC instead of hardware video encoding:</strong> standard VNC sends compressed screen tiles rather than hardware-encoded video, which can stutter during scrolling or animations even on fast Wi-Fi. Newer Mac remote desktop apps, such as Sill, Remio, Jump Desktop Fluid, Apple’s High Performance Screen Sharing and Traversal (up to 120 fps on your home network), use the Mac’s hardware video encoder instead.</li>
+    <li><strong>A relay in the path while you are at home:</strong> if your remote desktop app routes through a cloud relay even while both devices are in the same house (for example when a VPN or a strict router firewall blocks local discovery), every frame leaves your house and comes back. Traversal has no relay of its own and connects directly over your home network.</li>
+  </ol>
 
   <h2>Four checks you can run at home</h2>
   <ol>
@@ -117,11 +155,24 @@
     <li><strong>Compare typing with moving video.</strong> Type a line in Notes, then scroll through a page of photos. If only movement stutters, lower the resolution or frame rate for one run. This reduces the amount of work the devices do to encode and display each frame.</li>
   </ol>
 
+  <h2 id="ping">Quick Wi-Fi diagnostic on your Mac</h2>
+  <p>Open Terminal on your Mac and ping your router’s IP address, for example <code>ping -c 20 192.168.1.1</code>. On a healthy local network, ping times stay low and consistent with zero packet loss. Spikes or lost packets point to Wi-Fi interference, a weak mesh node or heavy background uploads (such as iCloud Photos or Time Machine backups) competing with the remote desktop stream.</p>
+
   <h2>Does a backup change the result?</h2>
   <p>Try the same session once a large upload finishes. If you’re connecting from outside the house, the Mac’s upload speed can limit what reaches the phone. See <a href="/remote-desktop-data-usage/5-mbps-upload/">what fits on a 5 Mbps upload</a> for examples with and without a backup.</p>
 
   <h2>How much delay comes from the network?</h2>
   <p>Time also passes between pressing a key, drawing the new screen on the Mac and displaying it on the phone. Our <a href="/mac-remote-desktop-latency/">four timing runs</a> measured those steps on one Mac with an iPhone simulator. They don’t predict the extra delay on your Wi-Fi network.</p>
+
+  <h2>Frequently asked questions</h2>
+  <section class="qa">
+    <h3>Does plugging my Mac into Ethernet reduce iPhone remote desktop lag?</h3>
+    <p>Often, yes. Wiring the Mac removes one Wi-Fi hop, which can reduce jitter and dropped frames when other devices on your home Wi-Fi are streaming or uploading. Run the same task before and after to see the difference on your network.</p>
+    <h3>Why is VNC slow on a Mac even on gigabit Wi-Fi?</h3>
+    <p>Standard VNC was not designed for high frame rate Retina video. Apps that use hardware video encoding, such as Apple’s High Performance Screen Sharing or Traversal (up to 120 fps on home Wi-Fi), avoid most of that protocol stutter.</p>
+    <h3>Can background Mac uploads cause remote desktop stutter?</h3>
+    <p>Yes. Large iCloud Drive syncs, cloud backups or other big uploads compete for Wi-Fi airtime and router buffers, which can cause sudden delay spikes in an interactive screen stream.</p>
+  </section>
 
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>
