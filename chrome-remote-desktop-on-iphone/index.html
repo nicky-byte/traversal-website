@@ -133,8 +133,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -151,17 +153,36 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/alternatives/">Alternatives</a> <span aria-hidden="true">/</span> <span aria-current="page">Chrome Remote Desktop on iPhone</span></nav>
-  <h1>Chrome Remote Desktop iPhone and iOS app: how to use it now</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">December 7, 2026</time></span><span>Updated <time datetime="2026-12-20">December 20, 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/alternatives/">Alternatives</a> <span aria-hidden="true">/</span> <span aria-current="page">Chrome Remote Desktop on iPhone</span></nav>
+    <h1>Chrome Remote Desktop iPhone and iOS app: how to use it now</h1>
+    <p class="lede">If you’ve already set up your computer, open <a href="https://remotedesktop.google.com/access">Chrome Remote Desktop in Safari</a> on your iPhone or iPad. Sign in with the same Google account, tap the computer and enter its PIN. Google <a href="https://support.google.com/chrome/thread/366984203/remote-desktop-not-showing-all-my-screens?hl=en">retired the iOS app</a>. Your saved computers are still available on the web.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">December 7, 2026</time></span><span>Updated <time datetime="2026-12-20">December 20, 2026</time></span><span>8 min read</span></p>
+  </header>
 
-  <p class="lede">If you’ve already set up your computer, open <a href="https://remotedesktop.google.com/access">Chrome Remote Desktop in Safari</a> on your iPhone or iPad. Sign in with the same Google account, tap the computer and enter its PIN. Google <a href="https://support.google.com/chrome/thread/366984203/remote-desktop-not-showing-all-my-screens?hl=en">retired the iOS app</a>. Your saved computers are still available on the web.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#computer">Prepare the computer</a>
+        <a href="#connect">Connect from iPhone</a>
+        <a href="#full-screen">Open in full screen</a>
+        <a href="#table-1">Click, drag and scroll</a>
+        <a href="#offline">Find an offline Mac</a>
+        <a href="#ios-app">The old app</a>
+        <a href="#ipad">Connect from iPad</a>
+        <a href="#mac-limits">Limits on Mac</a>
+        <a href="#alternatives">Alternatives</a>
+        <a href="#frequently-asked-questions">Common questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <p>Two details make the web version easier to use. <a href="#full-screen">Open it from a Home Screen icon</a> to hide Safari’s address bar. And if you’re controlling a Mac, <a href="#table-1">watch the mouse pointer</a> when you tap.</p>
 
   <h2 id="computer">First time? Start at the computer</h2>
@@ -268,7 +289,7 @@
   <p>We make Traversal, which is awaiting its App Store release. On compatible devices at home, it supports up to 120 fps and full 4:4:4 colour with Sharp Text. Over <a href="/tailscale-mac-and-iphone-setup/">Tailscale</a>, video uses 4:2:0 colour at up to 60 fps and 10 Mbps.</p>
   <p class="verified">For a Windows or Linux PC, consider Remio Free, <a href="https://apps.apple.com/us/app/jump-desktop-rdp-vnc-fluid/id364876095">Jump Desktop</a> ($14.99 once on iOS) or RustDesk (free). Traversal only controls Macs. We checked the original comparison on December 4, 2026.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Is there a Chrome Remote Desktop app for iPhone or iPad in the App Store?</h3>
     <p>No. The old US listing (ID 944025852) returned HTTP 404 on December 20, 2026. You can still add the web app to your Home Screen in Safari.</p>
@@ -305,6 +326,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

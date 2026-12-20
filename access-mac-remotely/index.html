@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,33 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main" class="wide">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Access Mac remotely</span></nav>
-  <h1>How can I access my Mac remotely?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Access Mac remotely</span></nav>
+    <h1>How can I access my Mac remotely?</h1>
+    <p class="lede">You can control a Mac from an iPhone on the other side of town with Chrome Remote Desktop. You’ll need a few minutes at the Mac to set it up. Before you leave, switch off Wi-Fi on your phone and try opening a file over cellular.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>6 min read</span></p>
+  </header>
 
-  <p class="lede">You can control a Mac from an iPhone on the other side of town with Chrome Remote Desktop. You’ll need a few minutes at the Mac to set it up. Before you leave, switch off Wi-Fi on your phone and try opening a file over cellular.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#away">Try a remote connection</a>
+        <a href="#saved-mac">Use a saved Mac</a>
+        <a href="#table-1">Compare six options</a>
+        <a href="#mac-settings-that-break-remote-access-fix-these-before">Sleep and permissions</a>
+        <a href="#local-wi-fi-vs-away-from-home-cgnat-and-port-forwardin">Away from home</a>
+        <a href="#when-to-choose-ssh-instead-of-remote-desktop">SSH or desktop?</a>
+        <a href="#frequently-asked-questions">Common questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <h2 id="away">Control your Mac from anywhere</h2>
   <p>For Mac-to-Mac access on the same network, start with Apple Screen Sharing. From an iPhone or iPad, pair that service with an app such as Ferry. If you only need a command line, choose SSH. For a file, <a href="/remote-desktop-file-transfer-mac/iphone-files/">open the shared folder in Files</a> without streaming a desktop.</p>
 
@@ -192,7 +210,7 @@
   </div>
   <p class="verified">Checked 2026-12-04.</p>
 
-  <h2>Mac settings that break remote access (fix these before you leave)</h2>
+  <h2 id="mac-settings-that-break-remote-access-fix-these-before">Mac settings that break remote access (fix these before you leave)</h2>
   <p>If a connection fails, check the settings that apply to your method.</p>
   <ol>
     <li><strong>Sleep settings:</strong> Most iPhone remote desktop apps (including Traversal, Sill, Scry and Remolo) cannot wake a sleeping Mac over the internet. On a MacBook, open <code>System Settings &gt; Battery &gt; Options</code> (not Energy Saver) and enable preventing automatic sleeping on power adapter when the display is off. On a Mac mini, iMac or Mac Studio, configure <code>System Settings &gt; Energy Saver</code>. See <a href="/problems/mac-going-to-sleep/">Mac going to sleep guide</a>.</li>
@@ -200,17 +218,17 @@
     <li><strong>Headless Mac mini or Mac Studio:</strong> Check display, power and login settings before unplugging a monitor. Some remote desktop tools that only mirror a physical display require a monitor or dummy HDMI plug to render a desktop. See <a href="/headless-mac/">headless Mac setup</a>.</li>
   </ol>
 
-  <h2>Local Wi-Fi vs away from home (CGNAT and port forwarding)</h2>
+  <h2 id="local-wi-fi-vs-away-from-home-cgnat-and-port-forwardin">Local Wi-Fi vs away from home (CGNAT and port forwarding)</h2>
   <p>Some providers share one public address among many customers. With this setup, called Carrier-Grade NAT (CGNAT), a port forwarding rule on your home router alone won’t make your Mac reachable. Two options work without opening a public port.</p>
   <ul>
     <li><strong>Your own Tailscale network.</strong> Install Tailscale on your Mac and iPhone using the same Tailscale login. Both devices get private addresses. Tailscale can relay encrypted traffic if a direct connection fails. With Traversal over Tailscale, streams are end-to-end encrypted directly between your devices, capped at up to 60 fps, 10 Mbps and standard 4:2:0 colour (whereas home Wi-Fi supports up to 120 fps and 4:4:4 Sharp Text).</li>
     <li><strong>A remote desktop app with a relay.</strong> Apps like Jump Desktop, Screens 5, Remio, taco and Scry handle traversal automatically without installing a separate VPN app, at the trade-off of having a vendor's signalling or relay infrastructure in the connection path.</li>
   </ul>
 
-  <h2>When to choose SSH instead of remote desktop</h2>
+  <h2 id="when-to-choose-ssh-instead-of-remote-desktop">When to choose SSH instead of remote desktop</h2>
   <p>For an existing Claude Code conversation, you can <a href="/guides/claude-code-on-iphone/">continue the session on your iPhone</a>. If you only run shell commands, inspect logs or manage containers, SSH over Tailscale uses a fraction of the bandwidth and stays crisp on weak cellular links. Remote desktop is for graphical Mac jobs: Xcode builds and simulators, Finder and Preview, browser OAuth logins, photo/video exports, or helping family on their screen. See <a href="/remote-desktop-for-developers-mac/">remote desktop for Mac developers</a>.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Can I access my Mac remotely without installing anything on it?</h3>
     <p>Yes. Enable Screen Sharing on your Mac, then use an iPhone or iPad client such as <a href="https://ferryremote.com/en/">Ferry</a>, <a href="https://getporthole.app/support">Porthole</a> or OpenScreens. For sound on your home network, Ferry supports audio on Apple silicon Macs running macOS 14 or later. Porthole offers High Performance mode on those Macs when you use a Mac login instead of a VNC password.</p>
@@ -242,6 +260,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

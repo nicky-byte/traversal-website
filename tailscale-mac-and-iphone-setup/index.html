@@ -80,8 +80,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -98,17 +100,31 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Tailscale Mac and iPhone setup</span></nav>
-  <h1>How do I set up Tailscale on my Mac and iPhone?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Tailscale Mac and iPhone setup</span></nav>
+    <h1>How do I set up Tailscale on my Mac and iPhone?</h1>
+    <p class="lede">The best place to test a remote connection is right beside your Mac. Turn off Wi-Fi on your iPhone and try opening Finder over cellular. If the Mac asks you to grant a permission, you’re still there to click it.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>5 min read</span></p>
+  </header>
 
-  <p class="lede">The best place to test a remote connection is right beside your Mac. Turn off Wi-Fi on your iPhone and try opening Finder over cellular. If the Mac asks you to grant a permission, you’re still there to click it.</p>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#mac">1. Install Tailscale on your Mac</a>
+        <a href="#iphone">2. Join the same network on your iPhone or iPad</a>
+        <a href="#test">3. Test the connection over cellular</a>
+        <a href="#trouble">What to check if the cellular test fails</a>
+        <a href="#frequently-asked-questions">Frequently asked questions</a>
+      </details>
+    </nav>
 
+    <article class="prose">
   <p>Tailscale gives your devices a private network called a <em>tailnet</em>. It lets your iPhone reach the Mac from another network. You’ll still need a <a href="https://tailscale.com/docs/how-to/connect-to-devices">service running on the Mac</a> and an app on your phone to see the desktop. You can try the steps below today with Mac Screen Sharing and a compatible viewer.</p>
   <p>You can leave the exit node setting alone. You only need one to route other internet traffic through another device. See <a href="/tailscale-mac-and-iphone-setup/exit-node/">which Tailscale route to use</a> if that’s your goal.</p>
 
@@ -154,7 +170,7 @@
     <li><strong>Ping gets a reply but the desktop won’t open.</strong> Check that the viewer is calling the Mac’s address and that the Mac still allows your user to connect. A <a href="https://tailscale.com/docs/reference/troubleshooting/network-configuration/tcp-connection-two-devices">Tailscale ping</a> can succeed even when a particular service is unreachable.</li>
   </ul>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Should I use the Mac App Store version or standalone version of Tailscale?</h3>
     <p>Start with the standalone version if you’re setting up a new Mac. It manages its own updates. If you already have the Mac App Store version working, you can keep it and let the store handle updates. Both can connect to Traversal Host.</p>
@@ -180,6 +196,8 @@
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">

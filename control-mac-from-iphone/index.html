@@ -85,8 +85,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page">
+<body class="article-page reader">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -103,32 +105,37 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/">Download</a>
+    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
   </div>
 </header>
 
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Control a Mac from an iPhone</span></nav>
-  <h1>How do I control my Mac from an iPhone?</h1>
-  <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-02">2 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span></p>
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Control a Mac from an iPhone</span></nav>
+    <h1>How do I control my Mac from an iPhone?</h1>
+    <p class="lede">To see and control your Mac from an iPhone, turn on Screen Sharing on the Mac and open Ferry on your phone. You can try it free on your home Wi-Fi. If you’ll need that Mac from a train or hotel, test it on cellular while you’re still at your desk.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-02">2 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>14 min read</span></p>
+  </header>
 
-  <p class="lede">To see and control your Mac from an iPhone, turn on Screen Sharing on the Mac and open Ferry on your phone. You can try it free on your home Wi-Fi. If you’ll need that Mac from a train or hotel, test it on cellular while you’re still at your desk.</p>
-  <details class="contents">
-    <summary>On this page</summary>
-    <nav aria-label="On this page">
-      <ul>
-        <li><a href="#free">Connect for free on Wi-Fi</a></li>
-        <li><a href="#missing">Find a missing Mac or fix a failed sign-in</a></li>
-        <li><a href="#away">Test access away from home</a></li>
-        <li><a href="#options">Compare three ways to control a Mac</a></li>
-        <li><a href="#setup">Pair the Traversal preview</a></li>
-        <li><a href="#typing">Type and use Mac shortcuts</a></li>
-        <li><a href="#trackpad">Move the pointer and right-click</a></li>
-        <li><a href="#limits">Check Traversal’s limits</a></li>
-      </ul>
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#free">Connect for free on Wi-Fi</a>
+        <a href="#missing">Find a missing Mac or fix a failed sign-in</a>
+        <a href="#away">Test access away from home</a>
+        <a href="#options">Compare three ways to control a Mac</a>
+        <a href="#setup">Pair the Traversal preview</a>
+        <a href="#typing">Type and use Mac shortcuts</a>
+        <a href="#trackpad">Move the pointer and right-click</a>
+        <a href="#sound-clipboard-extra-desktops-and-several-macs">Sound, clipboard, extra desktops and several Macs</a>
+        <a href="#where-other-apps-are-better-than-traversal">Where other apps are better than Traversal</a>
+        <a href="#limits">Check Traversal’s limits</a>
+        <a href="#connection-and-pairing-questions">Connection and pairing questions</a>
+      </details>
     </nav>
-  </details>
 
+    <article class="prose">
   <h2 id="free">Connect for free on your home Wi-Fi</h2>
   <p>Open a Finder window on the Mac and leave it there. Once the window appears on your phone, you’ll try switching folders from the iPhone. That checks both the picture and the controls.</p>
   <ol>
@@ -247,7 +254,7 @@
   </ul>
   <p>In <a href="/chrome-remote-desktop-on-iphone/">Chrome Remote Desktop in Safari</a>, use trackpad mode when you connect to a Mac. For more Traversal gestures, see <a href="/use-iphone-as-mouse-for-mac/">how to use your iPhone as a Mac trackpad</a>.</p>
 
-  <h2>Sound, clipboard, extra desktops and several Macs</h2>
+  <h2 id="sound-clipboard-extra-desktops-and-several-macs">Sound, clipboard, extra desktops and several Macs</h2>
   <ul>
     <li><strong>Hear a video on your phone.</strong> Check <strong>Mac Audio</strong> in Traversal, then play a few seconds of a clip you know has sound. See <a href="/hear-mac-sound-on-iphone/">Mac sound on iPhone</a>.</li>
     <li><strong>Move text or a picture.</strong> Try copying a link on the iPhone and pasting it into a blank Mac note. The shared clipboard works in both directions. See <a href="/copy-paste-between-mac-and-iphone/">copy and paste between Mac and iPhone</a>.</li>
@@ -255,7 +262,7 @@
     <li><strong>Switch workspaces.</strong> Traversal Host can create a virtual display shaped to fit the phone or iPad, even on a Mac mini without a monitor or dummy HDMI plug. Choose <strong>Add Desktop</strong> to create another desktop on the same Mac. To control a different computer, pair that Mac separately on Home.</li>
   </ul>
 
-  <h2>Where other apps are better than Traversal</h2>
+  <h2 id="where-other-apps-are-better-than-traversal">Where other apps are better than Traversal</h2>
   <ul>
     <li><strong>You can’t install a helper on the Mac.</strong> <a href="https://ferryremote.com/" rel="noopener">Ferry Remote Desktop</a> is free and uses macOS Screen Sharing. You don’t need a Ferry account and Ferry runs no relay.</li>
     <li><strong>You want open-source software.</strong> You can build <a href="https://github.com/burakgon/OpenScreens" rel="noopener">OpenScreens</a> in Xcode. It supports SFTP file transfer and virtual displays. The Mac app also offers Wake-on-LAN. Its security table matters if you’re on a shared network. High Performance encrypts the picture, clipboard and sound. Standard and Full Quality leave those three unencrypted unless you use a protected connection such as a VPN or SSH tunnel.</li>
@@ -275,7 +282,7 @@
     </ul>
   </div>
 
-  <h2>Connection and pairing questions</h2>
+  <h2 id="connection-and-pairing-questions">Connection and pairing questions</h2>
   <section class="qa">
     <h3>Does controlling my Mac from my iPhone require the same Wi-Fi?</h3>
     <p>No. The same Wi-Fi is useful for the first connection. To keep using Mac Screen Sharing when you leave, <a href="#away">try the cellular test with Tailscale</a>. You can leave router port forwarding off.</p>
@@ -322,6 +329,8 @@
       <a href="/download/#mac">Get the Mac helper</a>
     </div>
   </section>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">
