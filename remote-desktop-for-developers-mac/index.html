@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://usetraversal.app/remote-desktop-for-developers-mac/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-21">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -57,7 +57,7 @@
       "description": "For pure shell work, SSH + tmux is faster and free. When you need Xcode, simulators or GUI builds on a Mac, compare real 4:4:4 options.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-21",
       "mainEntityOfPage": "https://usetraversal.app/remote-desktop-for-developers-mac/",
       "author": {
         "@type": "Person",
@@ -109,7 +109,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/use-cases/">Use cases</a> <span aria-hidden="true">/</span> <span aria-current="page">Developers on Mac</span></nav>
     <h1>Remote desktop for developers on a Mac</h1>
     <p class="lede"><strong>Start with the short answer:</strong> if all you need is a shell, Git, Vim, Docker or a CLI build on your Mac, <strong>use SSH and tmux over Tailscale</strong>. It is free, uses kilobytes of bandwidth, survives flaky train cellular and beats every GUI remote desktop ever built. This page is strictly for the four Mac developer jobs SSH cannot do: <strong>Xcode and iOS Simulator</strong>, <strong>GUI-only signing or notarisation dialogs</strong>, <strong>desktop coding agents or browser OAuth prompts</strong>, and <strong>inspecting rendered apps and UI layouts</strong>.</p>
-    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>4 min read</span></p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-21">21 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>4 min read</span></p>
   </header>
 
   <div class="read-layout">
@@ -149,9 +149,9 @@
         <tr>
           <td><strong>OpenScreens</strong> (github.com/burakgon/OpenScreens)</td>
           <td>Free open-source Mac + Windows + Linux GUI with Tailscale built in</td>
-          <td><strong>Free (MIT)</strong></td>
+          <td><strong>Free (GPL-3.0)</strong></td>
           <td>Up to 60 fps HEVC (no 4:4:4 claim)</td>
-          <td>Not on App Store (Xcode build on macOS 26); Standard/Full modes unencrypted</td>
+          <td>Mac installer for macOS 15+. Build with Xcode for iOS and iPadOS 26+. On a direct Mac connection, Standard and Full Quality encrypt keystrokes but leave the picture unencrypted.</td>
         </tr>
         <tr>
           <td><strong>Traversal: Remote Desktop</strong></td>
@@ -192,6 +192,8 @@
     </table>
   </div>
   <p class="verified">Checked 2026-12-04.</p>
+  <p>If you usually SSH into a Linux development box, check whether it also runs an RDP server such as xrdp. RDPeek needs one to show the desktop. For a Windows machine, <a href="/rdpeek-on-mac/">connect with RDPeek from your Mac</a> and press Command + E inside the session. File Explorer should open on the PC.</p>
+  <p class="verified">License update, 21 Dec 2026. RDPeek uses the MIT license. The <a href="https://github.com/burakgon/OpenScreens">OpenScreens project</a> now lists the GPL and offers a Mac installer for macOS 15 or later. The Xcode build instructions apply to its iPhone and iPad app.</p>
 
   <h2 id="can-you-read-your-editor-and-use-its-shortcuts">Can you read your editor and use its shortcuts?</h2>
   <p>Open a file in your editor and check the smallest red error message or blue path on a dark background. A 4:2:0 stream can blur thin coloured strokes. Compare our <a href="/remote-desktop-for-designers-mac/">Menlo code samples from the M4 Max encoder test</a> or view the <a href="/problems/blurry-text-remote-desktop/">text test card</a> with your current app.</p>

@@ -73,6 +73,7 @@
 - [Remote desktop lifetime license](https://usetraversal.app/remote-desktop-lifetime-license/)
 - [Best remote desktop app for an iPhone](https://usetraversal.app/iphone-remote-desktop-app/)
 - [Best remote desktop app for iPad (Mac host)](https://usetraversal.app/best-remote-desktop-app-for-ipad/)
+- [RDPeek on Mac](https://usetraversal.app/rdpeek-on-mac/) Connect from macOS to a Windows PC, check RDP requirements and test shortcuts and clipboard sharing.
 - [Mac remote desktop apps: 3 jobs compared](https://usetraversal.app/mac-remote-desktop-app/)
 
 ## Comparisons and alternatives
