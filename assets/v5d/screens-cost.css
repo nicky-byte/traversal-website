@@ -1,0 +1,32 @@
+#screens-cost {
+  padding: clamp(16px, 4vw, 26px);
+  border-radius: 20px;
+  background: #f4f7fb;
+  color: var(--ink);
+  font-size: 1.06rem;
+  font-variant-numeric: tabular-nums;
+}
+#screens-cost label, #screens-cost dl > div:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+#screens-cost label, #screens-cost dd { font-weight: 630; }
+#screens-cost input {
+  font: inherit;
+  color: inherit;
+  padding: 8px 10px;
+  border: 1px solid #797f89;
+  border-radius: 10px;
+  background: white;
+  min-height: 44px;
+  width: 6em;
+  max-width: 100%;
+}
+#screens-cost input:focus { outline: 2px solid var(--reading-link); outline-offset: 3px; }
+#screens-cost dl { margin: 14px 0 0; }
+#screens-cost dl > div { border-top: 1px solid var(--reading-line); padding: 8px 0; }
+#screens-cost dd { margin: 0; }
+#screens-cost output { display: block; margin-top: 14px; color: #134a90; font-weight: 600; }

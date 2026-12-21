@@ -35,6 +35,10 @@ async function library(browser) {
   assert.equal(await page.evaluate(() => document.activeElement.id), 'filter');
   const query = page.locator('#filter');
   for (const [text, path] of [
+    ['chrome remote desktop iphone', '/chrome-remote-desktop-on-iphone/'],
+    ['chrome remote desktop for ios', '/chrome-remote-desktop-on-iphone/'],
+    ['rdpeek', '/rdpeek-on-mac/'],
+    ['screens 5 pricing', '/screens-5-alternative/'],
     ['claude code', '/guides/claude-code-on-iphone/'],
     ['external drive', '/guides/external-drive-on-iphone/'],
     ['wi-fi', '/control-mac-from-iphone/'],
@@ -104,6 +108,38 @@ async function reader(browser) {
   await page.close();
 }
 
+async function screensCost(browser) {
+  const page = await preview(browser, 320);
+  await page.goto('/screens-5-alternative/#cost-calculator');
+  const box = page.locator('#screens-cost');
+  const input = box.getByLabel('Paid months', { exact: false });
+  const result = box.locator('output');
+  assert.equal(await input.inputValue(), '14');
+  assert.deepEqual(await box.locator('dd:visible').allTextContents(), ['$69.86', '$59.98', '$249.99', '$39.97']);
+  for (const [months, total] of [[6, '$29.94'], [7, '$29.99'], [98, '$249.90'], [99, '$249.99']]) {
+    await input.fill(String(months));
+    assert((await result.innerText()).includes(total));
+    assert(await box.evaluate(el => el.scrollWidth <= el.clientWidth));
+  }
+  for (const invalid of ['', '0', '2.5', '121']) {
+    await input.fill(invalid);
+    assert.equal(await input.getAttribute('aria-invalid'), 'true');
+    assert(await box.locator('dl').isHidden());
+    assert.match(await result.innerText(), /whole number/);
+  }
+  await input.fill('12');
+  assert.equal(await box.locator('dd:visible').count(), 3);
+  assert.match(await result.innerText(), /Annual/);
+  await page.close();
+
+  const plain = await preview(browser, 390, false);
+  await plain.goto('/screens-5-alternative/#cost-calculator');
+  assert(await plain.locator('#screens-cost').isHidden());
+  assert.match(await plain.locator('#cost-calculator + p').innerText(), /\$39\.97/);
+  assert(await plain.locator('#which-screens-5-plan-costs-less').isVisible());
+  await plain.close();
+}
+
 async function lessons(browser) {
   const page = await preview(browser, 390);
   for (const [path, seconds] of [['/mac-dock-on-iphone/', 15], ['/guides/external-drive-on-iphone/', 16]]) {
@@ -129,9 +165,10 @@ async function lessons(browser) {
   try {
     await library(browser);
     await reader(browser);
+    await screensCost(browser);
     await lessons(browser);
     assert.deepEqual(errors, []);
-    console.log('OK: guide search, jump links, no-JS fallback, screenshot zoom, waitlist link, comparison and both videos');
+    console.log('OK: guide search, pricing calculator, jump links, no-JS fallback, screenshot zoom, waitlist link, comparison and both videos');
   } finally {
     await browser.close();
   }
