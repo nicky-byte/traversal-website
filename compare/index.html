@@ -263,11 +263,11 @@
         </tr>
         <tr>
           <th scope="row"><strong>OpenScreens</strong></th>
-          <td>Free (MIT)</td>
+          <td>Free (GPL-3.0)</td>
           <td>Yes (all free)</td>
           <td>No</td>
           <td>No (Tailscale built in)</td>
-          <td>None on Mac host (uses macOS Screen Sharing); build client with Xcode</td>
+          <td>None on Mac host (uses macOS Screen Sharing). Build the iPhone client with Xcode.</td>
           <td>Up to 60 fps HEVC (no 4:4:4 claim)</td>
           <td>Technical users wanting free open-source Mac + Windows + Linux</td>
         </tr>
@@ -341,7 +341,7 @@
     <li>Traversal: <a href="/pricing/">planned US prices</a>, <a href="/download/">Mac installer and mobile availability</a>.</li>
     <li>Ferry Remote Desktop: <a href="https://ferryremote.com/en/">Mac requirements, local sound and privacy</a> (checked 2026-12-18).</li>
     <li>Sill: <a href="https://getsill.app/">getsill.app</a>, <a href="https://getsill.app/support.html">getsill.app/support.html</a>, <a href="https://github.com/Saffsanity/sill">github.com/Saffsanity/sill</a> and <a href="https://apps.apple.com/us/app/sill-mac-streaming/id6816359860" aria-label="App Store listing for Sill">App Store</a> (checked 2026-12-04)</li>
-    <li>OpenScreens: <a href="https://github.com/burakgon/OpenScreens">github.com/burakgon/OpenScreens</a> and <a href="https://api.github.com/repos/burakgon/OpenScreens/releases">api.github.com/repos/burakgon/OpenScreens/releases</a> (checked 2026-12-04)</li>
+    <li>OpenScreens: <a href="https://github.com/burakgon/OpenScreens">github.com/burakgon/OpenScreens</a> and <a href="https://api.github.com/repos/burakgon/OpenScreens/releases">api.github.com/repos/burakgon/OpenScreens/releases</a> (checked 2026-12-04, licence and platform requirements checked again 2026-12-21)</li>
     <li>Remio: <a href="https://remio.net/features">supported connections</a> and <a href="https://remio.net/pricing">Free and Pro features</a> (checked 2026-12-18).</li>
     <li>taco: <a href="https://taco.click/">taco.click</a>, <a href="https://taco.click/security">taco.click/security</a> and <a href="https://taco.click/changelog">taco.click/changelog</a> (checked 2026-12-04)</li>
     <li>Jump Desktop: <a href="https://jumpdesktop.com/">jumpdesktop.com</a>, <a href="https://jumpdesktop.com/pricing-plans.html">jumpdesktop.com/pricing-plans.html</a>, <a href="https://docs.jumpdesktop.com/whats-new/changelog/jump-desktop/">Jump Desktop · Changelog</a> and <a href="https://apps.apple.com/us/app/jump-desktop-remote-desktop/id364876095" aria-label="App Store listing for Jump Desktop for iPhone and iPad">App Store</a> (checked 2026-12-04)</li>
@@ -415,7 +415,7 @@
           <td>macOS 26+</td>
           <td>Not stated on pages read</td>
           <td>macOS 14+</td>
-          <td>macOS 26 client (Xcode build); older Macs via VNC</td>
+          <td>macOS 15+ client. Older Macs via VNC.</td>
           <td>Built-in macOS Screen Sharing</td>
           <td>Not stated on pages read</td>
           <td>High Performance needs Apple silicon + macOS 14+</td>
@@ -426,7 +426,7 @@
           <td>taco for Mac</td>
           <td>Remio Host</td>
           <td>Sill for Mac</td>
-          <td>Nothing installed on Mac host (uses macOS Screen Sharing; client built with Xcode from GitHub)</td>
+          <td>Nothing installed on Mac host (uses macOS Screen Sharing, iPhone app built with Xcode from GitHub)</td>
           <td><strong>Nothing installed</strong></td>
           <td>Jump Desktop Connect</td>
           <td>Optional (Screens Connect for some setups)</td>
@@ -437,7 +437,7 @@
           <td>3 to 4 steps</td>
           <td>Not stated</td>
           <td>4 steps</td>
-          <td>Requires Xcode</td>
+          <td>Requires Xcode for iPhone and iPad</td>
           <td>Screen Sharing toggle</td>
           <td>Account + Connect</td>
           <td>3 steps</td>
@@ -515,7 +515,7 @@
           <td>No</td>
           <td>No</td>
           <td>Yes (Apache-2.0)</td>
-          <td>Yes (MIT)</td>
+          <td>Yes (GPL-3.0)</td>
           <td>No</td>
           <td>No</td>
           <td>No</td>
@@ -640,21 +640,23 @@
   <p>No single feature on Traversal’s spec sheet belongs to one app alone. These are the trade-offs to weigh against the free options:</p>
   <ol>
     <li><strong>The combination:</strong> up to 120 frames a second and full 4:4:4 Sharp Text on your home network (4:2:0, up to 60 fps and at most 10 Mbps over Tailscale), a two-way image clipboard, no vendor account or vendor relay, built only for controlling a Mac from an iPhone or iPad. Remio claims 120 fps, 4:4:4 and image clipboard for free, but uses a relay fallback and spans 10 platforms. Sill and Ferry run no relay and require no app account, but neither claims 4:4:4 colour (and Sill’s clipboard is text-only up to 256 KB).</li>
-    <li><strong>Always-on encryption:</strong> OpenScreens’ own README states that its Standard and Full Quality Mac modes send picture, clipboard and sound unencrypted (only High Performance mode is encrypted). Traversal encrypts every session with Curve25519, HKDF and AES-GCM.</li>
-    <li><strong>macOS 14 support:</strong> taco requires macOS 26 and iOS 27.1; OpenScreens’ Mac client requires macOS 26. Traversal Host runs on macOS 14 Sonoma or later.</li>
+    <li><strong>Always-on encryption:</strong> OpenScreens’ own README states that its Standard and Full Quality Mac modes send picture, clipboard and sound unencrypted (a direct connection encrypts keystrokes, and High Performance also encrypts the picture). Traversal encrypts every session with Curve25519, HKDF and AES-GCM.</li>
+    <li><strong>macOS 14 support:</strong> taco requires macOS 26 and iOS 27.1; OpenScreens’ Mac client requires macOS 15 or later. Traversal Host runs on macOS 14 Sonoma or later.</li>
     <li><strong>One-time price against paid lifetimes:</strong> a planned $39.99 once against Remio Pro ($99.99 once), Mirage ($199 once), Screens 5 ($249.99 once) and Scry ($249.99 once), while Sill, Ferry, OpenScreens and Remio Free cost $0 and Jump Desktop’s iOS app costs $14.99 once.</li>
   </ol>
 
   <h2 id="privacy">If privacy is what you care about: does a connection go through a relay?</h2>
   <p>Traversal, Sill, Ferry and OpenScreens have no remote desktop relay of their own. When you use them over a separate private network, the network provider may still relay traffic. For example, <a href="https://tailscale.com/docs/reference/connection-types">Tailscale can relay encrypted connections</a> if a direct path fails.</p>
   <p>Check which mode encrypts the session in the app you choose. OpenScreens documents different protection for High Performance and Standard modes. See the <a href="/end-to-end-encrypted-remote-desktop/">guide to encryption and remote access</a> for what to check on a shared network.</p>
-  <p>Outside the main eight-app table, <strong>Porthole</strong> and <strong>Mirage</strong> also work without an app account or relay server of their own. taco, Remio, Jump Desktop, Screens 5 (through Screens Connect) and Scry operate or fall back to relay infrastructure when direct connections fail. Even encrypted relays can see connection metadata such as IP addresses. On cryptography: on 2026-12-04, Jump Desktop 10.17.21 shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) for Fluid connections across Mac, Windows, iPhone and iPad (per changelog). Traversal uses classical Curve25519, HKDF and AES-GCM through Apple CryptoKit.</p>
+  <p>Outside the main eight-app table, <strong>Porthole</strong> and <strong>Mirage</strong> also work without an app account or relay server of their own. taco, Remio, Jump Desktop and Scry can use relays. Edovia <a href="https://help.edovia.com/en/general/faq/privacy">describes Screens Connect</a> as a way to find the computer. You can also use Screens 5 over a local network or Tailscale. Even encrypted relays can see connection metadata such as IP addresses. On cryptography: on 2026-12-04, Jump Desktop 10.17.21 shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) for Fluid connections across Mac, Windows, iPhone and iPad (per changelog). Traversal uses classical Curve25519, HKDF and AES-GCM through Apple CryptoKit.</p>
 
   <h2 id="free">If you want the most features for $0</h2>
-  <p>Two free options beat paid apps on raw checklist length. <strong>Remio Free</strong> includes 120 fps, HDR, 4:4:4 where hardware supports it, file send, image clipboard and Apple Pencil across 10 platforms, trading away a design without app vendor relays. <strong>OpenScreens</strong> (MIT open source) gives you High Performance Mac streaming, Windows RDP, Linux VNC, SFTP file transfer, virtual displays and Wake-on-LAN, trading away App Store convenience (you build it yourself in Xcode on macOS 26) and always-on encryption in Standard and Full Quality modes. <strong>Sill</strong> (Apache-2.0) and <strong>Ferry</strong> are both on the App Store for free.</p>
+  <p>Two free options beat paid apps on raw checklist length. <strong>Remio Free</strong> includes 120 fps, HDR, 4:4:4 where hardware supports it, file send, image clipboard and Apple Pencil across 10 platforms, trading away a design without app vendor relays. <strong>OpenScreens</strong> (GPL-3.0 open source) gives you High Performance Mac streaming, Windows RDP, Linux VNC, SFTP file transfer, virtual displays and Wake-on-LAN, trading away App Store convenience (you build the iPhone app in Xcode for iOS 26 or later) and always-on encryption in Standard and Full Quality modes. <strong>Sill</strong> (Apache-2.0) and <strong>Ferry</strong> are both on the App Store for free.</p>
+
+  <p>For a quick check from an iPhone, try <a href="/chrome-remote-desktop-on-iphone/">Chrome Remote Desktop in Safari</a> if you already have Google’s host installed. On a Mac, your finger moves the pointer like a trackpad. Try clicking a small menu item before deciding whether you need a native app.</p>
 
   <h2 id="older-mac">If you are on an older Mac</h2>
-  <p>Check the macOS floor before downloading. <strong>taco</strong> and <strong>MacGo</strong> require macOS 26, which rules out Macs still running macOS 14 or 15. <strong>OpenScreens</strong> requires macOS 26 for its Mac client. <strong>Macky</strong> and <strong>Remolo</strong> require macOS 15. <strong>Traversal</strong>, <strong>Sill</strong> and <strong>Scry</strong> support macOS 14 Sonoma or later. <strong>Screens 5</strong> supports standard VNC back to OS X 10.4, while High Performance mode needs Apple silicon and macOS 14 or later.</p>
+  <p>Check the macOS floor before downloading. <strong>taco</strong> and <strong>MacGo</strong> require macOS 26, which rules out Macs still running macOS 14 or 15. <strong>OpenScreens</strong> offers a Mac installer for macOS 15 or later. <strong>Macky</strong> and <strong>Remolo</strong> require macOS 15. <strong>Traversal</strong>, <strong>Sill</strong> and <strong>Scry</strong> support macOS 14 Sonoma or later. <strong>Screens 5</strong> supports standard VNC back to OS X 10.4, while High Performance mode needs Apple silicon and macOS 14 or later.</p>
 
   <h2 id="pay-once">If you want to pay once instead of subscribing</h2>
   <p>Compare lifetime prices side by side: <strong>Porthole</strong> ($14.99 once), <strong>Jump Desktop</strong> ($14.99 once on iOS; the $34.99 Mac app is only needed to connect from a Mac), <strong>Macky Pro</strong> ($29 once, terminal-first, account required), <strong>Traversal</strong> (planned $39.99 once), <strong>Remolo Pro</strong> ($79.99 once), <strong>Remio Pro</strong> ($99.99 once), <strong>MiniRemote</strong> ($119 once regular; its $39.99 plan renews yearly), <strong>Mirage</strong> ($199 once), <strong>Screens 5</strong> ($249.99 once, less than nine years at $29.99/yr) and <strong>Scry</strong> ($249.99 once). See <a href="/remote-desktop-one-time-purchase/">remote desktop one-time purchase</a> for trials and what each licence covers.</p>
@@ -675,12 +677,12 @@
   <h2 id="competitors">Where each competitor wins</h2>
   <ul>
     <li><strong>Ferry Remote Desktop:</strong> wins on zero Mac install, zero cost and zero analytics SDKs.</li>
-    <li><strong>OpenScreens:</strong> wins on MIT open source, Windows and Linux support, SFTP file transfer and Wake-on-LAN.</li>
+    <li><strong>OpenScreens:</strong> wins on GPL-3.0 open source, Windows and Linux support, SFTP file transfer and Wake-on-LAN.</li>
     <li><strong>Remio:</strong> wins on free tier depth (120 fps, HDR, file send, Apple Pencil) and 10 native platforms. <a href="/vs/remio/">Read Traversal vs Remio Remote Desktop</a>.</li>
     <li><strong>Sill:</strong> wins on free Apache-2.0 per-window Mac streaming, USB cable fallback and Apple Pencil hover. <a href="/vs/sill/">Read Traversal vs Sill</a>.</li>
     <li><strong>taco:</strong> wins on internet access without a VPN (with relay fallback), Wake for Network Access, privacy curtain and built-in Cloudflare fallback ($39/yr). Check <a href="/vs/taco/">taco’s wake requirements</a> if your Mac sleeps when you leave.</li>
     <li><strong>Jump Desktop:</strong> wins on Windows, Linux, Android and web reach, its 480 fps claim and post-quantum key exchange (v10.17.21). Read the <a href="/jump-desktop-alternative/">Jump Desktop alternative</a> guide or compare <a href="/jump-desktop-vs-screens-5/">Jump Desktop and Screens 5</a> for mixed Mac and PC setups.</li>
-    <li><strong>Screens 5:</strong> wins on 15 years of polish, Apple Vision Pro support, virtual displays and Screen Sharing compatibility without a helper. Look at <a href="/screens-5-alternative/">Screens 5 plan costs</a>.</li>
+    <li><strong>Screens 5:</strong> wins on 15 years of polish, Apple Vision Pro support, virtual displays and Screen Sharing compatibility without a helper. Look at <a href="/screens-5-alternative/">Screens 5 plan costs</a> or <a href="/screens-5-alternative/#cost-calculator">calculate your total by month</a>.</li>
     <li><strong>Scry:</strong> wins on browser viewer, lock-screen unlock, file transfer and Windows, Linux and Android support. <a href="/scry-alternative/">Read Scry alternative</a>.</li>
     <li><strong>Astropad Workbench:</strong> wins if you want Astropad’s terminal workflow on iPad and a headless Mac mini. <a href="/alternatives/astropad-workbench/">Read Astropad Workbench alternative</a>.</li>
     <li><strong>Macky:</strong> wins if your main job is running Zsh, Bash, Claude Code or Codex in a mobile terminal. <a href="/traversal-vs-macky/">Read Traversal vs Macky</a>.</li>
@@ -696,7 +698,7 @@
     <h3>Which app works best on a headless Mac mini?</h3>
     <p>Traversal Host creates its own virtual display shaped to your iPhone or iPad (plus extra desktops you can add and switch between in the stream), so a headless Mac mini needs no dummy HDMI plug. Screens 5 (5.10 and later), Sill, OpenScreens, taco and Jump Desktop also document virtual display features. For Traversal on a Mac mini, enable Screen Recording and Accessibility during initial setup, disable automatic sleep in Energy Saver, and check FileVault reboot behaviour.</p>
     <h3>Can any of these apps control a Windows PC as well as a Mac?</h3>
-    <p>Yes. Jump Desktop, Screens 5, Remio, Scry, Ferry Remote Desktop and OpenScreens all connect to Windows PCs in addition to Macs. Traversal, taco and official Sill are Mac-host only.</p>
+    <p>Yes. Jump Desktop, Screens 5, Remio, Scry, Ferry Remote Desktop and OpenScreens all connect to Windows PCs in addition to Macs. Traversal, taco and official Sill are Mac-host only. If you’re starting on a Mac and connecting to a Windows PC, check the Windows edition in our <a href="/rdpeek-on-mac/#requirements">RDPeek setup guide</a>.</p>
   </section>
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>
