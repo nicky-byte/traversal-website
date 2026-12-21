@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://usetraversal.app/ipad/remote-desktop-to-mac/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-22">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -57,7 +57,7 @@
       "description": "Set up iPad remote desktop to a Mac on Wi-Fi or away from home over Tailscale, with Mac host permissions, hardware keyboards and app comparison.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-22",
       "inLanguage": "en",
       "mainEntityOfPage": "https://usetraversal.app/ipad/remote-desktop-to-mac/",
       "author": {
@@ -108,8 +108,8 @@
   <header class="read-head">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ipad/">iPad remote desktop</a> <span aria-hidden="true">/</span> <span aria-current="page">iPad remote desktop to Mac</span></nav>
     <h1>How do I set up remote desktop on my iPad for a Mac?</h1>
-    <p class="lede">For remote access, leave the Mac awake, connect from the iPad on home Wi-Fi, then repeat the test on another network. Start with the Mac in front of you so you can approve permissions and see what happens if the connection fails.</p>
-    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-21">December 21, 2026</time></span><span>5 min read</span></p>
+    <p class="lede">To use iPad remote desktop to a Mac for free, turn on Screen Sharing on the Mac and connect with an app such as Ferry. Test it on home Wi-Fi first, then on another network. Start with the Mac in front of you so you can approve permissions and see what happens if the connection fails.</p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-22">December 22, 2026</time></span><span>8 min read</span></p>
   </header>
 
   <div class="read-layout">
@@ -117,6 +117,9 @@
       <details>
         <summary>On this page</summary>
         <a href="#choose-how-to-connect">Choose how to connect</a>
+        <a href="#connect-now">Connect for free with Mac Screen Sharing</a>
+        <a href="#away">Use the iPad away from home</a>
+        <a href="#fix">Fix a connection that fails</a>
         <a href="#set-up-traversal-host-on-your-mac">Set up Traversal Host on your Mac</a>
         <a href="#using-a-magic-keyboard-mouse-and-shortcuts-on-ipados">Using a Magic Keyboard, mouse and shortcuts on iPadOS</a>
         <a href="#home-wi-fi-vs-away-from-home-over-tailscale">Home Wi-Fi vs away from home over Tailscale</a>
@@ -134,14 +137,44 @@
     <li><strong>Remote desktop:</strong> Streams your Mac's real desktop onto your iPad over home Wi-Fi or over the internet, letting you run full macOS apps (Xcode, Final Cut Pro, desktop browsers, Terminal) on the iPad screen.</li>
   </ul>
 
+  <h2 id="connect-now">Connect for free with Mac Screen Sharing</h2>
+  <p>You can finish this today without installing anything on the Mac. It uses the Screen Sharing service that comes with macOS and <a href="https://apps.apple.com/us/app/ferry-remote-desktop/id6833728061">Ferry Remote Desktop</a>, a free iPad app that needs iPadOS 16.4 or later.</p>
+  <ol>
+    <li>On the Mac, open <strong>System Settings → General → Sharing</strong>. Turn on <strong>Screen Sharing</strong>, then click the info button beside it.</li>
+    <li>Under <strong>Allow access for</strong>, choose <strong>Only these users</strong> and add the Mac account you’ll sign in with.</li>
+    <li>Put the iPad on the same Wi-Fi and open Ferry. Allow access to the local network when iPadOS asks.</li>
+    <li>Pick your Mac under <strong>Nearby</strong>. Enter that account’s username and password, even if you normally unlock the Mac with Touch ID.</li>
+    <li>Open Finder on the Mac from the iPad and switch folders. If the folder changes, both the picture and the controls work.</li>
+  </ol>
+  <p>On an Apple silicon Mac with macOS 14 or later, Ferry can also play the Mac’s sound and create a display sized to the iPad. An Intel Mac gets the standard picture, so expect the shape of the Mac’s own monitor.</p>
+
+  <h2 id="away">How do I reach my Mac from an iPad away from home?</h2>
+  <p>The Nearby list only covers your own network. For a hotel, a café or cellular data, put both devices on a private network with Tailscale, which has a free personal plan.</p>
+  <ol>
+    <li>Install Tailscale on the Mac and the iPad, then sign in to the same account on both.</li>
+    <li>Copy the Mac’s Tailscale address from the Tailscale menu on the Mac. It starts with <code>100.</code></li>
+    <li>In the iPad app, add a connection with that address and the same Mac username and password.</li>
+    <li>Switch the iPad to a phone hotspot and connect again. Do this before you travel, while you can still reach the Mac.</li>
+  </ol>
+  <p>Don’t open port 5900 on your router to skip these steps. That puts the Mac’s login on the public internet. Our <a href="/tailscale-mac-and-iphone-setup/">Tailscale setup guide</a> shows each screen.</p>
+
+  <h2 id="fix">What if the iPad can’t find or open the Mac?</h2>
+  <ul>
+    <li><strong>The Mac isn’t listed.</strong> On the iPad, open <strong>Settings → Privacy &amp; Security → Local Network</strong> and allow the app. Then check that neither device is on a guest network.</li>
+    <li><strong>The password is refused.</strong> Use the Mac account’s own password. Your Apple Account password and the iPad passcode won’t work.</li>
+    <li><strong>It works until you leave the room.</strong> The Mac probably went to sleep. Follow the <a href="/problems/mac-going-to-sleep/">Mac sleep guide</a> and test again with the display off.</li>
+    <li><strong>The Screen Sharing switch is greyed out.</strong> Remote Management is on, and macOS won’t run both. On a work Mac, ask the administrator first.</li>
+  </ul>
+  <p>For other errors, see <a href="/problems/mac-screen-sharing-not-working/">Mac Screen Sharing not working</a>.</p>
+
   <h2 id="set-up-traversal-host-on-your-mac">Set up Traversal Host on your Mac</h2>
-  <p>Keep the Mac unlocked while you do the following.</p>
+  <p>We make Traversal. The Mac helper is ready to install, and the iPad app is <a href="/download/#ios">coming soon</a>, so you can prepare the Mac now and pair later. Keep the Mac unlocked while you do the following.</p>
   <ol>
     <li><strong>Check macOS version:</strong> Traversal Host requires <strong>macOS 14 Sonoma or later</strong> (Apple Silicon or Intel). Apps like taco require macOS 26.</li>
     <li><strong>Install Traversal Host (free):</strong> Download from <a href="/download/#mac">the official download page</a>, drag to Applications and open it.</li>
     <li><strong>Grant two macOS permissions:</strong> Under <code>System Settings &gt; Privacy &amp; Security</code>, enable Traversal Host in both <strong>Screen &amp; System Audio Recording</strong> and <strong>Accessibility</strong>. Without Screen Recording you will only see your wallpaper; without Accessibility taps and clicks will not register.</li>
     <li><strong>Keep the Mac awake:</strong> Traversal cannot wake a sleeping Mac over the internet. On a MacBook, open <code>System Settings &gt; Battery &gt; Options</code> and prevent automatic sleeping on power adapter. On a Mac mini, Mac Studio or iMac, use <code>System Settings &gt; Energy Saver</code>.</li>
-    <li><strong>Pair your iPad by PIN:</strong> Open Traversal: Remote Desktop on your iPad on the same Wi-Fi, tap your Mac and type the PIN shown on screen.</li>
+    <li><strong>Pair your iPad:</strong> On the same Wi-Fi, open Connect in Traversal Host and scan its QR code with Traversal on the iPad. If your helper shows only a PIN, choose the Mac by name and enter the six digits.</li>
   </ol>
 
   <h2 id="using-a-magic-keyboard-mouse-and-shortcuts-on-ipados">Using a Magic Keyboard, mouse and shortcuts on iPadOS</h2>
@@ -208,7 +241,7 @@
           <td><strong>Screens 5</strong></td>
           <td>$4.99/mo, $29.99/yr, $249.99 once</td>
           <td>Optional Screens Connect; Tailscale</td>
-          <td>Pointer</td>
+          <td>Yes (tap, drag, hover)</td>
           <td>Yes (multiple in v5.10)</td>
           <td>Apple High Performance Screen Sharing + VNC across Apple devices</td>
         </tr>
@@ -228,6 +261,10 @@
 
   <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
+    <h3>Can I remote into my Mac from an iPad for free?</h3>
+    <p>Yes. Ferry connects to the Screen Sharing built into macOS, with no helper on the Mac. Sill is also free and installs its own Mac helper. Both work away from home if you add Tailscale.</p>
+    <h3>Does Microsoft’s Remote Desktop app for iPad connect to a Mac?</h3>
+    <p>No. It’s now called Windows App Mobile, and it connects to Windows PCs and Microsoft’s cloud desktops. For a Mac you need an app that supports macOS Screen Sharing or has its own Mac helper.</p>
     <h3>Does iPad remote desktop work without being on the same Wi-Fi as my Mac?</h3>
     <p>Yes. With Traversal, Sill or OpenScreens, install free Tailscale on both your Mac and iPad to connect over cellular or away-from-home Wi-Fi with no port forwarding. Jump Desktop, Screens 5, Remio, taco and Scry also offer built-in internet relays.</p>
     <h3>Do I need to buy Traversal twice for iPhone and iPad?</h3>
