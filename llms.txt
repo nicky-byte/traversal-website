@@ -89,6 +89,7 @@
 - [Jump Desktop vs Screens 5](https://usetraversal.app/jump-desktop-vs-screens-5/)
 - [Jump Desktop alternative](https://usetraversal.app/jump-desktop-alternative/)
 - [Screens 5 alternative](https://usetraversal.app/screens-5-alternative/)
+- [Yosei alternatives](https://usetraversal.app/yosei-alternative/)
 - [Scry alternative](https://usetraversal.app/scry-alternative/)
 - [Splashtop alternative for Mac](https://usetraversal.app/alternatives/splashtop/)
 - [Apple Screen Sharing alternative](https://usetraversal.app/alternatives/apple-screen-sharing/)

@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://usetraversal.app/control-mac-from-iphone-duo/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-22">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -57,7 +57,7 @@
       "description": "Mac remote desktop for the folding iPhone Duo: folded Dock and search panel, unfolded full screen, 120 fps, 4:4:4 and Mac keys.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-22",
       "mainEntityOfPage": "https://usetraversal.app/control-mac-from-iphone-duo/",
       "author": {
         "@type": "Person",
@@ -109,13 +109,14 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Control Mac from iPhone Duo</span></nav>
     <h1>Control your Mac from an iPhone Duo with remote desktop</h1>
     <p class="lede">On a folding <strong>iPhone Duo</strong>, Traversal: Remote Desktop adapts to both postures: <strong>folded</strong>, your Mac sits beside a side panel holding your Mac's Dock and app search; <strong>open</strong>, your Mac's real screen fills the full inner display at up to 120 frames a second with full 4:4:4 Sharp Text on your home network (4:2:0, up to 60 fps and at most 10 Mbps over Tailscale) plus the switchable full 6-row on-screen Mac keyboard.</p>
-    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>Updated <time datetime="2026-12-21">December 21, 2026</time></span><span>3 min read</span></p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>Updated <time datetime="2026-12-22">December 22, 2026</time></span><span>3 min read</span></p>
   </header>
 
   <div class="read-layout">
     <nav class="chapter-nav" aria-label="On this page">
       <details>
         <summary>On this page</summary>
+        <a href="#how-to-use-your-mac-on-iphone-duo">How to use your Mac on iPhone Duo</a>
         <a href="#many-apps-now-ship-an-iphone-duo-layout">Many apps now ship an iPhone Duo layout</a>
         <a href="#what-makes-traversal-stand-out-inside-the-duo-layout">What makes Traversal stand out inside the Duo layout</a>
         <a href="#frequently-asked-questions">Frequently asked questions</a>
@@ -123,9 +124,22 @@
     </nav>
 
     <article class="prose">
+  <h2 id="how-to-use-your-mac-on-iphone-duo">How to use your Mac on iPhone Duo</h2>
+  <p>Your Mac keeps doing the work. The phone shows its screen and sends back your taps and typing, so you need an app on each side:</p>
+  <ol>
+    <li>Install a remote desktop app on the iPhone Duo and its helper app on the Mac.</li>
+    <li>On the Mac, allow Screen Recording and Accessibility when the helper asks. The first shares the screen, the second lets you click and type.</li>
+    <li>Put both on the same Wi-Fi network and pair them with the code shown on the Mac.</li>
+    <li>To connect from anywhere else, set up <a href="/tailscale-mac-and-iphone-setup/">Tailscale on both devices</a>, or pick an app with its own relay.</li>
+    <li>Leave the Mac awake. A sleeping Mac usually can’t be reached from another network.</li>
+  </ol>
+  <p>Traversal isn’t on the App Store yet. If you want to try this today, the apps below are out now.</p>
+
   <h2 id="many-apps-now-ship-an-iphone-duo-layout">Many apps now ship an iPhone Duo layout</h2>
-  <p>We do not pretend Traversal is the first or only app built for iPhone Duo, or the only app with a Duo laptop deck. By December 2026, at least eight established and indie remote desktop apps support iPhone Duo:</p>
+  <p>We do not pretend Traversal is the first or only app built for iPhone Duo, or the only app with a Duo laptop deck. By December 2026, at least a dozen established and indie remote desktop apps support iPhone Duo:</p>
   <ul>
+    <li><strong>Yosei ($24.99 once or $14.99 a year):</strong> Fits your Mac to the cover screen and the open display, with a keyboard and trackpad when half open. It needs an Apple silicon Mac on macOS 26 (<a href="https://yosei.app/" rel="noopener">yosei.app</a>). See our <a href="/yosei-alternative/">Yosei alternatives</a> for older Macs.</li>
+    <li><strong>DuoBook (free, optional relay):</strong> Turns the half-open Duo into a small laptop and works with Intel Macs on macOS 14 or later (<a href="https://getduobook.com/mac" rel="noopener">getduobook.com</a>).</li>
     <li><strong>Screens 5 (iOS 5.10.8, shipped 2026-12-04):</strong> Adaptive Laptop Mode with a keyboard that doubles as a trackpad or splits into separate keyboard and trackpad zones (<a href="https://apps.apple.com/us/app/screens-5-vnc-remote-desktop/id1663047912" rel="noopener" aria-label="App Store listing for Screens 5">App Store</a>).</li>
     <li><strong>OpenScreens (v1.6.0, shipped 2026-12-03):</strong> Free open-source Duo laptop trackpad deck with native pinch, rotate and three-finger Look Up gestures (requires Xcode build, <a href="https://github.com/burakgon/OpenScreens" rel="noopener">GitHub</a>).</li>
     <li><strong>Remio (v3.8, Nov 2026):</strong> Free core app plus Pro Duo laptop decks with Auto trackpad/keyboard switching (<a href="https://remio.net/changelog" rel="noopener">remio.net/changelog</a>).</li>
@@ -152,7 +166,7 @@
     <h3>How does Traversal use the folding iPhone Duo screen?</h3>
     <p>Folded, Traversal places your Mac next to a dedicated side panel showing your Mac's Dock apps and app search. Open, your Mac's real screen fills the full inner display at up to 120 fps with 4:4:4 Sharp Text on your home network (4:2:0, up to 60 fps and at most 10 Mbps over Tailscale).</p>
     <h3>Which other Mac remote desktop apps support iPhone Duo?</h3>
-    <p>Screens 5 (5.10.8), OpenScreens (1.6.0), Remio (v3.8), Sill, taco, Scry, Jump Desktop and DualMac all support iPhone Duo layouts as of December 2026.</p>
+    <p>Yosei, DuoBook, Screens 5 (5.10.8), OpenScreens (1.6.0), Remio (v3.8), Sill, taco, Scry, Jump Desktop and DualMac all support iPhone Duo layouts as of December 2026.</p>
     <h3>Does Traversal reshape my Mac's aspect ratio to match the iPhone Duo?</h3>
     <p>Yes. Traversal Host creates its own virtual display shaped to your iPhone or iPad so the Mac desktop (menu bar, Dock and windows) fits your device's screen, and lets you add extra desktops you switch between in the stream. While you stream, the Mac's own screen mirrors that display.</p>
   </section>
