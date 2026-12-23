@@ -168,7 +168,7 @@
   <ol>
     <li><strong>Wire the Mac for one test.</strong> If both devices are on Wi-Fi, each frame travels wirelessly from Mac to router and again from router to phone. Connect the Mac by Ethernet and confirm that it’s using that connection. A smoother second run suggests the Mac’s wireless link contributed to the delay.</li>
     <li><strong>Move the phone closer.</strong> Repeat the test near the router with the same app and display resolution. If possible, try a 5 GHz or 6 GHz connection at short range. Compare the results before changing your router settings.</li>
-    <li><strong>Check the route.</strong> Some remote access apps use a relay even when the devices are nearby. If your app shows a connection type, compare local and relayed sessions. If you’re using Tailscale, <a href="/remote-desktop-over-tailscale/">check the route to the Mac</a>.</li>
+    <li><strong>Check the route.</strong> Some remote access apps use a relay even when the devices are nearby. If your app shows a connection type, compare local and relayed sessions. If you’re using Tailscale, <a href="/tailscale-mac-and-iphone-setup/">check the route to the Mac</a>.</li>
     <li><strong>Compare typing with moving video.</strong> Type a line in Notes, then scroll through a page of photos. If only movement stutters, lower the resolution or frame rate for one run. This reduces the amount of work the devices do to encode and display each frame.</li>
   </ol>
 
@@ -176,7 +176,7 @@
   <p>Open Terminal on your Mac and ping your router’s IP address, for example <code>ping -c 20 192.168.1.1</code>. On a healthy local network, ping times stay low and consistent with zero packet loss. Spikes or lost packets point to Wi-Fi interference, a weak mesh node or heavy background uploads (such as iCloud Photos or Time Machine backups) competing with the remote desktop stream.</p>
 
   <h2 id="does-a-backup-change-the-result">Does a backup change the result?</h2>
-  <p>Try the same session once a large upload finishes. If you’re connecting from outside the house, the Mac’s upload speed can limit what reaches the phone. See <a href="/remote-desktop-data-usage/5-mbps-upload/">what fits on a 5 Mbps upload</a> for examples with and without a backup.</p>
+  <p>Try the same session once a large upload finishes. If you’re connecting from outside the house, the Mac’s upload speed can limit what reaches the phone. See <a href="/remote-desktop-data-usage/#upload">what fits on a 5 Mbps upload</a> for examples with and without a backup.</p>
 
   <h2 id="how-much-delay-comes-from-the-network">How much delay comes from the network?</h2>
   <p>Time also passes between pressing a key, drawing the new screen on the Mac and displaying it on the phone. Our <a href="/mac-remote-desktop-latency/">four timing runs</a> measured those steps on one Mac with an iPhone simulator. They don’t predict the extra delay on your Wi-Fi network.</p>
@@ -196,8 +196,6 @@
     <ul>
       <li><a href="/mac-remote-desktop-latency/">Mac remote desktop latency (measured loopback pipeline)</a></li>
       <li><a href="/problems/mac-remote-desktop-cant-connect/">Mac remote desktop cannot connect</a></li>
-      <li><a href="/features/sharp-text/">Sharp Text (4:4:4) and 120Hz remote desktop</a></li>
-      <li><a href="/control-mac-from-another-room/">Control your Mac from another room</a></li>
       <li><a href="/remote-desktop-on-cellular/">Remote desktop on cellular</a></li>
     </ul>
   </section>

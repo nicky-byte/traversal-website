@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://usetraversal.app/mirror-mac-to-iphone/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-24">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -57,7 +57,7 @@
       "description": "Mirror a Mac to an iPhone (not Apple iPhone Mirroring): live screen plus control at up to 120 fps, 4:4:4 colour and Mac sound.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-24",
       "mainEntityOfPage": "https://usetraversal.app/mirror-mac-to-iphone/",
       "author": {
         "@type": "Person",
@@ -109,7 +109,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Mirror Mac to iPhone</span></nav>
     <h1>Mirror your Mac to your iPhone with remote desktop control</h1>
     <p class="lede"><strong>Direction check: this page is Mac to iPhone</strong> (putting your Mac's screen onto your iPhone), the exact reverse of Apple's built-in iPhone Mirroring. Apple has no built-in way to mirror a Mac onto an iPhone. <strong>Traversal: Remote Desktop</strong> streams your Mac desktop to your iPhone on a virtual display shaped to your device (while your Mac's own screen mirrors it) and sends taps, Trackpad Mode clicks and full Mac keystrokes back, giving you interactive control at up to 120 fps and full 4:4:4 colour on your home network (4:2:0, up to 60 fps and at most 10 Mbps over Tailscale) plus Mac sound.</p>
-    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>4 min read</span></p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-24">24 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>4 min read</span></p>
   </header>
 
   <div class="read-layout">
@@ -118,6 +118,8 @@
         <summary>On this page</summary>
         <a href="#table-1">Apple direction table: which feature goes which way</a>
         <a href="#table-2">Published specs compared: Traversal vs Poket PC</a>
+        <a href="#airplay">Can you AirPlay a Mac to an iPhone?</a>
+        <a href="#iphone-mirroring">iPhone Mirroring goes the other way</a>
         <a href="#why-4-4-4-matters-when-mirroring-a-mac-to-a-small-ipho">Why 4:4:4 matters when mirroring a Mac to a small iPhone screen</a>
         <a href="#limits-of-mirroring-with-traversal">Limits of mirroring with Traversal</a>
         <a href="#frequently-asked-questions">Frequently asked questions</a>
@@ -217,6 +219,13 @@
   </div>
   <p class="verified">Checked 2026-12-04. The <a href="/mac-remote-desktop-latency/">Traversal simulator test</a> excludes network delay and the time it takes the phone’s display to show each frame.</p>
 
+  <h2 id="airplay">Can you AirPlay a Mac to an iPhone?</h2>
+  <p>No. An iPhone can send AirPlay video but cannot receive it, so it never appears in the Mac's Screen Mirroring menu. That menu lists Apple TVs, compatible smart TVs and other Macs. To see the Mac on the phone, use a remote desktop app. Ferry and Sill are free.</p>
+
+  <h2 id="iphone-mirroring">iPhone Mirroring goes the other way</h2>
+  <p>Apple's iPhone Mirroring puts your phone on the Mac. It is free, needs macOS 15 and iOS 18 or later, and only works while the two are close together. Apple says it is <a href="https://support.apple.com/en-us/120421">not available in the European Union</a>, as of our check on 4 December 2026. Remote desktop apps put the Mac on your phone and work in every country.</p>
+  <p>If you want the iPhone as an extra screen next to the Mac, neither one does that. <a href="https://opendisplay.app/">OpenDisplay</a> is free and <a href="https://www.duetdisplay.com/">Duet Display</a> is paid.</p>
+
   <h2 id="why-4-4-4-matters-when-mirroring-a-mac-to-a-small-ipho">Why 4:4:4 matters when mirroring a Mac to a small iPhone screen</h2>
   <p>Standard 4:2:0 video codecs keep brightness sharp while discarding 75% of colour resolution, turning small coloured Mac text and thin UI borders muddy. Traversal's Sharp Text sends full 4:4:4 colour so small fonts stay readable when you zoom into your mirrored Mac desktop. Try our <a href="/problems/blurry-text-remote-desktop/">15-second 4:4:4 test card</a> to verify on your own screen.</p>
 
@@ -240,7 +249,6 @@
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>
     <ul>
-      <li><a href="/iphone-mirroring-vs-remote-desktop/">iPhone Mirroring vs remote desktop</a></li>
       <li><a href="/sidecar-for-iphone/">Sidecar for iPhone: what to use instead</a></li>
       <li><a href="/control-mac-from-iphone/">Control a Mac from an iPhone</a></li>
       <li><a href="/problems/blurry-text-remote-desktop/">Fix blurry text in remote desktop</a></li>

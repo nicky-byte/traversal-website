@@ -132,7 +132,7 @@
     <li><strong>Remote Management is overriding Screen Sharing:</strong> Open <strong>System Settings &gt; General &gt; Sharing</strong>. On macOS, turning on <em>Remote Management</em> (used by Apple Remote Desktop) automatically locks out standard <em>Screen Sharing</em>. On your own Mac, <a href="https://support.apple.com/en-gb/guide/mac-help/mh11848/mac">switch to Screen Sharing</a> if you no longer need Remote Management. On a managed Mac, check with your administrator first.</li>
     <li><strong>Wrong user allowed:</strong> Click the <strong>Info (i)</strong> button next to Screen Sharing and confirm <em>Allow access for</em> is set to <em>Only these users</em> and includes the account you intend to use.</li>
     <li><strong>macOS Firewall is blocking incoming connections:</strong> Go to <strong>System Settings &gt; Network &gt; Firewall &gt; Options</strong>. Confirm <em>Block all incoming connections</em> is OFF, and that Screen Sharing (or Traversal Host) is set to <em>Allow incoming connections</em>.</li>
-    <li><strong>You are off your home Wi-Fi:</strong> Built-in Screen Sharing only works on the same local network unless you connect through a VPN such as <a href="/remote-desktop-over-tailscale/">Tailscale</a>. Hotel or office Wi-Fi networks with AP/client isolation also block local device-to-device connections.</li>
+    <li><strong>You are off your home Wi-Fi:</strong> Built-in Screen Sharing only works on the same local network unless you connect through a VPN such as <a href="/tailscale-mac-and-iphone-setup/">Tailscale</a>. Hotel or office Wi-Fi networks with AP/client isolation also block local device-to-device connections.</li>
     <li><strong>Your Mac went to sleep:</strong> If the Mac entered sleep mode, no screen sharing service responds. See <a href="/problems/mac-going-to-sleep/">how to stop your Mac from sleeping</a>.</li>
   </ol>
 
@@ -157,7 +157,7 @@
   <h2 id="symptom-4-you-see-the-screen-but-cannot-click-or-type">Symptom 4: You see the screen, but cannot click or type</h2>
   <p>The video stream looks sharp and updates live, yet tapping, scrolling and typing do nothing on the Mac.</p>
   <ol>
-    <li><strong>Accessibility permission missing:</strong> On the Mac, go to <strong>System Settings &gt; Privacy &amp; Security &gt; Accessibility</strong> and make sure your remote helper (such as Traversal Host) is toggled ON. Quit and reopen the helper afterward. Read our <a href="/accessibility-permission-mac/">Accessibility permission fix</a>.</li>
+    <li><strong>Accessibility permission missing:</strong> On the Mac, go to <strong>System Settings &gt; Privacy &amp; Security &gt; Accessibility</strong> and make sure your remote helper (such as Traversal Host) is toggled ON. Quit and reopen the helper afterward. Read our <a href="/problems/screen-recording-permission-mac/#accessibility">Accessibility permission fix</a>.</li>
     <li><strong>Observe-only mode enabled:</strong> In Apple's Screen Sharing viewer or third-party VNC apps, verify you connected in <em>Control</em> mode rather than <em>Observe</em> mode.</li>
     <li><strong>macOS Secure Input active:</strong> When a password field or password manager has focus on the Mac, macOS blocks synthetic keystrokes from some background utilities until focus leaves that field.</li>
   </ol>
@@ -180,7 +180,6 @@
     <h2>Related Mac remote desktop guides</h2>
     <ul>
       <li><a href="/problems/screen-recording-permission-mac/">Screen Recording permission on Mac</a></li>
-      <li><a href="/accessibility-permission-mac/">Accessibility permission on Mac</a></li>
       <li><a href="/problems/mac-remote-desktop-cant-connect/">Mac remote desktop cannot connect</a></li>
       <li><a href="/alternatives/apple-screen-sharing/">Apple Screen Sharing alternative</a></li>
       <li><a href="/problems/mac-going-to-sleep/">Mac goes to sleep and connection drops</a></li>

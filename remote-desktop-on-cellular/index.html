@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://usetraversal.app/remote-desktop-on-cellular/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-24">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -57,7 +57,7 @@
       "description": "Use your Mac from an iPhone or iPad on 4G or 5G: Tailscale over CGNAT, hotspot throttling, Wi-Fi handoff and Mac sleep rules.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-24",
       "mainEntityOfPage": "https://usetraversal.app/remote-desktop-on-cellular/",
       "author": {
         "@type": "Person",
@@ -109,7 +109,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop on cellular</span></nav>
     <h1>Remote desktop on cellular data: Mac to iPhone and iPad</h1>
     <p class="lede">Yes, you can control your Mac from an iPhone or cellular iPad over 5G or 4G LTE. On a Mac, the four things that decide whether cellular remote desktop works reliably are <strong>Carrier-Grade NAT (CGNAT)</strong>, <strong>the route between your devices</strong>, <strong>keeping the Mac awake</strong>, and <strong>how much screen motion you stream over mobile data</strong>.</p>
-    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-23">23 Dec 2026</time></span><span>5 min read</span></p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-24">24 Dec 2026</time></span><span>5 min read</span></p>
   </header>
 
   <div class="read-layout">
@@ -139,12 +139,6 @@
       </thead>
       <tbody>
         <tr>
-          <td><strong>Direct internet connection</strong></td>
-          <td>No Traversal account</td>
-          <td>None, if the networks allow a direct connection</td>
-          <td>Traversal</td>
-        </tr>
-        <tr>
           <td><strong>Tailscale mesh VPN</strong></td>
           <td>Tailscale account (no remote desktop account)</td>
           <td>Tailscale tries a direct path and can relay encrypted traffic</td>
@@ -173,10 +167,10 @@
     <li>Open Finder from the phone and leave the Mac awake. Switch off Wi-Fi on the phone and look for 5G or LTE.</li>
     <li>Return to Home in Traversal and open the saved Mac. Try opening a different folder in Finder so you can tell that the desktop is responding.</li>
   </ol>
-  <p>If a direct connection fails, try <a href="/remote-desktop-over-tailscale/">Tailscale</a> on the Mac and iPhone or iPad. Sign in to the same private network on both. Reopen the Mac on home Wi-Fi so your phone can save its new address, then repeat the cellular test. There’s no address to enter. Traversal runs no relay server or paid relay tier. Tailscale can relay encrypted packets when it can’t connect directly.</p>
+  <p>Traversal needs <a href="/tailscale-mac-and-iphone-setup/">Tailscale</a> for this, on the Mac and on the iPhone or iPad, signed in to the same private network. If you add it after pairing, reopen the Mac on home Wi-Fi so your phone can save its new address, then repeat the cellular test. There’s no address to enter. Traversal runs no relay server or paid relay tier. Tailscale can relay encrypted packets when it can’t connect directly.</p>
 
   <h2 id="data-usage-and-latency-on-5g-lte-and-throttled-hotspot">Data usage and latency on 5G, LTE and throttled hotspots</h2>
-  <p><strong>Measured data usage (2026-12-08):</strong> in host-side measurements of Traversal's away-from-home profile (4:2:0, up to 60 fps, at most 10 Mbps at 1146 x 1776 pixels), still screens and reading used about 4 to 10 MB per hour, typing code used about 44 MB per hour, nonstop scrolling used about 1.8 GB per hour, and full-screen video used about 2.4 GB per hour (real mobile data totals will be somewhat higher once cellular and Tailscale overhead is included). Read the full tables and method caveats on <a href="/remote-desktop-data-usage/">remote desktop data usage measured on Traversal</a>, or work out GB per session for your own iPhone or iPad and plan with the <a href="/tools/remote-desktop-data-calculator/">remote desktop data usage calculator</a>. For our loopback pipeline latency measurements (before network and screen time), see <a href="/mac-remote-desktop-latency/">Mac remote desktop latency</a>; live over-the-air cellular round-trip measurements across 5G, LTE and a throttled hotspot remain pending, so we do not invent carrier latency numbers. What holds true across cellular sessions:</p>
+  <p><strong>Measured data usage (2026-12-08):</strong> in host-side measurements of Traversal's away-from-home profile (4:2:0, up to 60 fps, at most 10 Mbps at 1146 x 1776 pixels), still screens and reading used about 4 to 5 MB per hour, typing code used about 44 MB per hour, nonstop scrolling used about 1.8 GB per hour, and full-screen video used about 2.4 GB per hour (real mobile data totals will be somewhat higher once cellular and Tailscale overhead is included). Read the full tables and method caveats on <a href="/remote-desktop-data-usage/">remote desktop data usage measured on Traversal</a>, or work out GB per session for your own iPhone or iPad and plan with the <a href="/tools/remote-desktop-data-calculator/">remote desktop data usage calculator</a>. For our loopback pipeline latency measurements (before network and screen time), see <a href="/mac-remote-desktop-latency/">Mac remote desktop latency</a>; live over-the-air cellular round-trip measurements across 5G, LTE and a throttled hotspot remain pending, so we do not invent carrier latency numbers. What holds true across cellular sessions:</p>
   <ul>
     <li><strong>Static text uses far less data than scrolling or video:</strong> Reading an email, checking a terminal log or clicking a button sends very few changing pixels. Scrolling long web pages or watching Mac video over 5G multiplies bitrate quickly.</li>
     <li><strong>Picture away from home.</strong> The test profile used standard 4:2:0 colour at up to 60 frames a second and 10 Mbps. Full 4:4:4 needs about 1.5 times the data. At home, Traversal supports Sharp Text (4:4:4) and 120 frames a second. A weak LTE signal or a throttled hotspot can lower the frame rate.</li>
@@ -204,12 +198,9 @@
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>
     <ul>
-      <li><a href="/remote-desktop-data-usage/1gb-on-iphone/">How long will 1 GB last for remote desktop on iPhone?</a></li>
       <li><a href="/remote-desktop-data-usage/">Remote desktop data usage (measured MB per hour)</a></li>
       <li><a href="/mac-remote-desktop-latency/">Mac remote desktop latency (measured loopback pipeline)</a></li>
-      <li><a href="/remote-desktop-over-tailscale/">Remote desktop over Tailscale</a></li>
       <li><a href="/remote-desktop-while-travelling/">Remote desktop while travelling</a></li>
-      <li><a href="/remote-desktop-from-a-hotel/">Use your Mac from a hotel room</a></li>
       <li><a href="/problems/mac-going-to-sleep/">Mac goes to sleep and connection drops</a></li>
     </ul>
   </section>

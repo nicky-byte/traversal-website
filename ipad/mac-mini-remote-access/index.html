@@ -3,87 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mac mini remote access from iPad: remote desktop</title>
-<meta name="author" content="Calotă Cristiana">
-<meta name="description" content="Control a Mac mini from an iPad at home or away: Energy Saver settings, permissions, Tailscale, Magic Keyboard and app options.">
-<link rel="canonical" href="https://usetraversal.app/ipad/mac-mini-remote-access/">
+<title>How do I control a Mac mini from an iPad without a monitor?</title>
+<meta name="description" content="This page is now part of our guide to running a Mac without a monitor.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://usetraversal.app/headless-mac/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:url" content="https://usetraversal.app/headless-mac/">
+<meta property="og:title" content="Run a headless Mac with remote desktop from iPhone">
+<meta property="og:description" content="Set up a headless Mac mini or Mac Studio with no monitor: display setup, FileVault, auto-login, Energy Saver and permissions.">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="refresh" content="0; url=/headless-mac/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Mac mini remote access from iPad: remote desktop">
-<meta property="og:description" content="Control a Mac mini from an iPad at home or away: Energy Saver settings, permissions, Tailscale, Magic Keyboard and app options.">
-<meta property="og:url" content="https://usetraversal.app/ipad/mac-mini-remote-access/">
-<meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
-<meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-21">
-<meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/v5d/site.css?v=6">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Traversal",
-          "item": "https://usetraversal.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "iPad remote desktop",
-          "item": "https://usetraversal.app/ipad/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Mac mini remote access from iPad",
-          "item": "https://usetraversal.app/ipad/mac-mini-remote-access/"
-        }
-      ]
-    },
-    {
-      "@type": "Article",
-      "headline": "How do I control a Mac mini from an iPad without a monitor?",
-      "description": "Control a Mac mini from an iPad at home or away: Energy Saver settings, permissions, Tailscale, Magic Keyboard and app options.",
-      "image": "https://usetraversal.app/assets/media/og-hero.jpg",
-      "datePublished": "2026-12-07",
-      "dateModified": "2026-12-21",
-      "inLanguage": "en",
-      "mainEntityOfPage": "https://usetraversal.app/ipad/mac-mini-remote-access/",
-      "author": {
-        "@type": "Person",
-        "@id": "https://usetraversal.app/author/calota-cristiana/#person",
-        "name": "Calotă Cristiana",
-        "url": "https://usetraversal.app/author/calota-cristiana/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "@id": "https://usetraversal.app/#org",
-        "name": "Traversal: Remote Desktop",
-        "url": "https://usetraversal.app/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://usetraversal.app/assets/logo-512.png"
-        }
-      }
-    }
-  ]
-}
-</script>
-<link rel="stylesheet" href="/assets/v5d/guides.css">
-<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page reader">
+<body class="article-page">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -100,132 +40,14 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Get the app</a>
+    <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Download</a>
   </div>
 </header>
 
-<main id="main" class="wide">
-  <header class="read-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ipad/">iPad remote desktop</a> <span aria-hidden="true">/</span> <span aria-current="page">Mac mini remote access from iPad</span></nav>
-    <h1>How do I control a Mac mini from an iPad without a monitor?</h1>
-    <p class="lede">After setup, you can leave a Mac mini running without a monitor and use an iPad to control it. Choose an app that can create a virtual display, then check that the Mac stays awake and accepts a second connection after you unplug the screen.</p>
-    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-21">December 21, 2026</time></span><span>3 min read</span></p>
-  </header>
-
-  <div class="read-layout">
-    <nav class="chapter-nav" aria-label="On this page">
-      <details>
-        <summary>On this page</summary>
-        <a href="#why-a-headless-mac-mini-behaves-differently-from-a-mac">Why a headless Mac mini behaves differently from a MacBook</a>
-        <a href="#settings-to-check-before-you-unplug-the-monitor">Settings to check before you unplug the monitor</a>
-        <a href="#table-1">Mac mini from iPad: app options compared (checked 2026-12-04)</a>
-        <a href="#frequently-asked-questions">Frequently asked questions</a>
-      </details>
-    </nav>
-
-    <article class="prose">
-  <p>Still unboxing the Mac? <a href="/ipad/mac-mini-remote-access/first-setup/">Here’s what to connect for first setup</a>. Apple’s option to copy settings from the iPad often causes confusion at this step.</p>
-
-  <h2 id="why-a-headless-mac-mini-behaves-differently-from-a-mac">Why a headless Mac mini behaves differently from a MacBook</h2>
-  <p>Without a built-in screen, the Mac mini depends on how your app creates a desktop. Try these checks with a display attached first.</p>
-  <ol>
-    <li><strong>Display setup on headless Macs:</strong> Traversal Host creates its own virtual display shaped to your iPad (plus extra desktops in the stream), so a headless Mac mini needs no dummy HDMI plug. Standard VNC and other apps that only mirror a physical display can fall back to a low-resolution screen without a monitor or HDMI dummy plug.</li>
-    <li><strong>First-run macOS permissions need an interactive screen.</strong> Grant Traversal Host both <strong>Screen Recording</strong> and <strong>Accessibility</strong> while a monitor (or local Screen Sharing session) is active, before unplugging the monitor.</li>
-  </ol>
-
-  <h2 id="settings-to-check-before-you-unplug-the-monitor">Settings to check before you unplug the monitor</h2>
-  <ul>
-    <li><strong>Energy Saver:</strong> Open <code>System Settings &gt; Energy Saver</code>, turn on <em>Prevent automatic sleeping when the display is off</em> and <em>Start up automatically after a power failure</em>. Traversal cannot wake a sleeping Mac remotely.</li>
-    <li><strong>Ethernet over Wi-Fi:</strong> Plug the Mac mini into your router via Ethernet whenever possible. It cuts local jitter and keeps home-network 120 fps and 4:4:4 Sharp Text smooth when your iPad is on 5 GHz or 6 GHz Wi-Fi.</li>
-    <li><strong>FileVault awareness:</strong> A reboot can pause at the FileVault unlock screen before Traversal Host starts. Do not assume remote access survives an unattended FileVault reboot unless you have tested your recovery plan.</li>
-    <li><strong>Tailscale for travel:</strong> Install <a href="/tailscale-mac-and-iphone-setup/">Tailscale on both the Mac mini and your iPad</a> so you can reach the Mac mini from coffee shops, hotels or 5G without router port forwarding (away-from-home Tailscale streams cap at 60 fps, 10 Mbps and standard 4:2:0 colour).</li>
-  </ul>
-
-  <h2 id="table-1">Mac mini from iPad: app options compared (checked 2026-12-04)</h2>
-  <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
-    <table>
-      <thead>
-        <tr>
-          <th>App</th>
-          <th>Price</th>
-          <th>Headless Mac mini notes</th>
-          <th>Away from home</th>
-          <th>Notes for Mac mini + iPad</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Traversal: Remote Desktop</strong></td>
-          <td><a href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">On the App Store</a>. US price: $7.99/mo or $39.99 once.</td>
-          <td>Workspaces in one stream sized for iPad. No dummy plug needed.</td>
-          <td>Tailscale (direct or relayed)</td>
-          <td>Home 120 fps + 4:4:4 Sharp Text, Mac Dock/App Search, image clipboard, macOS 14+</td>
-        </tr>
-        <tr>
-          <td><strong>Sill</strong></td>
-          <td>Free (Apache 2.0)</td>
-          <td>Virtual display on by default</td>
-          <td>Tailscale (direct or relayed)</td>
-          <td>120 fps, Apple Pencil, text clipboard (256 KB), no 4:4:4 claim</td>
-        </tr>
-        <tr>
-          <td><strong>Screens 5</strong></td>
-          <td>$4.99/mo, $29.99/yr, $249.99 once</td>
-          <td>Multiple virtual displays (v5.10+)</td>
-          <td>Screens Connect or Tailscale</td>
-          <td>Apple High Performance Screen Sharing + VNC</td>
-        </tr>
-        <tr>
-          <td><strong>Jump Desktop</strong></td>
-          <td>$14.99 once (iPad)</td>
-          <td>Virtual display supported</td>
-          <td>Fluid cloud</td>
-          <td>Cross-platform, 480 fps claim</td>
-        </tr>
-        <tr>
-          <td><strong>Astropad Workbench</strong></td>
-          <td>Free 20 min/day; $14.99/mo or $79.99/yr</td>
-          <td>Built for headless Mac mini</td>
-          <td>Built in (no VPN)</td>
-          <td>Requires macOS 15+ and iOS/iPadOS 26+; includes terminal</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="verified">Checked 2026-12-04.</p>
-
-  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
-  <section class="qa">
-    <h3>Can I run a Mac mini with no monitor at all using Traversal?</h3>
-    <p>Yes. Grant Traversal Host macOS Screen Recording and Accessibility permissions during initial setup, disable automatic sleep in Energy Saver, and plug the Mac mini into Ethernet where possible.</p>
-    <h3>What resolution should I set on a Mac mini for an iPad Pro?</h3>
-    <p>Choose a scaled resolution in macOS System Settings &gt; Displays (such as 1920x1080 or 2048x1152 scaled) so text and interface controls remain comfortable on an 11-inch or 13-inch iPad screen.</p>
-    <h3>Does Traversal work with a Mac mini running AI coding agents?</h3>
-    <p>Yes. You can see the full macOS desktop, browser auth windows, Xcode and Terminal on your iPad. Traversal is a screen viewer rather than a terminal-only client; see our Mac mini AI agent server guide.</p>
-  </section>
-
-  <section class="related">
-    <h2>Related Mac remote desktop guides</h2>
-    <ul>
-      <li><a href="/mac-mini-remote-desktop/">Mac mini remote desktop from iPhone or iPad</a></li>
-      <li><a href="/headless-mac/">Headless Mac setup guide</a></li>
-      <li><a href="/mac-mini-ai-agent-server/">Mac mini AI agent server remote access</a></li>
-      <li><a href="/use-cases/code-on-a-mac-from-an-ipad/">Code on a Mac from an iPad</a></li>
-      <li><a href="/best-remote-desktop-app-for-ipad/">Best remote desktop app for iPad</a></li>
-    </ul>
-  </section>
-
-  <section class="cta">
-    <h2>Leave your Mac at home. Use it anyway.</h2>
-    <p>On the App Store for iPhone and iPad. US price: $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
-    <div class="actions">
-      <a class="btn" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Download on the App Store</a>
-      <a href="/download/#mac">Get the Mac helper</a>
-      <a href="/compare/">Compare Mac remote desktop apps</a>
-    </div>
-  </section>
-    </article>
-  </div>
+<main id="main">
+  <h1>How do I control a Mac mini from an iPad without a monitor?</h1>
+  <p>This page is now part of our guide to running a Mac without a monitor.</p>
+  <p>If your browser does not redirect automatically, continue to <a href="/headless-mac/">https://usetraversal.app/headless-mac/</a>.</p>
 </main>
 
 <footer class="site-footer">
@@ -261,6 +83,5 @@
     <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
   </div>
 </footer>
-<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8bbb3a7e9b384401bcad1551a6c66670"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

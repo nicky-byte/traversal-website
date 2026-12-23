@@ -3,87 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Code on a Mac from an iPad: remote desktop guide</title>
-<meta name="author" content="Calotă Cristiana">
-<meta name="description" content="Use an iPad and Magic Keyboard to drive Xcode, VS Code and builds on your Mac: 4:4:4 Sharp Text at home, Tailscale when away.">
-<link rel="canonical" href="https://usetraversal.app/use-cases/code-on-a-mac-from-an-ipad/">
+<title>Code on a Mac from an iPad with remote desktop</title>
+<meta name="description" content="This page is now part of our guide to remote desktop for developers.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://usetraversal.app/remote-desktop-for-developers-mac/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:url" content="https://usetraversal.app/remote-desktop-for-developers-mac/">
+<meta property="og:title" content="Remote desktop for developers on Mac: when SSH fails">
+<meta property="og:description" content="For pure shell work, SSH + tmux is faster and free. When you need Xcode, simulators or GUI builds on a Mac, compare real 4:4:4 options.">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="refresh" content="0; url=/remote-desktop-for-developers-mac/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Code on a Mac from an iPad: remote desktop guide">
-<meta property="og:description" content="Use an iPad and Magic Keyboard to drive Xcode, VS Code and builds on your Mac: 4:4:4 Sharp Text at home, Tailscale when away.">
-<meta property="og:url" content="https://usetraversal.app/use-cases/code-on-a-mac-from-an-ipad/">
-<meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
-<meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-07">
-<meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/v5d/site.css?v=6">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Traversal",
-          "item": "https://usetraversal.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Use cases",
-          "item": "https://usetraversal.app/use-cases/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Code on a Mac from an iPad",
-          "item": "https://usetraversal.app/use-cases/code-on-a-mac-from-an-ipad/"
-        }
-      ]
-    },
-    {
-      "@type": "Article",
-      "headline": "Code on a Mac from an iPad with remote desktop",
-      "description": "Use an iPad and Magic Keyboard to drive Xcode, VS Code and builds on your Mac: 4:4:4 Sharp Text at home, Tailscale when away.",
-      "image": "https://usetraversal.app/assets/media/og-hero.jpg",
-      "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
-      "mainEntityOfPage": "https://usetraversal.app/use-cases/code-on-a-mac-from-an-ipad/",
-      "author": {
-        "@type": "Person",
-        "@id": "https://usetraversal.app/author/calota-cristiana/#person",
-        "name": "Calotă Cristiana",
-        "url": "https://usetraversal.app/author/calota-cristiana/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "@id": "https://usetraversal.app/#org",
-        "name": "Traversal: Remote Desktop",
-        "url": "https://usetraversal.app/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://usetraversal.app/assets/logo-512.png"
-        }
-      },
-      "inLanguage": "en"
-    }
-  ]
-}
-</script>
-<link rel="stylesheet" href="/assets/v5d/guides.css">
-<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page reader">
+<body class="article-page">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -100,67 +40,14 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Get the app</a>
+    <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Download</a>
   </div>
 </header>
 
 <main id="main">
-  <header class="read-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/use-cases/">Use cases</a> <span aria-hidden="true">/</span> <span aria-current="page">Code on a Mac from an iPad</span></nav>
-    <h1>Code on a Mac from an iPad with remote desktop</h1>
-    <p class="lede">iPadOS still cannot run native Xcode, local Docker containers or full desktop Node/Rust toolchains cleanly. Pairing an <strong>iPad with a Magic Keyboard</strong> (or Bluetooth keyboard and mouse) to your own Mac over <strong>Traversal: Remote Desktop</strong> turns the iPad into a lightweight screen into your full macOS development environment: full 4:4:4 Sharp Text and up to 120 fps on your home network, and standard 4:2:0 at up to 60 fps and at most 10 Mbps away from home over Tailscale.</p>
-    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>2 min read</span></p>
-  </header>
-
-  <div class="read-layout">
-    <nav class="chapter-nav" aria-label="On this page">
-      <details>
-        <summary>On this page</summary>
-        <a href="#the-setup-that-actually-works-for-daily-coding">The setup that actually works for daily coding</a>
-        <a href="#can-an-ipad-replace-a-macbook-for-coding">Can an iPad replace a MacBook for coding?</a>
-        <a href="#frequently-asked-questions">Frequently asked questions</a>
-      </details>
-    </nav>
-
-    <article class="prose">
-  <h2 id="the-setup-that-actually-works-for-daily-coding">The setup that actually works for daily coding</h2>
-  <ol>
-    <li><strong>Host Mac wired to Ethernet at home:</strong> A Mac mini or Mac Studio on Ethernet with <em>Prevent automatic sleeping</em> enabled in Energy Saver (with permissions configured before unplugging a monitor) stays fast and silent.</li>
-    <li><strong>Tailscale on both devices:</strong> One free Tailscale tailnet carries both Traversal (for Xcode, Simulator, browsers and Electron IDEs like VS Code/Cursor) and SSH (for low-bandwidth terminal-only stretches on trains).</li>
-    <li><strong>Remap Caps Lock to Escape on your iPad keyboard:</strong> If your iPad Magic Keyboard has no physical Escape key, go to iPadOS Settings &gt; General &gt; Keyboard &gt; Hardware Keyboard &gt; Modifier Keys and map Caps Lock to Escape. For combos iPadOS intercepts (like Command-Tab), tap Traversal's on-screen Mac keyboard or switch Mac apps from Traversal's Dock and app search.</li>
-  </ol>
-
-  <h2 id="can-an-ipad-replace-a-macbook-for-coding">Can an iPad replace a MacBook for coding?</h2>
-  <p>Over solid cafe Wi-Fi, home Wi-Fi or 5G, an iPad Pro + Magic Keyboard running Traversal feels remarkably close to a MacBook for editing code, running builds and checking simulators, while keeping all heavy compile heat and battery drain back on your desktop Mac. It does <strong>not</strong> replace a MacBook when you are completely offline (such as a 10-hour flight with no Wi-Fi), and if your Mac at home loses power or sleeps, your coding session stops until the Mac is back online.</p>
-
-  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
-  <section class="qa">
-    <h3>Why is 4:4:4 colour important when coding from an iPad?</h3>
-    <p>Code editors rely on thin coloured syntax highlighting on dark or light backgrounds. Standard 4:2:0 remote desktop codecs smear red, green and blue monospace text, causing eye strain. On your home network, Traversal's Sharp Text uses full 4:4:4 colour so code stays crisp; away from home over Tailscale, Traversal switches to standard 4:2:0 at up to 60 fps and at most 10 Mbps.</p>
-    <h3>Can I copy code snippets or screenshots between iPadOS and my Mac?</h3>
-    <p>Yes. Traversal shares your clipboard both ways for text and images between your iPad and your Mac.</p>
-  </section>
-  <section class="related">
-    <h2>Related Mac remote desktop guides</h2>
-    <ul>
-      <li><a href="/remote-desktop-for-developers-mac/">Remote desktop for developers on Mac</a></li>
-      <li><a href="/use-a-hardware-keyboard-with-your-ipad/">Use a hardware keyboard with your iPad</a></li>
-      <li><a href="/control-mac-from-ipad/">Control a Mac from an iPad</a></li>
-      <li><a href="/mac-mini-remote-desktop/">Mac mini remote desktop</a></li>
-    </ul>
-  </section>
-
-  <section class="cta">
-    <h2>Leave your Mac at home. Use it anyway.</h2>
-    <p>On the App Store for iPhone and iPad. US price: $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
-    <div class="actions">
-      <a class="btn" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Download on the App Store</a>
-      <a href="/download/#mac">Get the Mac helper</a>
-      <a href="/compare/">Compare Mac remote desktop apps</a>
-    </div>
-  </section>
-    </article>
-  </div>
+  <h1>Code on a Mac from an iPad with remote desktop</h1>
+  <p>This page is now part of our guide to remote desktop for developers.</p>
+  <p>If your browser does not redirect automatically, continue to <a href="/remote-desktop-for-developers-mac/">https://usetraversal.app/remote-desktop-for-developers-mac/</a>.</p>
 </main>
 
 <footer class="site-footer">
@@ -196,6 +83,5 @@
     <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
   </div>
 </footer>
-<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8bbb3a7e9b384401bcad1551a6c66670"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

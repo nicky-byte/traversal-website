@@ -3,87 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Control your Mac from another room: remote desktop</title>
-<meta name="author" content="Calotă Cristiana">
-<meta name="description" content="Use your Mac from the couch, kitchen or bedroom on home Wi-Fi with zero VPN setup, up to 120 fps, 4:4:4 Sharp Text and Mac sound.">
-<link rel="canonical" href="https://usetraversal.app/control-mac-from-another-room/">
+<title>Control your Mac from another room with remote desktop</title>
+<meta name="description" content="This page is now part of our guide to controlling a Mac from an iPhone.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://usetraversal.app/control-mac-from-iphone/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:url" content="https://usetraversal.app/control-mac-from-iphone/">
+<meta property="og:title" content="Control a Mac from an iPhone: remote desktop guide">
+<meta property="og:description" content="Start with free Mac Screen Sharing on Wi-Fi. Follow the iPhone setup steps, fix a missing Mac and test access away from home with Tailscale.">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="refresh" content="0; url=/control-mac-from-iphone/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Control your Mac from another room: remote desktop">
-<meta property="og:description" content="Use your Mac from the couch, kitchen or bedroom on home Wi-Fi with zero VPN setup, up to 120 fps, 4:4:4 Sharp Text and Mac sound.">
-<meta property="og:url" content="https://usetraversal.app/control-mac-from-another-room/">
-<meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
-<meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-07">
-<meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/v5d/site.css?v=6">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Traversal",
-          "item": "https://usetraversal.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Guides",
-          "item": "https://usetraversal.app/guides/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Control Mac from another room",
-          "item": "https://usetraversal.app/control-mac-from-another-room/"
-        }
-      ]
-    },
-    {
-      "@type": "Article",
-      "headline": "Control your Mac from another room with remote desktop",
-      "description": "Use your Mac from the couch, kitchen or bedroom on home Wi-Fi with zero VPN setup, up to 120 fps, 4:4:4 Sharp Text and Mac sound.",
-      "image": "https://usetraversal.app/assets/media/og-hero.jpg",
-      "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
-      "mainEntityOfPage": "https://usetraversal.app/control-mac-from-another-room/",
-      "author": {
-        "@type": "Person",
-        "@id": "https://usetraversal.app/author/calota-cristiana/#person",
-        "name": "Calotă Cristiana",
-        "url": "https://usetraversal.app/author/calota-cristiana/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "@id": "https://usetraversal.app/#org",
-        "name": "Traversal: Remote Desktop",
-        "url": "https://usetraversal.app/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://usetraversal.app/assets/logo-512.png"
-        }
-      },
-      "inLanguage": "en"
-    }
-  ]
-}
-</script>
-<link rel="stylesheet" href="/assets/v5d/guides.css">
-<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page reader">
+<body class="article-page">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -100,67 +40,14 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Get the app</a>
+    <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Download</a>
   </div>
 </header>
 
 <main id="main">
-  <header class="read-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Control Mac from another room</span></nav>
-    <h1>Control your Mac from another room with remote desktop</h1>
-    <p class="lede">Controlling your Mac from another room in your own house is the fastest, simplest version of remote desktop: <strong>you do not need Tailscale, a VPN, an account or any cloud server</strong>. Your iPhone or iPad talks straight to your Mac over your home Wi-Fi at up to 120 frames a second with full 4:4:4 Sharp Text and your Mac's audio.</p>
-    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>2 min read</span></p>
-  </header>
-
-  <div class="read-layout">
-    <nav class="chapter-nav" aria-label="On this page">
-      <details>
-        <summary>On this page</summary>
-        <a href="#why-home-wi-fi-is-the-best-showcase-for-mac-remote-des">Why home Wi-Fi is the best showcase for Mac remote desktop</a>
-        <a href="#tips-for-the-sharpest-home-network-session">Tips for the sharpest home-network session</a>
-        <a href="#frequently-asked-questions">Frequently asked questions</a>
-      </details>
-    </nav>
-
-    <article class="prose">
-  <h2 id="why-home-wi-fi-is-the-best-showcase-for-mac-remote-des">Why home Wi-Fi is the best showcase for Mac remote desktop</h2>
-  <ul>
-    <li><strong>Three-step setup in five minutes:</strong> Install free Traversal Host on your Mac (macOS 14+), allow Screen Recording and Accessibility, and enter the one-time PIN on your iPhone or iPad.</li>
-    <li><strong>Instant Dock and app search:</strong> From the sofa or kitchen, tap any app in your Mac's Dock directly on Traversal Home to open it full screen, check a finished export, reply inside a desktop app or restart a download.</li>
-    <li><strong>Full Mac sound and two-way clipboard:</strong> Hear whatever your Mac is playing through your iPhone or AirPods, and copy text or screenshots back and forth without AirDrop prompts.</li>
-  </ul>
-
-  <h2 id="tips-for-the-sharpest-home-network-session">Tips for the sharpest home-network session</h2>
-  <p>Plug your desktop Mac (Mac mini, Mac Studio or iMac) into your router via Ethernet if convenient, keep your iPhone on your 5 GHz or 6 GHz Wi-Fi band, and make sure iOS <strong>Settings &gt; Privacy &amp; Security &gt; Local Network</strong> is enabled for Traversal. If you want a $0 tool strictly for home Wi-Fi without paying, Ferry Remote Desktop, Sill and TouchNow (free on local Wi-Fi) are also worth comparing on our <a href="/compare/">comparison</a>.</p>
-
-  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
-  <section class="qa">
-    <h3>Do I need internet access to control my Mac from another room?</h3>
-    <p>No. Once paired, Traversal connects directly over your local home Wi-Fi router with no cloud account and no relay server required.</p>
-    <h3>Does controlling my Mac from the couch need Tailscale?</h3>
-    <p>No. Tailscale is only needed when your iPhone or iPad leaves your home Wi-Fi network.</p>
-  </section>
-  <section class="related">
-    <h2>Related Mac remote desktop guides</h2>
-    <ul>
-      <li><a href="/control-mac-from-iphone/">Control a Mac from an iPhone</a></li>
-      <li><a href="/remote-desktop-lag-on-wifi/">Remote desktop lag on Wi-Fi</a></li>
-      <li><a href="/use-cases/check-a-render-from-your-phone/">Check a render from your phone</a></li>
-      <li><a href="/hear-mac-sound-on-iphone/">Hear your Mac's sound on your iPhone</a></li>
-    </ul>
-  </section>
-
-  <section class="cta">
-    <h2>Leave your Mac at home. Use it anyway.</h2>
-    <p>On the App Store for iPhone and iPad. US price: $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
-    <div class="actions">
-      <a class="btn" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Download on the App Store</a>
-      <a href="/download/#mac">Get the Mac helper</a>
-      <a href="/compare/">Compare Mac remote desktop apps</a>
-    </div>
-  </section>
-    </article>
-  </div>
+  <h1>Control your Mac from another room with remote desktop</h1>
+  <p>This page is now part of our guide to controlling a Mac from an iPhone.</p>
+  <p>If your browser does not redirect automatically, continue to <a href="/control-mac-from-iphone/">https://usetraversal.app/control-mac-from-iphone/</a>.</p>
 </main>
 
 <footer class="site-footer">
@@ -196,6 +83,5 @@
     <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
   </div>
 </footer>
-<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8bbb3a7e9b384401bcad1551a6c66670"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

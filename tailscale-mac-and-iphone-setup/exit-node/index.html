@@ -3,93 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tailscale exit node for iPhone? 3 routes to compare</title>
-<meta name="author" content="Calotă Cristiana">
-<meta name="description" content="No exit node is needed when both devices run Tailscale. Compare three routes and test access to your Mac over cellular before travelling.">
-<link rel="canonical" href="https://usetraversal.app/tailscale-mac-and-iphone-setup/exit-node/">
+<title>Do I need a Tailscale exit node to reach my Mac from an iPhone?</title>
+<meta name="description" content="This page is now part of our guide to Tailscale on Mac and iPhone.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://usetraversal.app/tailscale-mac-and-iphone-setup/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:url" content="https://usetraversal.app/tailscale-mac-and-iphone-setup/">
+<meta property="og:title" content="Tailscale on Mac and iPhone: remote desktop setup">
+<meta property="og:description" content="Install Tailscale on Mac and iPhone, find the Mac’s 100.x address and test a remote desktop over 5G. See what to check if the Mac is online but won’t open.">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="refresh" content="0; url=/tailscale-mac-and-iphone-setup/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Tailscale exit node for iPhone? 3 routes to compare">
-<meta property="og:description" content="No exit node is needed when both devices run Tailscale. Compare three routes and test access to your Mac over cellular before travelling.">
-<meta property="og:url" content="https://usetraversal.app/tailscale-mac-and-iphone-setup/exit-node/">
-<meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
-<meta property="article:published_time" content="2026-12-18">
-<meta property="article:modified_time" content="2026-12-23">
-<meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/v5d/site.css?v=6">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Traversal",
-          "item": "https://usetraversal.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Guides",
-          "item": "https://usetraversal.app/guides/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Tailscale setup",
-          "item": "https://usetraversal.app/tailscale-mac-and-iphone-setup/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "Exit nodes",
-          "item": "https://usetraversal.app/tailscale-mac-and-iphone-setup/exit-node/"
-        }
-      ]
-    },
-    {
-      "@type": "Article",
-      "headline": "Do I need a Tailscale exit node to reach my Mac from an iPhone?",
-      "description": "No exit node is needed when both devices run Tailscale. Compare three routes and test access to your Mac over cellular before travelling.",
-      "image": "https://usetraversal.app/assets/media/og-hero.jpg",
-      "datePublished": "2026-12-18",
-      "dateModified": "2026-12-23",
-      "inLanguage": "en",
-      "mainEntityOfPage": "https://usetraversal.app/tailscale-mac-and-iphone-setup/exit-node/",
-      "author": {
-        "@type": "Person",
-        "@id": "https://usetraversal.app/author/calota-cristiana/#person",
-        "name": "Calotă Cristiana",
-        "url": "https://usetraversal.app/author/calota-cristiana/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "@id": "https://usetraversal.app/#org",
-        "name": "Traversal: Remote Desktop",
-        "url": "https://usetraversal.app/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://usetraversal.app/assets/logo-512.png"
-        }
-      }
-    }
-  ]
-}
-</script>
-<link rel="stylesheet" href="/assets/v5d/guides.css">
-<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page reader">
+<body class="article-page">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -106,62 +40,14 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Get the app</a>
+    <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Download</a>
   </div>
 </header>
 
 <main id="main">
-  <header class="read-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/tailscale-mac-and-iphone-setup/">Tailscale setup</a> <span aria-hidden="true">/</span> <span aria-current="page">Exit nodes</span></nav>
-    <h1>Do I need a Tailscale exit node to reach my Mac from an iPhone?</h1>
-    <p class="lede"><strong>No.</strong> If your Mac and iPhone both run Tailscale and can reach each other on the same private network, you can connect to the Mac directly on that network. If your viewer asks for a server address, use the Mac’s Tailscale IP. If you see <a href="https://tailscale.com/docs/features/exit-nodes/use?tab=ios">Exit Node</a>, leave it set to <strong>None</strong>. The option only appears when your network has an available exit node.</p>
-    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-18">18 Dec 2026</time></span><span>Updated <time datetime="2026-12-23">23 Dec 2026</time></span><span>2 min read</span></p>
-  </header>
-
-  <div class="read-layout">
-    <nav class="chapter-nav" aria-label="On this page">
-      <details>
-        <summary>On this page</summary>
-        <a href="#routes">Which of the three routes do I need?</a>
-        <a href="#test-the-connection-before-you-leave">Test the connection before you leave</a>
-        <a href="#my-mac-is-online-but-the-desktop-wont-open">My Mac is online but the desktop won’t open</a>
-      </details>
-    </nav>
-
-    <article class="prose">
-  <h2 id="routes">Which of the three routes do I need?</h2>
-  <div class="table-wrap" role="region" aria-labelledby="routes" tabindex="0">
-    <table>
-      <thead><tr><th scope="col">What you want to reach</th><th scope="col">What to use</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">A Mac running Tailscale</th><td><a href="https://tailscale.com/docs/how-to/connect-to-devices">The Mac’s own Tailscale IP</a>. Open the service you need on that Mac.</td></tr>
-        <tr><th scope="row">A home device that can’t run Tailscale</th><td>A <a href="https://tailscale.com/docs/features/subnet-routers">subnet router</a> can provide a route to that device’s local address.</td></tr>
-        <tr><th scope="row">Public websites through your home internet connection</th><td>An <a href="https://tailscale.com/docs/features/exit-nodes">exit node</a> at home routes internet traffic for the iPhone.</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2 id="test-the-connection-before-you-leave">Test the connection before you leave</h2>
-  <ol>
-    <li>Start the remote desktop service on your Mac. Connect from the iPhone over home Wi-Fi first to check the login and permissions.</li>
-    <li>Open Tailscale on the iPhone and find the Mac in your device list. If your viewer asks for an address, copy <strong>the Mac’s</strong> Tailscale IP. Don’t use the iPhone’s own address or a local address copied from the Mac’s Wi-Fi settings.</li>
-    <li>Switch off Wi-Fi on the iPhone and check that Tailscale stays connected on cellular. In a viewer with a server field, enter the copied address. If your viewer lists Tailscale devices, choose the Mac by name.</li>
-  </ol>
-  <p><strong>Using Traversal?</strong> Get <a href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">the iPhone app</a> and Traversal Host 1.0.2. Leave Tailscale on while you pair at home. Scan the QR code in Traversal Host, or choose the nearby Mac and type its PIN. Then switch to cellular and open the saved Mac on Home. Traversal tries the Mac’s saved addresses automatically, including its Tailscale address.</p>
-
-  <h2 id="my-mac-is-online-but-the-desktop-wont-open">My Mac is online but the desktop won’t open</h2>
-  <p>The device list shows whether the Mac is on the network. The Mac still needs to accept connections from your app. For example, an iPad or iPhone client that uses Apple Screen Sharing needs that service enabled and your Mac account allowed. A client with its own helper needs the matching helper running.</p>
-  <p>On a managed network, ask the administrator whether your device has permission to reach that service. An exit node won’t grant access. If the desktop opens but feels slow, <a href="/remote-desktop-over-tailscale/">check whether the connection is direct or relayed</a>. A relay can carry traffic between the two devices without changing where the rest of your internet traffic goes.</p>
-
-  <section class="related">
-    <h2>Related guides</h2>
-    <ul>
-      <li><a href="/tailscale-mac-and-iphone-setup/">Set up both devices from scratch</a></li>
-      <li><a href="/remote-desktop-file-transfer-mac/iphone-files/">Open a Mac folder in Files instead of streaming a screen</a></li>
-    </ul>
-  </section>
-    </article>
-  </div>
+  <h1>Do I need a Tailscale exit node to reach my Mac from an iPhone?</h1>
+  <p>This page is now part of our guide to Tailscale on Mac and iPhone.</p>
+  <p>If your browser does not redirect automatically, continue to <a href="/tailscale-mac-and-iphone-setup/">https://usetraversal.app/tailscale-mac-and-iphone-setup/</a>.</p>
 </main>
 
 <footer class="site-footer">
@@ -197,6 +83,5 @@
     <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
   </div>
 </footer>
-<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8bbb3a7e9b384401bcad1551a6c66670"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -3,87 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Use Mac remote desktop from a hotel room on iPhone</title>
-<meta name="author" content="Calotă Cristiana">
-<meta name="description" content="Captive portals break Tailscale on hotel Wi-Fi and nobody mentions it. How to get past hotel portals and reach your Mac reliably.">
-<link rel="canonical" href="https://usetraversal.app/remote-desktop-from-a-hotel/">
+<title>Use Mac remote desktop from a hotel room</title>
+<meta name="description" content="This page is now part of our guide to remote desktop while travelling.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://usetraversal.app/remote-desktop-while-travelling/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:url" content="https://usetraversal.app/remote-desktop-while-travelling/">
+<meta property="og:title" content="Remote desktop while travelling: pre-trip checklist">
+<meta property="og:description" content="What to set up on your Mac before leaving home, what breaks on hotel Wi-Fi, and how to reach your Mac from an iPhone anywhere.">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="refresh" content="0; url=/remote-desktop-while-travelling/">
 <meta name="theme-color" content="#0A84FF">
 <meta name="color-scheme" content="only light">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Traversal: Remote Desktop">
-<meta property="og:title" content="Use Mac remote desktop from a hotel room on iPhone">
-<meta property="og:description" content="Captive portals break Tailscale on hotel Wi-Fi and nobody mentions it. How to get past hotel portals and reach your Mac reliably.">
-<meta property="og:url" content="https://usetraversal.app/remote-desktop-from-a-hotel/">
-<meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
-<meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-18">
-<meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/v5d/site.css?v=6">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Traversal",
-          "item": "https://usetraversal.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Guides",
-          "item": "https://usetraversal.app/guides/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Remote desktop from a hotel",
-          "item": "https://usetraversal.app/remote-desktop-from-a-hotel/"
-        }
-      ]
-    },
-    {
-      "@type": "Article",
-      "headline": "Use Mac remote desktop from a hotel room",
-      "description": "Captive portals break Tailscale on hotel Wi-Fi and nobody mentions it. How to get past hotel portals and reach your Mac reliably.",
-      "image": "https://usetraversal.app/assets/media/og-hero.jpg",
-      "datePublished": "2026-12-07",
-      "dateModified": "2026-12-18",
-      "mainEntityOfPage": "https://usetraversal.app/remote-desktop-from-a-hotel/",
-      "author": {
-        "@type": "Person",
-        "@id": "https://usetraversal.app/author/calota-cristiana/#person",
-        "name": "Calotă Cristiana",
-        "url": "https://usetraversal.app/author/calota-cristiana/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "@id": "https://usetraversal.app/#org",
-        "name": "Traversal: Remote Desktop",
-        "url": "https://usetraversal.app/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://usetraversal.app/assets/logo-512.png"
-        }
-      },
-      "inLanguage": "en"
-    }
-  ]
-}
-</script>
-<link rel="stylesheet" href="/assets/v5d/guides.css">
-<script src="/assets/v5d/guides.js" defer></script>
 </head>
-<body class="article-page reader">
+<body class="article-page">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="top-nav" id="header">
@@ -100,68 +40,14 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Get the app</a>
+    <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Download</a>
   </div>
 </header>
 
 <main id="main">
-  <header class="read-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Remote desktop from a hotel</span></nav>
-    <h1>Use Mac remote desktop from a hotel room</h1>
-    <p class="lede">The single most common reason Mac remote desktop fails in a hotel room is a <strong>captive portal</strong>: the hotel Wi-Fi blocks all internet traffic until you tap "Accept" on a web page, and if Tailscale is already switched ON on your iPhone, Tailscale's DNS intercepts that portal so the login screen never loads and your Mac looks offline.</p>
-    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>2 min read</span></p>
-  </header>
-
-  <div class="read-layout">
-    <nav class="chapter-nav" aria-label="On this page">
-      <details>
-        <summary>On this page</summary>
-        <a href="#the-30-second-hotel-wi-fi-fix">The 30-second hotel Wi-Fi fix</a>
-        <a href="#when-hotel-wi-fi-still-throttles-or-blocks-vpns">When hotel Wi-Fi still throttles or blocks VPNs</a>
-        <a href="#frequently-asked-questions">Frequently asked questions</a>
-      </details>
-    </nav>
-
-    <article class="prose">
-  <h2 id="the-30-second-hotel-wi-fi-fix">The 30-second hotel Wi-Fi fix</h2>
-  <ol>
-    <li>Open the <strong>Tailscale</strong> app on your iPhone or iPad and toggle it <strong>OFF</strong> temporarily.</li>
-    <li>Connect to the hotel Wi-Fi and open Safari to a plain non-cached URL (such as <code>captive.apple.com</code>) until the hotel's room-number or terms page appears and confirms you are online.</li>
-    <li>Switch <strong>Tailscale back ON</strong> and open Traversal. Your Mac appears immediately.</li>
-  </ol>
-
-  <h2 id="when-hotel-wi-fi-still-throttles-or-blocks-vpns">When hotel Wi-Fi still throttles or blocks VPNs</h2>
-  <p>Some conference hotels rate-limit every guest room to a few megabits or filter UDP ports. Tailscale can use an encrypted relay if the hotel blocks direct UDP. Some networks also block VPNs or relay traffic, so test before relying on hotel Wi-Fi. If the hotel Wi-Fi is simply too congested in the evening, turning Wi-Fi off and using 5G/LTE cellular on your iPhone is almost always smoother and more private than shared hotel Wi-Fi.</p>
-  <p>Before you switch a long work session to mobile data, check what it will cost your plan: the <a href="/tools/remote-desktop-data-calculator/">remote desktop data usage calculator</a> turns your screen, content and hours into Mbps and GB, using measured Traversal rows. Typing and reading use very little; nonstop scrolling and video are what eat a data allowance.</p>
-
-  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
-  <section class="qa">
-    <h3>Why does Tailscale stop hotel Wi-Fi login pages from loading?</h3>
-    <p>When Tailscale VPN is active before you authenticate to a hotel network, its DNS and routing can block the hotel's local captive portal redirect. Pause Tailscale, sign into the hotel Wi-Fi, then turn Tailscale back on.</p>
-    <h3>Is it safe to control my Mac over public hotel Wi-Fi?</h3>
-    <p>Yes, when using an end-to-end encrypted app like Traversal over Tailscale. Every frame and keystroke is double-encrypted (WireGuard inside Tailscale plus Curve25519/HKDF/AES-GCM in Traversal), so the hotel router cannot read your screen.</p>
-  </section>
-  <section class="related">
-    <h2>Related Mac remote desktop guides</h2>
-    <ul>
-      <li><a href="/remote-desktop-while-travelling/">Remote desktop while travelling</a></li>
-      <li><a href="/remote-desktop-on-cellular/">Remote desktop on cellular data</a></li>
-      <li><a href="/remote-desktop-over-tailscale/">Remote desktop over Tailscale</a></li>
-      <li><a href="/end-to-end-encrypted-remote-desktop/">End-to-end encrypted remote desktop</a></li>
-    </ul>
-  </section>
-
-  <section class="cta">
-    <h2>Leave your Mac at home. Use it anyway.</h2>
-    <p>On the App Store for iPhone and iPad. US price: $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
-    <div class="actions">
-      <a class="btn" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Download on the App Store</a>
-      <a href="/download/#mac">Get the Mac helper</a>
-      <a href="/compare/">Compare Mac remote desktop apps</a>
-    </div>
-  </section>
-    </article>
-  </div>
+  <h1>Use Mac remote desktop from a hotel room</h1>
+  <p>This page is now part of our guide to remote desktop while travelling.</p>
+  <p>If your browser does not redirect automatically, continue to <a href="/remote-desktop-while-travelling/">https://usetraversal.app/remote-desktop-while-travelling/</a>.</p>
 </main>
 
 <footer class="site-footer">
@@ -197,6 +83,5 @@
     <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
   </div>
 </footer>
-<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8bbb3a7e9b384401bcad1551a6c66670"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

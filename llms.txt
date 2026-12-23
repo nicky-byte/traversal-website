@@ -24,7 +24,6 @@
 ## Main pages
 
 - [Calotă Cristiana](https://usetraversal.app/author/calota-cristiana/): author of the guides, comparisons and blog posts
-- [Blog](https://usetraversal.app/blog/): feature comparisons and practical guides
 
 - [Home](https://usetraversal.app/): product overview and three-step setup
 - [Guides index](https://usetraversal.app/guides/): every Mac remote desktop guide grouped by job
@@ -37,12 +36,8 @@
 - [FAQ](https://usetraversal.app/faq/): setup, Mac helper, pricing, security, capabilities and limits
 - [Alternatives hub](https://usetraversal.app/alternatives/): every head-to-head and alternative page
 - [Troubleshooting hub](https://usetraversal.app/problems/): Mac sleep, Screen Sharing, blurry text, permissions and Wi-Fi lag
-- [Use cases hub](https://usetraversal.app/use-cases/): parents, developers, iPad coding, renders, creative review and presenting
 - [Getting started with Traversal](https://usetraversal.app/getting-started/): Mac helper installation, permissions, QR or PIN pairing, a first click and a cellular test
-- [Traversal setup walkthrough](https://usetraversal.app/traversal-setup/): step-by-step first-run Mac and iPhone setup
 - [Features hub](https://usetraversal.app/features/): Traversal features, home vs Tailscale limits and explicit boundaries
-- [iPad remote desktop hub](https://usetraversal.app/ipad/): iPad-to-Mac guides, Screen Sharing, remote control and Mac mini
-- [Head-to-head comparisons hub](https://usetraversal.app/vs/): direct sourced comparisons with the 2026 Mac cohort
 - [Mac app shortcuts hub](https://usetraversal.app/shortcuts/): 12 macOS app shortcut guides citing vendor shortcut docs or the app's own menus
 - [Guías en español (Spanish hub)](https://usetraversal.app/es/): Spanish guides for controlling a Mac from iPhone and iPad
 - [Anleitungen auf Deutsch (German hub)](https://usetraversal.app/de/): German guides for Mac remote desktop from iPhone and iPad without an app vendor account or relay
@@ -57,21 +52,13 @@
 - [Open a Mac external drive on your iPhone](https://usetraversal.app/guides/external-drive-on-iphone/) Share one folder, see the Traversal Files preview and check an offline copy.
 - [Continue Claude Code on your iPhone](https://usetraversal.app/guides/claude-code-on-iphone/) Keep the same conversation on the Mac and phone and check a test result.
 - [How do I open a Mac folder in the iPhone Files app?](https://usetraversal.app/remote-desktop-file-transfer-mac/iphone-files/) Share a folder over SMB and use Connect to Server on the same home network.
-- [Do I need a Tailscale exit node to reach my Mac from an iPhone?](https://usetraversal.app/tailscale-mac-and-iphone-setup/exit-node/) Use the Mac’s Tailscale address when both devices are on your private network.
-- [How long will 1 GB last for remote desktop on an iPhone?](https://usetraversal.app/remote-desktop-data-usage/1gb-on-iphone/) Our simulator results suggest about 34 minutes of scrolling before network overhead.
-- [How much data does an idle remote desktop use in 8 hours?](https://usetraversal.app/remote-desktop-data-usage/idle-connection/) We estimate about 32 MB in eight hours for a still desktop, before network overhead.
-- [Is 5 Mbps upload enough for remote desktop from a Mac?](https://usetraversal.app/remote-desktop-data-usage/5-mbps-upload/) Typing fit comfortably in our test. Video exceeded the upload limit.
 
 ## Pricing and category pages
 
 - [Traversal Remote Desktop pricing](https://usetraversal.app/pricing/)
-- [Best remote desktop app for Mac](https://usetraversal.app/best-remote-desktop-app-for-mac/)
 - [Free remote desktop for Mac](https://usetraversal.app/free-remote-desktop-for-mac/)
 - [Six ways to access a Mac remotely](https://usetraversal.app/access-mac-remotely/)
-- [Remote desktop for Mac: what changed in 2026](https://usetraversal.app/remote-desktop-for-mac-2026/)
 - [Remote desktop one-time purchase](https://usetraversal.app/remote-desktop-one-time-purchase/)
-- [Remote desktop with no subscription](https://usetraversal.app/remote-desktop-no-subscription/)
-- [Remote desktop lifetime license](https://usetraversal.app/remote-desktop-lifetime-license/)
 - [Best remote desktop app for an iPhone](https://usetraversal.app/iphone-remote-desktop-app/)
 - [Best remote desktop app for iPad (Mac host)](https://usetraversal.app/best-remote-desktop-app-for-ipad/)
 - [RDPeek on Mac](https://usetraversal.app/rdpeek-on-mac/) Connect from macOS to a Windows PC, check RDP requirements and test shortcuts and clipboard sharing.
@@ -87,46 +74,29 @@
 - [Traversal vs Macky](https://usetraversal.app/traversal-vs-macky/)
 - [Traversal vs MightyMouse](https://usetraversal.app/vs/mighty-mouse/)
 - [Jump Desktop vs Screens 5](https://usetraversal.app/jump-desktop-vs-screens-5/)
-- [Jump Desktop alternative](https://usetraversal.app/jump-desktop-alternative/)
 - [Screens 5 alternative](https://usetraversal.app/screens-5-alternative/)
 - [Yosei alternatives](https://usetraversal.app/yosei-alternative/)
 - [Scry alternative](https://usetraversal.app/scry-alternative/)
-- [Splashtop alternative for Mac](https://usetraversal.app/alternatives/splashtop/)
 - [Apple Screen Sharing alternative](https://usetraversal.app/alternatives/apple-screen-sharing/)
-- [TeamViewer alternative for Mac](https://usetraversal.app/alternatives/teamviewer/)
-- [AnyDesk alternative for Mac](https://usetraversal.app/alternatives/anydesk/)
-- [RustDesk alternative for Mac](https://usetraversal.app/alternatives/rustdesk/)
-- [Chrome Remote Desktop alternative for Mac](https://usetraversal.app/alternatives/chrome-remote-desktop/)
-- [RealVNC alternative for Mac](https://usetraversal.app/alternatives/realvnc/)
-- [Parsec alternative for Mac and iPhone](https://usetraversal.app/alternatives/parsec/)
-- [Astropad Workbench alternative for Mac](https://usetraversal.app/alternatives/astropad-workbench/)
-- [Sidecar alternative for iPad](https://usetraversal.app/alternatives/sidecar/)
 - [Chrome Remote Desktop on iPhone](https://usetraversal.app/chrome-remote-desktop-on-iphone/)
 
 ## iPad remote desktop
 
 - [iPad remote desktop to Mac](https://usetraversal.app/ipad/remote-desktop-to-mac/)
-- [Screen sharing Mac with iPad](https://usetraversal.app/ipad/screen-sharing-with-mac/)
 - [Use an iPad as a remote control for Mac](https://usetraversal.app/ipad/as-remote-control-for-mac/)
-- [Mac mini remote access from iPad](https://usetraversal.app/ipad/mac-mini-remote-access/)
 
 ## Devices and Mac hosts
 
 - [Control a MacBook from your iPhone](https://usetraversal.app/control-macbook-from-iphone/)
-- [Use a MacBook with the lid closed](https://usetraversal.app/macbook-lid-closed-remote-desktop/)
 - [Control your Mac from iPhone Duo](https://usetraversal.app/control-mac-from-iphone-duo/)
-- [Mac mini remote desktop](https://usetraversal.app/mac-mini-remote-desktop/)
 - [Run a headless Mac](https://usetraversal.app/headless-mac/)
 - [Mac mini AI agent server from iPhone](https://usetraversal.app/mac-mini-ai-agent-server/)
-- [Remote desktop for Mac Studio](https://usetraversal.app/remote-desktop-for-mac-studio/)
 - [Which Macs and macOS versions work](https://usetraversal.app/macos-version-and-mac-requirements/)
 - [Several Macs in one app](https://usetraversal.app/several-macs-one-app/)
 
 ## Away from home, Tailscale and networks
 
-- [Remote desktop over Tailscale](https://usetraversal.app/remote-desktop-over-tailscale/)
 - [Tailscale on Mac and iPhone setup](https://usetraversal.app/tailscale-mac-and-iphone-setup/)
-- [Remote desktop without port forwarding](https://usetraversal.app/remote-desktop-without-port-forwarding/)
 - [Remote desktop without an account](https://usetraversal.app/remote-desktop-without-account/)
 - [Remote desktop on cellular data](https://usetraversal.app/remote-desktop-on-cellular/)
 - [Remote desktop data usage](https://usetraversal.app/remote-desktop-data-usage/): measured on Traversal (2026-12-08, host-side bytes at 1146 x 1776 HEVC) at about 4 to 10 MB/hour idle or reading, 44 MB/hour typing code, 1.8 GB/hour scrolling and 2.4 GB/hour full-screen video away from home (excluding cellular/Tailscale overhead)
@@ -135,23 +105,16 @@
 - [Measured data usage, CSV](https://usetraversal.app/assets/data/traversal-data-usage.csv) lists media and control byte counts for ten 306-second simulator runs.
 - [Measured latency, CSV](https://usetraversal.app/assets/data/traversal-latency.csv) lists timing percentiles from four simulator runs on one Mac.
 - [Remote desktop while travelling](https://usetraversal.app/remote-desktop-while-travelling/)
-- [Use your Mac from a hotel room](https://usetraversal.app/remote-desktop-from-a-hotel/)
-- [Control your Mac from another room](https://usetraversal.app/control-mac-from-another-room/)
 
 ## Apple features and direction guides
 
 - [Sidecar for iPhone: what to use instead](https://usetraversal.app/sidecar-for-iphone/)
-- [iPhone Mirroring vs remote desktop](https://usetraversal.app/iphone-mirroring-vs-remote-desktop/)
 - [Mirror your Mac to your iPhone](https://usetraversal.app/mirror-mac-to-iphone/)
-- [Can you AirPlay a Mac to an iPhone?](https://usetraversal.app/airplay-mac-to-iphone/)
 
 ## Input, features and trust pages
 
 - [Use your iPhone as a keyboard for Mac](https://usetraversal.app/use-iphone-as-keyboard-for-mac/)
 - [Use your iPhone as a mouse and trackpad for Mac](https://usetraversal.app/use-iphone-as-mouse-for-mac/)
-- [Mac keyboard shortcuts on iPhone](https://usetraversal.app/mac-keyboard-shortcuts-on-iphone/)
-- [Use a hardware keyboard with your iPad](https://usetraversal.app/use-a-hardware-keyboard-with-your-ipad/)
-- [Use a mouse with your iPad](https://usetraversal.app/use-a-mouse-with-your-ipad/)
 - [Your Mac's Dock on your iPhone](https://usetraversal.app/mac-dock-on-iphone/)
 - [Search Mac apps from your iPhone](https://usetraversal.app/mac-app-search-from-iphone/)
 - [Switch Mac desktops (Spaces) from iPhone](https://usetraversal.app/mac-spaces-from-iphone/)
@@ -159,7 +122,6 @@
 - [Hear your Mac's sound on your iPhone](https://usetraversal.app/hear-mac-sound-on-iphone/)
 - [Remote desktop microphone on Mac (blog, 2026-12-16)](https://usetraversal.app/blog/remote-desktop-microphone-mac/): which apps let an iPhone or iPad be the microphone of a remote Mac; Jump Desktop (Mac to Mac only), Screens 5, Splashtop, Parsec (Windows hosts) and Traversal checked against vendor pages
 - [Parsec on Mac (blog, 2026-12-23)](https://usetraversal.app/blog/parsec-on-mac/): Parsec runs on macOS 10.15+ and can host a Mac, but its feature matrix lists 4:4:4, gamepads, microphone, camera and browser access as Windows-host only; no iPhone or iPad client
-- [Sharp Text (4:4:4) and 120Hz remote desktop](https://usetraversal.app/features/sharp-text/)
 - [End-to-end encrypted remote desktop](https://usetraversal.app/end-to-end-encrypted-remote-desktop/)
 - [Mac remote desktop file transfer options](https://usetraversal.app/remote-desktop-file-transfer-mac/)
 
@@ -169,10 +131,8 @@
 - [Mac Screen Sharing not working](https://usetraversal.app/problems/mac-screen-sharing-not-working/)
 - [Blurry text in remote desktop (15-second test card)](https://usetraversal.app/problems/blurry-text-remote-desktop/)
 - [Screen Recording permission on Mac](https://usetraversal.app/problems/screen-recording-permission-mac/)
-- [Accessibility permission on Mac](https://usetraversal.app/accessibility-permission-mac/)
 - [Mac remote desktop cannot connect](https://usetraversal.app/problems/mac-remote-desktop-cant-connect/)
 - [Remote desktop lag on Wi-Fi](https://usetraversal.app/remote-desktop-lag-on-wifi/)
-- [Remote desktop without commercial use detection](https://usetraversal.app/problems/remote-desktop-without-commercial-use-detection/)
 
 ## Use cases
 
@@ -180,25 +140,15 @@
 - [Remote desktop for designers on Mac (4:4:4 vs 4:2:0 test)](https://usetraversal.app/remote-desktop-for-designers-mac/)
 - [Remote desktop for developers on Mac](https://usetraversal.app/remote-desktop-for-developers-mac/)
 - [Remote desktop for students on a Mac (4-year cost guide)](https://usetraversal.app/remote-desktop-for-students-mac/)
-- [Code on a Mac from an iPad](https://usetraversal.app/use-cases/code-on-a-mac-from-an-ipad/)
-- [Check a render from your phone](https://usetraversal.app/use-cases/check-a-render-from-your-phone/)
-- [Remote desktop for photo and video work](https://usetraversal.app/remote-desktop-for-photo-and-video-work/)
 - [Present from your Mac on your iPhone](https://usetraversal.app/use-cases/present-from-your-mac/)
 
 ## Mac app keyboard shortcuts (verified from official docs)
 
 - [Xcode shortcuts on iPhone](https://usetraversal.app/shortcuts/xcode/)
-- [Adobe Photoshop shortcuts on iPhone](https://usetraversal.app/shortcuts/photoshop/)
 - [Final Cut Pro shortcuts on iPhone](https://usetraversal.app/shortcuts/final-cut-pro/)
-- [Blender shortcuts on iPhone](https://usetraversal.app/shortcuts/blender/)
 - [Visual Studio Code shortcuts on iPhone](https://usetraversal.app/shortcuts/vscode/)
-- [Figma shortcuts on iPhone](https://usetraversal.app/shortcuts/figma/)
-- [Logic Pro shortcuts on iPhone](https://usetraversal.app/shortcuts/logic-pro/)
-- [Adobe Lightroom Classic shortcuts on iPhone](https://usetraversal.app/shortcuts/lightroom/)
 - [DaVinci Resolve shortcuts on iPhone](https://usetraversal.app/shortcuts/davinci-resolve/)
 - [Terminal shortcuts on iPhone](https://usetraversal.app/shortcuts/terminal/)
-- [Finder shortcuts on iPhone](https://usetraversal.app/shortcuts/finder/)
-- [Safari shortcuts on iPhone](https://usetraversal.app/shortcuts/safari/)
 
 ## Guías en español (Spanish)
 

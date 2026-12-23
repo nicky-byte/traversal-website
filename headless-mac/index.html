@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://usetraversal.app/headless-mac/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-24">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -57,7 +57,7 @@
       "description": "Set up a headless Mac mini or Mac Studio with no monitor: display setup, FileVault, auto-login, Energy Saver and permissions.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-24",
       "mainEntityOfPage": "https://usetraversal.app/headless-mac/",
       "author": {
         "@type": "Person",
@@ -109,7 +109,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Headless Mac</span></nav>
     <h1>How do I access a Mac without a monitor?</h1>
     <p class="lede">Set up remote access with a display still attached, then unplug it and try to reconnect. If you can see Finder and type in a document from your phone or tablet, the Mac can run without a monitor. Before you leave it unattended, check what happens after sleep and a restart.</p>
-    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-23">23 Dec 2026</time></span><span>4 min read</span></p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-24">24 Dec 2026</time></span><span>4 min read</span></p>
   </header>
 
   <div class="read-layout">
@@ -120,6 +120,7 @@
         <a href="#2-approve-permissions-at-the-mac">2. Approve permissions at the Mac</a>
         <a href="#3-test-a-restart-with-filevault">3. Test a restart with FileVault</a>
         <a href="#4-check-power-and-sleep-settings">4. Check power and sleep settings</a>
+        <a href="#mac-mini-and-mac-studio">Mac mini and Mac Studio notes</a>
         <a href="#frequently-asked-questions">Frequently asked questions</a>
       </details>
     </nav>
@@ -138,7 +139,7 @@
     <li>Install Traversal Host (macOS 14+) locally.</li>
     <li>Approve <strong>Screen &amp; System Audio Recording</strong> and <strong>Accessibility</strong> in System Settings &gt; Privacy &amp; Security, then quit and reopen Traversal Host.</li>
     <li>Put your iPhone or iPad on the same home network. Scan the QR code in Traversal Host. If you can’t scan it, select the Mac from the nearby list and type the six-digit PIN it shows. Open the desktop, scroll a Finder window and type in the search box.</li>
-    <li>Turn off Wi-Fi on your iPhone or connect your iPad to a phone hotspot. Reopen the saved Mac and try Finder again. If the direct connection fails, try signing in to Tailscale on both devices. Open the Mac once over home Wi-Fi, then repeat the test on the other network. Leave the monitor attached until you can connect and control the Mac from the other network.</li>
+    <li>Turn off Wi-Fi on your iPhone or connect your iPad to a phone hotspot. Tailscale has to be on and signed in on both devices. Reopen the saved Mac and try Finder again. If you added Tailscale after pairing, open the Mac once over home Wi-Fi first. Leave the monitor attached until you can connect and control the Mac from the other network.</li>
   </ol>
 
   <h2 id="3-test-a-restart-with-filevault">3. Test a restart with FileVault</h2>
@@ -150,6 +151,13 @@
 
   <h2 id="4-check-power-and-sleep-settings">4. Check power and sleep settings</h2>
   <p>Open <strong>System Settings &gt; Energy Saver</strong> and enable both <strong>Prevent automatic sleeping when the display is off</strong> and <strong>Start up automatically after a power failure</strong>. Plug the Mac into Ethernet and a small UPS if your home sees brief power flickers.</p>
+
+  <h2 id="mac-mini-and-mac-studio">Mac mini and Mac Studio notes</h2>
+  <h3 id="mac-mini">Mac mini</h3>
+  <p>Any Mac mini that runs macOS 14 works with Traversal Host, Intel or Apple silicon. Connect it to the router with a cable if you can, because that removes one Wi-Fi hop. If all you have is an iPad, see <a href="/ipad/mac-mini-remote-access/first-setup/">how to set up a new Mac mini without a monitor</a>.</p>
+  <p>If text looks too small on the iPad, open System Settings, Displays on the Mac and choose a larger scaled size. After a major macOS update, check Screen Recording again, since macOS can ask you to approve it a second time.</p>
+  <h3 id="mac-studio">Mac Studio</h3>
+  <p>Every Mac Studio meets the requirements. If you do keep a Studio Display connected, let it switch off. The Mac stays reachable as long as automatic sleep is off. Traversal shows one desktop shaped to your device, so it cannot jump between several monitors on your desk. Screens 5, Jump Desktop and Scry have a picker for that.</p>
 
   <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
@@ -164,9 +172,7 @@
     <h2>Related Mac remote desktop guides</h2>
     <ul>
       <li><a href="/ipad/mac-mini-remote-access/first-setup/">Can an iPad be the only screen during Mac mini setup?</a></li>
-      <li><a href="/mac-mini-remote-desktop/">Mac mini remote desktop</a></li>
       <li><a href="/mac-mini-ai-agent-server/">Mac mini AI agent server from iPhone</a></li>
-      <li><a href="/remote-desktop-for-mac-studio/">Remote desktop for Mac Studio</a></li>
       <li><a href="/problems/screen-recording-permission-mac/">Screen Recording permission on Mac</a></li>
     </ul>
   </section>

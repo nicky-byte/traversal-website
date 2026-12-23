@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://usetraversal.app/problems/screen-recording-permission-mac/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-24">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -57,7 +57,7 @@
       "description": "Remote desktop showing a black screen or wallpaper only? How to fix macOS Screen Recording permission on macOS 14 Sonoma and newer.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-24",
       "mainEntityOfPage": "https://usetraversal.app/problems/screen-recording-permission-mac/",
       "author": {
         "@type": "Person",
@@ -109,7 +109,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/problems/">Problems</a> <span aria-hidden="true">/</span> <span aria-current="page">Screen Recording permission</span></nav>
     <h1>Fix Screen Recording permission for Mac remote desktop</h1>
     <p class="lede">If the remote desktop opens but shows only wallpaper or a black screen, first check whether the Mac allows your remote desktop helper to capture the screen. A missing permission can leave the connection open with no usable picture.</p>
-    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span><span>2 min read</span></p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-24">24 Dec 2026</time></span><span>2 min read</span></p>
   </header>
 
   <div class="read-layout">
@@ -118,6 +118,7 @@
         <summary>On this page</summary>
         <a href="#allow-screen-capture-on-the-mac">Allow screen capture on the Mac</a>
         <a href="#if-a-permission-prompt-returns-after-an-update">If a permission prompt returns after an update</a>
+        <a href="#accessibility">Allow clicks and typing</a>
         <a href="#still-seeing-a-black-screen-after-fixing-screen-record">Still seeing a black screen after fixing Screen Recording?</a>
         <a href="#frequently-asked-questions">Frequently asked questions</a>
       </details>
@@ -136,9 +137,20 @@
   <h2 id="if-a-permission-prompt-returns-after-an-update">If a permission prompt returns after an update</h2>
   <p>Check that the prompt names the app you intended to use. Review the permission on your Mac and reopen the app if asked. Before travelling, test the connection while you can still respond to prompts at the Mac.</p>
 
+  <h2 id="accessibility">Allow clicks and typing with Accessibility</h2>
+  <p>Seeing the Mac and controlling it are two separate permissions. If the picture is fine but nothing reacts, this is the one that is missing.</p>
+  <ol>
+    <li>On the Mac, open System Settings, Privacy &amp; Security, Accessibility.</li>
+    <li>Turn on Traversal Host. If it is not listed, click the add button (+) and choose it in Applications.</li>
+    <li>If macOS asks you to quit the app, open it again from Applications.</li>
+    <li>Reconnect from your iPhone or iPad, click in a blank TextEdit document and type a few letters.</li>
+  </ol>
+  <p>If the switch is on and clicks still fail, you may have two copies of the app. Quit it, open the one in Applications and check the switch again. In a VNC app, make sure you are not in a view-only mode.</p>
+  <p>This permission lets an app operate your Mac, so give it only to software you trust. Pair only your own devices and remove a lost one in the Traversal Host window. You can turn the permission off at any time. <a href="https://support.apple.com/guide/mac-help/mh43185/mac">Apple explains it here</a>.</p>
+
   <h2 id="still-seeing-a-black-screen-after-fixing-screen-record">Still seeing a black screen after fixing Screen Recording?</h2>
   <ul>
-    <li><strong>Can you see the screen, but clicks do nothing?</strong> That is the second macOS permission: <a href="/accessibility-permission-mac/">Accessibility permission</a>.</li>
+    <li><strong>Can you see the screen, but clicks do nothing?</strong> That is the second macOS permission: <a href="#accessibility">Accessibility permission</a>.</li>
     <li><strong>Headless Mac mini or Mac Studio?</strong> If no monitor is attached, macOS may not draw a display buffer. See <a href="/headless-mac/">headless Mac setup</a>.</li>
     <li><strong>Using built-in Apple Screen Sharing?</strong> Check <a href="/problems/mac-screen-sharing-not-working/">Mac Screen Sharing not working</a>.</li>
   </ul>
@@ -155,7 +167,6 @@
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>
     <ul>
-      <li><a href="/accessibility-permission-mac/">Accessibility permission on Mac</a></li>
       <li><a href="/problems/mac-screen-sharing-not-working/">Mac Screen Sharing not working</a></li>
       <li><a href="/control-mac-from-iphone/">Control a Mac from an iPhone</a></li>
       <li><a href="/headless-mac/">Run a Mac headless</a></li>

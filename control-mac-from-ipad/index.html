@@ -153,7 +153,7 @@
           <td>Distance limit</td>
           <td>Same room (~10m) or USB cable</td>
           <td>Same desk (~10m)</td>
-          <td><strong>Home or away</strong> (local Wi-Fi or internet, with optional Tailscale)</td>
+          <td><strong>Home or away</strong> (local Wi-Fi, or Tailscale when you are away)</td>
         </tr>
         <tr>
           <td>Where do the apps run?</td>
@@ -175,8 +175,8 @@
 
   <h2 id="accessories">iPad setup: Magic Keyboard, mouse, trackpad and Apple Pencil</h2>
   <ul>
-    <li><strong>Magic Keyboard and Bluetooth keyboards:</strong> Traversal forwards typing and Mac shortcuts from external keyboards, and also gives you an on-screen Mac keyboard (<code>esc</code>, <code>F1</code> to <code>F12</code>, <code>Command</code>, <code>Option</code>, <code>Control</code>, <code>Shift</code> and arrows) when using the iPad as a tablet. Note that iPadOS intercepts a few system shortcuts like Command-H (Home Screen) and Command-Tab (iPad app switcher); use Traversal's on-screen Mac keyboard whenever you need a shortcut iPadOS claims. See <a href="/use-a-hardware-keyboard-with-your-ipad/">using a hardware keyboard with your iPad</a>.</li>
-    <li><strong>Hardware mouse and trackpad:</strong> An iPad Magic Keyboard trackpad or Bluetooth mouse moves the Mac pointer directly. Without external hardware, Trackpad Mode gives you tap-to-click, two-finger right click, two-finger scroll and pinch-to-zoom. See <a href="/use-a-mouse-with-your-ipad/">using a mouse with your iPad</a>.</li>
+    <li><strong>Magic Keyboard and Bluetooth keyboards:</strong> Traversal forwards typing and Mac shortcuts from external keyboards, and also gives you an on-screen Mac keyboard (<code>esc</code>, <code>F1</code> to <code>F12</code>, <code>Command</code>, <code>Option</code>, <code>Control</code>, <code>Shift</code> and arrows) when using the iPad as a tablet. Note that iPadOS intercepts a few system shortcuts like Command-H (Home Screen) and Command-Tab (iPad app switcher); use Traversal's on-screen Mac keyboard whenever you need a shortcut iPadOS claims. See <a href="/ipad/remote-desktop-to-mac/#ipad-keyboard">using a hardware keyboard with your iPad</a>.</li>
+    <li><strong>Hardware mouse and trackpad:</strong> An iPad Magic Keyboard trackpad or Bluetooth mouse moves the Mac pointer directly. Without external hardware, Trackpad Mode gives you tap-to-click, two-finger right click, two-finger scroll and pinch-to-zoom. See <a href="/ipad/remote-desktop-to-mac/#ipad-mouse">using a mouse with your iPad</a>.</li>
     <li><strong>Apple Pencil:</strong> <strong>Traversal does not support Apple Pencil input.</strong> If you need Apple Pencil pressure and tilt inside Mac creative apps on iPad Pro, use Apple Sidecar nearby or Mirage remotely (Sill supports Pencil pointer with hover; Remio, Screens 5 and Jump Desktop also accept Pencil input without claiming full pressure/tilt pen support).</li>
     <li><strong>Sidecar-style extra monitor beside your Mac:</strong> Traversal Host creates its own virtual display shaped to your iPad (while your Mac's own screen mirrors it) and lets you add extra desktops you switch between in the stream. If you want your iPad as an extra extended screen beside your Mac while you keep working on the Mac itself, Apple Sidecar, OpenDisplay and Duet Display do that today.</li>
   </ul>
@@ -184,9 +184,9 @@
   <h2 id="setup">Setting up your iPad to control your Mac in three steps</h2>
   <p>You need two parts: <a href="/download/#mac">Traversal Host</a> on your Mac, which is free, and <a href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Traversal from the App Store</a> on your iPad.</p>
   <ol>
-    <li><strong>Install free Traversal Host on your Mac (macOS 14+):</strong> Approve <a href="/problems/screen-recording-permission-mac/">Screen Recording</a> and <a href="/accessibility-permission-mac/">Accessibility</a> when macOS prompts you, then disable automatic sleep on power (<a href="/problems/mac-going-to-sleep/">sleep settings guide</a>).</li>
+    <li><strong>Install free Traversal Host on your Mac (macOS 14+):</strong> Approve <a href="/problems/screen-recording-permission-mac/">Screen Recording</a> and <a href="/problems/screen-recording-permission-mac/#accessibility">Accessibility</a> when macOS prompts you, then disable automatic sleep on power (<a href="/problems/mac-going-to-sleep/">sleep settings guide</a>).</li>
     <li><strong>Pair on your home network.</strong> In Traversal on your iPad, allow Local Network access. Scan the QR code in Traversal Host. If you can’t scan it, choose your Mac from the nearby list and enter its six-digit PIN. You don’t need a Traversal account.</li>
-    <li><strong>Try a second network.</strong> First open Finder from the iPad over Wi-Fi. Then connect the iPad to a phone hotspot or use cellular data. Open the saved Mac in Traversal and try Finder again. If a direct internet connection fails, you can also sign in to <a href="/remote-desktop-over-tailscale/">Tailscale</a> on both devices. Reopen the Mac on home Wi-Fi so the iPad can save its new address, then retry from the hotspot. There’s no address to enter.</li>
+    <li><strong>Try a second network.</strong> First open Finder from the iPad over Wi-Fi. Then connect the iPad to a phone hotspot or use cellular data. Open the saved Mac in Traversal and try Finder again. For this to work, <a href="/tailscale-mac-and-iphone-setup/">Tailscale</a> has to be on and signed in on both devices. If you add it after pairing, reopen the Mac on home Wi-Fi so the iPad can save its new address, then retry from the hotspot. There’s no address to enter.</li>
   </ol>
   <p>At home, the stream supports Mac sound, up to 120 fps and Sharp Text with full 4:4:4 colour. The remote profile we tested used standard 4:2:0 colour, up to 60 fps and a 10 Mbps limit.</p>
 
@@ -211,7 +211,7 @@
         <tr>
           <td><strong>Traversal</strong></td>
           <td>$7.99/mo or $39.99 once</td>
-          <td>No / No (Tailscale optional)</td>
+          <td>No / No (Tailscale when away)</td>
           <td>Up to 120 fps, 4:4:4</td>
           <td>No</td>
           <td>Traversal Host</td>
@@ -242,7 +242,7 @@
         </tr>
         <tr>
           <td><strong>OpenScreens</strong></td>
-          <td>Free (MIT)</td>
+          <td>Free (GPL-3.0)</td>
           <td>No / No</td>
           <td>Up to 60 fps HEVC (no 4:4:4 claim)</td>
           <td>Yes</td>
@@ -278,13 +278,9 @@
     <h2>Related Mac remote desktop guides</h2>
     <ul>
       <li><a href="/best-remote-desktop-app-for-ipad/">Best remote desktop app for iPad</a></li>
-      <li><a href="/use-cases/code-on-a-mac-from-an-ipad/">Code on a Mac from an iPad</a></li>
-      <li><a href="/use-a-hardware-keyboard-with-your-ipad/">Use a hardware keyboard with your iPad</a></li>
-      <li><a href="/alternatives/sidecar/">Sidecar alternative for iPad</a></li>
       <li><a href="/control-mac-from-iphone/">Control a Mac from an iPhone</a></li>
       <li><a href="/shortcuts/photoshop/">Photoshop shortcuts over remote desktop</a></li>
       <li><a href="/shortcuts/vscode/">VS Code shortcuts over remote desktop</a></li>
-      <li><a href="/alternatives/realvnc/">RealVNC alternative for Mac</a></li>
     </ul>
   </section>
 

@@ -41,7 +41,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Use cases",
-          "item": "https://usetraversal.app/use-cases/"
+          "item": "https://usetraversal.app/guides/"
         },
         {
           "@type": "ListItem",
@@ -106,7 +106,7 @@
 
 <main id="main" class="wide">
   <header class="read-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/use-cases/">Use cases</a> <span aria-hidden="true">/</span> <span aria-current="page">Students on a Mac</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Use cases</a> <span aria-hidden="true">/</span> <span aria-current="page">Students on a Mac</span></nav>
     <h1>Remote desktop for students on a Mac: 4-year cost guide</h1>
     <p class="lede">If you need to connect from a MacBook to a <strong>university Windows lab</strong>, check your university’s access instructions. Microsoft’s free Windows App can connect to a Windows lab PC or a Windows 365 desktop. If you have a <strong>Mac in your dorm</strong> and want to reach it from an iPad in class, the costs below cover four years of use.</p>
     <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-23">23 Dec 2026</time></span><span>Competitor data checked <time datetime="2026-12-04">4 Dec 2026</time></span><span>9 min read</span></p>
@@ -131,7 +131,7 @@
   <ul>
     <li><strong>Ferry Remote Desktop ($0):</strong> Free on the App Store, zero software installed on your Mac (uses built-in macOS Screen Sharing), no vendor account, no vendor relay and 0 analytics SDKs.</li>
     <li><strong>Sill ($0, Apache-2.0 open source):</strong> Free on the App Store, per-window or full-desktop streaming at up to 120 fps, Mac sound (beta), Apple Pencil and no account or relay.</li>
-    <li><strong>OpenScreens ($0, MIT open source):</strong> Mac High Performance plus Windows RDP and Linux VNC with Tailscale built in (requires building with Xcode on macOS 26; Standard/Full Quality modes are unencrypted).</li>
+    <li><strong>OpenScreens ($0, GPL-3.0 open source):</strong> Mac High Performance plus Windows RDP and Linux VNC with Tailscale built in (requires building with Xcode on macOS 26; Standard/Full Quality modes are unencrypted).</li>
     <li><strong>Remio Free ($0) and RustDesk ($0 client/OSS):</strong> Remio Free covers core remote desktop at 120 fps with a relay fallback; RustDesk is free open source across Windows, Mac and Linux.</li>
   </ul>
 
@@ -178,7 +178,7 @@
         <tr>
           <td><strong>OpenScreens</strong></td>
           <td>Mac/iOS to Mac, Windows RDP, Linux VNC (Xcode build)</td>
-          <td>Free, MIT (2026-12-04)</td>
+          <td>Free, GPL-3.0</td>
           <td>$0</td>
           <td><strong>$0</strong></td>
           <td>Yes (free)</td>
@@ -313,7 +313,7 @@
     <li>Microsoft Windows App (Free, checked 2026-12-04): <a href="https://apps.apple.com/us/app/windows-app/id1295203466" aria-label="App Store listing for Windows App">App Store</a></li>
     <li>Ferry Remote Desktop (Free, checked 2026-12-04): <a href="https://ferryremote.com/en/">ferryremote.com/en</a> and <a href="https://apps.apple.com/us/app/ferry-remote-desktop/id6833728061" aria-label="App Store listing for Ferry Remote Desktop">App Store</a></li>
     <li>Sill (Free, Apache-2.0, checked 2026-12-04): <a href="https://getsill.app/">getsill.app</a> and <a href="https://apps.apple.com/us/app/sill-mac-streaming/id6816359860" aria-label="App Store listing for Sill">App Store</a></li>
-    <li>OpenScreens (Free, MIT, checked 2026-12-04): <a href="https://github.com/burakgon/OpenScreens">github.com/burakgon/OpenScreens</a></li>
+    <li>OpenScreens (Free, GPL-3.0): <a href="https://github.com/burakgon/OpenScreens">github.com/burakgon/OpenScreens</a></li>
     <li>RustDesk ($0 OSS; $11.88/mo billed yearly Individual Pro server, checked 2026-12-04): <a href="https://rustdesk.com/pricing/">rustdesk.com/pricing</a> and <a href="https://github.com/rustdesk/rustdesk/wiki/FAQ">github.com/rustdesk/rustdesk/wiki/FAQ</a></li>
     <li>Remio (Free core; Pro $1.99/mo, $19.99/yr, $99.99 once, checked 2026-12-18): <a href="https://remio.net/pricing">remio.net/pricing</a></li>
     <li>Jump Desktop ($14.99 once iOS, $34.99 once Mac, free Connect, checked 2026-12-04): <a href="https://jumpdesktop.com/pricing-plans.html">jumpdesktop.com/pricing-plans.html</a>, <a href="https://apps.apple.com/us/app/jump-desktop-remote-desktop/id364876095" aria-label="App Store listing for Jump Desktop for iPhone and iPad">App Store</a> and <a href="https://apps.apple.com/us/app/jump-desktop-rdp-vnc-fluid/id524141863?mt=12" aria-label="App Store listing for Jump Desktop for Mac">App Store</a></li>
@@ -369,7 +369,7 @@
         </tr>
         <tr>
           <td>No vendor relay server</td>
-          <td><strong>Yes (Tailscale optional)</strong></td>
+          <td><strong>Yes (Tailscale when away)</strong></td>
           <td>Yes</td>
           <td>Yes</td>
           <td>No (relay fallback)</td>
@@ -386,7 +386,7 @@
   </div>
 
   <h2 id="campus-wi-fi-warning-eduroam-dorm-networks-and-tailsca">Campus Wi-Fi warning (eduroam, dorm networks and Tailscale)</h2>
-  <p>The iPad in your lecture hall and the Mac in your dorm can both say “eduroam” and still be unable to reach each other. Universities may isolate devices or restrict VPNs. Check campus policy first. If allowed, you can use <a href="/remote-desktop-over-tailscale/">Tailscale</a> on both devices when a direct connection fails. Tailscale can relay encrypted traffic, which may add delay.</p>
+  <p>The iPad in your lecture hall and the Mac in your dorm can both say “eduroam” and still be unable to reach each other. Universities may isolate devices or restrict VPNs. Check campus policy first. If allowed, you can use <a href="/tailscale-mac-and-iphone-setup/">Tailscale</a> on both devices to reach the Mac. Tailscale can relay encrypted traffic, which may add delay.</p>
   <p>Install Traversal Host 1.0.2 on the Mac and <a href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Traversal from the App Store</a> on the iPad. Pair while you’re beside the Mac on a shared network. If you use Tailscale, leave it connected on both devices during pairing. Scan the QR code in Traversal Host, or select the nearby Mac on your iPad and type the six-digit PIN.</p>
   <p>Before class, use cellular data or a phone hotspot and open the saved Mac on Home. Try opening the file you’ll need. Test again on campus Wi-Fi. If the network blocks access, ask campus IT which remote access options it supports.</p>
 
@@ -415,9 +415,6 @@
     <ul>
       <li><a href="/control-mac-from-ipad/">Control a Mac from an iPad</a></li>
       <li><a href="/pricing/">Traversal Remote Desktop pricing</a></li>
-      <li><a href="/use-cases/code-on-a-mac-from-an-ipad/">Code on a Mac from an iPad</a></li>
-      <li><a href="/remote-desktop-no-subscription/">Remote desktop with no subscription</a></li>
-      <li><a href="/remote-desktop-over-tailscale/">Remote desktop over Tailscale</a></li>
     </ul>
   </section>
 

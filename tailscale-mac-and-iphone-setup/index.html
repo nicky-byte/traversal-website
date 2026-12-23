@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://usetraversal.app/tailscale-mac-and-iphone-setup/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-20">
+<meta property="article:modified_time" content="2026-12-24">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -57,7 +57,7 @@
       "description": "Install Tailscale on Mac and iPhone, find the Mac’s 100.x address and test a remote desktop over 5G. See what to check if the Mac is online but won’t open.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-24",
       "mainEntityOfPage": "https://usetraversal.app/tailscale-mac-and-iphone-setup/",
       "author": {
         "@type": "Person",
@@ -109,7 +109,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Tailscale Mac and iPhone setup</span></nav>
     <h1>How do I set up Tailscale on my Mac and iPhone?</h1>
     <p class="lede">The best place to test a remote connection is right beside your Mac. Turn off Wi-Fi on your iPhone and try opening Finder over cellular. If the Mac asks you to grant a permission, you’re still there to click it.</p>
-    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>5 min read</span></p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-24">24 Dec 2026</time></span><span>5 min read</span></p>
   </header>
 
   <div class="read-layout">
@@ -119,6 +119,9 @@
         <a href="#mac">1. Install Tailscale on your Mac</a>
         <a href="#iphone">2. Join the same network on your iPhone or iPad</a>
         <a href="#test">3. Test the connection over cellular</a>
+        <a href="#which-route">Do I need an exit node?</a>
+        <a href="#direct-or-relay">Is my connection direct or relayed?</a>
+        <a href="#port-forwarding">Why not open a port instead?</a>
         <a href="#trouble">What to check if the cellular test fails</a>
         <a href="#frequently-asked-questions">Frequently asked questions</a>
       </details>
@@ -126,7 +129,7 @@
 
     <article class="prose">
   <p>Tailscale gives your devices a private network called a <em>tailnet</em>. It lets your iPhone reach the Mac from another network. You’ll still need a <a href="https://tailscale.com/docs/how-to/connect-to-devices">service running on the Mac</a> and an app on your phone to see the desktop. You can try the steps below today with Mac Screen Sharing and a compatible viewer.</p>
-  <p>You can leave the exit node setting alone. You only need one to route other internet traffic through another device. See <a href="/tailscale-mac-and-iphone-setup/exit-node/">which Tailscale route to use</a> if that’s your goal.</p>
+  <p>You can leave the exit node setting alone. You only need one to route other internet traffic through another device. See <a href="#which-route">when an exit node helps</a> if that’s your goal.</p>
 
   <h2 id="mac">1. Install Tailscale on your Mac</h2>
   <ol>
@@ -162,6 +165,28 @@
   </ol>
   <p>A successful session proves that you can get in from outside your home. To test Tailscale specifically, use the Ping check above or connect to the Mac’s Tailscale address in a viewer that accepts it.</p>
 
+  <h2 id="which-route">Do I need an exit node?</h2>
+  <p>Not to reach your Mac. The Mac's own Tailscale address is enough.</p>
+  <ul>
+    <li><strong>Your Mac:</strong> install Tailscale on it and use its address.</li>
+    <li><strong>A printer or another device that cannot run Tailscale:</strong> set up a <a href="https://tailscale.com/docs/features/subnet-routers">subnet router</a>.</li>
+    <li><strong>Websites, through your home connection:</strong> this is what an <a href="https://tailscale.com/docs/features/exit-nodes">exit node</a> does.</li>
+  </ul>
+  <p>A privacy VPN such as NordVPN or Mullvad is something else again. It hides where you browse from and does not connect your phone to your Mac.</p>
+
+  <h2 id="direct-or-relay">Is my connection direct or relayed?</h2>
+  <p>Tailscale tries to connect your devices directly. If a router or firewall blocks that, it passes the encrypted traffic through a relay, which can be slower. With the Tailscale command line installed, run <code>tailscale status</code> on the Mac during a session and find your phone in the list.</p>
+  <ul>
+    <li><strong>direct</strong> means there is no relay in between.</li>
+    <li><strong>relay</strong> means the traffic goes through a Tailscale server.</li>
+    <li><strong>peer-relay</strong> means another of your own devices passes it on.</li>
+  </ul>
+  <p>If a session is slow on public Wi-Fi, switch to cellular and check again. A relay cannot read your screen or your typing. <a href="https://tailscale.com/docs/reference/connection-types">Tailscale's guide</a> shows sample output.</p>
+
+  <h2 id="port-forwarding">Why not open a port on the router?</h2>
+  <p>Forwarding port 5900 puts your Mac's login screen on the public internet, where anyone can try passwords. It also stops working when your provider changes your address, and it does not work at all if the provider shares one address between several homes. To check for that, look up the WAN address in your router. If it is between 100.64.0.0 and 100.127.255.255, or differs from what a &ldquo;what is my IP&rdquo; site shows, it is shared.</p>
+  <p>Traversal, Sill, Ferry and OpenScreens all work over Tailscale. If you would rather not install it, Remio, taco, Jump Desktop and Scry can connect you through their own servers. RustDesk lets you run that server yourself.</p>
+
   <h2 id="trouble">What to check if the cellular test fails</h2>
   <ul>
     <li><strong>The Mac won’t open on Wi-Fi either.</strong> Check the service you chose. For Screen Sharing, look at the allowed users. For Traversal, check the helper, pairing and Mac permissions in the <a href="/problems/mac-remote-desktop-cant-connect/">connection checklist</a>.</li>
@@ -180,7 +205,6 @@
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>
     <ul>
-      <li><a href="/remote-desktop-over-tailscale/">Remote desktop over Tailscale</a></li>
       <li><a href="/remote-desktop-on-cellular/">Remote desktop on cellular data</a></li>
       <li><a href="/remote-desktop-while-travelling/">Remote desktop while travelling</a></li>
       <li><a href="/problems/mac-remote-desktop-cant-connect/">Mac remote desktop cannot connect</a></li>

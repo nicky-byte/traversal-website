@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://usetraversal.app/ipad/remote-desktop-to-mac/">
 <meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-24">
 <meta property="article:author" content="https://usetraversal.app/author/calota-cristiana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -41,7 +41,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "iPad remote desktop",
-          "item": "https://usetraversal.app/ipad/"
+          "item": "https://usetraversal.app/ipad/remote-desktop-to-mac/"
         },
         {
           "@type": "ListItem",
@@ -57,7 +57,7 @@
       "description": "Set up iPad remote desktop to a Mac on Wi-Fi or away from home over Tailscale, with Mac host permissions, hardware keyboards and app comparison.",
       "image": "https://usetraversal.app/assets/media/og-hero.jpg",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-24",
       "inLanguage": "en",
       "mainEntityOfPage": "https://usetraversal.app/ipad/remote-desktop-to-mac/",
       "author": {
@@ -106,10 +106,10 @@
 
 <main id="main" class="wide">
   <header class="read-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ipad/">iPad remote desktop</a> <span aria-hidden="true">/</span> <span aria-current="page">iPad remote desktop to Mac</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <a href="/ipad/remote-desktop-to-mac/">iPad remote desktop</a> <span aria-hidden="true">/</span> <span aria-current="page">iPad remote desktop to Mac</span></nav>
     <h1>How do I set up remote desktop on my iPad for a Mac?</h1>
     <p class="lede">To use iPad remote desktop to a Mac for free, turn on Screen Sharing on the Mac and connect with an app such as Ferry. Test it on home Wi-Fi first, then on another network. Start with the Mac in front of you so you can approve permissions and see what happens if the connection fails.</p>
-    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-22">December 22, 2026</time></span><span>8 min read</span></p>
+    <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Updated <time datetime="2026-12-24">24 Dec 2026</time></span><span>8 min read</span></p>
   </header>
 
   <div class="read-layout">
@@ -123,6 +123,7 @@
         <a href="#set-up-traversal-host-on-your-mac">Set up Traversal Host on your Mac</a>
         <a href="#using-a-magic-keyboard-mouse-and-shortcuts-on-ipados">Using a Magic Keyboard, mouse and shortcuts on iPadOS</a>
         <a href="#home-wi-fi-vs-away-from-home-over-tailscale">Home Wi-Fi vs away from home over Tailscale</a>
+        <a href="#sidecar">Sidecar or remote desktop?</a>
         <a href="#table-1">iPad-to-Mac remote desktop apps compared (checked 2026-12-04)</a>
         <a href="#frequently-asked-questions">Frequently asked questions</a>
       </details>
@@ -147,6 +148,9 @@
     <li>Open Finder on the Mac from the iPad and switch folders. If the folder changes, both the picture and the controls work.</li>
   </ol>
   <p>On an Apple silicon Mac with macOS 14 or later, Ferry can also play the Mac’s sound and create a display sized to the iPad. An Intel Mac gets the standard picture, so expect the shape of the Mac’s own monitor.</p>
+
+  <h3 id="screen-sharing-limits">What Screen Sharing leaves out</h3>
+  <p>The iPad has no Screen Sharing app of its own, so you always need an app such as Ferry, Porthole, OpenScreens or Screens 5. In its standard mode, Screen Sharing sends no sound and can feel slow when you scroll. Apple's High Performance mode fixes much of that, but it needs an Apple silicon Mac with macOS 14 or later and an app that supports it.</p>
 
   <h2 id="away">How do I reach my Mac from an iPad away from home?</h2>
   <p>The Nearby list only covers your own network. For a hotel, a café or cellular data, put both devices on a private network with Tailscale, which has a free personal plan.</p>
@@ -180,8 +184,29 @@
   <h2 id="using-a-magic-keyboard-mouse-and-shortcuts-on-ipados">Using a Magic Keyboard, mouse and shortcuts on iPadOS</h2>
   <p>With a hardware keyboard attached to your iPad, Traversal sends real Mac shortcuts (Command, Option, Control, Shift, Esc and F1 to F12) to macOS. For touch-only sessions, Traversal includes Trackpad Mode (relative cursor, tap to click, two-finger scroll and right click) alongside direct touch and an on-screen Mac keyboard. Note that Traversal does not support Apple Pencil input; if you need Apple Pencil pressure or hover, look at Sill, Remio, Mirage or Astropad.</p>
 
+  <h3 id="ipad-keyboard">Keys that iPadOS keeps for itself</h3>
+  <p>iPadOS takes a few shortcuts before any app sees them, mainly Command-H and Command-Tab. Send those from Traversal's on-screen Mac keys, or switch apps from the Mac's Dock on Home. If your iPad keyboard has no Esc key, open Settings, General, Keyboard, Hardware Keyboard, Modifier Keys and set Caps Lock to Escape.</p>
+  <h3 id="ipad-mouse">Set up a mouse</h3>
+  <p>Pair a Bluetooth mouse in the iPad's Bluetooth settings, or plug in a USB-C one. Then open Settings, General, Trackpad &amp; Mouse. Check that Secondary Click is on, or right-click will not work, and set the tracking speed and scroll direction you are used to on the Mac.</p>
+
   <h2 id="home-wi-fi-vs-away-from-home-over-tailscale">Home Wi-Fi vs away from home over Tailscale</h2>
   <p>On your home network, Traversal streams directly over local Wi-Fi at up to 120 frames a second with optional 4:4:4 Sharp Text (which uses 1.5x the bitrate of standard 4:2:0 to keep small UI text and code crisp). Away from home, Traversal connects over your own free <a href="/tailscale-mac-and-iphone-setup/">Tailscale</a> tailnet and Tailscale can relay encrypted traffic. Those sessions run at up to 60 fps, 10 Mbps and standard 4:2:0 colour.</p>
+
+  <h2 id="sidecar">Sidecar or remote desktop?</h2>
+  <div class="table-wrap" role="region" tabindex="0" aria-labelledby="sidecar">
+  <table>
+    <thead><tr><th></th><th>Apple Sidecar</th><th>Traversal</th></tr></thead>
+    <tbody>
+      <tr><td>Where it works</td><td>Within about 10 metres of the Mac, or on a cable</td><td>Anywhere, with Tailscale when you are away</td></tr>
+      <tr><td>What you see</td><td>Extra space next to the Mac's own screen</td><td>The Mac's desktop, which its own screen mirrors</td></tr>
+      <tr><td>Apple Pencil</td><td>Yes</td><td>No</td></tr>
+      <tr><td>Mac sound on the iPad</td><td>No, it stays on the Mac</td><td>Yes</td></tr>
+      <tr><td>iPhone</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Price</td><td>Free</td><td>$7.99 a month or $39.99 once</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Use Sidecar when the iPad sits beside the Mac and you want more room or a Pencil. Use remote desktop when the Mac is in another room or another city. Duet Display and Luna Display are other ways to get a second screen, and Mirage works with Apple Pencil from further away.</p>
 
   <h2 id="table-1">iPad-to-Mac remote desktop apps compared (checked 2026-12-04)</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
@@ -278,11 +303,7 @@
   <section class="related">
     <h2>Related Mac remote desktop guides</h2>
     <ul>
-      <li><a href="/ipad/">iPad remote desktop guides</a></li>
       <li><a href="/control-mac-from-ipad/">How to control your Mac from an iPad</a></li>
-      <li><a href="/ipad/screen-sharing-with-mac/">Screen sharing Mac with iPad</a></li>
-      <li><a href="/ipad/mac-mini-remote-access/">Mac mini remote access from iPad</a></li>
-      <li><a href="/use-cases/code-on-a-mac-from-an-ipad/">Code on a Mac from an iPad</a></li>
       <li><a href="/best-remote-desktop-app-for-ipad/">Best remote desktop app for iPad</a></li>
       <li><a href="/screens-5-alternative/">Screens 5 pricing and alternatives</a></li>
     </ul>

@@ -19,6 +19,9 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE = "https://usetraversal.app"
 PROFILE = "/author/calota-cristiana/"
 AUTHOR = "Calotă Cristiana"
+# Readable and linked, but kept out of search results, the sitemap and llms.txt.
+UNLISTED = {"/blog/"} | {f"/shortcuts/{app}/" for app in
+                         ("blender", "figma", "finder", "lightroom", "logic-pro", "photoshop", "safari")}
 errors = []
 
 
@@ -46,7 +49,7 @@ def load_pages(files):
         hidden = any("noindex" in tag.get("content", "").lower()
                      for tag in doc.select('meta[name="robots"], meta[name="googlebot"]'))
         refresh = doc.select('meta[http-equiv="refresh" i]')
-        check(hidden == bool(refresh or path == "/404.html"), path, "unexpected robots indexing policy")
+        check(hidden == bool(refresh or path == "/404.html" or path in UNLISTED), path, "unexpected robots indexing policy")
         if refresh:
             match = re.fullmatch(r"0;\s*url=(.+)", refresh[0].get("content", ""), re.I)
             check(match and len(refresh) == 1, path, "expected one immediate redirect")
@@ -79,7 +82,7 @@ def check_breadcrumbs(path, doc, nodes):
           path, "structured breadcrumbs differ from the visible trail")
 
 
-def check_schema(path, doc, lastmod):
+def check_schema(path, doc, lastmod, unlisted=False):
     nodes = []
     for script in doc.select('script[type="application/ld+json"]'):
         try:
@@ -117,7 +120,7 @@ def check_schema(path, doc, lastmod):
         modified = article.get("dateModified")
         dates = [t.get("datetime") for t in doc.select("main .meta-line time")]
         check(published and modified and dates[:1] == [published] and modified in dates
-              and published <= modified == lastmod,
+              and published <= modified and (unlisted or modified == lastmod),
               path, "check article, byline and sitemap dates")
         for attr, key, value in (("name", "author", AUTHOR), ("property", "article:author", SITE + PROFILE),
                                  ("property", "article:published_time", published),
@@ -255,6 +258,8 @@ def main():
     files = list(site_files())
     pages, redirects = load_pages(files)
     public = set(pages) - set(redirects) - {"/404.html"}
+    check(UNLISTED <= public, "site", "missing unlisted page")
+    listable = public - UNLISTED
     check({"/", PROFILE, "/download/"} <= public and "/404.html" in pages, "site", "missing core page")
     check((ROOT / "CNAME").read_text().strip() == urlsplit(SITE).hostname, "CNAME", "wrong domain")
     robots = (ROOT / "robots.txt").read_text()
@@ -269,15 +274,15 @@ def main():
     urls = [loc.text for loc in sitemap.findall("{*}url/{*}loc")]
     lastmod = {url.findtext("{*}loc"): url.findtext("{*}lastmod") for url in sitemap.findall("{*}url")}
     check(len(urls) == len(set(urls)), "sitemap.xml", "duplicate loc")
-    for url in set(urls).symmetric_difference(SITE + p for p in public):
+    for url in set(urls).symmetric_difference(SITE + p for p in listable):
         check(False, "sitemap.xml", f"{url} {'unexpected' if url in urls else 'missing'}")
 
     assets = {"/" + f.relative_to(ROOT).as_posix() for f in files}
     directory = (ROOT / "llms.txt").read_text()
     listed = set(re.findall(rf"\({re.escape(SITE)}(/[^)\s]*)\)", directory))
-    for path in public - listed:
+    for path in listable - listed:
         check(False, "llms.txt", f"missing {path}")
-    for path in listed - public - assets:
+    for path in listed - listable - assets:
         check(False, "llms.txt", f"broken link to {path}")
     ids = {p: {t["id"] for t in doc.select("[id]")} for p, doc in pages.items()}
     links = defaultdict(set)
@@ -330,7 +335,7 @@ def main():
         alternates = doc.select('link[rel="alternate"][hreflang]')
         languages[path] = {t["hreflang"]: t.get("href") for t in alternates}
         check(len(languages[path]) == len(alternates), path, "duplicate hreflang")
-        nodes = check_schema(path, doc, lastmod.get(canonical))
+        nodes = check_schema(path, doc, lastmod.get(canonical), path in UNLISTED)
         check_reader(path, doc, nodes)
         if path == "/download/":
             host_downloads = {n.get("downloadUrl") for n in nodes if n.get("name") == "Traversal Host"}
@@ -372,7 +377,7 @@ def main():
               "/download/", f"missing installer or SHA-256 mismatch for {download}")
     if errors:
         sys.exit("\n".join(sorted(set(errors))))
-    print(f"OK: {len(public)} public pages, {len(redirects)} redirects, {len(downloads)} installer")
+    print(f"OK: {len(listable)} public pages, {len(UNLISTED)} unlisted, {len(redirects)} redirects, {len(downloads)} installer")
 
 
 if __name__ == "__main__":
