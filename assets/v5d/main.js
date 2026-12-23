@@ -83,58 +83,6 @@
 
   window.addEventListener('resize', syncDeviceMode, { passive: true });
 
-  // Only keep the frames around the playhead. Changing direction replaces the
-  // pending queue, so a quick scroll doesn't wait for the rest of the film.
-  function frameSequence(folder, count, version, repaint) {
-    var imgs = new Array(count);
-    var queue = [], active = 0, here = -1, direction = 1;
-
-    function nearest(index) {
-      for (var d = 0; d < count; d++) {
-        if (imgs[index - d] && imgs[index - d].complete && imgs[index - d].naturalWidth) return index - d;
-        if (imgs[index + d] && imgs[index + d].complete && imgs[index + d].naturalWidth) return index + d;
-      }
-      return -1;
-    }
-
-    function fetchFrame(i) {
-      var img = imgs[i] = new Image();
-      active++;
-      img.decoding = 'async';
-      img.fetchPriority = i === here ? 'auto' : 'low';
-      img.onload = img.onerror = function () {
-        active--;
-        if (imgs[i] === img) repaint();
-        pump();
-      };
-      img.src = '/assets/v5d/' + folder + '/f' + String(i + 1).padStart(3, '0') + '.webp?v=' + version;
-    }
-
-    function pump() {
-      while (active < 4 && queue.length) fetchFrame(queue.shift());
-    }
-
-    function seek(index) {
-      if (index === here) return;
-      direction = index > here ? 1 : -1;
-      here = index;
-      // Retain the nearest painted frame until its replacement arrives.
-      var keep = nearest(here);
-      imgs.forEach(function (img, i) {
-        if (i !== keep && Math.abs(i - here) > 10) delete imgs[i];
-      });
-      queue = [];
-      var offsets = index === 0 || index === count - 1 ? [0] : [0, 1, 4, -1, 2, 6, 3, 5];
-      offsets.forEach(function (offset) {
-        var i = here + offset * direction;
-        if (i >= 0 && i < count && !imgs[i]) queue.push(i);
-      });
-      pump();
-    }
-
-    return { imgs: imgs, nearest: nearest, seek: seek };
-  }
-
   function clamp01(x) { return Math.max(0, Math.min(1, x)); }
 
   // The tabs remain usable without any scroll-driven movement.
@@ -144,641 +92,179 @@
       window.innerHeight < 500;
   }
 
-  function scenePlayer(canvas, folder, count, version) {
-    var ctx = canvas.getContext('2d');
-    var seq = frameSequence(folder, count, version, paint);
-    var want = 0, drawn = -1;
-    function paint() {
-      var i = seq.nearest(want);
-      if (i < 0) {
-        // Keep the separate Dock poster available if the sequence failed.
-        if (seq.imgs[want] && seq.imgs[want].complete && canvas.classList.contains('dock-video')) {
-          canvas.style.backgroundImage = 'var(--poster)';
-        }
-        return;
-      }
-      if (i === drawn) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(seq.imgs[i], 0, 0, canvas.width, canvas.height);
-      canvas.style.backgroundImage = 'none';
-      drawn = i;
+  function initLoopCard(card) {
+    const video = card.querySelector('video');
+    const button = card.querySelector('.loop-toggle');
+    const title = card.querySelector('h3').textContent;
+    const manualOnly = () => reduceMotion.matches || navigator.connection?.saveData;
+    let pausedByUser = false;
+    let inView = false;
+
+    function label() {
+      const playing = !video.paused;
+      button.classList.toggle('is-playing', playing);
+      button.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + title);
     }
-    return function (progress) {
-      want = Math.round(progress * (count - 1));
-      seq.seek(want);
-      paint();
-    };
-  }
-
-  // Show the Dock up to 30%, the app menu up to 64%, then Files.
-  var DECK_STOPS = { dock: [0, 0.3], menu: [0.3, 0.64], keys: [0.64, 1] };
-
-  function initDeck() {
-    var deck = document.getElementById('deck');
-    var pin = document.getElementById('deck-pin');
-    if (!deck || !pin) return;
-    var items = Array.from(deck.querySelectorAll('.deck-item'));
-    var scenes = Array.from(deck.querySelectorAll('.deck-scene'));
-    var caption = document.getElementById('deck-caption');
-    var dockTabs = Array.from(deck.querySelectorAll('[data-dock-pick]'));
-    var hw = root.getAttribute('data-device-mode') === 'duo' ? 'duo' : 'iphone';
-    var menu = deck.querySelector('.scene-shot-duo');
-    var stage = deck.querySelector('.deck-stage');
-    var players = {
-      iphone: scenePlayer(document.getElementById('dock-canvas-iphone'), 'dock-frames/iphone', 180, 1),
-      duo: scenePlayer(document.getElementById('dock-canvas-duo'), 'dock-frames/duo', 180, 1),
-      menu: scenePlayer(document.getElementById('menu-canvas'), 'menu-frames', 120, 2),
-      keys: scenePlayer(document.getElementById('files-canvas'), 'files-frames', 120, 5)
-    };
-    var cur = 0, target = 0, raf = 0;
-
-    function setDock(device) {
-      hw = device;
-      dockTabs.forEach(function (btn) {
-        var key = btn.getAttribute('data-dock-pick');
-        var active = key === hw;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-pressed', String(active));
-        var canvas = document.getElementById('dock-canvas-' + key);
-        canvas.hidden = !active;
-      });
-      sync();
+    function play() {
+      video.play().catch(label);
+      label();
+    }
+    function toggle() {
+      pausedByUser = !video.paused;
+      if (pausedByUser) video.pause();
+      else play();
+      label();
+    }
+    function update() {
+      if (!inView || document.hidden) video.pause();
+      else if (!pausedByUser && !manualOnly() && video.paused) play();
     }
 
-    function show(key) {
-      if (deck.getAttribute('data-active') === key) return;
-      deck.setAttribute('data-active', key);
-      items.forEach(function (b) {
-        var on = b.getAttribute('data-deck') === key;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', String(on));
-        b.tabIndex = on ? 0 : -1;
-        if (on && caption) caption.textContent = b.getAttribute('data-caption');
-      });
-      scenes.forEach(function (sc) {
-        var on = sc.getAttribute('data-scene') === key;
-        sc.classList.toggle('is-active', on);
-        sc.hidden = !on;
-      });
+    video.muted = true;
+    video.controls = false;
+    button.hidden = false;
+    video.addEventListener('play', label);
+    video.addEventListener('pause', label);
+    video.addEventListener('click', toggle);
+    button.addEventListener('click', toggle);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        const entry = entries[entries.length - 1];
+        inView = entry.isIntersecting && entry.intersectionRatio > .02;
+        update();
+      }, {threshold:[0,.02,.5], rootMargin:'-72px 0px 0px 0px'});
+      observer.observe(video);
     }
-
-    function tick() {
-      raf = 0;
-      var diff = target - cur;
-      cur = Math.abs(diff) < 0.0006 ? target : cur + diff * 0.12;
-      players[hw](cur);
-      if (cur !== target) raf = requestAnimationFrame(tick);
-    }
-
-    function sync() {
-      if (staticView()) {
-        menu.style.transform = '';
-        return;
-      }
-      var r = pin.getBoundingClientRect();
-      if (r.top > window.innerHeight || r.bottom < 0) return;
-      var p = clamp01(-r.top / Math.max(1, r.height - window.innerHeight));
-      var key = p < DECK_STOPS.menu[0] ? 'dock' : p < DECK_STOPS.keys[0] ? 'menu' : 'keys';
-      var stop = DECK_STOPS[key];
-      var local = clamp01((p - stop[0]) / (stop[1] - stop[0]));
-      show(key);
-      if (key === 'dock') {
-        if (Math.abs(cur - local) > 0.3) cur = local;
-        target = local;
-        if (!raf) raf = requestAnimationFrame(tick);
-      } else {
-        cur = target = 1;
-        if (key === 'menu') {
-          var z = clamp01(local / 0.3);
-          var fit = Math.min((stage.clientWidth - 24) / menu.offsetWidth, (stage.clientHeight - 24) / menu.offsetHeight);
-          var from = Math.min(1, fit) * 0.78;
-          menu.style.transform = 'scale(' + (from + (fit - from) * z * z * (3 - 2 * z)).toFixed(4) + ')';
-        }
-        players[key](local);
-      }
-    }
-
-    function select(key) {
-      if (staticView()) {
-        show(key);
-        return;
-      }
-      var top = window.scrollY + pin.getBoundingClientRect().top;
-      var runway = pin.offsetHeight - window.innerHeight;
-      // A direct tab selection should not play or download intervening scenes.
-      var stop = DECK_STOPS[key];
-      var position = stop[0] + (stop[1] - stop[0]) * (key === 'dock' ? 0.5 : 0.9);
-      window.scrollTo({ top: top + runway * position, behavior: 'instant' });
-      sync();
-    }
-
-    items.forEach(function (b, idx) {
-      b.addEventListener('click', function () { select(b.getAttribute('data-deck')); });
-      b.addEventListener('keydown', function (e) {
-        var next = { ArrowRight: idx + 1, ArrowLeft: idx - 1, Home: 0, End: items.length - 1 }[e.key];
-        if (next === undefined) return;
-        e.preventDefault();
-        var tab = items[(next + items.length) % items.length];
-        tab.focus({ preventScroll: true });
-        select(tab.getAttribute('data-deck'));
-      });
+    document.addEventListener('visibilitychange', update);
+    reduceMotion.addEventListener?.('change', () => {
+      if (manualOnly()) video.pause();
+      else update();
     });
-    dockTabs.forEach(function (btn) {
-      btn.addEventListener('click', function () { setDock(btn.getAttribute('data-dock-pick')); });
-    });
-
-    function relayout() {
-      pin.classList.toggle('is-pinned', !staticView());
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
-      sync();
-    }
-    window.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', relayout, { passive: true });
-    if (reduceMotion && reduceMotion.addEventListener) reduceMotion.addEventListener('change', relayout);
-    relayout();
-    setDock(hw);
+    label();
   }
 
-  /* Opening film. The playhead follows scrolling in either direction. A compact
-     preview covers fast flicks while the original frames load in groups. */
-  var FILM_FRAMES = 150;
-  var FILM_V = 11;
-
-  // Upright screens (phones, iPads held upright): a camera over the full 16:9 film, so the film opens
-  // on the whole iPhone like it does on a Mac, then moves in to the same close-up the vertical cut used.
-  // Per frame: the iPhone's outline in the full film (x0, y0, x1; it runs off the bottom), the centre of
-  // the close-up (cx), and where each 'port' frame was cut from the full film (ox, ow). Phones load the
-  // 'port' frames (cut to what a phone can show); wider upright screens use the full 'wide' frames.
-  var FILM_CAM = {"x0":[362,363,365,367,371,375,381,388,396,406,417,428,437,443,448,450,450,448,443,435,426,418,409,401,393,385,378,370,363,357,351,346,342,339,336,335,334,334,335,336,338,342,345,350,355,360,366,372,378,384,390,395,400,405,410,415,419,424,428,433,437,441,445,449,452,454,456,458,459,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460,460],"y0":[369,369,367,366,364,361,358,354,349,344,337,329,320,309,296,284,270,257,242,228,213,198,183,168,152,135,118,100,81,64,49,35,24,15,8,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"x1":[1565,1566,1568,1571,1574,1579,1585,1592,1600,1609,1621,1633,1646,1661,1676,1690,1705,1718,1731,1743,1754,1764,1773,1780,1788,1795,1802,1808,1813,1818,1822,1825,1827,1828,1829,1830,1829,1828,1827,1825,1824,1822,1820,1818,1815,1813,1811,1809,1807,1805,1803,1801,1799,1797,1795,1794,1792,1791,1789,1787,1786,1784,1783,1782,1781,1780,1779,1779,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778],"cx":[961,961,961,961,962,962,963,964,965,966,967,969,971,973,975,977,980,982,985,987,990,993,996,999,1003,1006,1009,1013,1016,1020,1024,1027,1031,1035,1038,1042,1045,1048,1052,1055,1058,1061,1063,1066,1069,1072,1075,1078,1081,1083,1086,1088,1090,1091,1093,1094,1096,1097,1098,1099,1100,1101,1101,1102,1102,1102,1103,1103,1102,1102,1101,1101,1101,1101,1101,1101,1101,1101,1102,1103,1103,1105,1106,1107,1108,1108,1108,1108,1108,1107,1106,1105,1103,1102,1101,1101,1101,1101,1101,1101,1101,1101,1100,1101,1102,1103,1104,1105,1106,1106,1106,1106,1106,1107,1107,1108,1108,1108,1107,1106,1106,1106,1106,1106,1106,1106,1106,1106,1106,1107,1108,1109,1109,1109,1109,1109,1109,1109,1110,1110,1110,1110,1110,1109,1109,1109,1109,1109,1109,1109],"cc":[968.3,970.5,973.3,976.7,980.8,985.6,990.9,996.6,1002.8,1009.1,1015.3,1021.3,1027.1,1032.6,1037.7,1042.4,1046.6,1050.2,1053.1,1055.4,1057.1,1058.2,1058.8,1059.0,1059.0,1059.0,1059.0,1059.0,1059.0,1059.0,1059.0,1059.1,1059.3,1059.6,1060.1,1060.6,1061.3,1062.2,1063.2,1064.4,1065.8,1067.3,1069.0,1070.8,1072.8,1074.8,1076.9,1079.0,1081.1,1083.1,1085.1,1087.0,1088.8,1090.5,1092.1,1093.6,1094.9,1096.1,1097.1,1097.9,1098.7,1099.4,1099.9,1100.4,1100.7,1101.0,1101.2,1101.4,1101.5,1101.6,1101.6,1101.6,1101.7,1101.8,1101.9,1102.1,1102.2,1102.4,1102.5,1102.6,1102.8,1102.9,1103.1,1103.2,1103.3,1103.5,1103.6,1103.7,1103.7,1103.7,1103.7,1103.7,1103.7,1103.7,1103.7,1103.7,1103.7,1103.7,1103.7,1103.7,1103.8,1104.0,1104.2,1104.3,1104.5,1104.7,1104.9,1105.1,1105.2,1105.4,1105.6,1105.8,1106.0,1106.2,1106.3,1106.4,1106.4,1106.5,1106.5,1106.5,1106.5,1106.5,1106.6,1106.7,1106.8,1107.0,1107.2,1107.4,1107.6,1107.8,1108.0,1108.2,1108.4,1108.6,1108.8,1108.9,1109.1,1109.3,1109.4,1109.4,1109.4,1109.4,1109.4,1109.4,1109.4,1109.4,1109.4,1109.4,1109.4,1109.4],"ox":[312,314,316,318,322,326,332,338,346,356,368,378,388,394,398,402,410,416,422,428,434,442,448,456,464,472,482,492,502,512,522,534,546,558,568,580,592,604,614,626,636,648,658,668,678,686,696,704,712,720,726,732,738,744,748,752,756,758,760,762,762,764,764,764,764,766,766,766,766,766,766,766,766,766,766,766,766,766,766,766,766,768,768,768,768,768,768,768,768,768,768,768,768,768,768,768,768,768,768,768,768,768,768,768,768,768,770,770,770,770,770,770,770,770,770,770,770,770,770,770,770,770,770,770,772,772,772,772,772,772,772,772,772,772,772,774,774,774,774,774,774,774,774,774,774,774,774,774,774,774],"ow":[1302,1300,1300,1302,1302,1302,1302,1302,1302,1302,1302,1300,1292,1286,1284,1280,1274,1268,1262,1254,1246,1234,1222,1206,1190,1174,1154,1134,1114,1094,1072,1050,1028,1004,984,960,938,916,898,876,858,840,822,806,790,776,762,750,738,726,718,710,702,694,688,684,678,676,674,672,672,672,672,672,672,670,672,672,672,672,672,672,672,672,672,672,672,672,672,672,672,670,670,672,672,672,672,672,672,672,672,672,672,672,672,672,672,672,672,672,672,672,672,672,672,672,670,670,672,672,672,672,672,672,672,672,672,672,672,672,672,672,672,672,670,670,672,672,672,672,672,672,672,672,672,670,670,672,672,672,672,672,672,672,672,672,672,672,672,672]};
-  var FILM_MIN_FIT = 0.6;  // on short screens the iPhone may shrink to this share of the width to fit whole
-  var FILM_FIT = 0.92;     // the whole iPhone fills this much of the screen's width at the start
-  var FILM_ZOOM_END = 60;  // frame by which the camera has reached the close-up
-  var FILM_PORT_MAX = 0.62; // upright screens up to this width/height use the phone-cut frames
-
-  // Fetch several compressed frames per round trip. Keep their WebPs for
-  // reverse scrubbing, but decode only the small window around the playhead.
-  function filmSequence(kind, repaint) {
-    var base = '/assets/v5d/hero-frames/' + kind + '/';
-    var group = 15; // .github/scripts/pack_hero.py
-    var parts = new Set(), sources = [], preview = [], cache = new Map(), pending = new Set();
-    var controller = new AbortController();
-    var here = -1, direction = 1, wanted = [], displayed;
-    var stopped = false, rapid = false, hasPreview = false;
-
-    function frameURL(i) {
-      return base + 'f' + String(i + 1).padStart(3, '0') + '.webp?v=' + FILM_V;
+function initFilm(){
+ const track=document.getElementById('film-track'),stage=track.querySelector('.film-stage'),media=stage.querySelector('.film-media'),copy=document.getElementById('film-copy-block'),canvas=document.getElementById('film-canvas'),ctx=canvas.getContext('2d',{alpha:false}),poster=stage.querySelector('.film-poster img');
+ const sheet=document.getElementById('controls');
+ const count=71,last=43,groups=Math.ceil(count/10);
+ const smooth=x=>{x=clamp01(x);return x*x*(3-2*x)};
+ let cut='',len=1,viewHeight=1,still=true,epoch=0,requested=-1,drawn=-1,detail=0,dir=1,decode=0;
+ let tiny=[],full=[],waiting=[],seen=new Map(),inflight=new Set(),controller,fetching=0,mob=false;
+ function paint(f,img,quality){
+   if(f!==requested||still||!img?.naturalWidth||!img.complete||(drawn===f&&detail>=quality))return;
+   if(canvas.width!==img.naturalWidth||canvas.height!==img.naturalHeight){
+     canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+   }
+   ctx.drawImage(img,0,0);canvas.classList.add('is-ready');drawn=f;detail=quality;
+   canvas.dataset.frame=String(f);canvas.dataset.quality=String(quality);
+ }
+ function pump(){
+   while(decode<3&&waiting.length){
+     const i=waiting.shift();if(!full[i]||seen.has(i))continue;
+     const img=new Image(),id=epoch;seen.set(i,img);decode++;
+     img.decoding='async';img.src=full[i];
+     img.decode().then(()=>{if(id===epoch)paint(i,img,2)}).catch(()=>{}).finally(()=>{decode--;pump()})
+   }
+ }
+ function choose(){
+   if(still||requested<0)return;
+   const f=requested;paint(f,seen.get(f),2);paint(f,tiny[f],1);
+   const near=[f,f+dir,f-dir,f+2*dir,f-2*dir,f+3*dir,f-3*dir];
+   waiting=near.filter(i=>i>=0&&i<count);
+   for(const [k,img] of seen)if(Math.abs(k-f)>4)seen.delete(k);
+   pump()
+ }
+ function getNext(id){
+   if(epoch!==id||still||fetching>=2)return;
+   const group=Math.floor(Math.max(0,requested)/10);
+   let step=-1;
+   for(let j=0;j<groups;j++){
+     let k=(group+dir*j+groups)%groups;
+     if(!inflight.has(k)){step=k;break}
+   }
+   if(step<0)return;
+   inflight.add(step);fetching++;
+   load('part-'+step,id).then(batch=>{
+    if(!batch||epoch!==id)return;
+    for(let i=0;i<batch.length&&10*step+i<count;i++)full[10*step+i]=batch[i];
+    choose()
+   }).finally(()=>{if(epoch===id){fetching--;getNext(id)}})
+ }
+ async function load(name,id){
+   for(let attempt=0;attempt<2&&epoch===id;attempt++)try{
+     const res=await fetch('./motion/duo/'+cut+'/'+name+'.json?rev=duo43-closer1',{signal:controller.signal,credentials:'same-origin'});
+     if(res.ok)return await res.json()
+   }catch(e){if(e.name==='AbortError')return}
+ }
+ async function start(){
+   const id=epoch;
+   const data=await load('motion',id);
+   if(epoch!==id||still)return;
+   if(data){
+    for(let step=0;step<count;step++){
+      let f=(Math.max(0,requested)+step)%count, img=new Image();
+      img.decoding='async';img.onload=()=>{if(id===epoch)paint(f,img,1)};
+      tiny[f]=img;img.src=data[f]
     }
-    sources[0] = frameURL(0);
+   }
+   getNext(id);getNext(id)
+ }
+ function style(p){
+   const fade=smooth((p*last-5)/17);
+   copy.style.opacity=String(1-fade);copy.style.visibility=fade>.99?'hidden':'';
+   copy.style.transform='translate3d(0,'+(-22*fade)+'px,0)';
+   const push=smooth((p*last-8)/33);
+   const portrait=cut==='port'||cut==='slim'||cut==='pad';
+   media.style.setProperty('--focus-x',(portrait?50+4.5*push:89)+'%');
+   media.style.setProperty('--focus-y',(portrait?51:26)+'%');
+ }
+ // The film track remains sticky. While the white section rises, both
+ // layers follow this same scroll offset, including when scrolling back up.
+ function update(){
+   if(still)return;
+   const y=Math.max(0,-track.getBoundingClientRect().top);
+   const t=y/len;
+   // Join the two ranges at 87% of the camera path with matching velocity.
+   const span=.88*viewHeight;
+   const p=t<=1 ? t-.13*Math.pow(Math.max(0,(t-.6)/.4),2)
+                : 1-.13*Math.pow(clamp01(1-(y-len)/span),.35*span/(.13*len));
+   const position=p*last;
+   // Blender samples the final nine intervals at four times the frame rate.
+   const n=Math.round(position+3*Math.max(0,position-34));
+   style(p);
+   if(requested!==n){dir=n>=requested?1:-1;requested=n;choose()}
+ }
+ function clear(){
+   controller?.abort();epoch++;controller=new AbortController();
+   seen.clear();tiny=[];full=[];waiting=[];inflight=new Set();fetching=0;
+   canvas.classList.remove('is-ready');drawn=requested=-1;dir=1;detail=0;
+ }
+ function layout(){
+   still=!!(reduceMotion.matches||navigator.connection?.saveData);root.classList.toggle('motion',!staticView());track.classList.toggle('scrub',!still);track.classList.toggle('still',still);
+   if(still){clear();cut='';copy.style.cssText='';media.style.cssText=''}
+   const bounds=track.getBoundingClientRect();
+   const entrance=sheet.getBoundingClientRect().top-bounds.top;
+   viewHeight=stage.getBoundingClientRect().height;
+   len=Math.max(1,entrance-viewHeight);
 
-    async function loadPart(n) {
-      var small = n === 'preview';
-      var start = small ? 0 : n * group;
-      if (start < 0 || start >= FILM_FRAMES || parts.has(n)) return;
-      parts.add(n);
-      var count = small ? FILM_FRAMES : group;
-      var name = small ? 'preview' : 'part-' + n;
-      try {
-        var url = base + name + '.bin?v=1';
-        var ready = window.traversalPreview, file;
-        if (ready && ready.url === url) {
-          window.traversalPreview = null;
-          file = await ready.file;
-        } else {
-          var res = await fetch(url, { signal: controller.signal });
-          if (res.ok) file = await res.blob();
-        }
-        if (!file) throw new Error('Film unavailable');
-        var header = new DataView(await file.slice(0, count * 8).arrayBuffer());
-        var slices = {}, images = small ? preview : sources;
-        for (var j = 0; j < count; j++) {
-          var offset = header.getUint32(j * 8, true);
-          var length = header.getUint32(j * 8 + 4, true);
-          if (!length && (small || start + j === 0)) continue;
-          if (!length || offset < count * 8 || offset + length > file.size) throw new Error('Incomplete film');
-          if (!slices[offset]) slices[offset] = file.slice(offset, offset + length, 'image/webp');
-          images[start + j] = slices[offset];
-        }
-        if (small) hasPreview = true;
-      } catch (e) {
-        if (stopped) return;
-        if (small) {
-          loadPart(0);
-          return;
-        }
-        // The original, individually cacheable images are also a fallback
-        // during a deployment or if a proxy blocks a binary download.
-        for (var i = start; i < start + count; i++) sources[i] = frameURL(i);
-      }
-      pump();
-    }
-
-    function needed(src) {
-      return wanted.some(function (i) {
-        return sources[i] === src || (preview[i] === src && (rapid || !cache.has(sources[i])));
-      });
-    }
-
-    function release(img) {
-      if (img.close) img.close();
-    }
-
-    async function readImage(src) {
-      // Some engines support WebP in <img> but not in createImageBitmap.
-      var blob = typeof src !== 'string';
-      if (blob && window.createImageBitmap) {
-        try { return await createImageBitmap(src); } catch (e) { /* use the same bytes below */ }
-      }
-      var img = new Image();
-      img.src = blob ? URL.createObjectURL(src) : src;
-      try {
-        await img.decode();
-        return img;
-      } finally {
-        if (blob) URL.revokeObjectURL(img.src);
-      }
-    }
-
-    async function decode(i, src) {
-      pending.add(src);
-      try {
-        var img = await readImage(src);
-        if (stopped || !needed(src)) {
-          release(img);
-        } else {
-          cache.set(src, img);
-          repaint();
-        }
-      } catch (e) {
-        if (src === preview[i]) {
-          preview[i] = null;
-          hasPreview = false;
-          repaint();
-        } else sources[i] = typeof src === 'string' ? null : frameURL(i);
-      } finally {
-        pending.delete(src);
-        pump();
-      }
-    }
-
-    function pump() {
-      if (stopped) return;
-      cache.forEach(function (img, src) {
-        if (src === displayed || needed(src)) return;
-        cache.delete(src);
-        release(img);
-      });
-      for (var j = 0; j < wanted.length && pending.size < 3; j++) {
-        var i = wanted[j], src = sources[i] || preview[i];
-        if (rapid && i !== 0) src = preview[i];
-        if (src && !cache.has(src) && !pending.has(src)) decode(i, src);
-      }
-    }
-
-    function seek(f, speed) {
-      var index = Math.round(f);
-      // Avoid overwhelming the decoder on a flick. Switch back to the
-      // originals at a lower speed so a trackpad doesn't toggle every tick.
-      var fast = hasPreview && speed > (rapid ? 48 : 76);
-      if (here < 0) loadPart('preview');
-      if (index !== here) direction = index > here ? 1 : -1;
-      if (!fast && f > 0) {
-        // Always have both originals for a fractional stop across a boundary.
-        var part = Math.floor(index / group);
-        loadPart(Math.floor(f / group));
-        loadPart(Math.floor(Math.ceil(f) / group));
-        if (speed > 0) {
-          loadPart(part + direction);
-          if (speed > 36 && index > 8) loadPart(part + 2 * direction);
-        }
-      }
-      if (index === here && fast === rapid) return;
-      rapid = fast;
-      here = index;
-      var offsets = rapid ? [0, 1, -1, 2, 3, 4, 5, 6, 7, 8, -2, -3, -4] : [0, 1, -1, 2, 3, 4, -2, 5];
-      wanted = offsets.map(function (offset) {
-        return index + offset * direction;
-      }).filter(function (i) { return i >= 0 && i < FILM_FRAMES; });
-      pump();
-    }
-
-    function image(i) {
-      return cache.get(sources[i]) || cache.get(preview[i]);
-    }
-
-    function stop() {
-      stopped = true;
-      controller.abort();
-      cache.forEach(release);
-      cache.clear();
-    }
-
-    return {
-      seek: seek, image: image, stop: stop,
-      keep: function (i) { displayed = cache.has(sources[i]) ? sources[i] : preview[i]; }
-    };
-  }
-
-  function initFilm() {
-    // The film's scroll runway is its own track inside the hero band (the moments follow it on the same blue).
-    var section = document.getElementById('film-track') || document.getElementById('film');
-    var canvas = document.getElementById('film-canvas');
-    if (!section || !canvas) return;
-    var ctx = canvas.getContext('2d');
-    var poster = section.querySelector('.film-poster img');
-    var media = section.querySelector('.film-media');
-
-    // If even the first image failed, keep the page readable and drop the
-    // extra scroll distance. A change of orientation can load a new source.
-    function staticFilm() {
-      return media.hidden || staticView();
-    }
-    function checkPoster() {
-      var failed = poster.complete && !poster.naturalWidth;
-      if (failed === media.hidden) return;
-      media.hidden = failed;
-      relayout();
-    }
-
-    var sequence, kind = '';
-    var width = 0, height = 0, copyTop = 0, copyHeight = 1;
-    var upright = false, topF = 0.34, visF = 1, visW = -1;
-    var cur = 0, target = 0, raf = 0, last = 0, drawnKey = '';
-    // Hidden until the frame for where the page actually is has been drawn in its final place, then
-    // faded in. On a refresh it used to show a CSS stand-in first and then jump to the real one.
-    var shown = false;
-    function reveal() {
-      if (shown) return;
-      shown = true;
-      canvas.classList.add('is-ready');
-    }
-
-    var stage = section.querySelector('.film-stage');
-    var HOLD = 0.1;   // the last tenth of the scroll holds the final frame before the page moves on
-
-    // Measured against the pinned stage itself, so it matches exactly when the pin lets go, and
-    // Safari's toolbar sliding in or out mid-scroll does not make the film jump.
-    function progress() {
-      var r = section.getBoundingClientRect();
-      var runway = section.offsetHeight - (stage ? stage.offsetHeight : (window.innerHeight || 800));
-      if (runway <= 0) return 0;
-      return clamp01(clamp01(-r.top / runway) / (1 - HOLD));
-    }
-
-    function size() {
-      // Drawing a 1080p source into a 5K backing store wastes fill rate on
-      // Retina displays. Keep extra pixels for the zoomed portrait camera.
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (!upright) dpr = Math.min(dpr, 1080 / Math.min(height, MAX_H));
-      var w = Math.round(width * dpr), h = Math.round(height * dpr);
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w; canvas.height = h;
-      }
-    }
-
-    // Top to bottom on every screen, but never taller than 1000 points: on very big screens it gets
-    // a little smaller and sits in the middle, with the blue around it.
-    var MAX_H = 1000;
-
-    function camAt(arr, f) {
-      var i = Math.max(0, Math.min(FILM_FRAMES - 1, f)), a = Math.floor(i), b = Math.min(a + 1, FILM_FRAMES - 1), t = i - a;
-      return arr[a] + (arr[b] - arr[a]) * t;
-    }
-
-    function smooth01(x) { x = clamp01(x); return x * x * (3 - 2 * x); }
-
-    // The part of the full 16:9 film (in its own pixels) that fills an upright screen at film frame f.
-    function camera(f) {
-      var cw = canvas.width, ch = canvas.height, A = cw / Math.max(1, ch);
-      var x0 = camAt(FILM_CAM.x0, f), y0 = camAt(FILM_CAM.y0, f), x1 = camAt(FILM_CAM.x1, f), cx = camAt(FILM_CAM.cx, f);
-      var tall = 1080 - y0;
-      // The whole iPhone fits between the buttons and the bottom of what you can see: on short screens
-      // it gets narrower instead of running off the bottom (it used to be cut through its screen, dock
-      // hidden). Never narrower than FILM_MIN_FIT of the width; past that it runs off as before.
-      var wf = (x1 - x0) / FILM_FIT, gap = visF - topF;
-      if (gap > 0.05) wf = Math.min((x1 - x0) / FILM_MIN_FIT, Math.max(wf, tall * A / gap));
-      var hf = wf / A;
-      // Centred in the space under the headline (the iPhone runs off the film's bottom edge at 1080).
-      var room = gap * hf;
-      var yf = y0 - topF * hf - Math.max(0, (room - tall) / 2);
-      var wc = 1080 * A, t = smooth01(f / FILM_ZOOM_END);
-      var w = Math.exp(Math.log(wf) + (Math.log(wc) - Math.log(wf)) * t);
-      // cc: the same path, made to move one way only so the film never sways left and right.
-      var c = FILM_CAM.cc ? camAt(FILM_CAM.cc, f) : (x0 + x1) / 2 + (cx - (x0 + x1) / 2) * t;
-      return { x: c - w / 2, y: yf * (1 - t), s: cw / w };
-    }
-
-    // Where frame image i is drawn, given the film's position f.
-    function box(i, f) {
-      if (upright) {
-        var cam = camera(f);
-        var ox = kind === 'port' ? FILM_CAM.ox[i] : 0;
-        var iw = kind === 'port' ? FILM_CAM.ow[i] : 1920;
-        return { x: (ox - cam.x) * cam.s, y: -cam.y * cam.s, w: iw * cam.s, h: 1080 * cam.s };
-      }
-      var cw = canvas.width, ch = canvas.height, k = cw / Math.max(1, width);
-      var aspect = 16 / 9;
-      var h = Math.min(ch, MAX_H * k), w = h * aspect;
-      // Short, wide screens (an iPhone on its side): the film moves right, out from under the headline.
-      if (height < 560 && w < cw) return { x: cw - w, y: (ch - h) / 2, w: w, h: h };
-      return { x: (cw - w) / 2, y: (ch - h) / 2, w: w, h: h };
-    }
-
-    function paint(img, alpha, i, f) {
-      var b = box(i, f);
-      ctx.globalAlpha = alpha;
-      ctx.drawImage(img, b.x, b.y, b.w, b.h);
-      ctx.globalAlpha = 1;
-    }
-
-    // Fade the film's edges out (the frames are cut out of their blue, so this erases rather than paints),
-    // so there is no hard line where the phone runs off the frame.
-    function softenEdges(b) {
-      var fy = b.h * 0.07, fx = b.w * 0.04, k = 'rgba(0, 0, 0, ', g;
-      ctx.globalCompositeOperation = 'destination-out';
-      g = ctx.createLinearGradient(0, b.y, 0, b.y + fy); g.addColorStop(0, k + '1)'); g.addColorStop(1, k + '0)');
-      ctx.fillStyle = g; ctx.fillRect(b.x, b.y, b.w, fy);
-      g = ctx.createLinearGradient(0, b.y + b.h, 0, b.y + b.h - fy); g.addColorStop(0, k + '1)'); g.addColorStop(1, k + '0)');
-      ctx.fillStyle = g; ctx.fillRect(b.x, b.y + b.h - fy, b.w, fy);
-      g = ctx.createLinearGradient(b.x, 0, b.x + fx, 0); g.addColorStop(0, k + '1)'); g.addColorStop(1, k + '0)');
-      ctx.fillStyle = g; ctx.fillRect(b.x, b.y, fx, b.h);
-      g = ctx.createLinearGradient(b.x + b.w, 0, b.x + b.w - fx, 0); g.addColorStop(0, k + '1)'); g.addColorStop(1, k + '0)');
-      ctx.fillStyle = g; ctx.fillRect(b.x + b.w - fx, b.y, fx, b.h);
-      ctx.globalCompositeOperation = 'source-over';
-    }
-
-    // Where the top of the iPhone is on screen (CSS px from the stage's top), so the headline fades as
-    // the phone actually rises over it, on every screen shape.
-    var phoneTop = 1e9;
-    function notePhoneTop(i, f) {
-      var y0 = camAt(FILM_CAM.y0, f), px = height / Math.max(1, canvas.height), y;
-      if (upright) { var cam = camera(f); y = (y0 - cam.y) * cam.s; }
-      else { var b = box(i, f); y = b.y + y0 * b.h / 1080; }
-      phoneTop = y * px;
-    }
-
-    // Between two frames, the next one is blended over the last by how far along it is, so a slow
-    // scroll glides instead of stepping from frame to frame.
-    function draw(p, speed) {
-      var f = clamp01(p) * (FILM_FRAMES - 1);
-      sequence.seek(f, speed);
-      if (!f && !sequence.image(0)) return;
-      var i = Math.floor(f), j = i + 1;
-      while (i >= 0 && !sequence.image(i)) i--;
-      while (j < FILM_FRAMES && !sequence.image(j)) j++;
-      if (i < 0 && j === FILM_FRAMES) return;
-      // Interpolate neighbouring samples, never dissolve across a jump.
-      var blend = 0;
-      if (i < 0) i = j;
-      else if (j < FILM_FRAMES && j - i <= 5) {
-        blend = Math.round((f - i) / (j - i) * 24) / 24;
-        if (blend === 1) { i = j; blend = 0; }
-      } else if (j < FILM_FRAMES && j - f < f - i) i = j;
-      var a = sequence.image(i), b = blend && sequence.image(j);
-      // The originals replace preview samples even when scrolling stops.
-      var key = i + ':' + a.height + ':' + (blend ? j + ':' + b.height + ':' + blend : '');
-      if (key === drawnKey) return;
-      var fq = i + (j - i) * blend;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      notePhoneTop(i, fq);
-      paint(a, 1, i, fq);
-      if (blend && a !== b) paint(b, blend, j, fq);
-      softenEdges(box(i, fq));
-      sequence.keep(i);
-      reveal();
-      drawnKey = key;
-    }
-
-    function pickKind() {
-      var w = width, h = height;
-      // In narrow landscape windows the centred sheet would cover the
-      // headline. Use the same below-the-buttons framing as in portrait.
-      upright = h > w || w < 960;
-      // The headline's bottom, as a share of the screen, so the iPhone starts just under it.
-      if (copyEl && stage) {
-        // Layout positions, not the screen rect: the headline is faded and lifted while the film plays.
-        var sh = stage.offsetHeight || 1;
-        // Capped at 0.9 (was 0.5): on short upright screens (a phone browser with its toolbars) the
-        // headline and both buttons take more than half the height, and the phone used to start on top
-        // of the buttons. Now it always starts under them and rises over them only once you scroll.
-        topF = Math.max(0.12, Math.min(0.9, (copyTop + copyHeight + 18) / sh));
-        // How much of the stage you can actually see (the stage is 100lvh; with a browser toolbar up the
-        // bottom of it is hidden). Measured once per width, so the toolbar sliding away mid-scroll does
-        // not resize the phone.
-        if (visW !== w) { visW = w; visF = Math.max(0.3, Math.min(1, (window.innerHeight || sh) / sh)); }
-      }
-      var k = (upright && w / Math.max(1, h) <= FILM_PORT_MAX) ? 'port' : 'wide';
-      drawnKey = '';
-      if (k !== kind) {
-        if (sequence) sequence.stop();
-        kind = k;
-        sequence = filmSequence(k, schedule);
-      }
-    }
-
-    // Decodes and scroll events can finish in bursts. Present at most once
-    // per refresh and stop scheduling frames as soon as the playhead rests.
-    function schedule() {
-      if (!raf) raf = requestAnimationFrame(tick);
-    }
-
-    // A light, frame-rate independent glide (same feel at 60 and 120 Hz). Short enough that the
-    // film is always where the page is, so nothing is still moving when the pin lets go.
-    function tick(now) {
-      raf = 0;
-      var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
-      last = now;
-      var diff = target - cur, previous = cur;
-      if (!shown || Math.abs(diff) > 0.3 || Math.abs(diff) < 0.0004) cur = target;
-      else cur += diff * (1 - Math.exp(-dt / 0.045));
-      var speed = cur === target || dt <= 0 ? 0 : Math.abs(cur - previous) * (FILM_FRAMES - 1) / dt;
-      draw(cur, speed);
-      fadeCopy(cur);
-      if (cur !== target) raf = window.requestAnimationFrame(tick); else last = 0;
-    }
-
-    // The film is drawn in front of the headline: the iPhone rises over the words, and only then do the
-    // headline and buttons fade out and lift away. (Reduced motion: no film to play, the words stay on top.)
-    var copyEl = document.getElementById('film-copy-block');
-    var copyParts = copyEl ? [copyEl.querySelector('.film-title'), copyEl.querySelector('.film-sub'), copyEl.querySelector('.get-stack')] : [];
-    function fadeCopy(p) {
-      if (!copyEl) return;
-      // 0 while the phone is under the words, 1 once its top edge has passed the top of the headline.
-      var over = (copyTop + copyHeight - phoneTop) / copyHeight;
-      // A wide screen can place the phone beside the text at rest. Only
-      // start fading the text after the visitor starts scrolling.
-      var overlapFade = smooth01((over - 0.35) / 0.65) * smooth01(p / 0.1);
-      var o = staticFilm() || !shown ? 1 : 1 - Math.max(overlapFade, smooth01((p - 0.3) / 0.08));
-      // Upright screens open with the phone below the words, so it rises over all of them. Wide screens
-      // open with the phone beside them, so the buttons stay on top there (never cut at rest), and on
-      // short wide screens the headline does too.
-      var shortWide = !upright && height < 560;
-      var foreground = staticFilm() || shortWide || (!upright && p < 0.02);
-      var z = [foreground ? 3 : 1, foreground ? 3 : 1, !upright || foreground ? 3 : 1];
-      for (var k = 0; k < copyParts.length; k++) {
-        var el = copyParts[k];
-        if (!el) continue;
-        el.style.zIndex = String(z[k]);
-        el.style.opacity = o.toFixed(3);
-        el.style.transform = o < 1 ? 'translateY(' + (-28 * (1 - o)).toFixed(1) + 'px)' : '';
-      }
-      copyEl.style.visibility = o < 0.01 ? 'hidden' : '';
-    }
-
-    function sync() {
-      if (staticFilm()) return;
-      target = progress();
-      if (target !== cur) schedule();
-    }
-
-    function relayout() {
-      var still = staticFilm();
-      root.classList.toggle('motion', !still);
-      // Wait for CSS before choosing a cut. An unstyled canvas reports
-      // 300 × 150 even on a phone. ResizeObserver handles the first layout.
-      if (!still && getComputedStyle(stage).position !== 'sticky') return;
-      // A mobile toolbar can resize the viewport without resizing our
-      // 100lvh stage. Don't reset the playhead during that scroll.
-      var w = canvas.clientWidth, h = canvas.clientHeight;
-      var top = copyEl.offsetTop, ch = Math.max(1, copyEl.offsetHeight);
-      if (!still && sequence && width === w && height === h && copyTop === top && copyHeight === ch) {
-        sync();
-        return;
-      }
-      if (raf) cancelAnimationFrame(raf);
-      raf = last = 0;
-      width = w; height = h;
-      copyTop = top; copyHeight = ch;
-      cur = target = still ? 0 : progress();
-      if (still) {
-        if (sequence) sequence.stop();
-        sequence = null;
-        kind = '';
-        fadeCopy(0);
-      } else {
-        pickKind();
-        size();
-        schedule();
-      }
-    }
-
-    media.hidden = poster.complete && !poster.naturalWidth;
-    poster.addEventListener('error', checkPoster);
-    poster.addEventListener('load', checkPoster);
-    if ('ResizeObserver' in window) {
-      var layout = new ResizeObserver(relayout);
-      layout.observe(stage);
-      layout.observe(copyEl);
-    }
-    relayout();
-    window.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', relayout, { passive: true });
-    if (reduceMotion && typeof reduceMotion.addEventListener === 'function') {
-      reduceMotion.addEventListener('change', relayout);
-    }
-  }
-
-
+   // Only fetch the camera that fits this display. Ignore transient browser
+   // chrome height changes when a phone is using its full screen width.
+   const w=innerWidth;
+   const fullWidth=matchMedia('(pointer:coarse)').matches&&screen.width===w;
+   const h=fullWidth&&w<=innerHeight?Math.max(innerHeight,screen.height):innerHeight;
+   const next=w<=h ? (w*200<=h*91?'slim':w*2>=h?'pad':'port')
+                   : (w*10>=h*19||h<=500?'short':'wide');
+   if(still){cut=next;style(0);cut='';return}
+   const change=cut!==next;
+   if(change){clear();cut=next;canvas.dataset.cut=cut}
+   update();
+   if(change)start()
+ }
+ layout();
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',layout,{passive:true});
+ if(window.ResizeObserver){let obs=new ResizeObserver(layout);obs.observe(stage);obs.observe(copy)}
+ if(reduceMotion)reduceMotion.addEventListener('change',layout)
+}
   /* ---------- Engine demos ---------- */
 
   // 60 vs 120 frames a second: the same pointer crossing two lanes; the top one only moves on 1/60 s
@@ -1005,7 +491,7 @@
   }
   root.classList.add('has-demos');
   initFilm();
-  initDeck();
+  document.querySelectorAll('.loop-card').forEach(initLoopCard);
   initFpsDemo();
   initChromaDemo();
   initClipDemo();
