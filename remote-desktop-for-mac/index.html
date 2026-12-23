@@ -103,7 +103,7 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
+    <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Get the app</a>
   </div>
 </header>
 
@@ -158,7 +158,7 @@
         <tr>
           <td>Client device</td>
           <td>iPhone, iPad or iPhone Duo running Traversal: Remote Desktop</td>
-          <td>Planned at $7.99/mo or $39.99 once (no free tier)</td>
+          <td>$7.99/mo or $39.99 once (no free tier)</td>
         </tr>
         <tr>
           <td>Away-from-home network</td>
@@ -170,10 +170,10 @@
   </div>
 
   <h2 id="how-it-works-in-three-steps">How it works in three steps</h2>
-  <p>Traversal Host 1.0.1 is available now. The iPhone and iPad app is coming to the App Store. These steps show the preview builds.</p>
+  <p>You need Traversal Host 1.0.1 on the Mac, which is free, and <a href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Traversal from the App Store</a> on your iPhone or iPad.</p>
   <ol>
     <li><strong>Install Traversal Host on your Mac</strong> and allow Screen Recording and Accessibility when macOS asks.</li>
-    <li><strong>Pair on your home network.</strong> Scan the QR code in Traversal Host. If the Mac shows only a PIN, select the Mac in the nearby list on your iPhone or iPad and enter those six digits. There’s no Traversal sign-in or router port forwarding.</li>
+    <li><strong>Pair on your home network.</strong> Select the Mac in the nearby list on your iPhone or iPad and enter the six-digit PIN it shows. There’s no Traversal sign-in or router port forwarding.</li>
     <li><strong>Tap the picture of your Mac on Home.</strong> Open Finder over Wi-Fi. Then switch to cellular data or a phone hotspot and try the same Mac again. If the network blocks a direct connection, you can connect both devices to the same Tailscale network. Open the Mac once on home Wi-Fi, then try cellular again. There’s no IP address to type.</li>
   </ol>
 
@@ -194,7 +194,7 @@
       <tbody>
         <tr>
           <td><strong>Traversal</strong></td>
-          <td>Planned at $7.99/mo or $39.99 once</td>
+          <td>$7.99/mo or $39.99 once</td>
           <td>No</td>
           <td>No (Tailscale optional)</td>
           <td>Up to 120 fps, 4:4:4 at home (tested remote profile up to 60 fps, 10 Mbps, 4:2:0)</td>
@@ -249,7 +249,7 @@
   <p>On your home network, Traversal streams at up to 120 frames a second and supports Sharp Text with full 4:4:4 colour (using 1.5 times the bitrate of 4:2:0) so small fonts, thin borders and red or blue text on dark backgrounds stay crisp instead of smearing. The remote profile we measured used standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps. In an encoder-level test on an Apple M4 Max hardware HEVC encoder (1720 x 1210 test card at 120 fps, not a full-app network test), the HEVC Main 4:4:4 profile Traversal uses scored 56.26 dB red PSNR versus 30.34 dB under 4:2:0, with mean Cb/Cr colour error 16 to 23 times smaller (see our <a href="/remote-desktop-for-designers-mac/">measured 4:4:4 vs 4:2:0 colour test</a>). We are not the only app making high-frame-rate claims: Jump Desktop claims up to 480 fps with 4:4:4, Remio claims 120 fps (up to 240 on desktop) with 4:4:4 where hardware supports it, and Sill claims up to 120 fps on ProMotion. If you want to test whether your current remote app compresses text with 4:2:0 chroma subsampling, try our <a href="/problems/blurry-text-remote-desktop/">15-second blurry text test card</a> or read <a href="/features/sharp-text/">Sharp Text and 120Hz explained</a>.</p>
 
   <h2 id="privacy-no-vendor-account-no-vendor-relay-end-to-end-e">Privacy: no vendor account, no vendor relay, end-to-end encrypted</h2>
-  <p>Traversal pairs your iPhone or iPad directly to your Mac using a QR code or a PIN for a nearby Mac and encrypts every session with Curve25519, HKDF and AES-GCM through Apple CryptoKit. Traversal runs no account directory or relay server, and the apps collect no analytics. Away from home, Tailscale can send encrypted traffic directly or through a relay. Read <a href="/end-to-end-encrypted-remote-desktop/">how our encryption works and what it does not cover</a>.</p>
+  <p>Traversal pairs your iPhone or iPad directly to your Mac using a PIN for a nearby Mac and encrypts every session with Curve25519, HKDF and AES-GCM through Apple CryptoKit. Traversal runs no account directory or relay server, and the apps collect no analytics. Away from home, Tailscale can send encrypted traffic directly or through a relay. Read <a href="/end-to-end-encrypted-remote-desktop/">how our encryption works and what it does not cover</a>.</p>
 
   <h2 id="remote-desktop-for-imac">Remote desktop for iMac</h2>
   <p>An iMac is one of the easiest Macs to control remotely because its built-in display is always attached. Unlike a headless Mac mini or Mac Studio, an iMac always has its built-in screen attached for initial setup, permissions and recovery. Because an iMac has no battery, its sleep settings live in <strong>System Settings &gt; Energy Saver</strong> rather than Battery. Even though it stays plugged into the wall, macOS will still sleep an idle iMac by default and drop remote access, so turn on <em>Prevent automatic sleeping when the display is off</em> before leaving home. If your iMac has an Ethernet port on the back or on the power brick, plug it into your router with Ethernet instead of relying on Wi-Fi; a wired host removes one full wireless hop and cuts jitter. Check that your iMac runs macOS 14 Sonoma or later (Apple silicon iMacs and recent Intel iMacs supported by Sonoma and newer work with Traversal Host; older Intel iMacs stuck on macOS 13 Ventura or earlier do not). Finally, note a frequent misconception: remote desktop lets you control your iMac from an iPhone or iPad, but it cannot turn an iMac into a second external display for another MacBook, and Apple discontinued Target Display Mode years ago.</p>
@@ -272,7 +272,7 @@
   <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>What is the best remote desktop for Mac from an iPhone?</h3>
-    <p>Ferry Remote Desktop is free with nothing to install on your Mac. Sill and Remio Free have free feature sets, and Jump Desktop and Screens 5 cover Windows and Linux alongside Mac. The Traversal preview combines home-network 120 fps and full 4:4:4 Sharp Text, an image clipboard and no vendor account or relay in a Mac-only app. The planned one-time price is $39.99.</p>
+    <p>Ferry Remote Desktop is free with nothing to install on your Mac. Sill and Remio Free have free feature sets, and Jump Desktop and Screens 5 cover Windows and Linux alongside Mac. Traversal combines home-network 120 fps and full 4:4:4 Sharp Text, an image clipboard and no vendor account or relay in a Mac-only app. The one-time price is $39.99.</p>
     <h3>Does Mac have built-in remote desktop?</h3>
     <p>Yes. macOS includes Screen Sharing (VNC and High Performance mode on Apple silicon) for free, primarily designed for Mac-to-Mac connections. Apple does not ship an official iPhone or iPad client for it, so phone access requires a third-party app such as Ferry, Porthole, Screens 5 or Traversal.</p>
     <h3>Can I use remote desktop with an iMac or MacBook?</h3>
@@ -294,9 +294,9 @@
 
   <section class="cta">
     <h2>Leave your Mac at home. Use it anyway.</h2>
-    <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
+    <p>On the App Store for iPhone and iPad. US price: $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
-      <a class="btn" href="/download/#notify">Get notified at launch</a>
+      <a class="btn" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Download on the App Store</a>
       <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>

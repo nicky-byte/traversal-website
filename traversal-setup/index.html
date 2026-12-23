@@ -100,7 +100,7 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
+    <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Get the app</a>
   </div>
 </header>
 
@@ -126,7 +126,7 @@
     </nav>
 
     <article class="prose">
-  <p>You can do the Mac steps today. <a href="/download/#mac">Traversal Host</a> is free for macOS Sonoma 14 or later on Intel and Apple silicon Macs. The <a href="/download/#ios">iPhone and iPad app</a> requires iOS 17 or iPadOS 17 or later and is coming soon to the App Store. The mobile steps below describe a preview build.</p>
+  <p>You can do the Mac steps today. <a href="/download/#mac">Traversal Host</a> is free for macOS Sonoma 14 or later on Intel and Apple silicon Macs. The <a href="/download/#ios">iPhone and iPad app</a> requires iOS 17 or iPadOS 17 or later and is <a href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">on the App Store</a>.</p>
 
   <h2 id="install">1. Open the copy in Applications</h2>
   <ol>
@@ -140,7 +140,7 @@
   <p>Click <strong>Allow</strong> beside each missing permission and turn on Traversal Host in System Settings. If macOS asks you to quit and reopen the helper, do that before moving on.</p>
   <figure class="walkthrough phone">
     <img src="/assets/media/guides/traversal-host-permissions.jpg" width="700" height="1160" alt="The Connect tab of Traversal Host showing three permission requests on a test Mac." loading="lazy" decoding="async">
-    <figcaption>The preview lists missing permissions under Connect. Local Network only appears here if the Mac has blocked access.</figcaption>
+    <figcaption>Traversal Host lists missing permissions under Connect. Local Network only appears here if the Mac has blocked access.</figcaption>
   </figure>
 
   <p>If you dismissed a prompt, open <strong>System Settings</strong> on the Mac and choose <strong>Privacy &amp; Security</strong>. Use the symptom to find the right setting.</p>
@@ -151,16 +151,16 @@
   </ul>
 
   <h2 id="pair">3. Pair on your home network</h2>
-  <p>Once you have the mobile app, put both devices on the same home network. If you plan to use <a href="/tailscale-mac-and-iphone-setup/">Tailscale</a>, connect it on both devices before pairing so the Mac can share its address.</p>
+  <p>Put both devices on the same home network. If you plan to use <a href="/tailscale-mac-and-iphone-setup/">Tailscale</a>, connect it on both devices before pairing so the Mac can share its address.</p>
   <ol>
     <li>Open Traversal on the iPhone or iPad. Allow <strong>Local Network</strong> access. If you declined earlier, go to <strong>Settings</strong>, then <strong>Privacy &amp; Security</strong>, then <a href="https://support.apple.com/en-us/102229">Local Network</a> and turn Traversal on.</li>
     <li>Choose your Mac’s name in the nearby list. Tap <strong>Enter code</strong> if the scanner opens. Type the six-digit PIN shown in Traversal Host and tap <strong>Pair</strong>.</li>
-    <li>Alternatively, if both devices have the QR preview, you can skip typing. Choose <strong>Scan QR code</strong> on the phone and scan the code in the Host’s <strong>Connect</strong> tab. The <a href="/getting-started/#pair">illustrated pairing guide</a> shows both routes.</li>
+    <li>In the next update, you can skip typing with a QR code. Choose <strong>Scan QR code</strong> on the phone and scan the code in the Host’s <strong>Connect</strong> tab. The <a href="/getting-started/#pair">illustrated pairing guide</a> shows both routes.</li>
     <li>Tap the Mac picture on Home. Click a menu to check the controls, then play a local clip to <a href="/hear-mac-sound-on-iphone/">check sound</a>. The small preview on Home is silent.</li>
   </ol>
 
   <h2 id="sleep">4. Check what happens when the screen goes dark</h2>
-  <p>Turn on <strong>Keep Mac awake for remote access</strong> in Traversal Host. In the preview it’s in <strong>Settings</strong>. You can also enable <strong>Open at login</strong> there. Traversal can keep a running Mac awake, but it can’t wake one that’s already asleep.</p>
+  <p>Turn on <strong>Keep Mac awake for remote access</strong> in Traversal Host. It’s in <strong>Settings</strong>. You can also enable <strong>Open at login</strong> there. Traversal can keep a running Mac awake, but it can’t wake one that’s already asleep.</p>
   <p>Check <a href="https://support.apple.com/guide/mac-help/mchle41a6ccd/mac">Apple’s sleep settings</a> in System Settings if the Mac disappears after sitting idle.</p>
   <ul>
     <li><strong>MacBook.</strong> Plug it into power. In <strong>Battery</strong>, click <strong>Options</strong>. Enable <strong>Prevent automatic sleeping on power adapter when the display is off</strong>.</li>
@@ -172,7 +172,7 @@
   <p>Skip this step if you only use Traversal at home. Otherwise, make the first test while you can still reach the Mac in person.</p>
   <ol>
     <li>Disconnect the local session. Turn off Wi-Fi in the iPhone’s Settings and check for a cellular connection. For a Wi-Fi-only iPad, use a phone hotspot on a different network from the Mac.</li>
-    <li>In the current preview, tap the saved Mac on Home. Traversal tries the saved connection details automatically. It can also try a direct internet connection.</li>
+    <li>Tap the saved Mac on Home. If it doesn’t open, choose <strong>Connect by Address</strong> and enter the Mac’s Tailscale address.</li>
     <li>If you’re using Tailscale, check that both devices are connected to the same private network. Older builds with <strong>Connect by Address</strong> let you enter the Mac’s Tailscale address manually. Find it in Tailscale on the Mac or, on some older helpers, under <strong>Address</strong>.</li>
     <li>Open a Mac menu and watch it respond. Then disconnect and turn Wi-Fi back on. A successful test shows you can reach the Mac from another network. To check Tailscale specifically, follow the <a href="/tailscale-mac-and-iphone-setup/#traversal">Tailscale connection test</a>.</li>
   </ol>
@@ -202,9 +202,9 @@
 
   <section class="cta">
     <h2>Want an email when the mobile app is ready?</h2>
-    <p>Traversal Host is free. Planned US pricing for the iPhone and iPad app is $7.99 a month or $39.99 once.</p>
+    <p>Traversal Host is free. In the US, the iPhone and iPad app costs $7.99 a month or $39.99 once.</p>
     <div class="actions">
-      <a class="btn" href="/download/#notify">Get notified at launch</a>
+      <a class="btn" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Download on the App Store</a>
       <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>

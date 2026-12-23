@@ -100,7 +100,7 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
+    <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Get the app</a>
   </div>
 </header>
 
@@ -129,7 +129,7 @@
     <article class="prose">
   <h2 id="how-to-tell-if-your-session-uses-a-relay">How to tell if your session uses a relay</h2>
   <p>Traversal runs no relay servers. Tailscale tries to send traffic directly between your devices, but some firewalls and routers prevent that. In that case a Tailscale relay can forward the encrypted packets. WireGuard protects the traffic on both routes.</p>
-  <p>With the Tailscale command line installed, run <code>tailscale status</code> on your Mac while the desktop is open. Find your iPhone or iPad and check the row again after a few seconds. Routes can change. This shows how Tailscale reaches that device. An app that tries several addresses, including the Traversal preview, may have opened the desktop over a different connection.</p>
+  <p>With the Tailscale command line installed, run <code>tailscale status</code> on your Mac while the desktop is open. Find your iPhone or iPad and check the row again after a few seconds. Routes can change. This shows how Tailscale reaches that device. An app that tries several addresses, including Traversal, may have opened the desktop over a different connection.</p>
   <ul>
     <li><code>direct</code> means your devices are communicating without a relay.</li>
     <li><code>relay</code> means the packets go through a Tailscale DERP server.</li>
@@ -145,9 +145,9 @@
     <li><strong>Test over cellular.</strong> Open your remote desktop app on home Wi-Fi first to check permissions. Then turn off Wi-Fi on your iPhone and confirm that Tailscale stays connected. If your viewer accepts a server address, use the Mac’s <code>100.x.y.z</code> address from its entry in Tailscale. Open a Finder folder from the phone and check the route on the Mac.</li>
   </ol>
   <p>For help choosing a Mac installer and checking your sign-in, see <a href="/tailscale-mac-and-iphone-setup/">our step-by-step Tailscale Mac and iPhone walkthrough</a>.</p>
-  <h3>Using the Traversal preview</h3>
-  <p>You can install Traversal Host 1.0.1 on macOS 14 or later now. The iPhone and iPad app is coming to the App Store. If you have matching preview builds, leave Tailscale running on both devices while you pair at home. Scan the QR code in Traversal Host or select the nearby Mac and enter the six-digit PIN it shows. If you added Tailscale after pairing, open the saved Mac on home Wi-Fi with Tailscale connected so the phone can save the new address.</p>
-  <p>Once the desktop opens over home Wi-Fi, switch to cellular, tap the saved Mac on Home and try opening Finder. The preview tries saved addresses automatically. There’s no field to paste an IP address into. If the desktop opens, you’ve confirmed that you can get in from outside your home network. To check Tailscale specifically, test the Mac’s Tailscale address in a viewer that accepts it.</p>
+  <h3>Using Traversal</h3>
+  <p>Install Traversal Host 1.0.1 on macOS 14 or later and <a href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Traversal from the App Store</a>. Leave Tailscale running on both devices while you pair at home. Select the nearby Mac and enter the six-digit PIN it shows. If you added Tailscale after pairing, open the saved Mac on home Wi-Fi with Tailscale connected so the phone can save the new address.</p>
+  <p>Once the desktop opens over home Wi-Fi, switch to cellular, tap the saved Mac on Home and try opening Finder. If it doesn’t open, choose <strong>Connect by Address</strong> and enter the Mac’s Tailscale address. If the desktop opens, you’ve confirmed that you can get in from outside your home network. To check Tailscale specifically, test the Mac’s Tailscale address in a viewer that accepts it.</p>
 
   <h2 id="four-checks-if-you-cannot-connect-or-the-session-is-sl">Four checks if you cannot connect or the session is slow</h2>
   <ol>
@@ -158,7 +158,7 @@
   </ol>
 
   <h2 id="tailscale-free-plan-limits">Tailscale free plan limits</h2>
-  <p>The <a href="https://tailscale.com/pricing">Tailscale Personal plan</a> is free for non-commercial use and covers up to six users with unlimited user devices, including your Mac and iPhone. Older plans can have different limits. The upcoming Traversal app will be a separate purchase.</p>
+  <p>The <a href="https://tailscale.com/pricing">Tailscale Personal plan</a> is free for non-commercial use and covers up to six users with unlimited user devices, including your Mac and iPhone. Older plans can have different limits. Traversal is a separate purchase.</p>
 
   <h2 id="remote-desktop-for-mac-over-a-vpn-tailscale-vs-wiregua">Remote desktop for Mac over a VPN (Tailscale vs WireGuard vs commercial VPN)</h2>
   <p>Check what your VPN connects you to before relying on it for remote access.</p>
@@ -166,7 +166,7 @@
     <li><strong>Mesh / home VPN (Tailscale, self-hosted WireGuard, router VPN):</strong> Lets your iPhone reach the Mac over a private network when both are configured for access.</li>
     <li><strong>Commercial privacy VPN (Mullvad, NordVPN, ExpressVPN):</strong> Routes your internet traffic out through a shared public exit server. It does <em>not</em> connect your iPhone to your home Mac, and can actually break local home Wi-Fi discovery if "Allow LAN traffic" is disabled.</li>
   </ul>
-  <p>With Tailscale, you can reach the Mac without maintaining a public IP address or dynamic DNS. A private network alone does not grant remote control. You need a remote desktop service on the Mac. For the Traversal preview, install Traversal Host, grant its permissions and pair your devices.</p>
+  <p>With Tailscale, you can reach the Mac without maintaining a public IP address or dynamic DNS. A private network alone does not grant remote control. You need a remote desktop service on the Mac. For Traversal, install Traversal Host, grant its permissions and pair your devices.</p>
 
   <h2 id="table-1">Mac remote desktop apps that work over Tailscale</h2>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
@@ -182,7 +182,7 @@
       <tbody>
         <tr>
           <td><strong>Traversal</strong></td>
-          <td>Planned at $7.99/mo or $39.99 once</td>
+          <td>$7.99/mo or $39.99 once</td>
           <td>Optional Tailscale, direct or relayed</td>
           <td>Tested remote profile up to 60 fps, max 10 Mbps, standard 4:2:0 colour (120 fps and 4:4:4 Sharp Text on home Wi-Fi), image clipboard, macOS 14+, no Traversal account</td>
         </tr>
@@ -218,7 +218,7 @@
   <h2 id="frequently-asked-questions">Frequently asked questions</h2>
   <section class="qa">
     <h3>Do I need Tailscale to use Traversal at home?</h3>
-    <p>No. Traversal can connect locally over your home network. Away from home the preview can also connect directly over the internet when the network allows it. Tailscale offers another way to reach the Mac.</p>
+    <p>No. Traversal can connect locally over your home network. Away from home, use Tailscale on both devices to reach the Mac.</p>
     <h3>Does Tailscale slow down Mac remote desktop?</h3>
     <p>A direct connection usually has the lowest latency. Tailscale can also route encrypted traffic through a relay, which adds a hop and may limit throughput. Your home upload speed and mobile signal matter in both cases.</p>
     <h3>What can Tailscale see of my Traversal session?</h3>
@@ -237,9 +237,9 @@
 
   <section class="cta">
     <h2>Leave your Mac at home. Use it anyway.</h2>
-    <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
+    <p>On the App Store for iPhone and iPad. US price: $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
-      <a class="btn" href="/download/#notify">Get notified at launch</a>
+      <a class="btn" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Download on the App Store</a>
       <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>

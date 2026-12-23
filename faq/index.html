@@ -66,7 +66,7 @@
           "name": "What does Traversal cost, and is there a free tier?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Planned US pricing is $7.99 per month or $39.99 once. Five monthly payments total $39.95 and six total $47.94, so the one-time option saves money from the sixth paid month. Traversal Host on Mac is free. Live access to your own Mac requires a purchase, with no free tier or free trial. See the one-time purchase breakdown and pricing page for full details."
+            "text": "The US price is $7.99 per month or $39.99 once. Five monthly payments total $39.95 and six total $47.94, so the one-time option saves money from the sixth paid month. Traversal Host on Mac is free. Live access to your own Mac requires a purchase, with no free tier or free trial. See the one-time purchase breakdown and pricing page for full details."
           }
         },
         {
@@ -74,7 +74,7 @@
           "name": "Can I control my Mac from my iPhone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, with the mobile app. You can install Traversal Host 1.0.1 now and allow Screen Recording and Accessibility on the Mac. In the preview builds, pair on your home network by scanning the QR code. If your Mac shows only a PIN, select it from the nearby list on your iPhone and enter the six digits. Tap the picture of your Mac on Home to open its desktop. You can launch apps from the Dock, search installed apps, use Mac modifier keys and move the pointer in Trackpad Mode. See the complete iPhone guide."
+            "text": "Yes. Install Traversal on your iPhone and Traversal Host on your Mac, then allow Screen Recording and Accessibility on the Mac. On your home network, select the Mac from the nearby list on your iPhone and enter the six-digit PIN it shows. Tap the picture of your Mac on Home to open its desktop. You can launch apps from the Dock, search installed apps, use Mac modifier keys and move the pointer in Trackpad Mode. See the complete iPhone guide."
           }
         },
         {
@@ -82,7 +82,7 @@
           "name": "Does Traversal work when I am away from home?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, if your Mac stays awake and reachable with Traversal Host running. Before you leave, turn off Wi-Fi on your iPhone and open the saved Mac over cellular. The preview can connect directly over the internet when the network allows it. If that fails, try Tailscale on both devices. Open the Mac once on home Wi-Fi so the phone can save its new address, then retry over cellular. There’s no address to enter. Traversal has no relay server of its own. Tailscale can relay encrypted traffic. See the remote desktop over Tailscale guide for setup."
+            "text": "Yes, if your Mac stays awake and reachable with Traversal Host running. Set up Tailscale on both devices and open the Mac once on home Wi-Fi. Before you leave, turn off Wi-Fi on your iPhone and open the saved Mac over cellular. If it doesn’t open, choose Connect by Address and enter the Mac’s Tailscale address. Traversal has no relay server of its own. Tailscale can relay encrypted traffic. See the remote desktop over Tailscale guide for setup."
           }
         },
         {
@@ -90,7 +90,7 @@
           "name": "Do I need an account to use Traversal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Traversal has no user accounts or cloud device directory. In the preview, pair your iPhone or iPad directly with the Mac by QR code or choose a nearby Mac and enter its PIN. If you use Tailscale for a private network, you’ll need a Tailscale account. See remote desktop without an account for how other tools compare."
+            "text": "No. Traversal has no user accounts or cloud device directory. You pair your iPhone or iPad directly with the Mac: choose it from the nearby list and enter its PIN. If you use Tailscale for a private network, you’ll need a Tailscale account. See remote desktop without an account for how other tools compare."
           }
         },
         {
@@ -154,7 +154,7 @@
           "name": "Does Traversal transfer files?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, through the Files app. Traversal adds your paired Mac to the iPhone and iPad Files app (an iOS File Provider), so your Mac's Home folder, Macintosh HD and connected drives show up there. You can open a file, save one, or move it without starting a stream. Traversal does not offer remote printing or drag-and-drop inside the live stream window. See Mac remote desktop file transfer options."
+            "text": "Yes, from the next update, through the Files app. Traversal then adds your paired Mac to the iPhone and iPad Files app (an iOS File Provider), so your Mac's Home folder, Macintosh HD and connected drives show up there. You can open a file, save one, or move it without starting a stream. Traversal does not offer remote printing or drag-and-drop inside the live stream window. See Mac remote desktop file transfer options."
           }
         },
         {
@@ -210,7 +210,7 @@
           "name": "Can I control my Mac from a Chromebook or web browser?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Traversal has no ChromeOS app or web viewer. It requires the upcoming iPhone or iPad app. To reach a Mac from a Chromebook or desktop browser, consider browser-based options such as Chrome Remote Desktop, Scry’s web viewer or MacRemoteControl."
+            "text": "No. Traversal has no ChromeOS app or web viewer. It requires the iPhone or iPad app. To reach a Mac from a Chromebook or desktop browser, consider browser-based options such as Chrome Remote Desktop, Scry’s web viewer or MacRemoteControl."
           }
         },
         {
@@ -267,7 +267,7 @@
       <a href="/faq/">FAQ</a>
     </nav>
 
-    <a class="nav-download" href="/download/#notify">Get notified at launch</a>
+    <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Get the app</a>
   </div>
 </header>
 
@@ -275,7 +275,7 @@
   <header class="read-head">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">FAQ</span></nav>
     <h1>Traversal Remote Desktop FAQ</h1>
-    <p class="lede">Traversal lets you use your Mac from an iPhone or iPad. You can <a href="/download/">download the Mac helper</a> now. The mobile app is coming soon to the App Store.</p>
+    <p class="lede">Traversal lets you use your Mac from an iPhone or iPad. Get the <a href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">app from the App Store</a> and the free <a href="/download/">Mac helper</a>.</p>
     <p class="meta-line"><span>By <a rel="author" href="/author/calota-cristiana/">Calotă Cristiana</a></span><span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span><span>8 min read</span></p>
   </header>
 
@@ -304,16 +304,16 @@
     <p>Yes. Traversal requires Traversal Host, a free helper app installed on your Mac running macOS 14 Sonoma or later. The helper captures the screen at up to 120 frames a second with full 4:4:4 colour, streams Mac audio and accepts input after you grant <a href="/problems/screen-recording-permission-mac/">Screen Recording</a> and <a href="/accessibility-permission-mac/">Accessibility</a> permissions. If you want an app that installs nothing on the Mac, Ferry Remote Desktop, Porthole and Screens 5 can connect directly to Apple's built-in Screen Sharing instead.</p>
 
     <h2 id="cost">What does Traversal cost, and is there a free tier?</h2>
-    <p>Planned US pricing is $7.99 per month or $39.99 once. Five monthly payments total $39.95 and six total $47.94, so the one-time option saves money from the sixth paid month. Traversal Host on Mac is free. Live access to your own Mac requires a purchase, with no free tier or free trial. See the <a href="/remote-desktop-one-time-purchase/">one-time purchase breakdown</a> and <a href="/pricing/">pricing page</a> for full details.</p>
+    <p>The US price is $7.99 per month or $39.99 once. Five monthly payments total $39.95 and six total $47.94, so the one-time option saves money from the sixth paid month. Traversal Host on Mac is free. Live access to your own Mac requires a purchase, with no free tier or free trial. See the <a href="/remote-desktop-one-time-purchase/">one-time purchase breakdown</a> and <a href="/pricing/">pricing page</a> for full details.</p>
 
     <h2>Can I control my Mac from my iPhone?</h2>
-    <p>Yes, with the mobile app. You can install Traversal Host 1.0.1 now and allow Screen Recording and Accessibility on the Mac. In the preview builds, pair on your home network by scanning the QR code. If your Mac shows only a PIN, select it from the nearby list on your iPhone and enter the six digits. Tap the picture of your Mac on Home to open its desktop. You can launch apps from the Dock, search installed apps, use Mac modifier keys and move the pointer in Trackpad Mode. See the <a href="/control-mac-from-iphone/">complete iPhone guide</a>.</p>
+    <p>Yes. Install Traversal on your iPhone and Traversal Host on your Mac, then allow Screen Recording and Accessibility on the Mac. On your home network, select the Mac from the nearby list on your iPhone and enter the six-digit PIN it shows. Tap the picture of your Mac on Home to open its desktop. You can launch apps from the Dock, search installed apps, use Mac modifier keys and move the pointer in Trackpad Mode. See the <a href="/control-mac-from-iphone/">complete iPhone guide</a>.</p>
 
     <h2 id="away">Does Traversal work when I am away from home?</h2>
-    <p>Yes, if your Mac stays awake and reachable with Traversal Host running. Before you leave, turn off Wi-Fi on your iPhone and open the saved Mac over cellular. The preview can connect directly over the internet when the network allows it. If that fails, try <a href="https://tailscale.com" rel="noopener">Tailscale</a> on both devices. Open the Mac once on home Wi-Fi so the phone can save its new address, then retry over cellular. There’s no address to enter. Traversal has no relay server of its own. Tailscale can relay encrypted traffic. See the <a href="/remote-desktop-over-tailscale/">remote desktop over Tailscale guide</a> for setup.</p>
+    <p>Yes, if your Mac stays awake and reachable with Traversal Host running. Set up <a href="https://tailscale.com" rel="noopener">Tailscale</a> on both devices and open the Mac once on home Wi-Fi. Before you leave, turn off Wi-Fi on your iPhone and open the saved Mac over cellular. If it doesn’t open, choose Connect by Address and enter the Mac’s Tailscale address. Traversal has no relay server of its own. Tailscale can relay encrypted traffic. See the <a href="/remote-desktop-over-tailscale/">remote desktop over Tailscale guide</a> for setup.</p>
 
     <h2>Do I need an account to use Traversal?</h2>
-    <p>No. Traversal has no user accounts or cloud device directory. In the preview, pair your iPhone or iPad directly with the Mac by QR code or choose a nearby Mac and enter its PIN. If you use Tailscale for a private network, you’ll need a Tailscale account. See <a href="/remote-desktop-without-account/">remote desktop without an account</a> for how other tools compare.</p>
+    <p>No. Traversal has no user accounts or cloud device directory. You pair your iPhone or iPad directly with the Mac: choose it from the nearby list and enter its PIN. If you use Tailscale for a private network, you’ll need a Tailscale account. See <a href="/remote-desktop-without-account/">remote desktop without an account</a> for how other tools compare.</p>
 
     <h2 id="security">Is Traversal secure?</h2>
     <p>Traversal encrypts sessions end to end using Curve25519 key exchange, HKDF and AES-GCM through Apple CryptoKit. At home the connection is local. Away from home Tailscale may relay encrypted packets. Protect paired devices with passcodes and remove lost devices from Traversal Host. Read <a href="/end-to-end-encrypted-remote-desktop/">our security architecture page</a> for what encryption covers and what it does not.</p>
@@ -337,7 +337,7 @@
     <p>Yes. Traversal shares your clipboard both ways between your iPhone or iPad and your Mac, and it carries both text and images. Copy a screenshot, photo or block of text on one device and paste it directly on the other. For PDFs, documents or folders, use Your Mac in the iPhone and iPad Files app instead. Read <a href="/copy-paste-between-mac-and-iphone/">copy and paste between Mac and iPhone</a>.</p>
 
     <h2 id="files">Does Traversal transfer files?</h2>
-    <p>Yes, through the Files app. Traversal adds your paired Mac to the iPhone and iPad Files app (an iOS File Provider), so your Mac's Home folder, Macintosh HD and connected drives show up there. You can open a file, save one, or move it without starting a stream. Traversal does not offer remote printing or drag-and-drop inside the live stream window. See <a href="/remote-desktop-file-transfer-mac/">Mac remote desktop file transfer options</a>.</p>
+    <p>Yes, from the next update, through the Files app. Traversal then adds your paired Mac to the iPhone and iPad Files app (an iOS File Provider), so your Mac's Home folder, Macintosh HD and connected drives show up there. You can open a file, save one, or move it without starting a stream. Traversal does not offer remote printing or drag-and-drop inside the live stream window. See <a href="/remote-desktop-file-transfer-mac/">Mac remote desktop file transfer options</a>.</p>
 
     <h2>Can Traversal turn an iPhone or iPad into a second monitor?</h2>
     <p>Traversal shapes your Mac's desktop to your iPhone or iPad using its own virtual display (while the Mac's own screen mirrors it, so a headless Mac needs no dummy HDMI plug) and lets you add <a href="/mac-spaces-from-iphone/">extra desktops</a> you switch between in the stream. If you want the device as an extra screen beside your Mac while you work on the Mac itself, Apple Sidecar (iPad), Duet Display and OpenDisplay do that today.</p>
@@ -358,7 +358,7 @@
     <p>No. Traversal has no watchOS app and cannot control a Mac from an Apple Watch. Traversal is designed around viewing your Mac's real screen, typing with Mac keys and pointing in Trackpad Mode on iPhone and iPad. If you specifically want an Apple Watch companion that can trigger actions or wake a Mac, look at watch-first utilities such as Volero.</p>
 
     <h2>Can I control my Mac from a Chromebook or web browser?</h2>
-    <p>No. Traversal has no ChromeOS app or web viewer. It requires the upcoming iPhone or iPad app. To reach a Mac from a Chromebook or desktop browser, consider browser-based options such as <a href="/chrome-remote-desktop-on-iphone/">Chrome Remote Desktop</a>, Scry’s web viewer or MacRemoteControl.</p>
+    <p>No. Traversal has no ChromeOS app or web viewer. It requires the iPhone or iPad app. To reach a Mac from a Chromebook or desktop browser, consider browser-based options such as <a href="/chrome-remote-desktop-on-iphone/">Chrome Remote Desktop</a>, Scry’s web viewer or MacRemoteControl.</p>
 
     <h2>Can two users control the same Mac at the same time?</h2>
     <p>No. Traversal is built for one person reaching their own Mac, and macOS itself exposes a single interactive console session for normal desktop use. Traversal does not include multi-user session brokering, team accounts or shared remote support queues. Teams that need concurrent multi-user Mac access usually look at multi-user server setups or managed IT tools.</p>
@@ -366,9 +366,9 @@
 
   <section class="cta">
     <h2>Take your Mac with you.</h2>
-    <p>Coming soon to the App Store. Planned US pricing is $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
+    <p>On the App Store for iPhone and iPad. US price: $7.99 a month or $39.99 once. Traversal Host for macOS 14 or later is free.</p>
     <div class="actions">
-      <a class="btn" href="/download/#notify">Get notified at launch</a>
+      <a class="btn" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Download on the App Store</a>
       <a href="/download/#mac">Get the Mac helper</a>
       <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
