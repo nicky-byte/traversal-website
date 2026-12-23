@@ -216,7 +216,7 @@
   <p>We make Traversal. You need the <a href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">iPhone app from the App Store</a> and the free <a href="/download/#mac">Mac helper</a>. Traversal uses its own helper, so you can leave Apple Screen Sharing off.</p>
   <ol>
     <li>Open Traversal Host on macOS 14 or later. Grant <a href="/problems/screen-recording-permission-mac/">Screen Recording</a> so you can see the Mac and <a href="/accessibility-permission-mac/">Accessibility</a> so you can click and type. If you see the screen but the Finder test fails, check Accessibility first.</li>
-    <li>On the same Wi-Fi, open <strong>Connect</strong> in Traversal Host. On the iPhone, choose the nearby Mac by name and enter the six-digit PIN shown on the Mac. See <a href="/getting-started/">the pairing walkthrough</a> if the PIN expires. You don’t need a Traversal account.</li>
+    <li>On the same Wi-Fi, open <strong>Connect</strong> in Traversal Host. Tap <strong>Scan QR code</strong> on the iPhone and scan the code on the Mac. If you can’t scan it, choose the nearby Mac by name and enter the six-digit PIN. See <a href="/getting-started/">the pairing walkthrough</a> if the code expires. You don’t need a Traversal account.</li>
     <li>On Home, tap the live picture to open the desktop full screen. You can also tap one of the larger Dock icons underneath it to go straight to that app.</li>
   </ol>
 
@@ -225,8 +225,8 @@
     <figcaption>Tap the larger icon below the picture. If the app you want isn’t in that row, tap the magnifying glass to look for it on the Mac.</figcaption>
   </figure>
 
-  <p><strong>Going away?</strong> Turn on <strong>Keep Mac awake for remote access</strong> in Traversal Host. For Tailscale, leave it running on both devices while you pair at home. Then switch to cellular and tap the paired Mac on Home. If it doesn’t open, choose <strong>Connect by Address</strong> and enter the Mac’s Tailscale address. Traversal runs no relay.</p>
-  <p>In older builds with <strong>Connect by Address</strong>, enter the Mac’s Tailscale address. Some versions of Traversal Host show it under <strong>Address</strong>. If you lose access after leaving your desk, see the <a href="/problems/mac-going-to-sleep/">Mac sleep guide</a>.</p>
+  <p><strong>Going away?</strong> Turn on <strong>Keep Mac awake for remote access</strong> in Traversal Host. For Tailscale, leave it running on both devices while you pair at home. Then switch to cellular and tap the paired Mac on Home. Traversal tries the Mac’s saved addresses automatically, including its Tailscale address. Traversal runs no relay.</p>
+  <p>In versions with <strong>Connect by Address</strong>, you can also enter the Mac’s Tailscale address. Some versions of Traversal Host show it under <strong>Address</strong>. If you lose access after leaving your desk, see the <a href="/problems/mac-going-to-sleep/">Mac sleep guide</a>.</p>
 
   <h2 id="typing">How do I type and use Mac shortcuts from my iPhone?</h2>
   <p>Try finding a file before you type into anything important. On the Mac desktop, open Finder and click the search field. Check for the blinking cursor. In Ferry, open the keyboard toolbar for Mac keys such as Command, Option, Control and Escape. In Traversal, tap the keyboard button.</p>
@@ -276,7 +276,7 @@
     <ul>
       <li><strong>Check your devices.</strong> Traversal controls Macs running macOS 14 or later from iPhone and iPad. It has no Windows or Linux host, Android app or browser client.</li>
       <li><strong>Leave the Mac awake.</strong> Traversal can help keep it awake while the helper runs. It can’t turn on a powered-off Mac or wake one that’s already asleep.</li>
-      <li><strong>Files app access arrives in the next update.</strong> With it, you don’t have to start a stream to open, save or move files. Look for your paired Mac in Files on iPhone or iPad to browse your Home folder, Macintosh HD and connected drives, subject to permissions. Use Files for transfers instead of dragging a file onto the live desktop. See <a href="/remote-desktop-file-transfer-mac/">Mac file access and transfer options</a>.</li>
+      <li><strong>For files, open the Files app.</strong> You don’t have to start a stream to open, save or move files. Look for your paired Mac in Files on iPhone or iPad to browse your Home folder, Macintosh HD and connected drives, subject to permissions. Use Files for transfers instead of dragging a file onto the live desktop. See <a href="/remote-desktop-file-transfer-mac/">Mac file access and transfer options</a>.</li>
       <li><strong>The Mac mirrors the session.</strong> If you want to drag a window off the edge of your Mac onto a phone, see the <a href="#monitor">second monitor options</a>.</li>
       <li><strong>There’s no free tier or free trial.</strong> The Mac helper is free. In the US, the iPhone and iPad app costs $7.99 a month or $39.99 once.</li>
     </ul>
@@ -288,7 +288,7 @@
     <p>No. The same Wi-Fi is useful for the first connection. To keep using Mac Screen Sharing when you leave, <a href="#away">try the cellular test with Tailscale</a>. You can leave router port forwarding off.</p>
 
     <h3>Is it safe to control a Mac from an iPhone?</h3>
-    <p>Limit Screen Sharing to the accounts you trust. Protect your iPhone with a passcode and keep router ports closed. When pairing Traversal, use the PIN displayed on your own Mac and keep it private. Traversal uses Curve25519, HKDF and AES-GCM through Apple CryptoKit. See <a href="/end-to-end-encrypted-remote-desktop/">how Traversal encrypts a session end to end</a>.</p>
+    <p>Limit Screen Sharing to the accounts you trust. Protect your iPhone with a passcode and keep router ports closed. When pairing Traversal, use the QR code or PIN displayed on your own Mac and keep it private. Traversal uses Curve25519, HKDF and AES-GCM through Apple CryptoKit. See <a href="/end-to-end-encrypted-remote-desktop/">how Traversal encrypts a session end to end</a>.</p>
 
     <h3>Does this also work on an iPad?</h3>
     <p>Yes. The same Traversal app runs on iPhone, iPhone Duo and iPad. An iPad gives you more room to work with a hardware keyboard, mouse or trackpad. See the <a href="/control-mac-from-ipad/">iPad guide</a>.</p>

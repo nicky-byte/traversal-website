@@ -129,7 +129,7 @@
   <h2 id="case-1-works-at-home-fails-away-from-home-cellular-or">Case 1: Works at home, fails away from home (cellular or another Wi-Fi)</h2>
   <ol>
     <li><strong>Check whether your Mac fell asleep.</strong> You may need someone there to wake it. Before your next trip, turn on <strong>Keep Mac awake for remote access</strong> in Traversal Host. See <a href="/problems/mac-going-to-sleep/">Mac sleep settings</a>.</li>
-    <li><strong>Try the saved Mac on cellular.</strong> Turn off Wi-Fi on the phone and tap the Mac on Home. If it opens on cellular but fails on hotel Wi-Fi, check the hotel network. With Tailscale on both devices, you can also choose <strong>Connect by Address</strong> and enter the Mac’s Tailscale address.</li>
+    <li><strong>Try the saved Mac on cellular.</strong> Turn off Wi-Fi on the phone and tap the Mac on Home. If it opens on cellular but fails on hotel Wi-Fi, check the hotel network. With Tailscale on both devices, Traversal tries the Mac’s saved addresses automatically, including its Tailscale address.</li>
     <li><strong>If you use Tailscale, check both devices.</strong> On your iPhone, make sure Tailscale is connected and lists your Mac as online in the same private network. If the Mac was last seen hours ago, it may be asleep, offline or signed out. If you added Tailscale after pairing, open the Mac from your home network once so the phone can save its Tailscale address. Then try cellular again.</li>
     <li><strong>Check hotel or corporate Wi-Fi captive portals:</strong> Public Wi-Fi networks often intercept traffic until you complete a browser login page, or block UDP VPN tunnels. Switch your iPhone to 5G/LTE to test immediately. See <a href="/remote-desktop-from-a-hotel/">hotel Wi-Fi workarounds</a>.</li>
   </ol>
@@ -139,7 +139,7 @@
     <li><strong>iOS Local Network permission is off:</strong> On your iPhone or iPad, open <strong>Settings &gt; Privacy &amp; Security &gt; Local Network</strong> and verify <strong>Traversal</strong> (or your client app) is toggled ON. Without this switch, iOS silently drops every Bonjour and LAN discovery packet.</li>
     <li><strong>Guest Wi-Fi or AP isolation:</strong> If your iPhone is on your router's "Guest" SSID while your Mac is on the main network (or wired to Ethernet), router client isolation blocks devices from talking directly.</li>
     <li><strong>Commercial VPN active on one device:</strong> If a privacy VPN is running on your iPhone or Mac without "Allow local network discovery", local Wi-Fi packets get routed into the VPN tunnel instead of your router.</li>
-    <li><strong>Check Traversal Host.</strong> Open it from Applications. If this is your first pairing and you don’t see the Mac on the phone, check Local Network access and make sure both devices are on the same home network. Choose the Mac from the nearby list and enter its six-digit PIN.</li>
+    <li><strong>Check Traversal Host.</strong> Open it from Applications. If this is your first pairing and you don’t see the Mac on the phone, check Local Network access and make sure both devices are on the same home network. Then scan the QR code in Traversal Host, or choose the Mac from the nearby list and enter its six-digit PIN.</li>
     <li><strong>macOS Firewall blocking incoming connections:</strong> Open <strong>System Settings &gt; Network &gt; Firewall</strong>. If Firewall is on, click Options and confirm <em>Block all incoming connections</em> is OFF and Traversal Host is set to <em>Allow incoming connections</em>.</li>
   </ol>
 
