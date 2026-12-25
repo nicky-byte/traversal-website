@@ -142,6 +142,11 @@ def check_schema(path, doc, lastmod, unlisted=False):
             tags = doc.select(f'meta[{attr}="{key}"]')
             check([tag.get("content") for tag in tags] == [value], path, f"wrong {key}")
     for node in nodes:
+        if node["@type"] in ("WebPage", "FAQPage") and node.get("dateModified"):
+            updated = doc.select_one("main .meta-line time[datetime]")
+            modified = node["dateModified"]
+            check((not updated or updated["datetime"] == modified) and (unlisted or modified == lastmod),
+                  path, "check page, visible update and sitemap dates")
         if node["@type"] == "FAQPage":
             visible = " ".join(doc.main.get_text().split())
             for entry in node.get("mainEntity", []):
