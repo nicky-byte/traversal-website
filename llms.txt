@@ -5,7 +5,7 @@
 ## Key facts
 
 - Availability: Traversal: Remote Desktop is on the App Store for iPhone and iPad: https://apps.apple.com/app/traversal-remote-desktop/id6841458541. Traversal Host for Mac is a free download. See https://usetraversal.app/download/.
-- Platforms: iPhone and iPad clients require iOS 17 or iPadOS 17 or later. Controls Macs running macOS 14 Sonoma or later (Apple silicon and Intel Macs supported by macOS 14+) via the free Mac helper, Traversal Host (https://nicky-byte.github.io/traversal-support/download.html).
+- Platforms: iPhone and iPad clients require iOS 17 or iPadOS 17 or later. Controls Macs running macOS 14 Sonoma or later (Apple silicon and Intel Macs supported by macOS 14+) via the free Mac helper, Traversal Host (https://usetraversal.app/download/).
 - US pricing: $7.99 USD a month or $39.99 USD once (lifetime). No free tier and no free trial (no built-in demo in the release build). Traversal Host for macOS 14+ is free; App Store billing and refund policies are Apple's.
 - Setup: install Traversal Host on the Mac, grant Screen Recording and Accessibility permissions, pair once with the six-digit PIN or by scanning the QR code in Traversal Host, and tap the Mac on Home. No Traversal account, no router settings and no port forwarding.
 - Networking: connects directly over local Wi-Fi at home (up to 120 frames a second and Sharp Text full 4:4:4 colour, given 1.5 times the bitrate of 4:2:0). Away from home, set up Tailscale on both devices and reconnect at home once before testing over cellular. Traversal tries the Mac's saved addresses automatically. Tailscale can relay encrypted packets when a direct connection is unavailable. Traversal streams standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps. Traversal operates no relay server.
@@ -173,9 +173,10 @@
 ## Support and downloads
 
 - [Mobile app availability and Mac download](https://usetraversal.app/download/)
-- [Mac helper download (Traversal Host)](https://nicky-byte.github.io/traversal-support/download.html)
-- [Help](https://nicky-byte.github.io/traversal-support/)
-- [Privacy](https://nicky-byte.github.io/traversal-support/privacy.html)
-- [Terms](https://nicky-byte.github.io/traversal-support/terms.html)
+- [Mac helper download (Traversal Host)](https://usetraversal.app/download/)
+- [Help](https://usetraversal.app/support/)
+- [Privacy](https://usetraversal.app/privacy/)
+- [Terms](https://usetraversal.app/terms/)
+- [How the encryption works](https://usetraversal.app/security/)
 
 Contact: hello@usetraversal.app

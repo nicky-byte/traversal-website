@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Traversal security: how the encryption works</title>
+<meta name="author" content="Calotă Cristiana">
+<meta name="description" content="The Traversal protocol in detail: keys, pairing, the handshake, stream encryption, ports and what the encryption does not cover.">
+<link rel="canonical" href="https://usetraversal.app/security/">
+<meta name="theme-color" content="#0A84FF">
+<meta name="color-scheme" content="only light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="Traversal security: how the encryption works">
+<meta property="og:description" content="The Traversal protocol in detail: keys, pairing, the handshake, stream encryption, ports and what the encryption does not cover.">
+<meta property="og:url" content="https://usetraversal.app/security/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Traversal",
+          "item": "https://usetraversal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Security",
+          "item": "https://usetraversal.app/security/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "How the encryption works",
+      "url": "https://usetraversal.app/security/",
+      "description": "The Traversal protocol in detail: keys, pairing, the handshake, stream encryption, ports and what the encryption does not cover.",
+      "dateModified": "2026-12-25"
+    }
+  ]
+}
+</script>
+</head>
+<body class="article-page reader">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top-nav" id="header">
+  <div class="top-nav-pill">
+    <a class="brand" href="/">
+      <img class="brand-mark" src="/assets/icon.png" width="28" height="28" alt="">
+      <span class="brand-name">Traversal</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/compare/">Compare</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+
+    <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Get the app</a>
+  </div>
+</header>
+
+<main id="main">
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">Security</span></nav>
+    <h1>How the encryption works</h1>
+    <p class="lede">The protocol between your iPhone or iPad and your Mac, for people who want the details.</p>
+    <p class="meta-line"><span>Updated <time datetime="2026-12-25">25 Dec 2026</time></span></p>
+  </header>
+
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#finding-your-mac">Finding your Mac</a>
+        <a href="#keys">Keys</a>
+        <a href="#pairing-and-connecting">Pairing and connecting</a>
+        <a href="#the-stream">The stream</a>
+        <a href="#what-this-does-not-cover">What this does not cover</a>
+      </details>
+    </nav>
+
+    <article class="prose">
+<div class="box">
+    <p>Traversal and Traversal Host connect your own devices directly. Everything they send each other (the picture, sound, pointer, keys and clipboard) is encrypted with keys that only those two devices have. There is no account and no server of ours in between.</p>
+  </div>
+
+  <h2 id="finding-your-mac">Finding your Mac</h2>
+  <p>On your local network, Traversal finds Macs running Traversal Host with Bonjour, using the service type <code>_lightpath._tcp</code>. The Bonjour record carries the Mac's name, a short fingerprint of its public key, the protocol version and a short token made by hashing the Mac's hardware ID (never the ID itself). None of these are secret keys. You can also connect by address, for example over Tailscale.</p>
+
+  <h2 id="keys">Keys</h2>
+  <ul>
+    <li>Each iPhone or iPad makes its own Curve25519 key pair once and keeps it in the iOS Keychain.</li>
+    <li>Each Mac makes its own Curve25519 key pair once and keeps it in Traversal Host's settings folder, readable only by your Mac user account.</li>
+    <li>All cryptography uses Apple's CryptoKit framework, which is part of iOS and macOS. Traversal does not include its own implementation of any algorithm.</li>
+  </ul>
+
+  <h2 id="pairing-and-connecting">Pairing and connecting</h2>
+  <p>Every connection starts with a handshake over TCP:</p>
+  <ol>
+    <li>The device sends a fresh one-time Curve25519 key, a random value, its long-term public key and its name.</li>
+    <li>The Mac answers with the same from its side, and says whether it needs a PIN.</li>
+    <li>Both sides combine four Curve25519 key agreements (one-time with one-time, one-time with long-term, long-term with one-time, and long-term with long-term). The first time a device pairs, the 6-digit PIN shown on the Mac is mixed in too.</li>
+    <li>From that, HKDF with SHA-256 makes four separate 256-bit keys, one for each direction of the control channel and of the media stream. A SHA-256 hash of the whole handshake is used as the salt, so any change to the handshake gives different keys.</li>
+    <li>Each side then proves it has the same keys by sending an encrypted confirmation. A wrong PIN fails here.</li>
+  </ol>
+  <p>After pairing, the Mac remembers the device's public key and the device remembers the Mac's. Later connections skip the PIN. If a Mac ever presents a different key, the device refuses to connect and asks you to forget the Mac and pair again, so another computer can't pretend to be yours.</p>
+  <p>A new device can only pair from the same local network as the Mac or from a Tailscale address. From anywhere else, only devices that are already paired can connect.</p>
+  <p>Only one PIN guess is checked per connection attempt. After too many wrong guesses the Mac refuses attempts for a while and makes a new PIN.</p>
+
+  <h2 id="the-stream">The stream</h2>
+  <ul>
+    <li>Control messages (input, clipboard, settings) travel over TCP. Video and sound travel over UDP.</li>
+    <li>Every message is encrypted and authenticated with AES-GCM using a 256-bit key and a counter as the nonce. A message that has been changed, or replayed on the control channel, is rejected.</li>
+    <li>Default ports are 47800 (TCP) and 47801 (UDP).</li>
+  </ul>
+
+  <h2 id="what-this-does-not-cover">What this does not cover</h2>
+  <ul>
+    <li>Anyone who can unlock your iPhone, iPad or Mac can use Traversal on it.</li>
+    <li>Traversal shows whatever is on your Mac's screen. Lock your Mac or disconnect when you don't want it shown.</li>
+    <li>Tailscale, which you use to reach your Mac from away, has its own security, run by Tailscale Inc.</li>
+  </ul>
+
+  <p>Found a security problem? Please email <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a> with "Security" in the subject.</p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <a class="brand footer-brand" href="/">
+        <img class="brand-mark" src="/assets/icon.png" width="48" height="48" alt="">
+        <span class="brand-name">Traversal</span>
+      </a>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <ul class="footer-col">
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/compare/">Compare</a></li>
+          <li><a href="/control-mac-from-iphone/">iPhone guide</a></li>
+          <li><a href="/control-mac-from-ipad/">iPad guide</a></li>
+          <li><a href="/pricing/">Pricing</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+        <ul class="footer-col">
+          <li><a href="/download/#mac">Mac helper</a></li>
+          <li><a href="/support/">Help</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><a href="/author/calota-cristiana/">Author and sources</a></li>
+          <li><a href="mailto:hello@usetraversal.app">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <p class="footer-legal">We also make <a href="https://usenodal.app/">Nodal</a>, a private offline chat app for iPhone.</p>
+    <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8bbb3a7e9b384401bcad1551a6c66670"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

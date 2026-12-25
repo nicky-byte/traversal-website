@@ -177,9 +177,9 @@
   <h2 id="how-traversal-remote-desktop-encrypts-sessions">How Traversal: Remote Desktop encrypts sessions</h2>
   <ul>
     <li><strong>Pairing.</strong> Enter the six-digit PIN shown in Traversal Host only on a device you trust. Once paired, each device remembers the other’s public key. If your Mac’s key changes, verify the Mac before you forget and pair it again. You can remove a lost device from the Host window on the Mac.</li>
-    <li><strong>Encryption.</strong> The devices exchange keys with Curve25519 and derive separate keys for control and media in each direction using HKDF-SHA256. Apple CryptoKit provides AES-GCM to encrypt and authenticate the messages. See the <a href="https://nicky-byte.github.io/traversal-support/security.html">Traversal protocol description</a>.</li>
+    <li><strong>Encryption.</strong> The devices exchange keys with Curve25519 and derive separate keys for control and media in each direction using HKDF-SHA256. Apple CryptoKit provides AES-GCM to encrypt and authenticate the messages. See the <a href="/security/">Traversal protocol description</a>.</li>
     <li><strong>Away from home.</strong> Sign in to Tailscale on both devices. A direct route is preferred, but <a href="https://tailscale.com/docs/reference/connection-types">a Tailscale relay can forward the encrypted traffic</a>. WireGuard encrypts that connection in addition to Traversal’s own session encryption.</li>
-    <li><strong>Local records.</strong> The iPhone or iPad can cache a preview of the last screen. The Mac keeps a local diagnostic log with device names, network addresses and technical events. See the <a href="https://nicky-byte.github.io/traversal-support/privacy.html">privacy policy</a> before sharing a log with support.</li>
+    <li><strong>Local records.</strong> The iPhone or iPad can cache a preview of the last screen. The Mac keeps a local diagnostic log with device names, network addresses and technical events. See the <a href="/privacy/">privacy policy</a> before sharing a log with support.</li>
     <li><strong>Note on post-quantum key exchange:</strong> On 2026-12-04, Jump Desktop 10.17.21 shipped hybrid post-quantum key exchange (X25519 + ML-KEM-768) for Fluid connections across Mac, Windows, iPhone and iPad per its changelog (<a href="https://docs.jumpdesktop.com/whats-new/changelog/jump-desktop/">Jump Desktop · Changelog</a>). Traversal currently uses classical Curve25519, HKDF and AES-GCM. Classical Curve25519 is standard today, not broken, but we state plainly where we stand rather than pretending we ship post-quantum exchange.</li>
   </ul>
 
@@ -250,9 +250,9 @@
         </ul>
         <ul class="footer-col">
           <li><a href="/download/#mac">Mac helper</a></li>
-          <li><a href="https://nicky-byte.github.io/traversal-support/">Help</a></li>
-          <li><a href="https://nicky-byte.github.io/traversal-support/privacy.html">Privacy</a></li>
-          <li><a href="https://nicky-byte.github.io/traversal-support/terms.html">Terms</a></li>
+          <li><a href="/support/">Help</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
           <li><a href="/author/calota-cristiana/">Author and sources</a></li>
           <li><a href="mailto:hello@usetraversal.app">Contact</a></li>
         </ul>
