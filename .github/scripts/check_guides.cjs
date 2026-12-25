@@ -37,6 +37,8 @@ async function library(browser) {
   for (const [text, path] of [
     ['chrome remote desktop iphone', '/chrome-remote-desktop-on-iphone/'],
     ['chrome remote desktop for ios', '/chrome-remote-desktop-on-iphone/'],
+    ['traversal', '/getting-started/'],
+    ['traversal pricing', '/pricing/'],
     ['rdpeek', '/rdpeek-on-mac/'],
     ['screens 5 pricing', '/screens-5-alternative/'],
     ['claude code', '/guides/claude-code-on-iphone/'],
@@ -94,9 +96,15 @@ async function reader(browser) {
   await page.waitForSelector('.chapter-nav details[open]');
   await details.locator('a[href="#first-click"]').click();
   await page.waitForSelector('a[href="#first-click"][aria-current="location"]');
-  await page.click('.nav-download');
-  await page.waitForURL('**/download/#notify');
-  assert(await page.locator('#notify').isVisible());
+  const app = 'https://apps.apple.com/app/traversal-remote-desktop/id6841458541';
+  assert.equal(await page.locator('.nav-download').getAttribute('href'), app);
+  await page.goto('/download/');
+  assert.equal(await page.locator('#ios .btn').getAttribute('href'), app);
+  await page.locator('#ios a[href="/pricing/"]').click();
+  await page.waitForURL('**/pricing/');
+  await page.locator('.chapter-nav a[href="#yearly"]').click();
+  await page.waitForURL('**/pricing/#yearly');
+  assert(await page.locator('#yearly').isVisible());
   await page.goto('/compare/');
   const button = page.locator('.app-picker button');
   await button.click();
@@ -168,7 +176,7 @@ async function lessons(browser) {
     await screensCost(browser);
     await lessons(browser);
     assert.deepEqual(errors, []);
-    console.log('OK: guide search, pricing calculator, jump links, no-JS fallback, screenshot zoom, waitlist link, comparison and both videos');
+    console.log('OK: guide search, pricing calculator, jump links, no-JS fallback, screenshot zoom, App Store links and plan details, comparison and both videos');
   } finally {
     await browser.close();
   }
