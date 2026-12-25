@@ -8,6 +8,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from datetime import datetime
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from urllib.parse import parse_qsl, unquote, urljoin, urlsplit
@@ -63,6 +64,15 @@ def is_author(person):
             and person.get("name") == AUTHOR and person.get("url") == SITE + PROFILE)
 
 
+def is_profile_timestamp(value):
+    if not isinstance(value, str) or "T" not in value:
+        return False
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).tzinfo is not None
+    except ValueError:
+        return False
+
+
 def check_breadcrumbs(path, doc, nodes):
     if path == "/":
         return
@@ -101,8 +111,12 @@ def check_schema(path, doc, lastmod, unlisted=False):
     check(nodes, path, "missing structured data")
     check_breadcrumbs(path, doc, nodes)
     if path == PROFILE:
-        check(any(n["@type"] == "ProfilePage" and is_author(n.get("mainEntity")) for n in nodes),
-              path, "missing author profile schema")
+        profiles = [n for n in nodes if n["@type"] == "ProfilePage"]
+        check(len(profiles) == 1 and is_author(profiles[0].get("mainEntity")),
+              path, "expected one author profile")
+        for profile in profiles:
+            check(is_profile_timestamp(profile.get("dateCreated")), path,
+                  "profile dateCreated needs an ISO 8601 timestamp with a time zone")
     articles = [n for n in nodes if n["@type"] in ("Article", "BlogPosting")]
     if doc.select_one('meta[property="og:type"][content="article"]') or articles:
         check(len(articles) == 1, path, "expected one Article or BlogPosting")
