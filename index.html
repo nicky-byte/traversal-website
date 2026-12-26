@@ -296,8 +296,10 @@ html.motion #film-track,html:not(.motion) #film-track.scrub{height:205vh;height:
 @media (min-width:1100px) {
   #biometric-unlock {grid-template-columns:calc((100% - 2 * clamp(14px,1.5vw,20px) - 8px)/3) minmax(0,1fr)}
 }
-.directory .footer-badge{display:inline-block;margin:0 0 20px -12px}
-.directory .footer-badge img{display:block;filter:brightness(.5)}
+.directory .footer-badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:0 0 20px -12px}
+.directory .footer-badge{display:block}
+.directory .footer-badge img{display:block}
+.directory .footer-badge img[src*="trymacapps"]{filter:brightness(.5)}
 /* Places that list or wrote about Traversal, at the foot of the hero. */
 #film-track .film-seen{position:absolute;z-index:4;inset-inline:0;bottom:calc(env(safe-area-inset-bottom,0px) + clamp(18px,3.4vh,34px));display:flex;align-items:center;justify-content:center;gap:clamp(22px,3vw,44px);padding-inline:20px;color:var(--ink);pointer-events:none}
 #film-track .film-seen p{margin:0;font-size:.875rem;font-weight:500;line-height:1;white-space:nowrap}
@@ -616,9 +618,14 @@ html.motion #film-track,html:not(.motion) #film-track.scrub{height:205vh;height:
         <a href="#film" aria-label="Traversal, back to top"><img src="/assets/icon.png" alt="" width="44" height="44" loading="lazy">Traversal</a>
         <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
       </div>
-      <a class="footer-badge" href="https://www.trymacapps.com" target="_blank" rel="noopener">
-        <img src="https://www.trymacapps.com/badge-dark.png" alt="Featured on TryMacApps" width="200" height="67" loading="lazy" decoding="async">
-      </a>
+      <div class="footer-badges">
+        <a class="footer-badge" href="https://www.trymacapps.com" target="_blank" rel="noopener">
+          <img src="https://www.trymacapps.com/badge-dark.png" alt="Featured on TryMacApps" width="200" height="67" loading="lazy" decoding="async">
+        </a>
+        <a class="footer-badge" href="https://macbase.app/apps/traversal?ref=badge" target="_blank" rel="noopener">
+          <img src="https://macbase.app/badge/featured-on-macbase.svg" alt="Traversal is featured on MacBase" width="225" height="72" loading="lazy" decoding="async">
+        </a>
+      </div>
       <nav class="directory-links" aria-label="Footer">
         <div class="dest"><h2>Traversal</h2><div>
           <a href="https://usetraversal.app/features/">Features</a>
