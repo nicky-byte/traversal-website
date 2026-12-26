@@ -296,6 +296,30 @@ html.motion #film-track,html:not(.motion) #film-track.scrub{height:205vh;height:
 @media (min-width:1100px) {
   #biometric-unlock {grid-template-columns:calc((100% - 2 * clamp(14px,1.5vw,20px) - 8px)/3) minmax(0,1fr)}
 }
+.directory .footer-badge{display:inline-block;margin:0 0 20px -12px}
+.directory .footer-badge img{display:block;filter:brightness(.5)}
+/* Places that list or wrote about Traversal, at the foot of the hero. */
+#film-track .film-seen{position:absolute;z-index:4;inset-inline:0;bottom:calc(env(safe-area-inset-bottom,0px) + clamp(18px,3.4vh,34px));display:flex;align-items:center;justify-content:center;gap:clamp(22px,3vw,44px);padding-inline:20px;color:var(--ink);pointer-events:none}
+#film-track .film-seen p{margin:0;font-size:.875rem;font-weight:500;line-height:1;white-space:nowrap}
+#film-track .film-seen ul{display:flex;align-items:center;gap:clamp(24px,3.2vw,48px);margin:0;padding:0;list-style:none}
+#film-track .film-seen li{margin:0;padding:0;display:flex}
+#film-track .film-seen a{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;white-space:nowrap;line-height:1;opacity:.82;pointer-events:auto;transition:opacity .15s}
+#film-track .film-seen a:hover,#film-track .film-seen a:focus-visible{opacity:1}
+#film-track .film-seen svg{display:block;width:auto;height:24px}
+#film-track .film-seen .seen-ihelp svg{height:27px;transform:translateY(3px)}
+#film-track .film-seen .seen-duoworthy{font-size:1.32rem;font-weight:700;font-stretch:118%;letter-spacing:-.02em}
+#film-track .film-seen .seen-wozy{font-size:1.4rem;font-weight:800;letter-spacing:-.03em}
+@media(max-width:640px){
+ #film-track .film-seen{flex-direction:column;gap:2px}
+ #film-track .film-seen p{font-size:.8125rem}
+ #film-track .film-seen ul{width:100%;max-width:360px;justify-content:space-between;gap:12px}
+ #film-track .film-seen svg{height:20px}
+ #film-track .film-seen .seen-ihelp svg{height:23px}
+ #film-track .film-seen .seen-duoworthy{font-size:1.08rem}
+ #film-track .film-seen .seen-wozy{font-size:1.16rem}
+}
+@media(max-height:700px){#film-track .film-seen{bottom:calc(env(safe-area-inset-bottom,0px) + 4px)}}
+@media(max-height:560px){#film-track .film-seen{display:none}}
 </style><link rel="stylesheet" href="/assets/guide/reading.css"></head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -332,6 +356,15 @@ html.motion #film-track,html:not(.motion) #film-track.scrub{height:205vh;height:
               <a class="app-availability" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541">Download on the App Store</a>
               <a class="mac-helper-btn" href="https://usetraversal.app/downloads/Traversal-Host-1.1.2.dmg" download><svg class="mac-helper-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Get the Mac helper</a>
             </div>
+          </div>
+          <div class="film-seen" id="film-seen">
+            <p>As seen on</p>
+            <ul>
+              <li><a class="seen-inkl" href="https://www.inkl.com/news/traversal-wants-to-put-your-whole-mac-on-your-iphone" target="_blank" rel="noopener" aria-label="Traversal on inkl"><svg viewBox="0 0 1000 458" aria-hidden="true" fill="currentColor"><ellipse cx="66.11" cy="63.78" rx="65.11" ry="61.68"/><path d="M13.37 146.21h105.67V457H13.37zM893.33 17.38H999V457H893.33zM757.81 457H876.5L747.41 269.42 871.5 146.21H746.69L634.82 258.28V17.38H529.15V457h105.67v-84.1l41-41.14z"/><path d="M169.37,457V146.21h106.58c.84,23.82-12.12,46.97-12.12,46.97l13.04,5.58c16.8-34.18,56.86-59.49,100.05-59.49,51.71,0,103.87,27.1,103.87,107.09v210.65h-105.67v-179.02c0-21.54-4.15-36.46-12.43-44.75-8.29-8.29-18.86-12.43-31.7-12.43-9.95,0-19.27,2.39-27.97,7.15-8.7,4.77-15.54,12.34-20.51,22.69-4.97,10.36-7.46,24.24-7.46,41.65v164.72h-105.67Z"/></svg></a></li>
+              <li><a class="seen-duoworthy" href="https://duoworthy.com/apps/traversal" target="_blank" rel="noopener" aria-label="Traversal on Duoworthy">Duoworthy</a></li>
+              <li><a class="seen-ihelp" href="https://ihelpuk.co.uk/iphone-duo-apps" target="_blank" rel="noopener" aria-label="Traversal on iHelp UK"><svg viewBox="0 0 922 370" aria-hidden="true" fill="currentColor"><path d="M30.469 58.984C13.28 58.984 0 45.898 0 29.492 0 12.891 13.281 0 30.469 0c17.187 0 30.468 12.89 30.468 29.492 0 16.406-13.28 29.492-30.468 29.492Zm0 239.454c-17.774 0-28.516-11.133-28.516-29.688V110.547c0-18.555 10.742-29.883 28.516-29.883 17.578 0 28.515 11.328 28.515 29.883V268.75c0 18.555-10.937 29.688-28.515 29.688Zm100.976-.391c-18.554 0-29.492-11.328-29.492-30.664V39.453c0-19.531 10.938-30.86 29.492-30.86 18.555 0 29.493 11.329 29.493 30.86v87.5h126.953v-87.5c0-19.531 10.937-30.86 29.492-30.86s29.492 11.329 29.492 30.86v227.93c0 19.336-10.937 30.664-29.492 30.664s-29.492-11.328-29.492-30.664v-91.797H160.938v91.797c0 19.336-10.938 30.664-29.493 30.664Zm353.711.781c-65.429 0-103.906-40.43-103.906-108.203 0-67.383 39.258-110.156 101.172-110.156 59.375 0 99.219 40.625 99.219 97.461 0 15.82-8.985 24.804-24.805 24.804H437.305v2.539c0 31.055 18.75 51.368 47.656 51.368 20.898 0 34.57-7.032 50-25.196 6.055-6.25 11.133-8.398 18.555-8.398 12.304 0 22.265 7.812 22.265 20.898 0 4.493-1.367 9.18-3.906 13.867-13.867 25.782-46.289 41.016-86.719 41.016Zm-47.265-131.055h88.867c-1.172-27.343-18.75-45.117-43.75-45.117s-43.164 18.36-45.117 45.117Zm203.125 130.665c-16.602 0-28.516-10.157-28.516-29.688V38.086c0-19.531 11.914-29.883 28.516-29.883 16.796 0 28.515 10.352 28.515 29.883V268.75c0 19.531-11.719 29.688-28.515 29.688Zm95.507 70.507c-16.601 0-28.515-10.156-28.515-29.687V109.961c0-19.14 11.719-29.297 28.125-29.297s28.125 10.156 28.125 29.492v11.328h1.172c11.328-24.609 34.57-39.843 64.843-39.843 53.125 0 85.743 40.429 85.743 108.007 0 67.383-32.422 108.008-84.766 108.008-30.469 0-53.906-14.844-65.039-38.476h-1.172v80.078c0 19.531-11.719 29.687-28.516 29.687Zm74.61-117.187c28.515 0 46.484-24.024 46.484-62.11 0-37.89-17.969-62.304-46.484-62.304-27.93 0-46.289 24.804-46.289 62.304 0 37.891 18.359 62.11 46.289 62.11Z"/></svg></a></li>
+              <li><a class="seen-wozy" href="https://www.wozy.co/apps/traversal/" target="_blank" rel="noopener" aria-label="Traversal on wOzy">wOzy</a></li>
+            </ul>
           </div>
           <div class="film-media" role="img" aria-label="Traversal on an open iPhone Duo beside a MacBook, Mac mini and white keyboard. An Excel workbook is open on the Mac desktop. Traversal’s Dock and window controls appear on the right.">
             <picture class="film-poster"><source media="(max-aspect-ratio:1/1)" srcset="/motion/duo/port/poster.webp?v=duo43-closer1"><img src="/motion/duo/wide/poster.webp?v=duo43-closer1" alt="" fetchpriority="high"></picture>
@@ -583,6 +616,9 @@ html.motion #film-track,html:not(.motion) #film-track.scrub{height:205vh;height:
         <a href="#film" aria-label="Traversal, back to top"><img src="/assets/icon.png" alt="" width="44" height="44" loading="lazy">Traversal</a>
         <a href="mailto:hello@usetraversal.app">hello@usetraversal.app</a>
       </div>
+      <a class="footer-badge" href="https://www.trymacapps.com" target="_blank" rel="noopener">
+        <img src="https://www.trymacapps.com/badge-dark.png" alt="Featured on TryMacApps" width="200" height="67" loading="lazy" decoding="async">
+      </a>
       <nav class="directory-links" aria-label="Footer">
         <div class="dest"><h2>Traversal</h2><div>
           <a href="https://usetraversal.app/features/">Features</a>
@@ -623,7 +659,7 @@ html.motion #film-track,html:not(.motion) #film-track.scrub{height:205vh;height:
   </footer>
 
 
-  <script src="/assets/v5d/main.js?v=duo43-closer1-loopcards1" defer onerror="document.documentElement.classList.remove('motion')"></script>
+  <script src="/assets/v5d/main.js?v=duo43-closer1-seen1" defer onerror="document.documentElement.classList.remove('motion')"></script>
 <script src="/assets/film/show.js?v=18" defer></script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8bbb3a7e9b384401bcad1551a6c66670"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

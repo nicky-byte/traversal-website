@@ -144,7 +144,7 @@
   }
 
 function initFilm(){
- const track=document.getElementById('film-track'),stage=track.querySelector('.film-stage'),media=stage.querySelector('.film-media'),copy=document.getElementById('film-copy-block'),canvas=document.getElementById('film-canvas'),ctx=canvas.getContext('2d',{alpha:false}),poster=stage.querySelector('.film-poster img');
+ const track=document.getElementById('film-track'),stage=track.querySelector('.film-stage'),media=stage.querySelector('.film-media'),copy=document.getElementById('film-copy-block'),seenRow=document.getElementById('film-seen'),canvas=document.getElementById('film-canvas'),ctx=canvas.getContext('2d',{alpha:false}),poster=stage.querySelector('.film-poster img');
  const sheet=document.getElementById('controls');
  const count=71,last=43,groups=Math.ceil(count/10);
  const smooth=x=>{x=clamp01(x);return x*x*(3-2*x)};
@@ -212,6 +212,7 @@ function initFilm(){
  function style(p){
    const fade=smooth((p*last-5)/17);
    copy.style.opacity=String(1-fade);copy.style.visibility=fade>.99?'hidden':'';
+     if(seenRow){seenRow.style.opacity=copy.style.opacity;seenRow.style.visibility=copy.style.visibility}
    copy.style.transform='translate3d(0,'+(-22*fade)+'px,0)';
    const push=smooth((p*last-8)/33);
    const portrait=cut==='port'||cut==='slim'||cut==='pad';
@@ -241,7 +242,7 @@ function initFilm(){
  }
  function layout(){
    still=!!(reduceMotion.matches||navigator.connection?.saveData);root.classList.toggle('motion',!staticView());track.classList.toggle('scrub',!still);track.classList.toggle('still',still);
-   if(still){clear();cut='';copy.style.cssText='';media.style.cssText=''}
+   if(still){clear();cut='';copy.style.cssText='';if(seenRow)seenRow.style.cssText='';media.style.cssText=''}
    const bounds=track.getBoundingClientRect();
    const entrance=sheet.getBoundingClientRect().top-bounds.top;
    viewHeight=stage.getBoundingClientRect().height;
