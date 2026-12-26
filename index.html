@@ -281,14 +281,8 @@ html.motion #film-track,html:not(.motion) #film-track.scrub{height:205vh;height:
 .loop-wide video {object-fit:cover}
 #biometric-title span {display:block}
 #native-touch {background:var(--ink-surface);color:var(--paper)}
-#native-touch .loop-media {background:inherit;box-shadow:none}
-/* Blend the film into the card without fading the browser's own playback controls. */
-#native-touch video:not([controls]) {mask-image:radial-gradient(closest-side,#000 83%,transparent)}
 #native-touch .loop-toggle:focus-visible {outline-color:var(--paper)}
 #native-touch .touch-setup {display:block;margin-top:.85em;font-size:.9em;color:#d9dce4;text-wrap:balance}
-@media (max-width:699px) {
-  #native-touch .loop-media {aspect-ratio:5/3}
-}
 @media (min-width:700px) {
   .loop-wide {
     --media-width:42%;
@@ -303,8 +297,7 @@ html.motion #film-track,html:not(.motion) #film-track.scrub{height:205vh;height:
     max-width:42ch;padding:0;margin-top:clamp(14px,1.5vw,22px);
     font-size:clamp(1rem,1.49vw,1.29rem);letter-spacing:-.01em
   }
-  #native-touch .loop-media {order:1}
-  #native-touch video {object-fit:contain}
+  #native-touch .loop-media {order:1;box-shadow:-2px 0 0 var(--ink)}
 }
 @media (min-width:1100px) {
   .loop-wide {--media-width:calc((100% - 2 * clamp(14px,1.5vw,20px) - 8px)/3)}
@@ -507,8 +500,8 @@ html.motion #film-track,html:not(.motion) #film-track.scrub{height:205vh;height:
           </article>
           <article class="loop-card loop-wide" id="native-touch" aria-labelledby="native-touch-title">
             <div class="loop-media">
-              <video id="native-touch-video" muted playsinline loop controls preload="none" width="840" height="840" poster="/assets/v5d/loops/native-touch.webp?v=2" aria-label="Animation of a tap enlarging the red, yellow and green Mac window buttons" aria-describedby="native-touch-description">
-                <source src="/assets/v5d/loops/native-touch.mp4?v=2" type="video/mp4">
+              <video id="native-touch-video" muted playsinline loop controls preload="none" width="840" height="840" poster="/assets/v5d/loops/native-touch.webp?v=3" aria-label="Animation of a tap enlarging the red, yellow and green buttons on a Mac window" aria-describedby="native-touch-description">
+                <source src="/assets/v5d/loops/native-touch.mp4?v=3" type="video/mp4">
               </video>
             </div>
             <div class="loop-copy">
