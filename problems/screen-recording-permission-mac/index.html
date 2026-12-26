@@ -141,13 +141,22 @@
 
   <h2 id="accessibility">Allow clicks and typing with Accessibility</h2>
   <p>Seeing the Mac and controlling it are two separate permissions. If the picture is fine but nothing reacts, check Accessibility first.</p>
+  <h3 id="macos-27-3">On macOS 27.3 or later</h3>
+  <p>Apple renamed this page to <strong>System &amp; App Protection Override</strong>, and new apps no longer appear in the list by themselves. You add them with the + button. The separate page called Accessibility is only for assistive apps such as screen readers, so Traversal Host won’t be there.</p>
   <ol>
-    <li>On the Mac, open System Settings, Privacy &amp; Security, Accessibility.</li>
+    <li>In Traversal Host, click <strong>Allow</strong> next to Accessibility. System Settings opens on the right page.</li>
+    <li>Click <strong>+</strong> under the list. Pick Traversal Host under <strong>Recently Requested</strong>. If it isn’t there, click <strong>Choose App…</strong> and select it in Applications.</li>
+    <li>Choose <strong>Override System Protections</strong> and confirm. With <strong>Choose Apps</strong>, Traversal can only control the apps you pick.</li>
+    <li>Quit Traversal Host, open it again, then reconnect from your iPhone or iPad.</li>
+  </ol>
+  <h3>On earlier versions of macOS</h3>
+  <ol>
+    <li>On the Mac, open System Settings, Privacy &amp; Security, Accessibility. On macOS 27.0 to 27.2 the page is called Device Control and Data Access.</li>
     <li>Turn on the trusted helper named in the setup prompt. For Traversal, choose <strong>Traversal Host</strong>. If Traversal Host is missing, click the add button (+) and select it in Applications.</li>
     <li>If macOS asks you to quit the app, open it again from Applications.</li>
     <li>Reconnect from your iPhone or iPad, click in a blank TextEdit document and type a few letters.</li>
   </ol>
-  <p>If the switch is on and clicks still fail, you may have two copies of the app. Quit it, open the one in Applications and check the switch again. In a VNC app, make sure you are not in a view-only mode.</p>
+  <p>If Traversal Host is allowed and clicks still fail, the saved permission may belong to an older copy of the app. Quit Traversal Host, select it in the list, click the remove button (−), then add the copy in Applications again. In a VNC app, make sure you are not in a view-only mode.</p>
   <p>This permission lets an app operate your Mac, so give it only to software you trust. Pair only your own devices and remove a lost one in the Traversal Host window. You can turn the permission off at any time. <a href="https://support.apple.com/guide/mac-help/mh43185/mac">Apple explains it here</a>.</p>
 
   <h2 id="still-seeing-a-black-screen-after-fixing-screen-record">Still seeing a black screen after fixing Screen Recording?</h2>
