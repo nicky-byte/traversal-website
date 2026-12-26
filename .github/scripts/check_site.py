@@ -162,7 +162,7 @@ def check_reader(path, doc, nodes):
         check(links and len(set(links)) == len(links)
               and all(key and "#" + key in links for key in chapters),
               path, "article outline is incomplete or duplicated")
-        check(doc.select_one('.nav-download[href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541"]'),
+        check(doc.select_one('.nav-download[href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541?pt=128889497&ct=website&mt=8"]'),
               path, "missing App Store link")
     for figure in doc.select("figure.walkthrough, figure.lesson"):
         caption = figure.find("figcaption")
