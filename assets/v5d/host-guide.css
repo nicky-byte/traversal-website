@@ -1,0 +1,149 @@
+/* Setup steps shown after someone downloads Traversal Host (host-guide.js) */
+.host-guide {
+  width: min(940px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 28px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.host-guide::backdrop {background: rgba(14, 15, 18, .66)}
+.host-guide[open] {animation: hg-in 380ms var(--ease-out)}
+.host-guide[open]::backdrop {animation: hg-fade 240ms ease-out}
+@keyframes hg-in {from {opacity: 0; transform: translateY(22px) scale(.975)}}
+@keyframes hg-fade {from {opacity: 0}}
+html:has(.host-guide[open]) {overflow: hidden}
+
+.hg-grid {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 508px}
+.hg-stage {position: relative; overflow: hidden; background: #4478f8; border-right: 2px solid var(--ink)}
+.hg-art {position: absolute; inset: 0; display: grid; place-items: center; padding: 28px; opacity: 0; visibility: hidden; transition: opacity 260ms ease-out, visibility 0s 260ms}
+.hg-art.is-on {opacity: 1; visibility: visible; transition: opacity 320ms ease-out}
+.hg-body {position: relative; display: flex; flex-direction: column; padding: 30px 32px 28px}
+
+.hg-status {display: flex; align-items: center; gap: 9px; margin: 0; padding-right: 44px; min-height: 28px; font-size: .9375rem; font-weight: 600; line-height: 1.35}
+.hg-status svg {flex: none}
+.hg-close {position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer}
+.hg-close:hover {background: rgba(14, 15, 18, .07)}
+.host-guide :focus-visible {outline: 3px solid #1f5fe0; outline-offset: 3px}
+.host-guide h2:focus {outline: none}
+
+.hg-text {flex: 1; padding: 34px 0 22px}
+.hg-text h2 {margin: 0 0 14px; font-size: clamp(1.75rem, 3.1vw, 2.25rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 800; text-wrap: balance}
+.hg-text p {margin: 0; font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty}
+.hg-text p + p {margin-top: 14px}
+.hg-text .hg-small {font-size: .9375rem; color: var(--ink-soft)}
+.hg-again {white-space: nowrap}
+.hg-text a, .hg-again {color: #1a56d6; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px}
+.hg-store {display: inline-block; margin-top: 18px}
+.hg-store img {width: 150px; height: 50px}
+
+.hg-foot {display: flex; align-items: center; gap: 12px}
+.hg-dots {display: flex; margin: 0 auto 0 -9px; padding: 0; list-style: none}
+.hg-dots button {display: grid; place-items: center; width: 32px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer}
+.hg-dots i {width: 10px; height: 10px; border: 2px solid var(--ink); border-radius: 9px; transition: width 260ms var(--ease-out), background-color 200ms}
+.hg-dots [aria-current] i {width: 26px; background: var(--ink)}
+.hg-btn {min-width: 104px; height: 46px; padding: 0 20px; border: 2px solid var(--ink); border-radius: 13px; background: var(--paper); color: var(--ink); font: 700 1rem/1 var(--font-sans); cursor: pointer; transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out)}
+.hg-btn.is-main {background: var(--vermilion); box-shadow: 3px 3px 0 var(--ink)}
+.hg-btn.is-main:hover {transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink)}
+.hg-btn.is-main:active {transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink)}
+.hg-back:hover {background: rgba(14, 15, 18, .06)}
+.hg-back[hidden] {display: none}
+
+/* 1. The disk image */
+.hg-win {width: min(100%, 390px); border-radius: 16px; overflow: hidden; background: #07080b; color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 22px 50px rgba(5, 16, 60, .42)}
+.hg-bar {display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; background: #1d1f26; font-size: .8125rem; font-weight: 600; color: #dfe2ea}
+.hg-bar i {width: 12px; height: 12px; border-radius: 50%; background: #ff5f57}
+.hg-bar i:nth-child(2) {background: #febc2e}
+.hg-bar i:nth-child(3) {background: #28c840; margin-right: 6px}
+.hg-drag {position: relative; height: 218px; background: radial-gradient(circle at 18% 24%, #59617a 0 1px, transparent 1.6px), radial-gradient(circle at 74% 14%, #59617a 0 1px, transparent 1.6px), radial-gradient(circle at 88% 66%, #4a5168 0 1px, transparent 1.6px), radial-gradient(circle at 42% 86%, #4a5168 0 1px, transparent 1.6px), radial-gradient(circle at 60% 40%, #3d4359 0 1px, transparent 1.6px)}
+.hg-spot {position: absolute; top: 44px; width: 116px; text-align: center; font-size: .8125rem; font-weight: 500}
+.hg-spot.a {left: 7%}
+.hg-spot.b {right: 7%}
+.hg-spot > * {display: block; width: 84px; height: 84px; margin: 0 auto 10px}
+.hg-ghost {opacity: .32}
+.hg-arrow {position: absolute; left: 50%; top: 66px; width: 62px; margin-left: -31px}
+.hg-mover {position: absolute; z-index: 1; top: 44px; left: calc(7% + 16px); width: 84px; height: 84px}
+
+/* 2. Permissions */
+.hg-perms {width: min(100%, 372px); padding: 20px; border-radius: 20px; background: #1b1c1f; color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 22px 50px rgba(5, 16, 60, .42)}
+.hg-perms b {display: block; font-size: 1.0625rem}
+.hg-perm {display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 14px; padding: 13px 0; font-size: 1rem; font-weight: 600}
+.hg-perm + .hg-perm {border-top: 1px solid #303238}
+.hg-perm small {grid-column: 1; font-size: .8125rem; font-weight: 400; line-height: 1.35; color: #b4b7bf}
+.hg-perm span {position: relative; grid-column: 2; grid-row: 1 / 3; width: 84px; height: 32px; font-size: .875rem}
+.hg-perm em, .hg-perm strong {position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 9px; font-style: normal; font-weight: 600}
+.hg-perm em {background: #3a3c42}
+.hg-perm strong {background: #1b1c1f; color: #4ade80}
+
+/* 3. App Store code */
+.hg-code {width: min(100%, 268px); padding: 20px 20px 16px; border: 2px solid var(--ink); border-radius: 26px; background: #fff; text-align: center; font-size: .9375rem; font-weight: 700; box-shadow: 5px 5px 0 var(--ink)}
+.hg-code img {width: 100%; height: auto; aspect-ratio: 1; margin-bottom: 10px}
+.hg-icon3 {display: none; width: 132px; height: 132px; border-radius: 30px}
+.host-guide.is-touch :is(.hg-code, .hg-status svg) {display: none}
+.host-guide.is-touch .hg-icon3 {display: block}
+
+/* 4. Pairing */
+.hg-pair {position: relative; width: min(100%, 390px); height: 330px}
+.hg-host {position: absolute; left: 0; top: 0; width: 250px; padding: 16px; border-radius: 18px; background: #1b1c1f; color: #fff; font-size: .9375rem; font-weight: 700; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 22px 50px rgba(5, 16, 60, .42)}
+.hg-host svg {display: block; width: 168px; height: 168px; margin: 14px auto 6px; padding: 18px; border-radius: 16px; background: #fff; color: #0e0f12}
+.hg-phone {position: absolute; right: 0; bottom: 0; width: 158px; height: 268px; padding: 7px; border-radius: 34px; background: #0a0b0d; box-shadow: 0 0 0 2px #8d929c, 0 0 0 4px #2b2d33, 0 24px 46px rgba(5, 16, 60, .5)}
+.hg-screen {position: relative; height: 100%; border-radius: 27px; overflow: hidden; background: #2a2c33; color: #fff; display: grid; place-items: center}
+.hg-screen::before {content: ""; position: absolute; z-index: 1; top: 9px; left: 50%; width: 46px; height: 14px; margin-left: -23px; border-radius: 9px; background: #000}
+.hg-screen svg {width: 74px; height: 74px; padding: 9px; border-radius: 9px; background: #fff; color: #0e0f12}
+.hg-screen .hg-frame {position: absolute; left: 50%; top: 50%; width: 104px; height: 104px; margin: -52px 0 0 -52px; padding: 0; border-radius: 0; background: none; color: #fff}
+.hg-screen .hg-done svg {width: 52px; height: 52px; padding: 0; background: none}
+.hg-done {position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 9px; background: #0c0d10; font-size: .9375rem; font-weight: 700}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-on .hg-mover {animation: hg-drag 4s cubic-bezier(.5, 0, .15, 1) infinite}
+  .is-on .hg-perm strong {animation: hg-allow 6s infinite both}
+  .is-on .hg-perm:nth-of-type(2) strong {animation-name: hg-allow2}
+  .is-on .hg-perm:nth-of-type(3) strong {animation-name: hg-allow3}
+  .is-on .hg-frame {animation: hg-seek 5s var(--ease-out) infinite both}
+  .is-on .hg-done {animation: hg-paired 5s infinite both}
+}
+@keyframes hg-drag {
+  0%, 14% {transform: none; opacity: 1}
+  18% {transform: scale(1.07)}
+  58% {transform: translateX(var(--hg-dx, 190px)) scale(1.07); opacity: 1}
+  70%, 90% {transform: translateX(var(--hg-dx, 190px)) scale(.3); opacity: 0}
+  91% {transform: none; opacity: 0}
+  100% {transform: none; opacity: 1}
+}
+@keyframes hg-allow {0%, 14% {opacity: 0} 19%, 94% {opacity: 1} 100% {opacity: 0}}
+@keyframes hg-allow2 {0%, 32% {opacity: 0} 37%, 94% {opacity: 1} 100% {opacity: 0}}
+@keyframes hg-allow3 {0%, 50% {opacity: 0} 55%, 94% {opacity: 1} 100% {opacity: 0}}
+@keyframes hg-seek {0% {transform: scale(1.24); opacity: .45} 30%, 100% {transform: none; opacity: 1}}
+@keyframes hg-paired {0%, 46% {opacity: 0} 54%, 93% {opacity: 1} 100% {opacity: 0}}
+@media (prefers-reduced-motion: reduce) {
+  .host-guide[open], .host-guide[open]::backdrop {animation: none}
+  .hg-art, .hg-dots i, .hg-btn {transition: none}
+  .hg-done {display: none}
+}
+
+@media (max-width: 759px) {
+  .host-guide {width: calc(100vw - 24px); max-height: calc(100dvh - 24px); border-radius: 24px; box-shadow: 4px 4px 0 var(--ink)}
+  .hg-grid {grid-template-columns: minmax(0, 1fr); min-height: 0}
+  .hg-stage {height: 262px; border-right: 0; border-bottom: 2px solid var(--ink)}
+  .hg-art {padding: 16px}
+  .hg-win, .hg-perms, .hg-pair {zoom: .8}
+  .hg-pair {zoom: .68; width: 390px}
+  .hg-body {padding: 18px 20px 20px}
+  .hg-close {top: 10px; right: 10px}
+  .hg-text {min-height: 246px; padding: 18px 0 16px}
+  .hg-foot {gap: 8px}
+  .hg-dots button {width: 24px}
+  .hg-dots {margin-left: -7px}
+  .hg-dots [aria-current] i {width: 20px}
+  .hg-btn {min-width: 0; flex: 0 1 98px; padding: 0 10px}
+}
+@media (max-height: 560px) and (min-width: 760px) {
+  .hg-grid {min-height: 0}
+  .hg-text {padding: 18px 0 14px}
+  .hg-win, .hg-perms, .hg-pair, .hg-code {zoom: .76}
+}
