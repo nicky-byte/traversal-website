@@ -516,7 +516,7 @@ html.motion #film-track,html:not(.motion) #film-track.scrub{height:205vh;height:
       </div>
     </section>
 
-    <link rel="stylesheet" href="/assets/film/stage.css?v=18">
+    <link rel="stylesheet" href="/assets/film/stage.css?v=18"><link rel="stylesheet" href="/assets/v5d/host-guide.css?v=2">
     <section id="engine" class="feature-film" aria-labelledby="big-screen">
       <div class="show">
         <div class="lead">
@@ -545,28 +545,29 @@ html.motion #film-track,html:not(.motion) #film-track.scrub{height:205vh;height:
       </div>
     </section>
 
-    <section class="together" id="setup" aria-labelledby="pair-once">
+    <section class="together pin-setup" id="setup" aria-labelledby="pair-once">
       <div class="container">
-        <h2 id="pair-once">Pair once.</h2>
-        <div class="pair-art" aria-hidden="true">
-          <img class="host" src="/assets/v5d/host-icon.webp" alt="" width="360" height="360" loading="lazy">
-          <svg class="line" aria-hidden="true" viewBox="0 0 600 130" preserveAspectRatio="none">
-            <path id="wire" d="M0 73 C116 77 164 124 265 102 C382 76 344 1 308 14 C266 29 278 121 400 97 C465 85 517 40 600 45" stroke-linecap="round" fill="none"/>
-            <use href="#wire" class="signal"/>
-          </svg>
-          <img class="client" src="/assets/icon-512.png" alt="" width="512" height="512" loading="lazy">
-        </div>
-        <div class="pair-sides">
-          <div>
-            <h3>On your Mac</h3>
-            <p>Install Traversal Host for free. Allow Screen Recording to see your desktop and Accessibility to control it.</p>
-            <a href="https://usetraversal.app/downloads/Traversal-Host-1.1.2.dmg" download>Download for Mac</a>
-          </div>
-          <div>
-            <h3>On your iPhone or iPad</h3>
-            <p>Join the same network as your Mac. Open Traversal, choose your Mac and enter the PIN it shows.</p>
-            <a href="https://usetraversal.app/getting-started/">See the setup guide</a>
-          </div>
+        <div class="hs-card">
+          <h2 class="hs-title" id="pair-once"><span class="is-blue">Two devices,</span> <span class="is-pin">one PIN,</span> three steps</h2>
+          <p>Pair your iPhone or iPad with your Mac on the same local network. You’ll need iOS 17 or iPadOS 17 or later.</p>
+          <ol class="hs-steps">
+            <li class="hs-step">
+              <div class="hs-head"><span class="hs-num">1</span><h3>Install Traversal Host</h3></div>
+              <p>On macOS 14 or later, open the free helper. Allow Screen Recording and Accessibility.</p>
+              <a class="hs-get" href="https://usetraversal.app/downloads/Traversal-Host-1.1.2.dmg" download>Get the Mac helper</a>
+              <div class="hs-art is-host" aria-hidden="true"><img src="/assets/v5d/host-icon.webp" width="360" height="360" alt="" loading="lazy" decoding="async"></div>
+            </li>
+            <li class="hs-step">
+              <div class="hs-head"><span class="hs-num">2</span><h3>Pair once with a code</h3></div>
+              <p>Open Traversal on your iPhone or iPad. Select your Mac and enter the six-digit PIN it shows. <a href="https://usetraversal.app/getting-started/">See the setup guide</a></p>
+              <div class="hs-art is-code" aria-hidden="true"><div class="hs-code"><span>4</span><span>8</span><span>1</span><span>2</span><span>7</span><span class="is-caret"></span></div></div>
+            </li>
+            <li class="hs-step">
+              <div class="hs-head"><span class="hs-num">3</span><h3>Your Mac, in your pocket</h3></div>
+              <p>Keep your Mac awake. To connect away from home, sign in to <a href="https://usetraversal.app/tailscale-mac-and-iphone-setup/">Tailscale</a> on both devices.</p>
+              <div class="hs-art is-link" aria-hidden="true"><div class="hs-link"><span class="hs-switch"><i></i></span>Connected</div></div>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -674,8 +675,8 @@ html.motion #film-track,html:not(.motion) #film-track.scrub{height:205vh;height:
 
 
   <script src="/assets/v5d/main.js?v=duo43-closer1-seen1" defer onerror="document.documentElement.classList.remove('motion')"></script>
-<script src="/assets/film/show.js?v=18" defer></script>
-<script src="/assets/v5d/host-guide.js?v=1" defer></script>
+<script src="/assets/film/show.js?v=19" defer></script>
+<script src="/assets/v5d/host-guide.js?v=2" defer></script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8bbb3a7e9b384401bcad1551a6c66670"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -79,13 +79,4 @@
    };
    compact.addEventListener('change',align);align();
  }
- const art=document.querySelector('.pair-art');
- const pulse=art.querySelector('.signal');
- if(!quiet()&&pulse.animate){
-   new IntersectionObserver(([entry],observer)=>{
-     if(entry.intersectionRatio<.85||quiet())return;
-     observer.disconnect();
-     pulse.animate([{strokeDashoffset:'100px'},{strokeDashoffset:'-790px'}],{duration:1100,easing:'cubic-bezier(.38,0,.45,1)'})
-   },{threshold:.85}).observe(art);
- }
 })();
