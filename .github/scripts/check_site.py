@@ -50,7 +50,8 @@ def load_pages(files):
         hidden = any("noindex" in tag.get("content", "").lower()
                      for tag in doc.select('meta[name="robots"], meta[name="googlebot"]'))
         refresh = doc.select('meta[http-equiv="refresh" i]')
-        check(hidden == bool(refresh or path == "/404.html" or path in UNLISTED), path, "unexpected robots indexing policy")
+        # A redirect page must not be noindex: Google reads the instant refresh as a permanent redirect.
+        check(hidden == (path == "/404.html" or path in UNLISTED), path, "unexpected robots indexing policy")
         if refresh:
             match = re.fullmatch(r"0;\s*url=(.+)", refresh[0].get("content", ""), re.I)
             check(match and len(refresh) == 1, path, "expected one immediate redirect")
