@@ -46,7 +46,7 @@
       "name": "Traversal: Remote Desktop facts",
       "description": "Traversal: Remote Desktop at a glance: what it costs, how setup works, use away from home, sound, security, iPhone Duo support and what it can't do.",
       "url": "https://usetraversal.app/facts/",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-30",
       "about": {
         "@id": "https://usetraversal.app/#app"
       },
@@ -78,10 +78,10 @@
     </a>
 
     <nav class="header-nav" aria-label="Primary">
-      <a href="/guides/">Guides</a>
-      <a href="/compare/">Compare</a>
+      <a href="/features/">Features</a>
       <a href="/pricing/">Pricing</a>
       <a href="/faq/">FAQ</a>
+      <a href="/support/">Support</a>
     </nav>
 
     <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541?pt=128889497&amp;ct=website&amp;mt=8">Get the app</a>
@@ -93,7 +93,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">Facts</span></nav>
     <h1>Traversal: Remote Desktop facts</h1>
     <p class="lede">Traversal: Remote Desktop lets you see and control your own Mac from an iPhone or iPad. This page answers what people check before choosing a remote desktop app, including what Traversal can’t do.</p>
-    <p class="meta-line"><span>Updated <time datetime="2026-12-26">26 Dec 2026</time></span><span>3 min read</span></p>
+    <p class="meta-line"><span>Updated <time datetime="2026-12-30">30 Dec 2026</time></span><span>3 min read</span></p>
   </header>
 
   <div class="read-layout">
@@ -153,12 +153,12 @@
 
   <h2 id="away">Does it work away from home?</h2>
   <p>Yes. Install Tailscale on your Mac and on your iPhone or iPad, and sign in to the same account on both. Tailscale is a separate app with a free personal plan. Traversal then reaches your Mac over cellular or any other Wi-Fi.</p>
-  <p>Away from home the picture runs at up to 60 fps and at most 10 Mbps. Traversal has no relay server of its own. See <a href="/tailscale-mac-and-iphone-setup/">how to set up Tailscale</a>.</p>
+  <p>Away from home the picture runs at up to 60 fps and at most 10 Mbps. Traversal has no relay server of its own. See <a href="/support/#away-from-home">how to set up Tailscale</a>.</p>
 
   <h2 id="awake">Can the Mac be asleep, closed or without a monitor?</h2>
   <p><strong>Asleep:</strong> no. Your Mac has to be awake, and Traversal can’t wake it. Traversal Host has a setting that keeps a running Mac awake.</p>
-  <p><strong>Lid closed:</strong> a MacBook normally sleeps when you shut it. Apple’s supported way around that is a power adapter and an external display. See <a href="/control-macbook-from-iphone/#2-check-the-lid">using a MacBook with the lid closed</a>.</p>
-  <p><strong>No monitor:</strong> yes. Traversal Host creates its own virtual display, so a Mac mini or Mac Studio doesn’t need a dummy HDMI plug. See <a href="/headless-mac/">running a Mac without a monitor</a>.</p>
+  <p><strong>Lid closed:</strong> a MacBook normally sleeps when you shut it. Apple’s supported way around that is a power adapter and an external display.</p>
+  <p><strong>No monitor:</strong> yes. Traversal Host creates its own virtual display, so a Mac mini or Mac Studio doesn’t need a dummy HDMI plug.</p>
 
   <h2 id="controls">How do I type, click and hear sound?</h2>
   <p>Tap and scroll directly on the picture, or switch to Trackpad Mode for a pointer. The on-screen Mac keyboard has esc, F1 to F12, Command, Option, Control, Shift and arrows. Hardware keyboards, mice and trackpads work too.</p>
@@ -166,14 +166,14 @@
 
   <h2 id="security">Is it secure?</h2>
   <p>Every session is encrypted end to end between your own devices, using Curve25519, HKDF and AES-GCM from Apple’s CryptoKit. You can’t turn encryption off. A new device has to be paired with a code shown on your Mac.</p>
-  <p>The Traversal apps have no accounts, no ads and no server that carries your screen. If Tailscale has to relay a connection, it only passes along encrypted data. See <a href="/end-to-end-encrypted-remote-desktop/">what the encryption covers</a>.</p>
+  <p>The Traversal apps have no accounts, no ads and no server that carries your screen. If Tailscale has to relay a connection, it only passes along encrypted data. See <a href="/security/">what the encryption covers</a>.</p>
 
   <h2 id="duo">Does it support iPhone Duo?</h2>
-  <p>Yes. Folded, your Mac sits beside a panel with its Dock and app search. Open, your Mac fills the inner screen. The Mac’s desktop is reshaped to fit each one. See <a href="/control-mac-from-iphone-duo/">Traversal on iPhone Duo</a>.</p>
+  <p>Yes. Folded, your Mac sits beside a panel with its Dock and app search. Open, your Mac fills the inner screen. The Mac’s desktop is reshaped to fit each one.</p>
 
   <h2 id="speed">How fast and how sharp is it?</h2>
   <p>On your home network, supported devices get up to 120 fps and Sharp Text, which sends full 4:4:4 colour so small text stays crisp. Away from home it uses standard 4:2:0 colour.</p>
-  <p>In our own test on one Mac, the median time from a key press to the updated picture was 24 to 27 ms with the home settings. That leaves out the network, the touch sensor and the phone’s screen, so real use adds to it. The <a href="/mac-remote-desktop-latency/">method and raw numbers</a> are public.</p>
+  <p>In our own test on one Mac, the median time from a key press to the updated picture was 24 to 27 ms with the home settings. That leaves out the network, the touch sensor and the phone’s screen, so real use adds to it.</p>
   <h2 id="limits">What can’t it do?</h2>
   <ul>
     <li>Control a Windows or Linux computer.</li>
@@ -183,15 +183,14 @@
     <li>Use Apple Pencil pressure or tilt.</li>
     <li>Let you help someone else with a one-time code. It is made for your own Macs.</li>
   </ul>
-  <p>If you need one of these, our <a href="/compare/">comparison of Mac remote desktop apps</a> shows which apps offer it.</p>
+  <p>If you need one of these, Traversal isn’t the right app for you.</p>
 
   <section class="related">
-    <h2>Related Mac remote desktop guides</h2>
+    <h2>More about Traversal</h2>
     <ul>
       <li><a href="/features/">Traversal features</a></li>
       <li><a href="/faq/">Traversal FAQ</a></li>
-      <li><a href="/iphone-remote-desktop-app/">Remote desktop apps for iPhone</a></li>
-      <li><a href="/macos-version-and-mac-requirements/">Mac requirements</a></li>
+      <li><a href="/support/#what-you-need">Mac requirements</a></li>
     </ul>
   </section>
 
@@ -201,7 +200,6 @@
     <div class="actions">
       <a class="btn" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541?pt=128889497&amp;ct=website&amp;mt=8">Download on the App Store</a>
       <a href="/download/#mac">Get the Mac helper</a>
-      <a href="/compare/">Compare Mac remote desktop apps</a>
     </div>
   </section>
     </article>
@@ -218,11 +216,9 @@
 
       <nav class="footer-nav" aria-label="Footer">
         <ul class="footer-col">
-          <li><a href="/guides/">Guides</a></li>
-          <li><a href="/blog/">Blog</a></li>
-          <li><a href="/compare/">Compare</a></li>
-          <li><a href="/control-mac-from-iphone/">iPhone guide</a></li>
-          <li><a href="/control-mac-from-ipad/">iPad guide</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/getting-started/">Getting started</a></li>
+          <li><a href="/facts/">Facts</a></li>
           <li><a href="/pricing/">Pricing</a></li>
           <li><a href="/faq/">FAQ</a></li>
         </ul>
@@ -231,7 +227,6 @@
           <li><a href="/support/">Help</a></li>
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/terms/">Terms</a></li>
-          <li><a href="/author/calota-cristiana/">Author and sources</a></li>
           <li><a href="mailto:hello@usetraversal.app">Contact</a></li>
         </ul>
       </nav>

@@ -169,7 +169,7 @@
 .station .directory-links .dest{min-width:0;display:block}
 .station .dest details{width:100%}
 @media(min-width:740px){
- .station .directory-links {grid-template-columns:1fr 1fr 1.3fr .75fr}
+ .station .directory-links {grid-template-columns:repeat(3,1fr)}
 }
 @media(min-width:740px) and (max-width:899px) {
  .pocket .container {grid-template-columns:43% 54%;gap:3%}
