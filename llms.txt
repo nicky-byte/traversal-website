@@ -28,6 +28,7 @@
 - [Features](https://usetraversal.app/features/): Traversal features, home vs Tailscale limits and explicit boundaries
 - [Pricing](https://usetraversal.app/pricing/): monthly, yearly and one-time prices
 - [Facts](https://usetraversal.app/facts/): price, setup, away-from-home use, sleep and lid, sound, security, iPhone Duo, speed and limits on one page
+- [How much data it uses](https://usetraversal.app/how-much-data/): data used in 13 real sessions on mobile data and 40 at home, with every session listed
 - [FAQ](https://usetraversal.app/faq/): setup, Mac helper, pricing, security, capabilities and limits
 - [Getting started](https://usetraversal.app/getting-started/): Mac helper installation, permissions, QR or PIN pairing, a first click and a cellular test
 - [Download](https://usetraversal.app/download/): the App Store link and Traversal Host for Mac

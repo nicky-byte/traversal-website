@@ -1,0 +1,57 @@
+session,connection,width_px,height_px,max_fps,color,minutes,megabytes_sent_by_mac,megabytes_per_hour
+1,same network as the Mac,1600,2066,120,4:4:4,1.1,36.3,1898
+2,same network as the Mac,1600,2066,120,4:4:4,1.2,48.2,2345
+3,same network as the Mac,1600,2066,120,4:4:4,2.7,101.7,2289
+4,same network as the Mac,1600,2840,60,4:4:4,3.5,58.2,993
+5,same network as the Mac,1740,1308,120,4:4:4,2.4,142.4,3512
+6,same network as the Mac,1740,1308,120,4:4:4,1.3,130.6,6131
+7,same network as the Mac,1600,2780,60,4:4:4,2.8,20.5,444
+8,mobile data,1600,2840,60,4:2:0,2.2,47.6,1278
+9,mobile data,1600,2840,60,4:2:0,1.2,18.7,961
+10,mobile data,1600,2840,60,4:2:0,1.0,15.2,882
+11,mobile data,1600,2840,60,4:2:0,1.7,23.4,810
+12,mobile data,1600,2480,60,4:2:0,1.3,18.0,864
+13,mobile data,1600,2480,60,4:2:0,1.8,9.0,292
+14,"Tailscale, network not noted",1600,2480,60,4:2:0,2.6,34.2,779
+15,"Tailscale, network not noted",1600,2480,60,4:2:0,1.1,12.7,700
+16,"Tailscale, network not noted",1600,2480,60,4:2:0,1.6,16.5,617
+17,mobile data,2048,2648,60,4:2:0,1.4,16.9,725
+18,mobile data,1696,2782,60,4:2:0,1.9,11.5,363
+19,mobile data,1696,2628,60,4:2:0,2.0,12.8,384
+20,mobile data,1696,2628,60,4:2:0,2.2,37.9,1055
+21,mobile data,2560,1922,60,4:2:0,1.2,24.3,1251
+22,same network as the Mac,1696,2628,60,4:4:4,1.1,13.1,723
+23,same network as the Mac,1696,2568,60,4:4:4,2.7,53.3,1197
+24,same network as the Mac,1696,2568,60,4:4:4,1.1,14.4,821
+25,same network as the Mac,1696,2568,60,4:4:4,8.1,223.2,1659
+26,same network as the Mac,2048,2648,60,4:4:4,7.7,230.0,1789
+27,same network as the Mac,2048,2648,60,4:4:4,1.2,35.7,1739
+28,same network as the Mac,1280,1984,120,4:4:4,1.6,239.3,9216
+29,same network as the Mac,2048,1538,120,4:4:4,2.8,544.9,11491
+30,same network as the Mac,1584,2048,120,4:4:4,3.6,592.7,9992
+31,same network as the Mac,2048,1538,120,4:4:4,6.4,425.3,4004
+32,same network as the Mac,2184,1536,120,4:4:4,1.8,90.3,2956
+33,same network as the Mac,1584,2048,120,4:4:4,10.4,710.2,4091
+34,same network as the Mac,1584,2048,120,4:4:4,2.4,245.8,6145
+35,same network as the Mac,1584,2048,120,4:4:4,11.8,104.0,529
+36,same network as the Mac,1584,2048,120,4:4:4,4.6,285.2,3759
+37,same network as the Mac,1728,1298,120,4:4:4,4.3,92.5,1291
+38,same network as the Mac,1728,2234,120,4:4:4,1.2,116.5,5703
+39,mobile data,1728,1298,60,4:2:0,11.4,105.5,557
+40,mobile data,1728,1298,60,4:2:0,1.9,23.2,731
+41,same network as the Mac,1728,2234,120,4:4:4,7.9,94.0,711
+42,same network as the Mac,1728,2234,120,4:4:4,5.4,57.8,638
+43,same network as the Mac,1728,2234,120,4:4:4,3.7,25.5,414
+44,same network as the Mac,1728,2234,120,4:4:4,3.3,82.4,1483
+45,same network as the Mac,1728,2234,120,4:4:4,1.6,13.9,519
+46,same network as the Mac,1728,2234,120,4:4:4,1.6,82.1,3107
+47,same network as the Mac,1728,2234,120,4:4:4,1.7,65.4,2309
+48,same network as the Mac,1728,2234,120,4:4:4,1.6,32.5,1245
+49,same network as the Mac,1728,2234,120,4:4:4,1.1,16.7,887
+50,same network as the Mac,1648,1238,120,4:4:4,1.1,61.1,3490
+51,same network as the Mac,1648,1238,120,4:4:4,1.2,95.0,4750
+52,same network as the Mac,1648,1238,120,4:4:4,1.5,349.4,14097
+53,same network as the Mac,1648,2554,60,4:4:4,1.2,132.5,6907
+54,same network as the Mac,1648,2130,120,4:4:4,3.6,149.2,2496
+55,same network as the Mac,1648,2130,120,4:4:4,3.3,126.4,2328
+56,same network as the Mac,1648,2554,60,4:4:4,5.0,86.6,1039

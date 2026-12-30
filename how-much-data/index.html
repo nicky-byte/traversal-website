@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How much data does a Mac remote desktop use? We measured it</title>
+<meta name="description" content="On mobile data, 13 real sessions with our own Mac came to about 700 MB an hour. See each session, what uses the most and how long your data plan lasts.">
+<link rel="canonical" href="https://usetraversal.app/how-much-data/">
+<meta name="theme-color" content="#0A84FF">
+<meta name="color-scheme" content="only light">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Traversal: Remote Desktop">
+<meta property="og:title" content="How much data does a Mac remote desktop use? We measured it">
+<meta property="og:description" content="On mobile data, 13 real sessions with our own Mac came to about 700 MB an hour. See each session, what uses the most and how long your data plan lasts.">
+<meta property="og:url" content="https://usetraversal.app/how-much-data/">
+<meta property="og:image" content="https://usetraversal.app/assets/media/og-desk.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/v5d/site.css?v=6">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Traversal",
+     "item": "https://usetraversal.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "How much data it uses",
+     "item": "https://usetraversal.app/how-much-data/"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "How much data does a Mac remote desktop use?",
+   "description": "On mobile data, 13 real sessions with our own Mac came to about 700 MB an hour. See each session, what uses the most and how long your data plan lasts.",
+   "url": "https://usetraversal.app/how-much-data/",
+   "mainEntityOfPage": "https://usetraversal.app/how-much-data/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://usetraversal.app/assets/media/og-desk.jpg",
+   "author": {
+    "@type": "Organization",
+    "@id": "https://usetraversal.app/#org",
+    "name": "Traversal: Remote Desktop",
+    "url": "https://usetraversal.app/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://usetraversal.app/assets/logo-512.png"
+    }
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://usetraversal.app/#org",
+    "name": "Traversal: Remote Desktop",
+    "url": "https://usetraversal.app/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://usetraversal.app/assets/logo-512.png"
+    }
+   }
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/assets/v5d/guides.css">
+<script src="/assets/v5d/guides.js" defer></script>
+<link rel="stylesheet" href="/assets/v5d/data-use.css?v=1">
+<script src="/assets/v5d/data-use.js?v=1" defer></script>
+</head>
+<body class="article-page reader">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top-nav" id="header">
+  <div class="top-nav-pill">
+    <a class="brand" href="/">
+      <img class="brand-mark" src="/assets/icon.png" width="28" height="28" alt="">
+      <span class="brand-name">Traversal</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary">
+      <a href="/features/">Features</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/support/">Support</a>
+    </nav>
+
+    <a class="nav-download" href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541?pt=128889497&amp;ct=website&amp;mt=8">Get the app</a>
+  </div>
+</header>
+
+<main id="main">
+  <header class="read-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">How much data it uses</span></nav>
+    <h1>How much data does a Mac remote desktop use?</h1>
+    <p class="lede">On mobile data, 13 real sessions with our own Mac came to about <strong>700 MB an hour</strong>. The lightest ran at 292 MB an hour, the heaviest at 1,278 MB. The numbers come from the log on our Mac, not from an estimate.</p>
+    <p class="meta-line"><span>Updated <time datetime="2026-12-30">30 Dec 2026</time></span><span>By the developer of <a href="/">Traversal</a></span></p>
+  </header>
+
+  <div class="read-layout">
+    <nav class="chapter-nav" aria-label="On this page">
+      <details>
+        <summary>On this page</summary>
+        <a href="#sessions">The 13 sessions</a>
+        <a href="#plan">Your data plan</a>
+        <a href="#why">What uses the most</a>
+        <a href="#home">At home</a>
+        <a href="#upload">Upload speed</a>
+        <a href="#less">Use less</a>
+        <a href="#how">How we counted</a>
+      </details>
+    </nav>
+
+    <article class="prose">
+  <h2 id="sessions">13 sessions on mobile data</h2>
+  <p>We make Traversal, an app for using your Mac from an iPhone or iPad. The Mac side writes down how much it sends every two seconds. Each bar is one session, and the label on the left shows how long it lasted.</p>
+  <figure class="du-chart">
+    <p class="du-title" id="du-title">Megabytes per hour, by session</p>
+    <div class="du-plot" role="img" aria-label="Bar chart of 13 sessions on mobile data, from 292 to 1,278 megabytes per hour. All 13 together come to 701 megabytes per hour. The table below lists every session.">
+      <div class="du-avg" style="--v:46.72%"><span>All 13 together: 701</span></div>
+      <ol class="du-bars">
+        <li style="--v:19.46%" data-tip="292 MB an hour. 9 MB in 1.8 minutes"><span class="du-len">2 min</span><span class="du-lane"><i></i><b>292</b></span></li>
+        <li style="--v:24.21%" data-tip="363 MB an hour. 11 MB in 1.9 minutes"><span class="du-len">2 min</span><span class="du-lane"><i></i><b></b></span></li>
+        <li style="--v:25.59%" data-tip="384 MB an hour. 13 MB in 2.0 minutes"><span class="du-len">2 min</span><span class="du-lane"><i></i><b></b></span></li>
+        <li style="--v:37.10%" data-tip="557 MB an hour. 106 MB in 11.4 minutes"><span class="du-len">11 min</span><span class="du-lane"><i></i><b></b></span></li>
+        <li style="--v:48.32%" data-tip="725 MB an hour. 17 MB in 1.4 minutes"><span class="du-len">1 min</span><span class="du-lane"><i></i><b></b></span></li>
+        <li style="--v:48.71%" data-tip="731 MB an hour. 23 MB in 1.9 minutes"><span class="du-len">2 min</span><span class="du-lane"><i></i><b></b></span></li>
+        <li style="--v:53.97%" data-tip="810 MB an hour. 23 MB in 1.7 minutes"><span class="du-len">2 min</span><span class="du-lane"><i></i><b></b></span></li>
+        <li style="--v:57.63%" data-tip="864 MB an hour. 18 MB in 1.3 minutes"><span class="du-len">1 min</span><span class="du-lane"><i></i><b></b></span></li>
+        <li style="--v:58.77%" data-tip="882 MB an hour. 15 MB in 1.0 minutes"><span class="du-len">1 min</span><span class="du-lane"><i></i><b></b></span></li>
+        <li style="--v:64.07%" data-tip="961 MB an hour. 19 MB in 1.2 minutes"><span class="du-len">1 min</span><span class="du-lane"><i></i><b></b></span></li>
+        <li style="--v:70.33%" data-tip="1,055 MB an hour. 38 MB in 2.2 minutes"><span class="du-len">2 min</span><span class="du-lane"><i></i><b></b></span></li>
+        <li style="--v:83.37%" data-tip="1,251 MB an hour. 24 MB in 1.2 minutes"><span class="du-len">1 min</span><span class="du-lane"><i></i><b></b></span></li>
+        <li style="--v:85.21%" data-tip="1,278 MB an hour. 48 MB in 2.2 minutes"><span class="du-len">2 min</span><span class="du-lane"><i></i><b>1,278</b></span></li>
+      </ol>
+      <div class="du-axis" aria-hidden="true"><span style="--v:0%">0</span><span style="--v:33.33%">500</span><span style="--v:66.67%">1,000</span><span style="--v:100%">1,500 MB</span></div>
+      <div class="du-tip" hidden></div>
+    </div>
+    <details class="du-all">
+      <summary>Show the numbers</summary>
+      <div class="table-wrap" role="region" aria-labelledby="du-title" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Session length</th><th scope="col">Sent by the Mac</th><th scope="col">Per hour</th></tr></thead>
+          <tbody><tr><th scope="row">1.8 min</th><td>9.0 MB</td><td>292 MB</td></tr><tr><th scope="row">1.9 min</th><td>11.5 MB</td><td>363 MB</td></tr><tr><th scope="row">2.0 min</th><td>12.8 MB</td><td>384 MB</td></tr><tr><th scope="row">11.4 min</th><td>105.5 MB</td><td>557 MB</td></tr><tr><th scope="row">1.4 min</th><td>16.9 MB</td><td>725 MB</td></tr><tr><th scope="row">1.9 min</th><td>23.2 MB</td><td>731 MB</td></tr><tr><th scope="row">1.7 min</th><td>23.4 MB</td><td>810 MB</td></tr><tr><th scope="row">1.3 min</th><td>18.0 MB</td><td>864 MB</td></tr><tr><th scope="row">1.0 min</th><td>15.2 MB</td><td>882 MB</td></tr><tr><th scope="row">1.2 min</th><td>18.7 MB</td><td>961 MB</td></tr><tr><th scope="row">2.2 min</th><td>37.9 MB</td><td>1,055 MB</td></tr><tr><th scope="row">1.2 min</th><td>24.3 MB</td><td>1,251 MB</td></tr><tr><th scope="row">2.2 min</th><td>47.6 MB</td><td>1,278 MB</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+  <p>Most of these sessions were short, under two minutes. The longest was 11. So “an hour” here means short sessions added up, not one long sitting.</p>
+
+  <h2 id="plan">How long will your data last?</h2>
+  <p>Your carrier counts a little more than the Mac sends, because every piece of data travels with an address label. We added 10% for that, here and in the table. The 10% is our estimate.</p>
+  <div class="box du-calc">
+    <div class="du-ask" hidden>
+      <label for="du-min">Time on your Mac each day: <strong id="du-now">30 minutes</strong></label>
+      <input id="du-min" type="range" min="5" max="120" step="5" value="30">
+    </div>
+    <p class="du-out" aria-live="polite"><span id="du-day">30 minutes a day</span> comes to about <strong id="du-gb" class="du-keep">12 GB a month</strong>.</p>
+    <p class="du-range">Going by our lightest and heaviest sessions, expect <span id="du-lo">5</span> to <span id="du-hi">21</span> GB.</p>
+  </div>
+  <div class="table-wrap" role="region" aria-label="How long a data plan lasts" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Data left</th><th scope="col">At 700 MB an hour</th><th scope="col">Our heaviest session</th></tr></thead>
+      <tbody><tr><th scope="row">1 GB</th><td>78 minutes</td><td>43 minutes</td></tr><tr><th scope="row">3 GB</th><td>3.9 hours</td><td>2.1 hours</td></tr><tr><th scope="row">5 GB</th><td>6.5 hours</td><td>3.6 hours</td></tr><tr><th scope="row">10 GB</th><td>13 hours</td><td>7.1 hours</td></tr><tr><th scope="row">20 GB</th><td>26 hours</td><td>14 hours</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2 id="why">What uses the most data?</h2>
+  <p>We also ran a test where the Mac did one thing at a time, for five minutes each. Typing alone came to 44 MB an hour. The real sessions came out about 16 times higher.</p>
+  <p>Microsoft publishes the same kind of list for Azure Virtual Desktop, its service for using Windows from afar. Here are the two side by side.</p>
+  <div class="table-wrap" role="region" aria-label="Data used per hour by one activity at a time, Traversal and Microsoft" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Doing only this, for an hour</th><th scope="col">Traversal, our test</th><th scope="col">Windows, says Microsoft</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Nothing moves</th><td>4 MB</td><td>under 1 MB</td></tr>
+        <tr><th scope="row">Typing</th><td>44 MB</td><td>45 to 135 MB</td></tr>
+        <tr><th scope="row">Scrolling a page with pictures</th><td>1,765 MB</td><td>405 to 2,925 MB</td></tr>
+        <tr><th scope="row">Full-screen video</th><td>2,419 MB</td><td>1,125 to 3,825 MB</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>So as a general rule, typing stays under 150 MB an hour, while scrolling and video take anywhere from 0.4 to 4 GB.</p>
+  <p>Microsoft’s numbers are <a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/rdp-bandwidth" rel="noopener">its own estimates</a> for one 1920 × 1080 screen, and each range covers its two picture modes. Its typing number is for working in Word. We only turned speed into MB per hour. We didn’t find a list like this from other remote desktop companies.</p>
+  <p>The Mac only sends what changes on the screen. A still page sends next to nothing, while scrolling changes the whole picture many times a second. In our real sessions, the busiest tenth of the time used 35% of all the data.</p>
+  <p>That’s why a number for “office work” won’t tell you much. What counts is how much your screen moves.</p>
+
+  <h2 id="home">At home it uses more, but it doesn’t touch your plan</h2>
+  <p>We also have 40 sessions where the phone or iPad was on the same network as the Mac. Together they came to about 2.7 GB an hour, from 0.4 GB in the calmest to 14 GB in the busiest. At home Traversal sends a sharper picture and up to 120 frames a second, so it uses more.</p>
+  <p>That traffic goes straight from the Mac to your iPhone or iPad inside your home. It doesn’t use mobile data or your internet connection.</p>
+
+  <h2 id="upload">What upload speed does the Mac need?</h2>
+  <p>When you’re away, the Mac does the sending. So the <strong>upload</strong> speed at home matters more than the download speed people usually look at.</p>
+  <p>In the 13 sessions, our Mac sent less than 1 Mbps for 51% of the time, and stayed under 5 Mbps for 95% of it. Away from home, Traversal keeps the picture at 10 Mbps or less.</p>
+
+  <h2 id="less">How to use less</h2>
+  <ul>
+    <li><strong>Pause videos</strong> and anything else that moves, even if the sound is off.</li>
+    <li><strong>Search instead of scrolling.</strong> Command‑F jumps straight to the word you need.</li>
+    <li><strong>Download big files later.</strong> Opening a file from your Mac on the phone uses data on top of the picture.</li>
+    <li><strong>Don’t worry about pausing to think.</strong> A desktop where nothing moves used 4 MB an hour in our test.</li>
+  </ul>
+  <p>Traversal has no data saver switch today.</p>
+
+  <h2 id="how">How we counted, and what we don’t know</h2>
+  <ul>
+    <li><strong>What’s included:</strong> everything the Mac sent, so picture, sound and control signals, already encrypted. What the phone sends back isn’t included.</li>
+    <li><strong>Which sessions:</strong> every one that lasted a minute or more in the log of one MacBook Pro, in December 2026. The app tells the Mac when the phone or iPad is on mobile data, and that note is how we picked the 13.</li>
+    <li><strong>What we left out of the chart:</strong> three sessions that came through Tailscale with no note about mobile data. They’re in the file below.</li>
+    <li><strong>How the phone reached the Mac:</strong> through <a href="https://tailscale.com/" rel="noopener">Tailscale</a>, a separate app that connects your own devices when you’re out.</li>
+    <li><strong>What was on the screen:</strong> the log doesn’t say. We were building the app at the time, so the sessions ran on several versions of it, and your use will look different.</li>
+    <li><strong>The one-thing-at-a-time test</strong> used Apple’s iPhone simulator on the same Mac, not a real phone.</li>
+    <li><strong>Other apps will differ.</strong> We haven’t measured any. The Windows numbers are Microsoft’s, not ours.</li>
+  </ul>
+  <p>Want to check it yourself? <a href="/assets/data/mac-remote-desktop-data-2026-12.csv" download>Download all 56 sessions</a> as a spreadsheet file (CSV).</p>
+
+  <div class="box">
+    <p><strong>Traversal</strong> shows your Mac on your iPhone or iPad and lets you control it. See <a href="/pricing/">what it costs</a>, <a href="/facts/">what it can’t do</a> or <a href="/getting-started/">how to set it up</a>.</p>
+  </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <a class="brand footer-brand" href="/">
+        <img class="brand-mark" src="/assets/icon.png" width="48" height="48" alt="">
+        <span class="brand-name">Traversal</span>
+      </a>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <ul class="footer-col">
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/getting-started/">Getting started</a></li>
+          <li><a href="/facts/">Facts</a></li>
+          <li><a href="/pricing/">Pricing</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+        <ul class="footer-col">
+          <li><a href="/download/#mac">Mac helper</a></li>
+          <li><a href="/support/">Help</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><a href="mailto:hello@usetraversal.app">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <p class="footer-legal">We also make <a href="https://usenodal.app/">Nodal</a>, a private offline chat app for iPhone.</p>
+    <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8bbb3a7e9b384401bcad1551a6c66670"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

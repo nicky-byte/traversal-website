@@ -1,0 +1,27 @@
+/* /how-much-data/ : session chart and plan calculator */
+.du-chart { margin: 26px 0 28px; }
+body.article-page main .du-title { margin: 0 0 14px; font-weight: 600; color: var(--ink); }
+.du-plot { --len: 56px; position: relative; padding: 30px 0 26px; }
+body.article-page main .du-bars { list-style: none; margin: 0; padding: 0; }
+body.article-page main .du-bars li { display: flex; align-items: center; margin: 0; padding: 4px 0; }
+.du-bars li::marker { content: ""; }
+.du-len { flex: 0 0 var(--len); font-size: .8125rem; line-height: 1; color: #546071; font-variant-numeric: tabular-nums; }
+.du-lane { flex: 1; display: flex; align-items: center; height: 14px; }
+.du-lane i { display: block; width: var(--v); height: 14px; background: var(--blue); border-radius: 0 4px 4px 0; }
+.du-lane b { white-space: nowrap; position: relative; z-index: 2; margin-left: 8px; font-size: .8125rem; line-height: 1; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .du-bars li:hover .du-lane i { background: #0669cc; } }
+.du-avg { position: absolute; inset: 0 0 26px var(--len); pointer-events: none; z-index: 1; }
+.du-avg::before { content: ""; position: absolute; top: 24px; bottom: 0; left: var(--v); border-left: 1.5px dashed #546071; }
+.du-avg span { position: absolute; top: 0; left: var(--v); transform: translateX(-50%); white-space: nowrap; font-size: .8125rem; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.du-axis { position: absolute; left: var(--len); right: 0; bottom: 0; height: 22px; border-top: 1px solid var(--reading-line, #dfe3ea); font-size: .8125rem; color: #546071; font-variant-numeric: tabular-nums; }
+.du-axis span { position: absolute; top: 5px; left: var(--v); transform: translateX(-50%); white-space: nowrap; }
+.du-axis span:first-child { transform: none; }
+.du-axis span:last-child { transform: translateX(-100%); }
+.du-tip { position: absolute; z-index: 3; max-width: 230px; padding: 8px 11px; border-radius: 8px; background: var(--ink); color: #fff; font-size: .8125rem; line-height: 1.4; pointer-events: none; }
+.du-tip[hidden] { display: none; }
+.du-calc label { display: block; margin-bottom: 10px; }
+.du-calc input { display: block; width: 100%; height: 32px; margin: 0 0 14px; accent-color: var(--blue); cursor: pointer; }
+body.article-page main .du-out { margin: 0 0 6px; font-size: 1.1875rem; line-height: 1.4; }
+body.article-page main .du-range { color: var(--ink-soft); }
+.du-keep { white-space: nowrap; }
+.du-calc strong, .du-calc span { font-variant-numeric: tabular-nums; }
