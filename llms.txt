@@ -30,6 +30,7 @@
 - [Facts](https://usetraversal.app/facts/): price, setup, away-from-home use, sleep and lid, sound, security, iPhone Duo, speed and limits on one page
 - [FAQ](https://usetraversal.app/faq/): setup, Mac helper, pricing, security, capabilities and limits
 - [Getting started](https://usetraversal.app/getting-started/): Mac helper installation, permissions, QR or PIN pairing, a first click and a cellular test
+- [How to use an iPhone Duo as a Mac](https://usetraversal.app/control-mac-from-iphone-duo/): what your Mac looks like folded, open and half folded, a check for your Mac, setup, measured mobile data, limits and other ways to do it
 - [Download](https://usetraversal.app/download/): the App Store link and Traversal Host for Mac
 - [Support](https://usetraversal.app/support/): connection, permission, sleep and purchase help
 - [Security](https://usetraversal.app/security/): how the encryption works
