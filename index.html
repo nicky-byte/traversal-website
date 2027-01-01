@@ -59,7 +59,14 @@
       "alternateName": "Traversal",
       "url": "https://usetraversal.app/",
       "logo": "https://usetraversal.app/assets/logo-512.png",
-      "email": "hello@usetraversal.app"
+      "email": "hello@usetraversal.app",
+      "description": "Maker of Traversal: Remote Desktop, an iPhone and iPad app for using your own Mac. Not related to the company at traversal.com.",
+      "sameAs": [
+        "https://apps.apple.com/app/traversal-remote-desktop/id6841458541",
+        "https://www.producthunt.com/products/traversal-remote-desktop",
+        "https://www.saashub.com/traversal",
+        "https://www.instagram.com/traversal.app/"
+      ]
     },
     {
       "@type": "WebSite",
@@ -96,12 +103,15 @@
         "Sharp Text with full 4:4:4 colour on your home network",
         "Full Mac keys: esc, F1 to F12, Command, Option, Control, Shift, arrows",
         "Trackpad Mode and hardware keyboard, mouse and trackpad support",
-        "Native touch on macOS 27 or later. Tap Mac window controls on iPhone or iPad to enlarge them.",
+        "PROLED touch on macOS 27.3 or later: use the Mac directly with your fingers on iPhone or iPad, no touchscreen Mac needed",
+        "Extra Display: use the iPhone or iPad as an extra screen next to the Mac's own",
+        "Curtain Mode: the Mac's own screens go black while you use it",
+        "Virtual display for a Mac mini or Mac Studio without a monitor",
         "Shared clipboard for text and images both ways",
         "Mac sound",
         "Mac Dock and app search on Home",
         "Browse and open Mac files in the Files app on iPhone",
-        "Layout for iPhone Duo",
+        "Layouts for iPhone Duo folded, half open (Laptop Mode) and open",
         "Works away from home through Tailscale (up to 60 fps, max 10 Mbps, 4:2:0)",
         "End to end encryption (Curve25519, HKDF, AES-GCM), no Traversal account, no ads"
       ],
@@ -110,7 +120,27 @@
       },
       "softwareRequirements": "Traversal Host on macOS 14 or later",
       "installUrl": "https://apps.apple.com/app/traversal-remote-desktop/id6841458541",
-      "isAccessibleForFree": false
+      "isAccessibleForFree": false,
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Traversal Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Traversal Yearly",
+          "price": "29.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Traversal Lifetime",
+          "price": "49.99",
+          "priceCurrency": "USD"
+        }
+      ]
     }
   ]
 }
@@ -506,8 +536,8 @@ html.motion #film-track,html:not(.motion) #film-track.scrub{height:205vh;height:
             </div>
             <div class="loop-copy">
               <div class="loop-heading">
-                <h3 id="native-touch-title">Native touch</h3>
-                <button class="loop-toggle" type="button" hidden aria-label="Play Native touch" aria-controls="native-touch-video">
+                <h3 id="native-touch-title">PROLED touch</h3>
+                <button class="loop-toggle" type="button" hidden aria-label="Play PROLED touch" aria-controls="native-touch-video">
                   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
                     <path class="icon-play" d="M4 2.4c0-.8.8-1.2 1.5-.8l12 7.6a1 1 0 0 1 0 1.6l-12 7.6a1 1 0 0 1-1.5-.8Z"/>
                     <path class="icon-pause" d="M3 2h5v16H3zm9 0h5v16h-5z"/>
@@ -515,7 +545,7 @@ html.motion #film-track,html:not(.motion) #film-track.scrub{height:205vh;height:
                 </button>
               </div>
               <p id="native-touch-description">Tap the window buttons on your iPhone or iPad. They grow under your finger, just like on a MacBook&nbsp;Pro with a PROLED&nbsp;XDR display. Tap again to choose one.
-                <span class="touch-setup">Open <strong>Gestures</strong> in Traversal and turn on <strong>Touch&nbsp;Mode</strong>. Requires macOS&nbsp;27 or later.</span>
+                <span class="touch-setup">Open <strong>Gestures</strong> in Traversal and choose <strong>PROLED&nbsp;touch</strong>. Requires macOS&nbsp;27.3 or later.</span>
               </p>
             </div>
           </article>
@@ -609,11 +639,15 @@ html.motion #film-track,html:not(.motion) #film-track.scrub{height:205vh;height:
         <div class="answers-short">
           <details>
             <summary>Can I use it away from home?</summary>
-            <p>Yes. Pair locally first, then <a href="/support/#away-from-home">set up Tailscale</a> on both devices with the same account. Tailscale can relay your encrypted session. Keep your Mac awake with Traversal Host running.</p>
+            <p>Yes. Pair locally first, then <a href="/support/#away-from-home">set up Tailscale</a> on both devices with the same account. Tailscale can relay your encrypted session. Keep your Mac awake with Traversal Host running. On mobile data, our own sessions used <a href="/how-much-data/">about 700 MB an hour</a>.</p>
+          </details>
+          <details>
+            <summary>Can it be a second display?</summary>
+            <p>Yes. Choose Use as Extra Display in the menu, and your iPhone or iPad becomes an extra screen next to the Mac’s own.</p>
           </details>
           <details>
             <summary>Can I close my MacBook?</summary>
-            <p>Closing the lid usually puts your Mac to sleep. Leave it open, or connect power and an external display. The screen can sleep, but the Mac needs to stay awake.</p>
+            <p>Yes, on its charger. Traversal Host keeps the Mac awake with the lid shut, and you don’t need a monitor. Connect once with the lid open first. See <a href="/mac-without-monitor/">how we tested it</a>.</p>
           </details>
           <details>
             <summary>What devices work together?</summary>
@@ -683,7 +717,7 @@ html.motion #film-track,html:not(.motion) #film-track.scrub{height:205vh;height:
       </nav>
       <div class="directory-language">
         <p>We also make <a href="https://usenodal.app/">Nodal</a>, a private offline chat app for iPhone.</p>
-        <p>&copy; 2026 Traversal. Apple, the Apple logo, Mac, iPhone and iPad are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+        <p>&copy; 2027 Traversal. Apple, the Apple logo, Mac, iPhone and iPad are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
       </div>
     </div>
   </footer>

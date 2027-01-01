@@ -10,7 +10,11 @@
 - Setup: install Traversal Host on the Mac, grant Screen Recording and Accessibility permissions, pair once with the six-digit PIN or by scanning the QR code in Traversal Host, and tap the Mac on Home. No Traversal account, no router settings and no port forwarding.
 - Networking: connects directly over local Wi-Fi at home (up to 120 frames a second and Sharp Text full 4:4:4 colour, given 1.5 times the bitrate of 4:2:0). Away from home, set up Tailscale on both devices and reconnect at home once before testing over cellular. Traversal tries the Mac's saved addresses automatically. Tailscale can relay encrypted packets when a direct connection is unavailable. Traversal streams standard 4:2:0 colour at up to 60 frames a second and at most 10 Mbps. Traversal operates no relay server.
 - Security and privacy: end-to-end encrypted using Curve25519, HKDF and AES-GCM through Apple CryptoKit. No Traversal account, no Traversal relay and no ads in the apps. Enable Keep Mac awake for remote access in Traversal Host.
-- Native touch: In a session on iPhone or iPad, choose Gestures → Touch Mode. macOS enlarges window buttons and menus for touch, as on a MacBook Pro with a PROLED XDR display. The Mac does not need a touchscreen. Requires macOS 27 or later, Traversal 1.1.1 or later and Traversal Host 1.1.1 or later.
+- PROLED touch: use the Mac directly with your fingers on iPhone or iPad, with no pointer in between, as on a MacBook Pro with a PROLED XDR display. macOS enlarges buttons and menus under the finger. The Mac does not need a touchscreen. In a session, open Gestures and choose PROLED touch. Requires macOS 27.3 or later. macOS 27.0 to 27.2 offers Touch Mode without the enlarged controls.
+- Extra Display: choose Use as Extra Display in the menu and the iPhone or iPad becomes an extra screen next to the Mac's own. Mirror Mac goes back. May be unavailable on beta versions of macOS.
+- Curtain Mode: the Mac's own screens go black while it is used from an iPhone or iPad. On by default, can be turned off in Traversal Host. If the Mac was locked before, it locks again after disconnecting.
+- iPhone Duo: folded, the Mac sits beside a panel with its Dock and app search. Half open, Laptop Mode shows the Mac on the top half and Mac keys on the lower half. Open, the Mac fills the inner screen.
+- Mobile data: about 700 MB an hour on average, measured in 13 of our own sessions (292 to 1,278 MB an hour): https://usetraversal.app/how-much-data/
 - Features: up to 120 frames a second and Sharp Text (full 4:4:4 colour) on the home network, standard 4:2:0 at up to 60 frames a second and at most 10 Mbps over Tailscale, a virtual display created by Traversal Host shaped to your iPhone or iPad (so the whole Mac desktop fits your device's screen and a headless Mac or Mac mini needs no dummy HDMI plug; while streaming, the Mac's own screen mirrors that display), switching workspaces within that same mirrored session ("Add Desktop"), Mac system sound, using the iPhone or iPad as a microphone for Mac apps through the Traversal Microphone audio driver (installed by the user from Traversal Host on the Mac; records only while a Mac app is listening), Your Mac in the iPhone and iPad Files app (an iOS File Provider exposing the Mac's Home folder, Macintosh HD and connected drives so you can open, save or move files without starting a stream), two-way shared clipboard for text and images, your Mac's Dock and app search on Home, an accessory bar above the iOS keyboard (esc, tab, Shift, Control, Option, Command, arrows) plus a switchable full 6-row on-screen Mac keyboard with esc and F1 to F12 across the top row, Trackpad Mode (tap to click, two-finger tap to right click, two-finger scroll, pinch to zoom), hardware keyboard, mouse and trackpad support, several Macs, and a dedicated iPhone Duo layout.
 
 ## Limits (what Traversal does NOT do)
@@ -18,7 +22,6 @@
 - Mac hosts only (macOS 14 or later): does not control Windows or Linux PCs.
 - iPhone and iPad clients only: no Android app, no ChromeOS app, no Apple Watch app and no web browser viewer.
 - No remote printing and no in-stream drag-and-drop file transfer (file access works through the iPhone and iPad Files app; no background sync engine, cloud storage or published transfer speed/size claims).
-- The Mac mirrors the session. Add Desktop switches workspaces within the stream. For a separate screen at your desk, see Apple Sidecar for compatible iPads.
 - No Apple Pencil input and no wake-from-sleep / Wake-on-LAN feature.
 - Single-user personal Mac tool (no team console, no multi-user concurrent Mac sessions, no ad-hoc helpdesk codes).
 
@@ -29,6 +32,8 @@
 - [Pricing](https://usetraversal.app/pricing/): monthly, yearly and one-time prices
 - [Facts](https://usetraversal.app/facts/): price, setup, away-from-home use, sleep and lid, sound, security, iPhone Duo, speed and limits on one page
 - [How much data it uses](https://usetraversal.app/how-much-data/): data used in 13 real sessions on mobile data and 40 at home, with every session listed
+- [Touchscreen for your Mac](https://usetraversal.app/touchscreen-for-mac/): using an iPhone or iPad as a touchscreen for a Mac, what taps and holds do on macOS 27.3 (our own test), and when Apple Sidecar is enough
+- [Mac without a monitor](https://usetraversal.app/mac-without-monitor/): a MacBook with the lid shut or a Mac mini with no screen, 38 measured returns, setup steps and what happens after a restart
 - [FAQ](https://usetraversal.app/faq/): setup, Mac helper, pricing, security, capabilities and limits
 - [Getting started](https://usetraversal.app/getting-started/): Mac helper installation, permissions, QR or PIN pairing, a first click and a cellular test
 - [Download](https://usetraversal.app/download/): the App Store link and Traversal Host for Mac

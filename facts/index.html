@@ -46,7 +46,7 @@
       "name": "Traversal: Remote Desktop facts",
       "description": "Traversal: Remote Desktop at a glance: what it costs, how setup works, use away from home, sound, security, iPhone Duo support and what it can't do.",
       "url": "https://usetraversal.app/facts/",
-      "dateModified": "2026-12-30",
+      "dateModified": "2027-01-02",
       "about": {
         "@id": "https://usetraversal.app/#app"
       },
@@ -93,7 +93,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">Facts</span></nav>
     <h1>Traversal: Remote Desktop facts</h1>
     <p class="lede">Traversal: Remote Desktop lets you see and control your own Mac from an iPhone or iPad. This page answers what people check before choosing a remote desktop app, including what Traversal can’t do.</p>
-    <p class="meta-line"><span>Updated <time datetime="2026-12-30">30 Dec 2026</time></span><span>3 min read</span></p>
+    <p class="meta-line"><span>Updated <time datetime="2027-01-02">2 Jan 2027</time></span><span>3 min read</span></p>
   </header>
 
   <div class="read-layout">
@@ -106,6 +106,8 @@
         <a href="#away">Away from home</a>
         <a href="#awake">Sleep, lid and monitor</a>
         <a href="#controls">Controls and sound</a>
+        <a href="#touch">Touch</a>
+        <a href="#second-display">Second display</a>
         <a href="#security">Security</a>
         <a href="#duo">iPhone Duo</a>
         <a href="#speed">Speed and sharpness</a>
@@ -129,10 +131,13 @@
         <tr><th scope="row">Account</th><td>None</td></tr>
         <tr><th scope="row">At home</th><td>Direct connection over your own network, up to 120 fps</td></tr>
         <tr><th scope="row">Away from home</th><td>Yes, with Tailscale on both devices, up to 60 fps</td></tr>
+        <tr><th scope="row">Touch</th><td>PROLED touch, as on the new MacBook Pro. Needs macOS 27.3 or later</td></tr>
+        <tr><th scope="row">Second display</th><td>Yes, with Extra Display</td></tr>
+        <tr><th scope="row">Screen privacy</th><td>The Mac’s own screens go black while you use it</td></tr>
         <tr><th scope="row">Mac sound</th><td>Yes, plays on the iPhone or iPad</td></tr>
         <tr><th scope="row">Clipboard</th><td>Text and images, both ways</td></tr>
         <tr><th scope="row">Encryption</th><td>End to end, always on</td></tr>
-        <tr><th scope="row">iPhone Duo</th><td>Yes, folded and open</td></tr>
+        <tr><th scope="row">iPhone Duo</th><td>Yes, folded, half open and open</td></tr>
         <tr><th scope="row">Windows, Linux, Android</th><td>No</td></tr>
       </tbody>
     </table>
@@ -157,19 +162,27 @@
 
   <h2 id="awake">Can the Mac be asleep, closed or without a monitor?</h2>
   <p><strong>Asleep:</strong> no. Your Mac has to be awake, and Traversal can’t wake it. Traversal Host has a setting that keeps a running Mac awake.</p>
-  <p><strong>Lid closed:</strong> a MacBook normally sleeps when you shut it. Apple’s supported way around that is a power adapter and an external display.</p>
-  <p><strong>No monitor:</strong> yes. Traversal Host creates its own virtual display, so a Mac mini or Mac Studio doesn’t need a dummy HDMI plug.</p>
+  <p><strong>Lid closed:</strong> yes, on its charger. Traversal Host keeps the MacBook awake with the lid shut. We came back to ours 38 times, once after 13 hours.</p>
+  <p><strong>No monitor:</strong> yes. Traversal Host creates its own virtual display, so a Mac mini or Mac Studio doesn’t need a dummy HDMI plug. See <a href="/mac-without-monitor/">how to set up a Mac without a monitor</a>.</p>
 
   <h2 id="controls">How do I type, click and hear sound?</h2>
   <p>Tap and scroll directly on the picture, or switch to Trackpad Mode for a pointer. The on-screen Mac keyboard has esc, F1 to F12, Command, Option, Control, Shift and arrows. Hardware keyboards, mice and trackpads work too.</p>
   <p>You can open apps from your Mac’s Dock or search for them. Your Mac’s sound plays on the device in your hand, and copied text and images move both ways.</p>
 
+  <h2 id="touch">Can I touch my Mac’s screen from an iPhone or iPad?</h2>
+  <p>Yes. Your fingers work on the Mac directly, with no pointer in between, like on a MacBook Pro with a PROLED XDR display. Buttons and menus grow under your finger. The Mac itself doesn’t need a touchscreen.</p>
+  <p>This is called PROLED touch and needs macOS 27.3 or later. On macOS 27.0 to 27.2 there is Touch Mode, without the larger buttons. See <a href="/touchscreen-for-mac/">what a tap and a hold do</a>.</p>
+
+  <h2 id="second-display">Can it be a second display?</h2>
+  <p>Yes. Choose Use as Extra Display in the menu, and your iPhone or iPad becomes an extra screen next to the Mac’s own. Choose Mirror Mac to go back. It may be unavailable on beta versions of macOS.</p>
+
   <h2 id="security">Is it secure?</h2>
   <p>Every session is encrypted end to end between your own devices, using Curve25519, HKDF and AES-GCM from Apple’s CryptoKit. You can’t turn encryption off. A new device has to be paired with a code shown on your Mac.</p>
   <p>The Traversal apps have no accounts, no ads and no server that carries your screen. If Tailscale has to relay a connection, it only passes along encrypted data. See <a href="/security/">what the encryption covers</a>.</p>
+  <p>While you use your Mac from your iPhone or iPad, the Mac’s own screens go black, so people nearby can’t watch. You can turn this off in Traversal Host.</p>
 
   <h2 id="duo">Does it support iPhone Duo?</h2>
-  <p>Yes. Folded, your Mac sits beside a panel with its Dock and app search. Open, your Mac fills the inner screen. The Mac’s desktop is reshaped to fit each one.</p>
+  <p>Yes. Folded, your Mac sits beside a panel with its Dock and app search. Half open, Laptop Mode puts your Mac on the top half and Mac keys on the lower half. Open, your Mac fills the inner screen. The Mac’s desktop is reshaped to fit each one.</p>
 
   <h2 id="speed">How fast and how sharp is it?</h2>
   <p>On your home network, supported devices get up to 120 fps and Sharp Text, which sends full 4:4:4 colour so small text stays crisp. Away from home it uses standard 4:2:0 colour.</p>
@@ -179,7 +192,6 @@
     <li>Control a Windows or Linux computer.</li>
     <li>Run on Android or in a web browser.</li>
     <li>Wake a sleeping Mac.</li>
-    <li>Act as a second monitor beside your Mac.</li>
     <li>Use Apple Pencil pressure or tilt.</li>
     <li>Let you help someone else with a one-time code. It is made for your own Macs.</li>
   </ul>
@@ -233,7 +245,7 @@
     </div>
 
     <p class="footer-legal">We also make <a href="https://usenodal.app/">Nodal</a>, a private offline chat app for iPhone.</p>
-    <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
+    <p class="footer-legal">&copy; 2027 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
   </div>
 </footer>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8bbb3a7e9b384401bcad1551a6c66670"}'></script><!-- End Cloudflare Web Analytics -->

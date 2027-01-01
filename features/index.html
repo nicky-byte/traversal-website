@@ -57,7 +57,7 @@
           "url": "https://usetraversal.app/assets/logo-512.png"
         }
       },
-      "dateModified": "2026-12-30"
+      "dateModified": "2027-01-02"
     }
   ]
 }
@@ -91,7 +91,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">Features</span></nav>
     <h1>Traversal: Remote Desktop features for Mac on iPhone and iPad</h1>
     <p class="lede">Every shipped feature in Traversal: Remote Desktop for controlling a Mac (macOS 14 or later) from an iPhone or iPad, along with plain boundaries for what is home-network only and what Traversal does not do.</p>
-    <p class="meta-line"><span>Updated <time datetime="2026-12-30">30 Dec 2026</time></span><span>4 min read</span></p>
+    <p class="meta-line"><span>Updated <time datetime="2027-01-02">2 Jan 2027</time></span><span>4 min read</span></p>
   </header>
 
   <div class="read-layout">
@@ -148,9 +148,9 @@
       <h3>Unlock with Face ID or Touch ID</h3>
       <p>After setup in Traversal Host, unlock your Mac with a glance or a touch on your paired iPhone or iPad.</p>
     </div>
-    <a class="card" href="/#native-touch">
-      <h3>Native touch</h3>
-      <p>Tap the window buttons to enlarge them, even on a Mac without a touchscreen. Requires macOS&nbsp;27+, Traversal&nbsp;1.1.1+ and Traversal Host&nbsp;1.1.1+.</p>
+    <a class="card" href="/touchscreen-for-mac/">
+      <h3>PROLED touch</h3>
+      <p>Use your Mac directly with your fingers, as on the new MacBook Pro. Your Mac doesn’t need a touchscreen. Requires macOS&nbsp;27.3 or later.</p>
     </a>
     <div class="card">
       <h3>Window controls</h3>
@@ -172,10 +172,22 @@
       <h3>Your Mac in the Files app</h3>
       <p>Browse your Mac's Home folder, Macintosh HD and connected drives in iOS Files to open, save or move files without starting a stream.</p>
     </div>
+    <a class="card" href="/mac-without-monitor/">
+      <h3>Mac without a monitor</h3>
+      <p>Use a Mac mini with no screen attached, or a MacBook with the lid shut.</p>
+    </a>
     <div class="card">
       <h3>Virtual display and extra desktops</h3>
       <p>Desktop shaped to your iPhone or iPad (no dummy plug on headless Macs), plus Add Desktop to switch extra desktops in the stream.</p>
     </div>
+    <a class="card" href="/faq/#second-display">
+      <h3>Extra Display</h3>
+      <p>Use your iPhone or iPad as an extra screen next to the Mac’s own.</p>
+    </a>
+    <a class="card" href="/faq/#curtain">
+      <h3>Curtain Mode</h3>
+      <p>Your Mac’s own screens go black while you use it from your iPhone or iPad.</p>
+    </a>
     <div class="card">
       <h3>Several Macs in one app</h3>
       <p>Pair a MacBook, Mac mini and Mac Studio on one licence and switch from Home.</p>
@@ -184,7 +196,7 @@
 
   <div class="limits-box">
     <h3>Features Traversal does NOT include</h3>
-    <p>Traversal does not support Windows or Linux hosts, has no Android or web browser client, does not turn your iPhone or iPad into a Sidecar-style extra monitor beside the Mac's own screen, does not support Apple Pencil, and cannot wake a sleeping Mac.</p>
+    <p>Traversal does not support Windows or Linux hosts, has no Android or web browser client, does not support Apple Pencil, and cannot wake a sleeping Mac.</p>
   </div>
 
   <h2 id="frequently-asked-questions">Frequently asked questions</h2>
@@ -192,9 +204,9 @@
     <h3>Are 120 fps and 4:4:4 Sharp Text available away from home?</h3>
     <p>No. Up to 120 fps and 4:4:4 Sharp Text (which uses 1.5x the bitrate of 4:2:0) apply on your home network. Away from home over Tailscale, Traversal streams standard 4:2:0 colour at up to 60 fps and at most 10 Mbps.</p>
     <h3>Does Traversal support file transfer or drag and drop?</h3>
-    <p>Yes, through the Files app. Traversal adds your paired Mac to the iPhone and iPad Files app (an iOS File Provider), showing your Home folder, Macintosh HD and connected drives so you can open, save or move files without starting a stream. If you specifically want drag-and-drop inside the live stream window or SFTP, look at Remio, OpenScreens, Ferry Remote Desktop, RustDesk or Scry.</p>
+    <p>Yes, through the Files app. Traversal adds your paired Mac to the iPhone and iPad Files app (an iOS File Provider), showing your Home folder, Macintosh HD and connected drives so you can open, save or move files without starting a stream. You can’t drag files into the live picture itself.</p>
     <h3>Can Traversal turn my iPhone or iPad into a second monitor?</h3>
-    <p>Traversal shapes your Mac's desktop to your iPhone or iPad with its own virtual display (while the Mac's own screen mirrors it) and lets you add extra desktops you switch between in the stream. If you want your device as an extra screen beside your Mac while you work on the Mac itself, Apple Sidecar (iPad), OpenDisplay and Duet Display do that today.</p>
+    <p>Yes. Choose Use as Extra Display in the menu, and your iPhone or iPad becomes an extra screen next to the Mac’s own. Choose Mirror Mac to go back.</p>
   </section>
 
   <section class="related">
@@ -244,7 +256,7 @@
     </div>
 
     <p class="footer-legal">We also make <a href="https://usenodal.app/">Nodal</a>, a private offline chat app for iPhone.</p>
-    <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
+    <p class="footer-legal">&copy; 2027 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
   </div>
 </footer>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8bbb3a7e9b384401bcad1551a6c66670"}'></script><!-- End Cloudflare Web Analytics -->

@@ -57,7 +57,7 @@
           "name": "Does Traversal need an app on my Mac?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Traversal requires Traversal Host, a free helper app installed on your Mac running macOS 14 Sonoma or later. The helper captures the screen at up to 120 frames a second with full 4:4:4 colour, streams Mac audio and accepts input after you grant Screen Recording and Accessibility permissions. If you want an app that installs nothing on the Mac, Ferry Remote Desktop, Porthole and Screens 5 can connect directly to Apple's built-in Screen Sharing instead."
+            "text": "Yes. Traversal requires Traversal Host, a free helper app installed on your Mac running macOS 14 Sonoma or later. The helper captures the screen at up to 120 frames a second with full 4:4:4 colour, streams Mac audio and accepts input after you grant Screen Recording and Accessibility permissions. You can leave Apple’s own Screen Sharing turned off."
           }
         },
         {
@@ -86,6 +86,22 @@
         },
         {
           "@type": "Question",
+          "name": "How much mobile data does it use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 700 MB an hour on average, measured in 13 of our own sessions on mobile data. The lightest ran at 292 MB an hour and the heaviest at 1,278 MB. See every session and how to use less."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I check on Claude Code or another AI agent from my iPhone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The agent keeps running on your Mac, and Traversal shows you the same Terminal, editor or browser window. You can read what it did, answer a question or approve a step, then disconnect. The work goes on as long as your Mac is awake."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Do I need an account to use Traversal?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -98,6 +114,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Traversal encrypts sessions end to end using Curve25519 key exchange, HKDF and AES-GCM through Apple CryptoKit. At home the connection is local. Away from home Tailscale may relay encrypted packets. Protect paired devices with passcodes and remove lost devices from Traversal Host. Read our security page for what encryption covers and what it does not."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can people near my Mac see what I’m doing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. While you use the Mac from your iPhone or iPad, its screens go black. This is Curtain Mode, and it’s on unless you turn it off in Traversal Host. In Extra Display the screens stay on, because you use them too. If your Mac was locked when you connected, it locks again after you disconnect."
           }
         },
         {
@@ -118,10 +142,26 @@
         },
         {
           "@type": "Question",
+          "name": "Can I use my iPhone Duo like a small laptop for my Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Fold the Duo halfway and Laptop Mode shows your Mac on the top half and Mac keys on the lower half. Open it flat and your Mac fills the inner screen."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Can I type and use Mac keyboard shortcuts?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. You can type in the Type to Mac bar and send text, or use the accessory bar above the iOS keyboard (esc, tab, Shift, Control, Option, Command and arrows) or switch to the full 6-row on-screen Mac keyboard (via the Mac keys button or Controls menu) whose top function row holds esc and F1 through F12 so shortcuts such as Command C and Command Tab work properly. External Bluetooth or Magic Keyboards paired to your iPhone or iPad also work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use my iPhone or iPad as a touchscreen for my Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Your fingers work on the Mac directly, with no pointer in between, like on a MacBook Pro with a PROLED XDR display. Buttons and menus grow under your finger. The Mac itself doesn’t need a touchscreen. In a session, open Gestures in the menu and choose PROLED touch. It needs macOS 27.3 or later on the Mac. On macOS 27.0 to 27.2 you can use Touch Mode, without the larger buttons. See what a tap and a hold do."
           }
         },
         {
@@ -161,7 +201,15 @@
           "name": "Can Traversal turn an iPhone or iPad into a second monitor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Traversal shapes your Mac's desktop to your iPhone or iPad using its own virtual display (while the Mac's own screen mirrors it, so a headless Mac needs no dummy HDMI plug) and lets you add extra desktops you switch between in the stream. If you want the device as an extra screen beside your Mac while you work on the Mac itself, Apple Sidecar (iPad), Duet Display and OpenDisplay do that today."
+            "text": "Yes. Open your Mac in Traversal, open the menu and choose Use as Extra Display. Your iPhone or iPad becomes an extra screen next to the Mac’s own, so you can move windows onto it. The Mac’s own screens stay on. Choose Mirror Mac to go back. Extra Display may be unavailable on beta versions of macOS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use a Mac mini without a monitor from my iPad or iPhone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Traversal Host creates a virtual display in the shape of your iPhone or iPad, so a Mac mini or Mac Studio doesn’t need a monitor or a dummy HDMI plug. Connect a screen once to install Traversal Host, allow the permissions and pair. After that you can unplug it. The Mac has to stay awake. See how to set it up."
           }
         },
         {
@@ -193,7 +241,7 @@
           "name": "Does Traversal work with Windows, Linux or Android?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Traversal is built exclusively for controlling a Mac (macOS 14 or later) from an iPhone or iPad. There is no Windows or Linux host, no Android client and no web browser viewer. If you need cross-platform access, look at Jump Desktop, RustDesk, Remio or Scry instead."
+            "text": "No. Traversal is built exclusively for controlling a Mac (macOS 14 or later) from an iPhone or iPad. There is no Windows or Linux host, no Android client and no web browser viewer."
           }
         },
         {
@@ -201,7 +249,7 @@
           "name": "Does Traversal work on Apple Watch?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Traversal has no watchOS app and cannot control a Mac from an Apple Watch. Traversal is designed around viewing your Mac's real screen, typing with Mac keys and pointing in Trackpad Mode on iPhone and iPad. If you specifically want an Apple Watch companion that can trigger actions or wake a Mac, look at watch-first utilities such as Volero."
+            "text": "No. Traversal has no watchOS app and cannot control a Mac from an Apple Watch. Traversal is designed around viewing your Mac's real screen, typing with Mac keys and pointing in Trackpad Mode on iPhone and iPad."
           }
         },
         {
@@ -209,7 +257,7 @@
           "name": "Can I control my Mac from a Chromebook or web browser?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Traversal has no ChromeOS app or web viewer. It requires the iPhone or iPad app. To reach a Mac from a Chromebook or desktop browser, consider browser-based options such as Chrome Remote Desktop, Scry’s web viewer or MacRemoteControl."
+            "text": "No. Traversal has no ChromeOS app or web viewer. It requires the iPhone or iPad app."
           }
         },
         {
@@ -234,7 +282,7 @@
           "url": "https://usetraversal.app/assets/logo-512.png"
         }
       },
-      "dateModified": "2026-12-30",
+      "dateModified": "2027-01-02",
       "inLanguage": "en"
     }
   ]
@@ -269,7 +317,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Traversal</a> <span aria-hidden="true">/</span> <span aria-current="page">FAQ</span></nav>
     <h1>Traversal Remote Desktop FAQ</h1>
     <p class="lede">Traversal lets you use your Mac from an iPhone or iPad. Get the <a href="https://apps.apple.com/app/traversal-remote-desktop/id6841458541?pt=128889497&amp;ct=website&amp;mt=8">app from the App Store</a> and the free <a href="/download/">Mac helper</a>.</p>
-    <p class="meta-line"><span>Updated <time datetime="2026-12-30">30 Dec 2026</time></span><span>8 min read</span></p>
+    <p class="meta-line"><span>Updated <time datetime="2027-01-02">2 Jan 2027</time></span><span>9 min read</span></p>
   </header>
 
   <div class="read-layout">
@@ -294,7 +342,7 @@
     <p>Traversal is an iPhone and iPad remote desktop app that shows your own Mac's real screen live and lets you tap, type and click on it as if you were sitting at your desk. A free Mac helper app called <a href="/download/#mac">Traversal Host</a> runs on macOS 14 Sonoma or later. It is built for personal Mac access with no vendor account or vendor relay.</p>
 
     <h2>Does Traversal need an app on my Mac?</h2>
-    <p>Yes. Traversal requires Traversal Host, a free helper app installed on your Mac running macOS 14 Sonoma or later. The helper captures the screen at up to 120 frames a second with full 4:4:4 colour, streams Mac audio and accepts input after you grant <a href="/support/#the-two-permissions-and-why">Screen Recording</a> and <a href="/support/#the-two-permissions-and-why">Accessibility</a> permissions. If you want an app that installs nothing on the Mac, Ferry Remote Desktop, Porthole and Screens 5 can connect directly to Apple's built-in Screen Sharing instead.</p>
+    <p>Yes. Traversal requires Traversal Host, a free helper app installed on your Mac running macOS 14 Sonoma or later. The helper captures the screen at up to 120 frames a second with full 4:4:4 colour, streams Mac audio and accepts input after you grant <a href="/support/#the-two-permissions-and-why">Screen Recording</a> and <a href="/support/#the-two-permissions-and-why">Accessibility</a> permissions. You can leave Apple’s own Screen Sharing turned off.</p>
 
     <h2 id="cost">What does Traversal cost, and is there a free tier?</h2>
     <p>The US price is $7.99 per month, $29.99 per year or $49.99 once. Yearly requires Traversal 1.1.1 or later on iPhone or iPad. It costs less than Monthly from the fourth month. If you see only Monthly and Lifetime, seven monthly payments total $55.93. The one-time option costs less than two years of Yearly, which total $59.98. Traversal Host on Mac is free. Live access to your own Mac requires a purchase, with no free tier or free trial. See the <a href="/pricing/">pricing page</a> for full details.</p>
@@ -305,11 +353,20 @@
     <h2 id="away">Does Traversal work when I am away from home?</h2>
     <p>Yes, if your Mac stays awake and reachable with Traversal Host running. Set up <a href="https://tailscale.com" rel="noopener">Tailscale</a> on both devices and open the Mac once on home Wi-Fi. Before you leave, turn off Wi-Fi on your iPhone and open the saved Mac over cellular. Traversal tries the Mac’s saved addresses automatically, including its Tailscale address. Traversal has no relay server of its own. Tailscale can relay encrypted traffic. See <a href="/support/#away-from-home">how to set it up</a>.</p>
 
+    <h2>How much mobile data does it use?</h2>
+    <p>About 700 MB an hour on average, measured in 13 of our own sessions on mobile data. The lightest ran at 292 MB an hour and the heaviest at 1,278 MB. See <a href="/how-much-data/">every session and how to use less</a>.</p>
+
+    <h2 id="ai-agents">Can I check on Claude Code or another AI agent from my iPhone?</h2>
+    <p>Yes. The agent keeps running on your Mac, and Traversal shows you the same Terminal, editor or browser window. You can read what it did, answer a question or approve a step, then disconnect. The work goes on as long as your Mac is awake.</p>
+
     <h2>Do I need an account to use Traversal?</h2>
     <p>No. Traversal has no user accounts or cloud device directory. You pair your iPhone or iPad directly with the Mac by QR code, or choose it from the nearby list and enter its PIN. If you use Tailscale for a private network, you’ll need a Tailscale account.</p>
 
     <h2 id="security">Is Traversal secure?</h2>
     <p>Traversal encrypts sessions end to end using Curve25519 key exchange, HKDF and AES-GCM through Apple CryptoKit. At home the connection is local. Away from home Tailscale may relay encrypted packets. Protect paired devices with passcodes and remove lost devices from Traversal Host. Read <a href="/security/">our security page</a> for what encryption covers and what it does not.</p>
+
+    <h2 id="curtain">Can people near my Mac see what I’m doing?</h2>
+    <p>No. While you use the Mac from your iPhone or iPad, its screens go black. This is Curtain Mode, and it’s on unless you turn it off in Traversal Host. In Extra Display the screens stay on, because you use them too. If your Mac was locked when you connected, it locks again after you disconnect.</p>
 
     <h2 id="requirements">Which Macs does Traversal work with?</h2>
     <p>Traversal Host runs on any Mac capable of macOS 14 Sonoma or later, including MacBook Air, MacBook Pro, Mac mini, Mac Studio and iMac. You need to allow Screen Recording so the app can stream the screen and Accessibility so taps, trackpad gestures and keystrokes reach macOS. Older Macs stuck on macOS 13 or earlier are not supported. See <a href="/support/#what-you-need">what you need</a>.</p>
@@ -317,8 +374,14 @@
     <h2>Does Traversal work on iPad and iPhone Duo?</h2>
     <p>Yes. Traversal runs natively on both iPhone and iPad, including full support for iPad hardware keyboards, mice and trackpads. On iPhone Duo, Traversal includes a dedicated layout: folded, your Mac sits beside a side panel with your Mac Dock and app search; open, the Mac fills the inner screen.</p>
 
+    <h2 id="laptop">Can I use my iPhone Duo like a small laptop for my Mac?</h2>
+    <p>Yes. Fold the Duo halfway and Laptop Mode shows your Mac on the top half and Mac keys on the lower half. Open it flat and your Mac fills the inner screen.</p>
+
     <h2 id="input">Can I type and use Mac keyboard shortcuts?</h2>
     <p>Yes. You can type in the Type to Mac bar and send text, or use the accessory bar above the iOS keyboard (esc, tab, Shift, Control, Option, Command and arrows) or switch to the full 6-row on-screen Mac keyboard (via the Mac keys button or Controls menu) whose top function row holds esc and F1 through F12 so shortcuts such as Command C and Command Tab work properly. External Bluetooth or Magic Keyboards paired to your iPhone or iPad also work.</p>
+
+    <h2 id="touch">Can I use my iPhone or iPad as a touchscreen for my Mac?</h2>
+    <p>Yes. Your fingers work on the Mac directly, with no pointer in between, like on a MacBook Pro with a PROLED XDR display. Buttons and menus grow under your finger. The Mac itself doesn’t need a touchscreen. In a session, open Gestures in the menu and choose PROLED touch. It needs macOS 27.3 or later on the Mac. On macOS 27.0 to 27.2 you can use Touch Mode, without the larger buttons. See <a href="/touchscreen-for-mac/">what a tap and a hold do</a>.</p>
 
     <h2>Can I use my iPhone as a trackpad for my Mac?</h2>
     <p>Yes. Trackpad Mode turns your phone screen into a relative Mac trackpad over the live desktop picture. Tap once to click, tap with two fingers to right click, drag two fingers to scroll and pinch to zoom. You can also connect a hardware mouse or trackpad to an iPad or iPhone.</p>
@@ -332,8 +395,11 @@
     <h2 id="files">Does Traversal transfer files?</h2>
     <p>Yes, through the Files app. Traversal adds your paired Mac to the iPhone and iPad Files app (an iOS File Provider), so your Mac's Home folder, Macintosh HD and connected drives show up there. You can open a file, save one, or move it without starting a stream. Traversal does not offer remote printing or drag-and-drop inside the live stream window.</p>
 
-    <h2>Can Traversal turn an iPhone or iPad into a second monitor?</h2>
-    <p>Traversal shapes your Mac's desktop to your iPhone or iPad using its own virtual display (while the Mac's own screen mirrors it, so a headless Mac needs no dummy HDMI plug) and lets you add extra desktops you switch between in the stream. If you want the device as an extra screen beside your Mac while you work on the Mac itself, Apple Sidecar (iPad), Duet Display and OpenDisplay do that today.</p>
+    <h2 id="second-display">Can Traversal turn an iPhone or iPad into a second monitor?</h2>
+    <p>Yes. Open your Mac in Traversal, open the menu and choose Use as Extra Display. Your iPhone or iPad becomes an extra screen next to the Mac’s own, so you can move windows onto it. The Mac’s own screens stay on. Choose Mirror Mac to go back. Extra Display may be unavailable on beta versions of macOS.</p>
+
+    <h2 id="mac-mini">Can I use a Mac mini without a monitor from my iPad or iPhone?</h2>
+    <p>Yes. Traversal Host creates a virtual display in the shape of your iPhone or iPad, so a Mac mini or Mac Studio doesn’t need a monitor or a dummy HDMI plug. Connect a screen once to install Traversal Host, allow the permissions and pair. After that you can unplug it. The Mac has to stay awake. See <a href="/mac-without-monitor/">how to set it up</a>.</p>
 
     <h2 id="sleep">Can Traversal wake a sleeping Mac?</h2>
     <p>No. Traversal cannot wake a sleeping or shut-down Mac, and it has no Wake-on-LAN trigger. If your Mac goes to sleep while you are out, the connection drops until the Mac is woken locally. Before leaving home, configure macOS Battery or Energy Saver settings to prevent automatic sleep on power adapter. See <a href="/support/#my-mac-went-to-sleep-and-i-cant-reach-it">what to do when your Mac goes to sleep</a>.</p>
@@ -345,13 +411,13 @@
     <p>Traversal tries to reconnect automatically after a Wi-Fi or cellular interruption. Leave the Mac awake with Traversal Host running. Once the network recovers, try opening the saved Mac from Home before pairing again. If it still won’t connect, check <a href="/support/#traversal-cant-find-my-mac">why Mac remote desktop cannot connect</a>.</p>
 
     <h2 id="platforms">Does Traversal work with Windows, Linux or Android?</h2>
-    <p>No. Traversal is built exclusively for controlling a Mac (macOS 14 or later) from an iPhone or iPad. There is no Windows or Linux host, no Android client and no web browser viewer. If you need cross-platform access, look at Jump Desktop, RustDesk, Remio or Scry instead.</p>
+    <p>No. Traversal is built exclusively for controlling a Mac (macOS 14 or later) from an iPhone or iPad. There is no Windows or Linux host, no Android client and no web browser viewer.</p>
 
     <h2>Does Traversal work on Apple Watch?</h2>
-    <p>No. Traversal has no watchOS app and cannot control a Mac from an Apple Watch. Traversal is designed around viewing your Mac's real screen, typing with Mac keys and pointing in Trackpad Mode on iPhone and iPad. If you specifically want an Apple Watch companion that can trigger actions or wake a Mac, look at watch-first utilities such as Volero.</p>
+    <p>No. Traversal has no watchOS app and cannot control a Mac from an Apple Watch. Traversal is designed around viewing your Mac's real screen, typing with Mac keys and pointing in Trackpad Mode on iPhone and iPad.</p>
 
     <h2>Can I control my Mac from a Chromebook or web browser?</h2>
-    <p>No. Traversal has no ChromeOS app or web viewer. It requires the iPhone or iPad app. To reach a Mac from a Chromebook or desktop browser, consider browser-based options such as Chrome Remote Desktop, Scry’s web viewer or MacRemoteControl.</p>
+    <p>No. Traversal has no ChromeOS app or web viewer. It requires the iPhone or iPad app.</p>
 
     <h2>Can two users control the same Mac at the same time?</h2>
     <p>No. Traversal is built for one person reaching their own Mac, and macOS itself exposes a single interactive console session for normal desktop use. Traversal does not include multi-user session brokering, team accounts or shared remote support queues. Teams that need concurrent multi-user Mac access usually look at multi-user server setups or managed IT tools.</p>
@@ -396,7 +462,7 @@
     </div>
 
     <p class="footer-legal">We also make <a href="https://usenodal.app/">Nodal</a>, a private offline chat app for iPhone.</p>
-    <p class="footer-legal">&copy; 2026 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
+    <p class="footer-legal">&copy; 2027 Traversal. Mac, iPhone, and iPad are trademarks of Apple Inc.</p>
   </div>
 </footer>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8bbb3a7e9b384401bcad1551a6c66670"}'></script><!-- End Cloudflare Web Analytics -->
