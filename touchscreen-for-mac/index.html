@@ -50,7 +50,7 @@
    "inLanguage": "en",
    "datePublished": "2027-01-02",
    "dateModified": "2027-01-02",
-   "image": "https://usetraversal.app/assets/media/touchscreen-for-mac.jpg",
+   "image": ["https://usetraversal.app/assets/media/touchscreen-for-mac.jpg", "https://usetraversal.app/assets/media/window-buttons-iphone.jpg"],
    "author": {
     "@type": "Organization",
     "@id": "https://usetraversal.app/#org",
@@ -76,6 +76,7 @@
 }
 </script>
 <link rel="stylesheet" href="/assets/v5d/guides.css">
+<link rel="stylesheet" href="/assets/v5d/article-figs.css?v=1">
 <script src="/assets/v5d/guides.js" defer></script>
 </head>
 <body class="article-page reader">
@@ -116,6 +117,7 @@
         <a href="#on">Turn it on</a>
         <a href="#sidecar">When Sidecar is enough</a>
         <a href="#limits">Good to know first</a>
+        <a href="#questions">Common questions</a>
         <a href="#how">How we tested</a>
       </details>
     </nav>
@@ -126,8 +128,21 @@
     <figcaption>Illustration. The windows on the screen are drawn.</figcaption>
   </figure>
 
+  <p>Macs were built around a pointer. Put a Mac’s screen on an iPhone and you usually get that pointer too: you drag a small arrow around and hope it lands on the right button. macOS 27.3 can do better. It understands fingers, and it doesn’t matter that your own Mac has no touchscreen.</p>
+  <p>We make Traversal, an app that shows your Mac on an iPhone or iPad, so we wanted to know what macOS really does with a finger. We sent it single taps of different lengths and wrote down what came out.</p>
+
   <h2 id="fingers">What your fingers do on the Mac</h2>
-  <p>We make Traversal, an app for using your Mac from an iPhone or iPad. To see what macOS really does with a finger, we sent it single taps of different lengths and wrote down what came out.</p>
+  <p>It comes down to how long you stay on the glass. Lift within 0.6 seconds and it’s a click. Stay a little longer without moving and the Mac right-clicks for you.</p>
+  <figure>
+    <p class="fig-title" id="fig-touch">One finger, held still: what macOS 27.3 makes of it</p>
+    <div role="img" aria-label="Timeline from 0 to 1 second. Lifting the finger between 0 and 0.6 seconds is a click. From about 0.73 seconds it is a right-click. The change happens somewhere between the two.">
+      <div class="af-lane" style="--a:0%;--b:60%"><b>Click</b><i></i></div>
+      <div class="af-lane gap" style="--a:60%;--b:73%"><b>Changes in here</b><i></i></div>
+      <div class="af-lane" style="--a:73%;--b:100%"><b>Right-click</b><i></i></div>
+      <div class="af-axis" aria-hidden="true"><span style="--a:0%">0</span><span style="--a:60%">0.6</span><span style="--a:100%">1 second</span></div>
+    </div>
+    <figcaption>Our test on macOS 27.3, December 2026.</figcaption>
+  </figure>
   <h3 id="table-1">One finger and two, on macOS 27.3</h3>
   <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
     <table>
@@ -144,6 +159,13 @@
     </table>
   </div>
   <p>If you’re used to a trackpad, the two-finger tap is the habit to lose. On a touchscreen, holding replaces it.</p>
+
+  <h3>Small buttons get bigger</h3>
+  <p>The red, yellow and green buttons in the corner of a window are tiny under a finger. So the first tap doesn’t close anything. It makes them grow, and the second tap picks one.</p>
+  <figure>
+    <img src="/assets/media/window-buttons-iphone.jpg" width="1320" height="960" alt="The corner of an iPhone showing a Mac’s Finder window with large red, yellow and green buttons." loading="lazy" decoding="async">
+    <figcaption>Illustration. The windows on the screen are drawn.</figcaption>
+  </figure>
 
   <h2 id="macos">Which macOS you need</h2>
   <h3 id="table-2">Touch by macOS version</h3>
@@ -168,7 +190,14 @@
     <li>Tap your Mac to open it full screen.</li>
     <li>Open the menu (the three dots), then <strong>Gestures</strong>, and choose <strong>PROLED touch</strong>.</li>
   </ol>
-  <p>To get the pointer back, choose <strong>Trackpad Mode</strong> in the same menu.</p>
+  <div class="af-pair">
+    <figure>
+      <img src="/assets/media/gestures-menu-top.jpg" width="640" height="420" alt="The Gestures menu in Traversal, with Touch Mode as the first choice." loading="lazy" decoding="async">
+      <figcaption>Captured from the app.</figcaption>
+    </figure>
+    <p>The first row tells you what your Mac can do. Here it says <strong>Touch Mode</strong>, which is what you see when the Mac can’t do PROLED touch. With macOS 27.3 or later it says <strong>PROLED touch</strong>.</p>
+  </div>
+  <p>To get the pointer back, choose <strong>Trackpad Mode</strong> in the same menu. It helps with very small targets.</p>
 
   <h2 id="sidecar">When Apple’s Sidecar is enough</h2>
   <p>If you have an iPad and sit next to your Mac, try Sidecar first. It’s free and built in, and since macOS 27 and iPadOS 27 it <a href="https://support.apple.com/en-us/102597" rel="noopener">takes touch for Mac windows and menus</a>. Traversal is for the iPhone, and for when you’re not near the Mac.</p>
@@ -197,6 +226,14 @@
     <li><strong>No Apple Pencil pressure or tilt.</strong> For drawing, Sidecar is the better choice.</li>
     <li><strong>Away from home</strong> you need Tailscale, a separate app, and it uses <a href="/how-much-data/">about 700 MB of mobile data an hour</a>.</li>
   </ul>
+
+  <h2 id="questions">Common questions</h2>
+  <h3>Do I need the new MacBook Pro with a touchscreen?</h3>
+  <p>No. It depends on the macOS version, not on the screen. Our test ran on a MacBook Pro without one. The glass you touch is the one on your iPhone or iPad, so the Mac can even be <a href="/mac-without-monitor/">without a monitor</a>.</p>
+  <h3>Can I still type?</h3>
+  <p>Yes. Use the iPhone or iPad keyboard, or the full Mac keyboard in the app with esc, tab and the F keys.</p>
+  <h3>Does it work on iPhone, or only on iPad?</h3>
+  <p>Both. The Mac’s desktop changes shape to fit the screen you’re holding.</p>
 
   <h2 id="how">How we tested</h2>
   <p>The taps were sent by a small test program on a MacBook Pro with macOS 27.3, in December 2026. They went to a display that exists only in software, the same kind Traversal uses. Each tap lasted between 0 and 1 second and landed on a plain view, on views that listen for clicks, or on a button. We noted every event macOS reported. Your apps can react differently, because each app decides what to do with a click or a hold. The row about the window buttons isn’t from this test. It’s what you see when you use Traversal.</p>

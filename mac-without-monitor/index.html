@@ -50,7 +50,7 @@
    "inLanguage": "en",
    "datePublished": "2027-01-02",
    "dateModified": "2027-01-02",
-   "image": "https://usetraversal.app/assets/media/mac-without-monitor.jpg",
+   "image": ["https://usetraversal.app/assets/media/mac-without-monitor.jpg", "https://usetraversal.app/assets/media/iphone-and-mac-mini.jpg", "https://usetraversal.app/assets/media/unlock-mac-face-id.jpg"],
    "author": {
     "@type": "Organization",
     "@id": "https://usetraversal.app/#org",
@@ -76,6 +76,7 @@
 }
 </script>
 <link rel="stylesheet" href="/assets/v5d/guides.css">
+<link rel="stylesheet" href="/assets/v5d/article-figs.css?v=1">
 <script src="/assets/v5d/guides.js" defer></script>
 </head>
 <body class="article-page reader">
@@ -125,29 +126,28 @@
     <figcaption>Illustration. The windows on the screen are drawn.</figcaption>
   </figure>
 
+  <p>A Mac mini on a shelf. A MacBook shut on a desk at home while you’re at work. Both are fine computers, and neither needs a monitor to be useful. What they need is a way in, and a plan for the one moment when that way is closed: after a restart.</p>
+  <p>This is how we do it, what we measured, and where it goes wrong.</p>
+
   <h2 id="test">What we saw with the lid shut</h2>
   <p>We make Traversal, an app for using your Mac from an iPhone or iPad. The Mac side writes down when the lid closes, whether any other screen is attached, and when a device connects. Over about two weeks, up to 1 January 2027, it noted 38 times when our MacBook sat shut with no other screen and then showed its desktop on an iPhone or iPad again. Most were short breaks. These are the 11 that lasted over ten minutes.</p>
-  <h3 id="table-1">How long it had been shut</h3>
-  <div class="table-wrap" role="region" aria-labelledby="table-1" tabindex="0">
-    <table>
-      <thead>
-        <tr><th scope="col">Time</th><th scope="col">How we came back</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">13 hours 12 minutes</th><td>Same Wi-Fi</td></tr>
-        <tr><th scope="row">2 hours 30 minutes</th><td>Same Wi-Fi</td></tr>
-        <tr><th scope="row">1 hour 45 minutes</th><td>Through Tailscale</td></tr>
-        <tr><th scope="row">1 hour 26 minutes</th><td>Through Tailscale</td></tr>
-        <tr><th scope="row">1 hour 15 minutes</th><td>Through Tailscale</td></tr>
-        <tr><th scope="row">48 minutes</th><td>Same Wi-Fi</td></tr>
-        <tr><th scope="row">39 minutes</th><td>Same Wi-Fi</td></tr>
-        <tr><th scope="row">34 minutes</th><td>Through Tailscale</td></tr>
-        <tr><th scope="row">23 minutes</th><td>Through Tailscale</td></tr>
-        <tr><th scope="row">19 minutes</th><td>Through Tailscale</td></tr>
-        <tr><th scope="row">11 minutes</th><td>Same Wi-Fi</td></tr>
-      </tbody>
-    </table>
-  </div>
+  <figure>
+    <p class="fig-title" id="table-1">How long it had been shut, and how we came back</p>
+    <ol class="af-bars">
+      <li><span class="len">13 h 12 min</span><span class="track"><i style="--v:100.0%"></i>Wi-Fi</span></li>
+      <li><span class="len">2 h 30 min</span><span class="track"><i style="--v:18.9%"></i>Wi-Fi</span></li>
+      <li><span class="len">1 h 45 min</span><span class="track"><i style="--v:13.3%"></i>Tailscale</span></li>
+      <li><span class="len">1 h 26 min</span><span class="track"><i style="--v:10.9%"></i>Tailscale</span></li>
+      <li><span class="len">1 h 15 min</span><span class="track"><i style="--v:9.5%"></i>Tailscale</span></li>
+      <li><span class="len">48 min</span><span class="track"><i style="--v:6.1%"></i>Wi-Fi</span></li>
+      <li><span class="len">39 min</span><span class="track"><i style="--v:4.9%"></i>Wi-Fi</span></li>
+      <li><span class="len">34 min</span><span class="track"><i style="--v:4.3%"></i>Tailscale</span></li>
+      <li><span class="len">23 min</span><span class="track"><i style="--v:2.9%"></i>Tailscale</span></li>
+      <li><span class="len">19 min</span><span class="track"><i style="--v:2.4%"></i>Tailscale</span></li>
+      <li><span class="len">11 min</span><span class="track"><i style="--v:1.4%"></i>Wi-Fi</span></li>
+    </ol>
+    <figcaption>Wi-Fi: both on the same network. Tailscale: the separate app that connects them when they aren’t.</figcaption>
+  </figure>
   <p><a href="/assets/data/closed-macbook-returns.csv" download>Download all 38</a> as a spreadsheet file (CSV).</p>
 
   <h2 id="macbook">A MacBook with the lid shut</h2>
@@ -158,17 +158,33 @@
     <li>Connect once from your iPhone or iPad with the lid open. This creates the display.</li>
     <li>Shut the lid, wait a minute and connect again. If that works, you can walk away.</li>
   </ol>
-  <p>Leave it on a desk, not in a bag. A Mac that’s awake gets warm.</p>
+  <p>Leave it out on a desk or a shelf, not in a bag. A Mac that’s awake gets warm.</p>
 
   <h2 id="mini">A Mac mini or Mac Studio</h2>
-  <p>You need a monitor or a TV once, because macOS asks you to allow two permissions on the Mac itself. After that it can go.</p>
+  <div class="af-pair">
+    <figure>
+      <img src="/assets/media/iphone-and-mac-mini.jpg" width="900" height="1500" alt="An iPhone showing a Mac desktop with a note open, and a Mac mini behind it with no monitor." loading="lazy" decoding="async">
+      <figcaption>Illustration. The windows on the screen are drawn.</figcaption>
+    </figure>
+    <div>
+      <p>You need a monitor or a TV once, because macOS asks you to allow three permissions on the Mac itself. After that it can go.</p>
+      <p>From then on your iPhone or iPad is the screen. The Mac can sit on a shelf, behind the TV or in another room, as long as it has power and a network.</p>
+    </div>
+  </div>
   <ol>
-    <li>With a screen attached, install <a href="/download/#mac">Traversal Host</a> and allow Screen Recording and Accessibility.</li>
+    <li>With a screen attached, install <a href="/download/#mac">Traversal Host</a> and allow Screen Recording, Accessibility and Local Network.</li>
     <li>Pair your iPhone or iPad with the code on the Mac, and open the desktop once.</li>
     <li>In System Settings, open <strong>Energy</strong> and turn on <strong>Prevent automatic sleeping when the display is off</strong>.</li>
     <li>On the same page, set the Mac to start again after a power failure. <a href="https://support.apple.com/guide/mac-help/change-energy-settings-mchlp1168/mac" rel="noopener">Apple explains both settings</a>.</li>
     <li>Unplug the screen and connect again before you put the Mac away.</li>
   </ol>
+  <div class="af-pair">
+    <figure>
+      <img src="/assets/media/host-permissions-top.jpg" width="700" height="660" alt="Traversal Host listing Screen Recording, Accessibility and Local Network, each with an Allow button." loading="lazy" decoding="async">
+      <figcaption>Captured from Traversal Host.</figcaption>
+    </figure>
+    <p>This is the window that needs a screen. Press <strong>Allow</strong> next to each line and turn on Traversal Host in the list that opens. You can’t do this part from your iPhone, because the Mac can’t show you anything yet.</p>
+  </div>
   <p>You don’t need a dummy HDMI plug. The Mac’s desktop takes the shape of your iPhone or iPad, so it isn’t stuck at a low resolution.</p>
 
   <h2 id="restart">After a restart, somebody has to log in</h2>
@@ -177,7 +193,12 @@
     <li>Keep a screen and keyboard nearby, or someone who can type the password.</li>
     <li>On a Mac with Apple silicon and macOS 26 or later, FileVault <a href="https://support.apple.com/guide/security/managing-filevault-sec8447f5049/web" rel="noopener">can be unlocked over SSH</a> if Remote Login is on. Set it up and try it before you need it.</li>
   </ul>
-  <p>A locked Mac is different. If you’re logged in and the screen is only locked, you can unlock it from Traversal with Face ID or Touch ID.</p>
+  <h3>A locked Mac is different</h3>
+  <p>If you’re logged in and the screen is only locked, you don’t need anyone. You can unlock it from Traversal with Face ID or Touch ID, once you’ve set that up in Traversal Host.</p>
+  <figure>
+    <img src="/assets/media/unlock-mac-face-id.jpg" width="1600" height="1000" alt="An iPad with a keyboard showing a locked Mac and a Face ID symbol." loading="lazy" decoding="async">
+    <figcaption>Illustration. The lock screen and the Face ID symbol are drawn.</figcaption>
+  </figure>
 
   <h2 id="unknown">What we don’t know</h2>
   <ul>
